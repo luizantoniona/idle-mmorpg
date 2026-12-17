@@ -147,6 +147,37 @@ An empty `item` unequips the slot.
 
 - **COMBAT_ROOM_EXIT** – simply send `{}`.
 
+## Hubs
+
+Each character is in one hub (a city) and has its own stage progress per hub. Hubs are linked by routes; a hub with an unlock must be unlocked once (level and cost, paid once per character) before the character can travel to it.
+
+Server → Client:
+
+- **HUB** – the current hub: `{ "hub": { "id", "name", "description" } }`. Sent on entering the world and after travelling.
+- **HUB_ROUTES** – hubs linked to the current one:
+```json
+{
+  "type": "HUB_ROUTES",
+  "payload": {
+    "routes": [
+      {
+        "id": "outpost",
+        "name": "Beacon Outpost",
+        "description": "...",
+        "unlocked": false,
+        "minLevel": 2,
+        "cost": [ { "id": "coin_copper", "amount": 20 } ]
+      }
+    ]
+  }
+}
+```
+
+Client → Server (both need a string `hub`, the id of a hub linked to the current one):
+
+- **CHARACTER_HUB_UNLOCK** – pays the cost and unlocks the hub. Ignored if the level is too low, the cost cannot be paid or the hub is already unlocked.
+- **CHARACTER_HUB_TRAVEL** – moves the character to an unlocked hub, resuming the stage it had there.
+
 ## Connection
 
 The handshake validates, in this order: the session, the `character` query parameter, that the session's user owns the character, and that the character is not already online. Only then is the connection registered and the character queued to enter the world. On failure the server sends one JSON error and closes the socket:
@@ -166,7 +197,7 @@ Client messages are validated at the edge and silently dropped (and logged) when
 
 - The message must be at most 4096 bytes, a JSON object, with a string `type` that is a known client event.
 - `payload` must be an object (a missing or null payload is treated as `{}`).
-- Required fields per event: `CHARACTER_ACTION_SET` needs integer `type` and `optionStage`; `CHARACTER_ITEM_EQUIP` needs string `item` and `slot`; `CHARACTER_ITEM_USE` needs string `item`; `COMBAT_ROOM_ENTER` needs string `roomId`.
+- Required fields per event: `CHARACTER_ACTION_SET` needs integer `type` and `optionStage`; `CHARACTER_ITEM_EQUIP` needs string `item` and `slot`; `CHARACTER_ITEM_USE` needs string `item`; `COMBAT_ROOM_ENTER` needs string `roomId`; `CHARACTER_HUB_UNLOCK` and `CHARACTER_HUB_TRAVEL` need string `hub`.
 
 Accepted messages are not applied immediately: the server queues them and applies them at the start of its next tick, in arrival order.
 

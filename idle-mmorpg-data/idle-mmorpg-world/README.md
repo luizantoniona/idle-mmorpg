@@ -29,6 +29,37 @@ designed.
 - `stages` – stage files of the hub, relative to the hub folder and written
   without `.json`.
 
+### Unlock (optional)
+
+A hub with an `unlock` must be unlocked once per character before it can be
+visited. The first hub of `world.json` has none and is always available.
+
+```json
+"unlock": {
+    "minLevel": 2,
+    "cost": [ { "type": "ITEM", "id": "coin_copper", "amount": 20 } ]
+}
+```
+
+- `minLevel` – character level required, at least 1.
+- `cost` – `type` must be `ITEM`; `id` is an item id or a currency; the
+  character pays it **once**, when unlocking. After that, travelling to the
+  hub is free.
+
+## Routes
+
+`routes.json` lists which hubs are linked, in both directions. It is only
+read when there is more than one hub:
+
+```json
+{ "routes": [ { "from": "main_city", "to": "outpost" } ] }
+```
+
+To unlock or travel to a hub, the character must be in a hub linked to it.
+A hub with no route path from the starting hub is reported at boot. The
+`outpost` hub in this repository is a **placeholder** used to exercise
+routes and unlocks.
+
 ## Stage schema
 
 ```json
@@ -68,5 +99,5 @@ designed.
   loaded; if no hub loads, the server cannot start the world.
 - A stage that references an unknown creature is skipped (logged at boot),
   which leaves a gap in the levels and blocks progression there.
-- Characters still use the starting hub only: per-hub progress, unlocks and
-  routes are planned in `DESIGN.md`.
+- Progress is stored per hub for every character. Hub actions, collect
+  objectives and hub-specific items are still planned in `DESIGN.md`.
