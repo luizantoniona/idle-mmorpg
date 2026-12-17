@@ -5,8 +5,9 @@ Global values read by the server at startup. Changing them requires a restart.
 ## Structure
 
 - `configuration.json` – the settings object.
-- `logo/` – the logo served to clients at `/image/logo.png`, and the optional
-  square icon served at `/image/icon.png` (browser tab icon).
+- `logo/` – the logo served to clients at `/image/logo`, and the optional
+  square icon served at `/image/icon` (browser tab icon). PNG, JPEG, GIF and
+  SVG are supported; the content type follows the file extension.
 
 ## Schema
 
@@ -14,7 +15,8 @@ Global values read by the server at startup. Changing them requires a restart.
 {
     "server": {
         "tickRate": 20,
-        "logo": "logo/logo.png"
+        "logo": "logo/logo.svg",
+        "icon": "logo/icon.svg"
     },
     "rates": {
         "progression": {
