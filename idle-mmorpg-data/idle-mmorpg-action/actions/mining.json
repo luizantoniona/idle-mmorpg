@@ -13,7 +13,7 @@
             "stage": 10,
             "duration": 15,
             "experience": 2,
-            "item": "iron_ore",
+            "item": "ore_iron",
             "description": "Mine iron ore"
         }
     ]
