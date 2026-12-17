@@ -5,7 +5,8 @@ Global values read by the server at startup. Changing them requires a restart.
 ## Structure
 
 - `configuration.json` – the settings object.
-- `logo/` – the logo served to clients at `/image/logo.png`.
+- `logo/` – the logo served to clients at `/image/logo.png`, and the optional
+  square icon served at `/image/icon.png` (browser tab icon).
 
 ## Schema
 
@@ -37,6 +38,8 @@ Global values read by the server at startup. Changing them requires a restart.
 - `server.tickRate` – world updates per second. Content is written in seconds,
   so changing this does not change the game pace.
 - `server.logo` – logo path relative to this folder.
+- `server.icon` – square emblem used as the browser tab icon, path relative to
+  this folder; optional, defaults to `server.logo`.
 - `rates.progression.baseExperience` / `growthRate` – character level curve.
 - `rates.levelUp` – maximum health, mana and stamina gained per level.
 - `rates.combat.restSeconds` – seconds a combat room waits after a round
