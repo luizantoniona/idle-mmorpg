@@ -1,0 +1,18 @@
+{
+    "categories": [
+        { "id": "FOOD", "usable": true },
+        { "id": "POTION", "usable": true },
+        { "id": "MATERIAL" },
+        { "id": "ORE" },
+        { "id": "HELMET" },
+        { "id": "ARMOR" },
+        { "id": "LEG" },
+        { "id": "BOOT" },
+        { "id": "AMULET" },
+        { "id": "RING" },
+        { "id": "SHIELD", "skill": "SHIELD_MASTERY", "blocks": true },
+        { "id": "AXE", "skill": "AXE_MASTERY", "attackSpeed": 4.0 },
+        { "id": "DAGGER", "skill": "DAGGER_MASTERY", "attackSpeed": 2.0 },
+        { "id": "SWORD", "skill": "SWORD_MASTERY", "attackSpeed": 3.0 }
+    ]
+}
