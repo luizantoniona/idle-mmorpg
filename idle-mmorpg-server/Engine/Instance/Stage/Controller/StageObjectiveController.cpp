@@ -1,5 +1,9 @@
 #include "StageObjectiveController.h"
 
+#include <algorithm>
+#include <cstddef>
+#include <vector>
+
 namespace Engine {
 
 StageObjectiveController::StageObjectiveController( Domain::Stage* stage ) :
@@ -9,15 +13,24 @@ StageObjectiveController::StageObjectiveController( Domain::Stage* stage ) :
 void StageObjectiveController::onCharacterEnter( CharacterInstance* characterInstance ) {
     Domain::CharacterStage& characterStage = characterInstance->character().stage();
 
-    characterStage.setObjectives( {} );
+    const std::vector<Domain::CharacterStageObjective> restoredObjectives = characterStage.objectives();
 
-    for ( const auto& stageObjective : _stage->objectives() ) {
+    characterStage.setObjectives( std::vector<Domain::CharacterStageObjective>() );
+
+    const std::vector<Domain::StageObjective> stageObjectives = _stage->objectives();
+
+    for ( std::size_t index = 0; index < stageObjectives.size(); ++index ) {
+        const Domain::StageObjective& stageObjective = stageObjectives[ index ];
+
+        int currentAmount = index < restoredObjectives.size() ? restoredObjectives[ index ].currentAmount() : 0;
+        currentAmount = ( std::min )( ( std::max )( currentAmount, 0 ), stageObjective.amount() );
+
         Domain::CharacterStageObjective characterObjective;
 
         characterObjective.setType( stageObjective.type() );
         characterObjective.setTarget( stageObjective.target() );
         characterObjective.setStageAmount( stageObjective.amount() );
-        characterObjective.setCurrentAmount( 0 );
+        characterObjective.setCurrentAmount( currentAmount );
 
         characterStage.addObjective( characterObjective );
     }

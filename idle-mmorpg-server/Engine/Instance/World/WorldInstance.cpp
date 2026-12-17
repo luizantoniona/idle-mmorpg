@@ -34,16 +34,29 @@ bool WorldInstance::addCharacter( const std::string& sessionId, std::unique_ptr<
     characterInstance->setSessionId( sessionId );
 
     Domain::Character& character = characterInstance->character();
-    Domain::CharacterStage& characterStage = character.stage();
 
-    Domain::Stage* stage = _world->stageByLevel( characterStage.stageLevel() );
+    Domain::Hub* hub = _world->hubById( character.idHub() );
 
-    if ( !stage ) {
-        if ( _world->stages().empty() ) {
+    if ( !hub ) {
+        hub = _world->startingHub();
+
+        if ( !hub ) {
             return false;
         }
 
-        stage = _world->stages().front().get();
+        character.setIdHub( hub->id() );
+    }
+
+    Domain::CharacterStage& characterStage = character.stage();
+
+    Domain::Stage* stage = hub->stageByLevel( characterStage.stageLevel() );
+
+    if ( !stage ) {
+        if ( hub->stages().empty() ) {
+            return false;
+        }
+
+        stage = hub->stages().front().get();
         characterStage.setStageLevel( stage->level() );
     }
 
@@ -54,7 +67,7 @@ bool WorldInstance::addCharacter( const std::string& sessionId, std::unique_ptr<
         return false;
     }
 
-    auto& stageInstance = _stages[ stage->level() ];
+    auto& stageInstance = _stages[ std::make_pair( hub->id(), stage->level() ) ];
     if ( !stageInstance ) {
         stageInstance = std::make_unique<StageInstance>( stage );
     }
@@ -109,7 +122,7 @@ bool WorldInstance::moveCharacter( const std::string& sessionId, CharacterInstan
         currentStageInstance->removeCharacter( sessionId );
     }
 
-    auto& nextStageInstance = _stages[ nextStage->level() ];
+    auto& nextStageInstance = _stages[ std::make_pair( characterInstance->character().idHub(), nextStage->level() ) ];
     if ( !nextStageInstance ) {
         nextStageInstance = std::make_unique<StageInstance>( nextStage );
     }
@@ -190,7 +203,8 @@ void WorldInstance::handleMessage( const std::string& sessionId, const MessageRe
         }
 
         const int nextStageLevel = characterInstance->character().stage().stageLevel() + 1;
-        Domain::Stage* nextStage = _world->stageByLevel( nextStageLevel );
+        Domain::Hub* hub = _world->hubById( characterInstance->character().idHub() );
+        Domain::Stage* nextStage = hub ? hub->stageByLevel( nextStageLevel ) : nullptr;
         if ( !nextStage ) {
             return;
         }

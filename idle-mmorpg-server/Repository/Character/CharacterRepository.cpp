@@ -3,30 +3,33 @@
 #include <Infrastructure/Database/Query.h>
 
 #include "CharacterEquipmentRepository.h"
+#include "CharacterHubRepository.h"
 #include "CharacterInventoryRepository.h"
 #include "CharacterProgressionRepository.h"
 #include "CharacterSkillsRepository.h"
 #include "CharacterSpellsRepository.h"
-#include "CharacterStageRepository.h"
 #include "CharacterVitalsRepository.h"
 #include "CharacterWalletRepository.h"
 
 namespace Repository {
 
 CharacterRepository::CharacterRepository() :
-    Repository() {}
+    Repository() {
+}
 
-int CharacterRepository::createCharacter( const int idUser, const std::string& dsName ) {
+int CharacterRepository::createCharacter( const int idUser, const std::string& dsName, const std::string& idHub ) {
     const std::string sql = R"SQL(
         INSERT INTO character (
             id_user,
-            ds_name
-        ) VALUES (?, ?)
+            ds_name,
+            id_hub
+        ) VALUES (?, ?, ?)
     )SQL";
     Database::Query query( _db, sql );
 
     query.bindInt( 1, idUser );
     query.bindText( 2, dsName );
+    query.bindText( 3, idHub );
 
     if ( !query.exec() ) {
         return false;
@@ -41,7 +44,7 @@ int CharacterRepository::createCharacter( const int idUser, const std::string& d
     success &= CharacterProgressionRepository().createProgression( idCharacter );
     success &= CharacterSkillsRepository().createSkills( idCharacter );
     success &= CharacterSpellsRepository().createSpells( idCharacter );
-    success &= CharacterStageRepository().createStage( idCharacter );
+    success &= CharacterHubRepository().createHub( idCharacter, idHub, true );
     success &= CharacterVitalsRepository().createVitals( idCharacter );
     success &= CharacterWalletRepository().createWallet( idCharacter );
 
@@ -58,7 +61,8 @@ bool CharacterRepository::updateCharacter( Domain::Character character ) {
     success &= CharacterProgressionRepository().updateProgression( idCharacter, character.progression() );
     success &= CharacterSkillsRepository().updateSkills( idCharacter, character.skills() );
     success &= CharacterSpellsRepository().updateSpells( idCharacter, character.spells() );
-    success &= CharacterStageRepository().updateStage( idCharacter, character.stage() );
+    success &= updateCurrentHub( idCharacter, character.idHub() );
+    success &= CharacterHubRepository().updateHubs( idCharacter, character.hubs() );
     success &= CharacterVitalsRepository().updateVitals( idCharacter, character.vitals() );
     success &= CharacterWalletRepository().updateWallet( idCharacter, character.wallet() );
 
@@ -77,12 +81,13 @@ bool CharacterRepository::deleteCharacter( int idCharacter ) {
     return query.exec();
 }
 
-std::vector<std::unique_ptr<Domain::Character> > CharacterRepository::findAllByIdUser( const int idUser ) {
+std::vector<std::unique_ptr<Domain::Character>> CharacterRepository::findAllByIdUser( const int idUser ) {
     const std::string sql = R"SQL(
         SELECT
             id_character,
             id_user,
-            ds_name
+            ds_name,
+            id_hub
         FROM character
         WHERE id_user = ?
     )SQL";
@@ -90,23 +95,21 @@ std::vector<std::unique_ptr<Domain::Character> > CharacterRepository::findAllByI
 
     query.bindInt( 1, idUser );
 
-    std::vector<std::unique_ptr<Domain::Character> > characters;
+    std::vector<std::unique_ptr<Domain::Character>> characters;
 
     while ( query.step() ) {
         auto character = std::make_unique<Domain::Character>();
         character->setIdCharacter( query.getColumnInt( 0 ) );
         character->setIdUser( query.getColumnInt( 1 ) );
         character->setName( query.getColumnText( 2 ) );
+        character->setIdHub( query.getColumnText( 3 ) );
 
         auto progression = CharacterProgressionRepository().findByCharacterId( character->idCharacter() );
         if ( progression ) {
             character->setProgression( *progression );
         }
 
-        auto stage = CharacterStageRepository().findByCharacterId( character->idCharacter() );
-        if ( stage ) {
-            character->setStage( *stage );
-        }
+        character->setHubs( CharacterHubRepository().findAllByCharacterId( character->idCharacter() ) );
 
         auto vitals = CharacterVitalsRepository().findByCharacterId( character->idCharacter() );
         if ( vitals ) {
@@ -124,7 +127,8 @@ std::unique_ptr<Domain::Character> CharacterRepository::findByIdUserAndIdCharact
         SELECT
             id_character,
             id_user,
-            ds_name
+            ds_name,
+            id_hub
         FROM character
         WHERE id_user = ? AND id_character = ?
     )SQL";
@@ -138,6 +142,7 @@ std::unique_ptr<Domain::Character> CharacterRepository::findByIdUserAndIdCharact
         character->setIdCharacter( query.getColumnInt( 0 ) );
         character->setIdUser( query.getColumnInt( 1 ) );
         character->setName( query.getColumnText( 2 ) );
+        character->setIdHub( query.getColumnText( 3 ) );
 
         auto equipment = CharacterEquipmentRepository().findByCharacterId( character->idCharacter() );
         if ( equipment ) {
@@ -164,10 +169,7 @@ std::unique_ptr<Domain::Character> CharacterRepository::findByIdUserAndIdCharact
             character->setSpells( *spells );
         }
 
-        auto stage = CharacterStageRepository().findByCharacterId( character->idCharacter() );
-        if ( stage ) {
-            character->setStage( *stage );
-        }
+        character->setHubs( CharacterHubRepository().findAllByCharacterId( character->idCharacter() ) );
 
         auto vitals = CharacterVitalsRepository().findByCharacterId( character->idCharacter() );
         if ( vitals ) {
@@ -183,6 +185,20 @@ std::unique_ptr<Domain::Character> CharacterRepository::findByIdUserAndIdCharact
     }
 
     return nullptr;
+}
+
+bool CharacterRepository::updateCurrentHub( int idCharacter, const std::string& idHub ) {
+    const std::string sql = R"SQL(
+        UPDATE character SET
+            id_hub = ?
+        WHERE id_character = ?
+    )SQL";
+
+    Database::Query query( _db, sql );
+    query.bindText( 1, idHub );
+    query.bindInt( 2, idCharacter );
+
+    return query.exec();
 }
 
 } // namespace Repository

@@ -4,7 +4,7 @@
 
 #include <Shared/Helper/JsonHelper.h>
 
-#include "StageFactory.h"
+#include "HubFactory.h"
 
 namespace Manager {
 
@@ -15,31 +15,35 @@ std::unique_ptr<Domain::World> WorldFactory::createWorld( const std::string& map
 
     Json::Value worldJson = Helper::JsonHelper::loadJsonFile( mapPath + "world.json" );
 
-    if ( !worldJson.isMember( "stages" ) || !worldJson[ "stages" ].isArray() ) {
-        std::cerr << "WorldFactory::createWorld missing or invalid 'stages' array in world.json" << std::endl;
+    if ( !worldJson.isMember( "hubs" ) || !worldJson[ "hubs" ].isArray() ) {
+        std::cerr << "WorldFactory::createWorld missing or invalid 'hubs' array in world.json" << std::endl;
         return nullptr;
     }
 
-    for ( const Json::Value& stageJson : worldJson[ "stages" ] ) {
-        std::string stageFile = mapPath + stageJson.asString() + ".json";
+    for ( const Json::Value& hubEntry : worldJson[ "hubs" ] ) {
+        const std::string idHub = hubEntry.asString();
 
-        auto stage = StageFactory::createStage( stageFile );
-
-        if ( !stage ) {
-            std::cerr << "WorldFactory::createWorld failed to load stage: " << stageFile << std::endl;
+        if ( world->hubById( idHub ) ) {
+            std::cerr << "WorldFactory::createWorld [DUPLICATED HUB] " << idHub << std::endl;
             continue;
         }
 
-        world->addStage( std::move( stage ) );
-    }
+        auto hub = HubFactory::createHub( mapPath, idHub );
 
-    for ( int level = 1; level <= static_cast<int>( world->stages().size() ); ++level ) {
-        if ( !world->stageByLevel( level ) ) {
-            std::cerr << "WorldFactory::createWorld [MISSING STAGE LEVEL] " << level << " (levels must be sequential from 1 and unique)" << std::endl;
+        if ( !hub ) {
+            std::cerr << "WorldFactory::createWorld failed to load hub: " << idHub << std::endl;
+            continue;
         }
+
+        world->addHub( std::move( hub ) );
     }
 
-    std::cout << "WorldFactory::createWorld Number of stages loaded: " << world->stages().size() << std::endl;
+    if ( world->hubs().empty() ) {
+        std::cerr << "WorldFactory::createWorld no hub could be loaded" << std::endl;
+        return nullptr;
+    }
+
+    std::cout << "WorldFactory::createWorld Number of hubs loaded: " << world->hubs().size() << std::endl;
 
     return world;
 }

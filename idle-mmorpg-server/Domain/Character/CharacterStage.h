@@ -13,22 +13,28 @@ public:
 
     Json::Value toJson() const;
 
+    std::string idHub() const;
+    void setIdHub( const std::string& idHub );
+
     int stageLevel() const;
     void setStageLevel( int stageLevel );
 
     bool completed() const;
     void setCompleted( bool completed );
 
+    bool unlocked() const;
+    void setUnlocked( bool unlocked );
+
     std::vector<CharacterStageObjective>& objectives();
     void setObjectives( const std::vector<CharacterStageObjective>& objectives );
     void addObjective( const CharacterStageObjective& objective );
 
 private:
+    std::vector<CharacterStageObjective> _objectives;
+    std::string _idHub;
     int _stageLevel;
     bool _completed;
-
-    std::vector<CharacterStageObjective> _objectives;
-
+    bool _unlocked;
 };
 
 } // namespace Domain

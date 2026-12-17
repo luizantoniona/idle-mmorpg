@@ -2,9 +2,10 @@
 #define WORLD_H
 
 #include <memory>
+#include <string>
 #include <vector>
 
-#include <Domain/Stage/Stage.h>
+#include "Hub.h"
 
 namespace Domain {
 
@@ -12,17 +13,16 @@ class World {
 public:
     World();
 
-    std::vector<std::unique_ptr<Stage>>& stages();
-    const std::vector<std::unique_ptr<Stage>>& stages() const;
+    std::vector<std::unique_ptr<Hub>>& hubs();
+    const std::vector<std::unique_ptr<Hub>>& hubs() const;
 
-    void setStages( std::vector<std::unique_ptr<Stage>> stages );
-    void addStage( std::unique_ptr<Stage> stage );
+    void addHub( std::unique_ptr<Hub> hub );
 
-    Stage* stageByLevel( int stageLevel );
-    bool hasStageByLevel( int stageLevel ) const;
+    Hub* hubById( const std::string& idHub );
+    Hub* startingHub();
 
 private:
-    std::vector<std::unique_ptr<Stage>> _stages;
+    std::vector<std::unique_ptr<Hub>> _hubs;
 };
 
 } // namespace Domain

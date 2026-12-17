@@ -8,6 +8,7 @@ CREATE TABLE 'character' (
     id_character INTEGER PRIMARY KEY AUTOINCREMENT,
     id_user INTEGER NOT NULL,
     ds_name VARCHAR(20) NOT NULL,
+    id_hub TEXT NOT NULL DEFAULT '',
 
     FOREIGN KEY (id_user) REFERENCES user(id_user) ON DELETE CASCADE
 );
@@ -65,11 +66,24 @@ CREATE TABLE character_spells (
     FOREIGN KEY (id_character) REFERENCES 'character'(id_character) ON DELETE CASCADE
 ); 
 
-CREATE TABLE character_stage (
-    id_character INTEGER PRIMARY KEY,
-    id_stage INTEGER NOT NULL,
+CREATE TABLE character_hub (
+    id_character INTEGER NOT NULL,
+    id_hub TEXT NOT NULL,
+    stage_level INTEGER NOT NULL DEFAULT 1,
     completed BOOLEAN DEFAULT 0,
+    unlocked BOOLEAN DEFAULT 0,
 
+    PRIMARY KEY (id_character, id_hub),
+    FOREIGN KEY (id_character) REFERENCES 'character'(id_character) ON DELETE CASCADE
+);
+
+CREATE TABLE character_objective (
+    id_character INTEGER NOT NULL,
+    id_hub TEXT NOT NULL,
+    position INTEGER NOT NULL,
+    current_amount INTEGER NOT NULL DEFAULT 0,
+
+    PRIMARY KEY (id_character, id_hub, position),
     FOREIGN KEY (id_character) REFERENCES 'character'(id_character) ON DELETE CASCADE
 );
 

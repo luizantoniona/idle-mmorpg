@@ -67,7 +67,21 @@ void WorldManager::finalize() {
     }
 }
 
+std::string WorldManager::startingHubId() const {
+    if ( !_world ) {
+        return "";
+    }
+
+    const Domain::Hub* hub = _world->startingHub();
+
+    return hub ? hub->id() : "";
+}
+
 void WorldManager::addCharacter( const std::string& sessionId, std::unique_ptr<Domain::Character> character, std::function<void( bool )> onResult ) {
+    if ( _world && character && !_world->hubById( character->idHub() ) && _world->startingHub() ) {
+        character->setIdHub( _world->startingHub()->id() );
+    }
+
     std::unique_ptr<Engine::CharacterInstance> characterInstance = std::make_unique<Engine::CharacterInstance>( std::move( character ) );
 
     _worldInstance->enqueueCommand( std::make_unique<Engine::AddCharacterCommand>( sessionId, std::move( characterInstance ), std::move( onResult ) ) );

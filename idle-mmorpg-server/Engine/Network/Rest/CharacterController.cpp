@@ -3,7 +3,9 @@
 #include <iostream>
 
 #include <Domain/Character/Character.h>
+#include <Engine/Manager/World/WorldManager.h>
 #include <Repository/Character/CharacterRepository.h>
+#include <Shared/Commons/Singleton.h>
 
 namespace {
 
@@ -43,7 +45,16 @@ void CharacterController::create( const drogon::HttpRequestPtr& request, std::fu
 
     std::cout << "CharacterController::create [USER] " << session.idUser() << " [NAME] " << name << std::endl;
 
-    int idCharacter = Repository::CharacterRepository().createCharacter( session.idUser(), name );
+    const std::string idHub = Commons::Singleton<Manager::WorldManager>::instance().startingHubId();
+
+    if ( idHub.empty() ) {
+        auto response = drogon::HttpResponse::newHttpResponse();
+        response->setStatusCode( drogon::k500InternalServerError );
+        callback( response );
+        return;
+    }
+
+    int idCharacter = Repository::CharacterRepository().createCharacter( session.idUser(), name, idHub );
 
     if ( idCharacter == 0 ) {
         auto response = drogon::HttpResponse::newHttpResponse();

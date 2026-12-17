@@ -35,6 +35,7 @@ void CharacterStageController::handleMessage( MessageReceiverType type, const Js
 void CharacterStageController::handleNextStage() {
     _characterStage.setStageLevel( _characterStage.stageLevel() + 1 );
     _characterStage.setCompleted( false );
+    _characterStage.setObjectives( std::vector<Domain::CharacterStageObjective>() );
 
     _eventBus.publish( CharacterEvent( CharacterEventType::STAGE_LEVEL_CHANGED, Json::Value{} ) );
 

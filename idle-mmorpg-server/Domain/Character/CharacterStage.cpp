@@ -3,9 +3,11 @@
 namespace Domain {
 
 CharacterStage::CharacterStage() :
+    _objectives(),
+    _idHub( "" ),
     _stageLevel( 0 ),
     _completed( false ),
-    _objectives() {
+    _unlocked( false ) {
 }
 
 Json::Value CharacterStage::toJson() const {
@@ -22,6 +24,14 @@ Json::Value CharacterStage::toJson() const {
     return stage;
 }
 
+std::string CharacterStage::idHub() const {
+    return _idHub;
+}
+
+void CharacterStage::setIdHub( const std::string& idHub ) {
+    _idHub = idHub;
+}
+
 int CharacterStage::stageLevel() const {
     return _stageLevel;
 }
@@ -36,6 +46,14 @@ bool CharacterStage::completed() const {
 
 void CharacterStage::setCompleted( bool completed ) {
     _completed = completed;
+}
+
+bool CharacterStage::unlocked() const {
+    return _unlocked;
+}
+
+void CharacterStage::setUnlocked( bool unlocked ) {
+    _unlocked = unlocked;
 }
 
 std::vector<CharacterStageObjective>& CharacterStage::objectives() {

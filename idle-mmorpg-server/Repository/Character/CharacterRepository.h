@@ -13,13 +13,16 @@ class CharacterRepository : public Repository {
 public:
     explicit CharacterRepository();
 
-    int createCharacter( const int idUser, const std::string& dsName );
+    int createCharacter( const int idUser, const std::string& dsName, const std::string& idHub );
     bool updateCharacter( Domain::Character character );
     bool deleteCharacter( int idCharacter );
 
-    std::vector<std::unique_ptr<Domain::Character> > findAllByIdUser( const int idUser );
+    std::vector<std::unique_ptr<Domain::Character>> findAllByIdUser( const int idUser );
 
     std::unique_ptr<Domain::Character> findByIdUserAndIdCharacter( const int idUser, const int idCharacter );
+
+private:
+    bool updateCurrentHub( int idCharacter, const std::string& idHub );
 };
 
 } // namespace Repository

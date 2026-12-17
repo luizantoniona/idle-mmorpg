@@ -1,10 +1,12 @@
 #ifndef WORLDINSTANCE_H
 #define WORLDINSTANCE_H
 
+#include <map>
 #include <memory>
 #include <mutex>
 #include <string>
 #include <unordered_map>
+#include <utility>
 #include <vector>
 
 #include <Domain/World/World.h>
@@ -42,7 +44,7 @@ private:
     Domain::World* _world;
     std::vector<std::unique_ptr<WorldCommand>> _commands;
     std::unordered_map<std::string, std::unique_ptr<CharacterInstance>> _characters;
-    std::unordered_map<int, std::unique_ptr<StageInstance>> _stages;
+    std::map<std::pair<std::string, int>, std::unique_ptr<StageInstance>> _stages;
     std::unordered_map<std::string, StageInstance*> _characterToStage;
 };
 

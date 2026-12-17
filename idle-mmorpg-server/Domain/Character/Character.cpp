@@ -6,6 +6,8 @@ Character::Character() :
     _idCharacter( 0 ),
     _idUser( 0 ),
     _name( "" ),
+    _idHub( "" ),
+    _hubs(),
     _actions(),
     _combat(),
     _effects(),
@@ -14,7 +16,6 @@ Character::Character() :
     _progression(),
     _skills(),
     _spells(),
-    _stage(),
     _vitals(),
     _wallet() {
 }
@@ -115,12 +116,26 @@ void Character::setSpells( const CharacterSpells& spells ) {
     _spells = spells;
 }
 
-CharacterStage& Character::stage() {
-    return _stage;
+std::string Character::idHub() const {
+    return _idHub;
 }
 
-void Character::setStage( const CharacterStage& stage ) {
-    _stage = stage;
+void Character::setIdHub( const std::string& idHub ) {
+    _idHub = idHub;
+}
+
+std::map<std::string, CharacterStage>& Character::hubs() {
+    return _hubs;
+}
+
+void Character::setHubs( const std::map<std::string, CharacterStage>& hubs ) {
+    _hubs = hubs;
+}
+
+CharacterStage& Character::stage() {
+    CharacterStage& hubStage = _hubs[ _idHub ];
+    hubStage.setIdHub( _idHub );
+    return hubStage;
 }
 
 CharacterVitals& Character::vitals() {

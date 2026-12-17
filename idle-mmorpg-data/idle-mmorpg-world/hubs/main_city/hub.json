@@ -1,0 +1,12 @@
+{
+    "id": "main_city",
+    "name": "Main City",
+    "description": "The largest city left, kept alive by its beacon.",
+    "stages": [
+        "stages/1",
+        "stages/2",
+        "stages/3",
+        "stages/4",
+        "stages/5"
+    ]
+}

@@ -1,6 +1,7 @@
 #ifndef CHARACTER_H
 #define CHARACTER_H
 
+#include <map>
 #include <string>
 
 #include <json/json.h>
@@ -58,8 +59,13 @@ public:
     CharacterSpells& spells();
     void setSpells( const CharacterSpells& spells );
 
+    std::string idHub() const;
+    void setIdHub( const std::string& idHub );
+
+    std::map<std::string, CharacterStage>& hubs();
+    void setHubs( const std::map<std::string, CharacterStage>& hubs );
+
     CharacterStage& stage();
-    void setStage( const CharacterStage& stage );
 
     CharacterVitals& vitals();
     void setVitals( const CharacterVitals& vitals );
@@ -71,6 +77,8 @@ private:
     int _idCharacter;
     int _idUser;
     std::string _name;
+    std::string _idHub;
+    std::map<std::string, CharacterStage> _hubs;
 
     CharacterActions _actions;
     CharacterCombat _combat;
@@ -80,7 +88,6 @@ private:
     CharacterProgression _progression;
     CharacterSkills _skills;
     CharacterSpells _spells;
-    CharacterStage _stage;
     CharacterVitals _vitals;
     CharacterWallet _wallet;
 };

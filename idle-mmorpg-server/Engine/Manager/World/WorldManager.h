@@ -22,6 +22,8 @@ public:
     void initialize( const std::string& mapPath );
     void finalize();
 
+    std::string startingHubId() const;
+
     void addCharacter( const std::string& sessionId, std::unique_ptr<Domain::Character> character, std::function<void( bool )> onResult );
     void removeCharacter( const std::string& sessionId, const int idCharacter );
 
