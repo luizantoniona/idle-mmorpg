@@ -34,6 +34,9 @@ skills, elements) is still being designed.
   ...). Required: a spell with an unknown skill is not loaded.
 - `minSkillLevel` – level of that skill needed to cast it (0 or more).
   Casting also grants experience in that skill, like a weapon hit does.
+  Casting also needs an equipped item (weapon or offhand slot) whose category
+  has the same `skill`. It can be any kind of item (spellbook, staff, wand...):
+  what counts is the category's `skill`, not the item type.
 - `manaCost` – mana paid when the cast succeeds; this field will change with
   the magic design.
 - `cooldown` – seconds.

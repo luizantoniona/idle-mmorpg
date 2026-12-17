@@ -30,7 +30,10 @@ have behaviour flags:
 
 - `id` – unique category name, referenced by items and slots.
 - `skill` *(optional)* – skill trained by using an item of this category in
-  combat. It must be a skill id known to the server.
+  combat. It must be a skill id known to the server. It is also the skill line
+  whose spells an equipped item of this category allows the character to cast,
+  whatever the item is (a spellbook such as `TOME_INVOCATION`, a staff, a
+  wand...).
 - `attackSpeed` *(optional)* – seconds between attacks; set it on weapon
   categories. Without it the category is not a weapon.
 - `blocks` *(optional)* – items of this category can block hits when they are
