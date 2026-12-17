@@ -13,20 +13,20 @@ CharacterCombatController::CharacterCombatController( CharacterEventBus& eventBu
     _configurationManager( configurationManager ) {
 
     _eventBus.subscribe( CharacterEventType::COMBAT_ENTER, [ this ]( const CharacterEvent& event ) {
-            onCombatEnter( event );
-        } );
+        onCombatEnter( event );
+    } );
 
     _eventBus.subscribe( CharacterEventType::COMBAT_EXIT, [ this ]( const CharacterEvent& event ) {
-            onCombatExit( event );
-        } );
+        onCombatExit( event );
+    } );
 
     _eventBus.subscribe( CharacterEventType::ITEM_EQUIPPED, [ this ]( const CharacterEvent& event ) {
-            onItemEquipped( event );
-        } );
+        onItemEquipped( event );
+    } );
 
     _eventBus.subscribe( CharacterEventType::SKILL_LEVEL_GAINED, [ this ]( const CharacterEvent& event ) {
-            onSkillLeveledUp( event );
-        } );
+        onSkillLeveledUp( event );
+    } );
 }
 
 void CharacterCombatController::onEnterWorld() {
@@ -104,6 +104,8 @@ void CharacterCombatController::recomputeCombatAttributes() {
     _characterCombat.setAttack( attack );
     _characterCombat.setDefense( defense );
     _characterCombat.setAttackDuration( speed * _configurationManager.tickRate() );
+
+    _messageSender.sendMessage( MessageSenderType::CHARACTER_COMBAT, _characterCombat.toJson() );
 }
 
 } // namespace Engine
