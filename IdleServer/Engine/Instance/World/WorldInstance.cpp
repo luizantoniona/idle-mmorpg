@@ -192,6 +192,8 @@ void WorldInstance::handleMessage( const std::string& sessionId, const MessageRe
     case Engine::MessageReceiverType::COMBAT_ROOM_CREATE:
     case Engine::MessageReceiverType::COMBAT_ROOM_ENTER:
     case Engine::MessageReceiverType::COMBAT_ROOM_EXIT:
+    case Engine::MessageReceiverType::COMBAT_ROOM_READY:
+    case Engine::MessageReceiverType::COMBAT_ROOM_AUTO:
         stageInstance->handleMessage( characterInstance, type, payload );
         break;
 

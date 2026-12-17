@@ -8,7 +8,8 @@ StageCombatController::StageCombatController( Domain::Stage* stage ) :
     StageController( stage ),
     _combats(),
     _characters(),
-    _characterToCombatCache() {
+    _characterToCombatCache(),
+    _joinableRoomsSignature( "" ) {
 }
 
 void StageCombatController::onCharacterEnter( CharacterInstance* characterInstance ) {
@@ -56,6 +57,10 @@ void StageCombatController::onTick() {
             ++it;
         }
     }
+
+    if ( joinableRoomsSignature() != _joinableRoomsSignature ) {
+        notifyCombatRooms();
+    }
 }
 
 void StageCombatController::handleMessage( CharacterInstance* characterInstance, MessageReceiverType type, const Json::Value& payload ) {
@@ -71,17 +76,43 @@ void StageCombatController::handleMessage( CharacterInstance* characterInstance,
     case MessageReceiverType::COMBAT_ROOM_EXIT:
         exitCombat( characterInstance );
         break;
+    case MessageReceiverType::COMBAT_ROOM_READY: {
+        auto it = _characterToCombatCache.find( characterInstance->sessionId() );
+        if ( it != _characterToCombatCache.end() ) {
+            it->second->handleMessage( characterInstance->sessionId(), type, payload );
+        }
+        break;
+    }
+    case MessageReceiverType::COMBAT_ROOM_AUTO:
+        setAutoRepeat( characterInstance, payload[ "enabled" ].asBool() );
+        break;
     default:
         break;
     }
 }
 
-void StageCombatController::notifyCombatRooms() {
-    Json::Value payload;
-    Json::Value combatArray;
+std::string StageCombatController::joinableRoomsSignature() const {
+    std::string signature;
 
     for ( const auto& [ id, combat ] : _combats ) {
-        combatArray.append( combat->instanceToJson() );
+        if ( combat->canJoin() ) {
+            signature += id + ":" + std::to_string( combat->characters().size() ) + ";";
+        }
+    }
+
+    return signature;
+}
+
+void StageCombatController::notifyCombatRooms() {
+    _joinableRoomsSignature = joinableRoomsSignature();
+
+    Json::Value payload;
+    Json::Value combatArray( Json::arrayValue );
+
+    for ( const auto& [ id, combat ] : _combats ) {
+        if ( combat->canJoin() ) {
+            combatArray.append( combat->instanceToJson() );
+        }
     }
 
     payload[ "combatInstances" ] = combatArray;
@@ -127,6 +158,11 @@ void StageCombatController::enterCombat( CharacterInstance* characterInstance, c
     }
 
     CombatInstance* combat = it->second.get();
+
+    if ( !combat->canJoin() ) {
+        return;
+    }
+
     combat->addCharacter( sessionId, characterInstance );
     _characterToCombatCache[ sessionId ] = combat;
 
@@ -146,6 +182,29 @@ void StageCombatController::exitCombat( CharacterInstance* characterInstance ) {
     _characterToCombatCache.erase( it );
 
     notifyCombatRooms();
+}
+
+void StageCombatController::setAutoRepeat( CharacterInstance* characterInstance, bool enabled ) {
+    Domain::CharacterCombat& characterCombat = characterInstance->character().combat();
+
+    characterCombat.setAutoRepeat( enabled );
+
+    characterInstance->sendMessage( MessageSenderType::CHARACTER_COMBAT, characterCombat.toJson() );
+
+    if ( !enabled ) {
+        return;
+    }
+
+    auto it = _characterToCombatCache.find( characterInstance->sessionId() );
+
+    if ( it == _characterToCombatCache.end() ) {
+        return;
+    }
+
+    Json::Value readyPayload;
+    readyPayload[ "ready" ] = true;
+
+    it->second->handleMessage( characterInstance->sessionId(), MessageReceiverType::COMBAT_ROOM_READY, readyPayload );
 }
 
 } // namespace Engine

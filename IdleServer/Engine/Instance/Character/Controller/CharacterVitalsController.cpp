@@ -40,7 +40,7 @@ void CharacterVitalsController::onLeaveWorld() {
 }
 
 void CharacterVitalsController::onTick() {
-    if ( _character.combat().isInCombat() ) {
+    if ( _character.combat().isFighting() ) {
         return;
     }
 

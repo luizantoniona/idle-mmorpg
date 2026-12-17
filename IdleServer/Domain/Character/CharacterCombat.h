@@ -14,6 +14,12 @@ public:
     bool isInCombat() const;
     void setIsInCombat( bool isInCombat );
 
+    bool isFighting() const;
+    void setIsFighting( bool isFighting );
+
+    bool autoRepeat() const;
+    void setAutoRepeat( bool autoRepeat );
+
     double attack() const;
     void setAttack( double attack );
 
@@ -30,6 +36,8 @@ public:
 
 private:
     bool _isInCombat;
+    bool _isFighting;
+    bool _autoRepeat;
 
     double _attack;
     double _defense;

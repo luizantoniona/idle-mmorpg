@@ -4,6 +4,8 @@ namespace Domain {
 
 CharacterCombat::CharacterCombat() :
     _isInCombat( false ),
+    _isFighting( false ),
+    _autoRepeat( false ),
     _attack( 0.0 ),
     _defense( 0.0 ),
     _attackCounter( 0 ),
@@ -13,6 +15,7 @@ CharacterCombat::CharacterCombat() :
 Json::Value CharacterCombat::toJson() {
     Json::Value values;
     values[ "inCombat" ] = _isInCombat;
+    values[ "autoRepeat" ] = _autoRepeat;
     values[ "attackCounter" ] = _attackCounter;
     values[ "attackDuration" ] = _attackDuration;
 
@@ -27,6 +30,22 @@ bool CharacterCombat::isInCombat() const {
 
 void CharacterCombat::setIsInCombat( bool isInCombat ) {
     _isInCombat = isInCombat;
+}
+
+bool CharacterCombat::isFighting() const {
+    return _isFighting;
+}
+
+void CharacterCombat::setIsFighting( bool isFighting ) {
+    _isFighting = isFighting;
+}
+
+bool CharacterCombat::autoRepeat() const {
+    return _autoRepeat;
+}
+
+void CharacterCombat::setAutoRepeat( bool autoRepeat ) {
+    _autoRepeat = autoRepeat;
 }
 
 double CharacterCombat::attack() const {

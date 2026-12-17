@@ -23,12 +23,16 @@ private:
     std::unordered_map<std::string, std::unique_ptr<CombatInstance>> _combats;
     std::unordered_map<std::string, CharacterInstance*> _characters;
     std::unordered_map<std::string, CombatInstance*> _characterToCombatCache;
+    std::string _joinableRoomsSignature;
+
+    std::string joinableRoomsSignature() const;
 
     void notifyCombatRooms();
 
     void createCombat( CharacterInstance* characterInstance );
     void enterCombat( CharacterInstance* characterInstance, const std::string& roomId );
     void exitCombat( CharacterInstance* characterInstance );
+    void setAutoRepeat( CharacterInstance* characterInstance, bool enabled );
 };
 
 } // namespace Engine

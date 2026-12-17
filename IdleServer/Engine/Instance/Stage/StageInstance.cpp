@@ -43,7 +43,8 @@ bool StageInstance::addCharacter( const std::string& sessionId, CharacterInstanc
 
 void StageInstance::removeCharacter( const std::string& sessionId ) {
     std::lock_guard lock( _mutex );
-    std::cout << "StageInstance::removeCharacter" << " [SessionID] " << sessionId << std::endl;
+    std::cout << "StageInstance::removeCharacter"
+              << " [SessionID] " << sessionId << std::endl;
 
     for ( auto* controller : _controllers ) {
         controller->onCharacterExit( sessionId );
@@ -71,6 +72,8 @@ void StageInstance::handleMessage( CharacterInstance* character, MessageReceiver
     case MessageReceiverType::COMBAT_ROOM_CREATE:
     case MessageReceiverType::COMBAT_ROOM_ENTER:
     case MessageReceiverType::COMBAT_ROOM_EXIT:
+    case MessageReceiverType::COMBAT_ROOM_READY:
+    case MessageReceiverType::COMBAT_ROOM_AUTO:
         _combatController->handleMessage( character, type, payload );
         break;
 

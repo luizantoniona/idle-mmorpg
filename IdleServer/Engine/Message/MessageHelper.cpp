@@ -18,6 +18,8 @@ MessageReceiverType MessageHelper::stringToType( const std::string& type ) {
         { "COMBAT_ROOM_CREATE", MessageReceiverType::COMBAT_ROOM_CREATE },
         { "COMBAT_ROOM_ENTER", MessageReceiverType::COMBAT_ROOM_ENTER },
         { "COMBAT_ROOM_EXIT", MessageReceiverType::COMBAT_ROOM_EXIT },
+        { "COMBAT_ROOM_READY", MessageReceiverType::COMBAT_ROOM_READY },
+        { "COMBAT_ROOM_AUTO", MessageReceiverType::COMBAT_ROOM_AUTO },
 
         // REVIEW
         { "CHARACTER_CAST_SPELL", MessageReceiverType::CHARACTER_CAST_SPELL },

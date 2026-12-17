@@ -6,14 +6,36 @@
 #include <Engine/Manager/Server/ServerConfigurationManager.h>
 #include <Shared/Commons/Singleton.h>
 
+namespace {
+
+std::string stateToString( const Engine::CombatState state ) {
+    switch ( state ) {
+    case Engine::CombatState::WAITING:
+        return "WAITING";
+    case Engine::CombatState::RUNNING:
+        return "RUNNING";
+    case Engine::CombatState::FINISHED:
+        return "FINISHED";
+    }
+
+    return "WAITING";
+}
+
+} // namespace
+
 namespace Engine {
 
 CombatInstance::CombatInstance( Domain::Stage* stage, const std::string& id, const std::string& name ) :
     _id( id ),
     _name( name ),
+    _result( "" ),
     _stage( stage ),
     _characters(),
-    _creatures() {
+    _ready(),
+    _creatures(),
+    _state( CombatState::WAITING ),
+    _restCounter( 0 ),
+    _closed( false ) {
 
     _combatController = std::make_unique<CombatController>( Commons::Singleton<Manager::ServerConfigurationManager>::instance() );
 }
@@ -28,26 +50,29 @@ const std::unordered_map<std::string, CharacterInstance*>& CombatInstance::chara
     return _characters;
 }
 
+bool CombatInstance::canJoin() const {
+    return _state == CombatState::WAITING && !_closed;
+}
+
 bool CombatInstance::isFinished() const {
-    for ( const auto& [ id, character ] : _characters ) {
-        if ( character->character().vitals().health() > 0 ) {
-            return false;
-        }
-    }
-    return true;
+    return _closed || _characters.empty();
 }
 
 Json::Value CombatInstance::instanceToJson() const {
     Json::Value root;
     root[ "id" ] = _id;
     root[ "name" ] = _name;
+    root[ "state" ] = stateToString( _state );
     root[ "characters" ] = static_cast<int>( _characters.size() );
     return root;
 }
 
 Json::Value CombatInstance::combatToJson() const {
     Json::Value values;
-    Json::Value charactersJson;
+    values[ "state" ] = stateToString( _state );
+    values[ "result" ] = _result;
+
+    Json::Value charactersJson( Json::arrayValue );
     for ( const auto& [ sessionId, character ] : _characters ) {
         Json::Value characterJson = character->character().toJson();
 
@@ -61,11 +86,14 @@ Json::Value CombatInstance::combatToJson() const {
             characterJson[ key ] = vitalsJson[ key ];
         }
 
+        auto readyIterator = _ready.find( sessionId );
+        characterJson[ "ready" ] = readyIterator != _ready.end() && readyIterator->second;
+
         charactersJson.append( characterJson );
     }
     values[ "characters" ] = charactersJson;
 
-    Json::Value creaturesJson;
+    Json::Value creaturesJson( Json::arrayValue );
     for ( const auto& creature : _creatures ) {
         Json::Value creatureJson;
         creatureJson[ "name" ] = creature->name();
@@ -82,6 +110,9 @@ Json::Value CombatInstance::combatToJson() const {
 
 void CombatInstance::addCharacter( const std::string& sessionId, CharacterInstance* characterInstance ) {
     _characters[ sessionId ] = characterInstance;
+    _ready[ sessionId ] = characterInstance->character().combat().autoRepeat();
+
+    characterInstance->character().combat().setIsFighting( false );
 
     Json::Value enterCombatPayload;
     characterInstance->publishEvent( CharacterEventType::COMBAT_ENTER, enterCombatPayload );
@@ -93,20 +124,25 @@ void CombatInstance::removeCharacter( const std::string& sessionId ) {
         return;
     }
 
+    it->second->character().combat().setIsFighting( false );
+
     Json::Value exitCombatPayload;
     it->second->publishEvent( CharacterEventType::COMBAT_EXIT, exitCombatPayload );
 
+    _ready.erase( sessionId );
     _characters.erase( sessionId );
 }
 
 void CombatInstance::shutdown() {
     for ( auto& [ sessionId, characterInstance ] : _characters ) {
+        characterInstance->character().combat().setIsFighting( false );
 
         Json::Value exitCombatPayload;
         characterInstance->publishEvent( CharacterEventType::COMBAT_EXIT, exitCombatPayload );
     }
 
     _characters.clear();
+    _ready.clear();
     _creatures.clear();
 }
 
@@ -115,24 +151,49 @@ void CombatInstance::tick() {
         return;
     }
 
-    if ( _creatures.empty() ) {
-        spawnCreatures();
+    switch ( _state ) {
+    case CombatState::WAITING:
+        tickWaiting();
+        break;
+    case CombatState::RUNNING:
+        tickRunning();
+        break;
+    case CombatState::FINISHED:
+        tickFinished();
+        break;
     }
 
+    notifyCombat();
+}
+
+void CombatInstance::handleMessage( const std::string& sessionId, MessageReceiverType type, const Json::Value& payload ) {
+    switch ( type ) {
+    case MessageReceiverType::COMBAT_ROOM_READY:
+        if ( _state != CombatState::WAITING || _characters.find( sessionId ) == _characters.end() ) {
+            return;
+        }
+
+        _ready[ sessionId ] = payload[ "ready" ].asBool();
+        break;
+
+    default:
+        break;
+    }
+}
+
+void CombatInstance::tickWaiting() {
+    if ( canStartRound() ) {
+        startRound();
+    }
+}
+
+void CombatInstance::tickRunning() {
     processCharatersTurn();
 
     processCreaturesTurn();
 
-    bool allCreaturesDead = true;
-    for ( const auto& creature : _creatures ) {
-        if ( creature->vitals().health() > 0 ) {
-            allCreaturesDead = false;
-            break;
-        }
-    }
-
-    if ( allCreaturesDead ) {
-        std::cout << "CombatInstance::tick All creatures dead, rewarding characters" << std::endl;
+    if ( allCreaturesDead() ) {
+        std::cout << "CombatInstance::tickRunning [VICTORY] [ID] " << _id << std::endl;
 
         std::vector<Domain::Creature*> creatures;
 
@@ -143,13 +204,103 @@ void CombatInstance::tick() {
         _combatController->computeCharactersLoot( _characters, creatures );
         _combatController->computeCharactersExperience( _characters, creatures );
 
-        _creatures.clear();
+        finishRound( "VICTORY" );
+        return;
     }
 
-    notifyCombat();
+    if ( !firstAliveCharacter() ) {
+        std::cout << "CombatInstance::tickRunning [DEFEAT] [ID] " << _id << std::endl;
+
+        finishRound( "DEFEAT" );
+    }
 }
 
-void CombatInstance::handleMessage( const std::string& sessionId, MessageReceiverType type, const Json::Value& payload ) {
+void CombatInstance::tickFinished() {
+    if ( _restCounter > 0 ) {
+        --_restCounter;
+        return;
+    }
+
+    if ( _result == "VICTORY" && shouldRepeat() ) {
+        resetRound();
+        return;
+    }
+
+    _closed = true;
+}
+
+bool CombatInstance::canStartRound() const {
+    bool anyAlive = false;
+
+    for ( const auto& [ sessionId, characterInstance ] : _characters ) {
+        if ( characterInstance->character().vitals().health() <= 0 ) {
+            continue;
+        }
+
+        anyAlive = true;
+
+        auto readyIterator = _ready.find( sessionId );
+
+        if ( readyIterator == _ready.end() || !readyIterator->second ) {
+            return false;
+        }
+    }
+
+    return anyAlive;
+}
+
+bool CombatInstance::shouldRepeat() const {
+    bool anyAlive = false;
+
+    for ( const auto& [ sessionId, characterInstance ] : _characters ) {
+        if ( !characterInstance->character().combat().autoRepeat() ) {
+            return false;
+        }
+
+        if ( characterInstance->character().vitals().health() > 0 ) {
+            anyAlive = true;
+        }
+    }
+
+    return anyAlive;
+}
+
+void CombatInstance::startRound() {
+    spawnCreatures();
+
+    _state = CombatState::RUNNING;
+    _result = "";
+
+    for ( auto& [ sessionId, characterInstance ] : _characters ) {
+        if ( characterInstance->character().vitals().health() <= 0 ) {
+            continue;
+        }
+
+        characterInstance->character().combat().setIsFighting( true );
+        characterInstance->character().combat().setAttackCounter( 0 );
+    }
+}
+
+void CombatInstance::finishRound( const std::string& result ) {
+    _state = CombatState::FINISHED;
+    _result = result;
+
+    for ( auto& [ sessionId, characterInstance ] : _characters ) {
+        characterInstance->character().combat().setIsFighting( false );
+    }
+
+    auto& configuration = Commons::Singleton<Manager::ServerConfigurationManager>::instance();
+    _restCounter = static_cast<int>( std::lround( configuration.combatRestSeconds() * configuration.tickRate() ) );
+}
+
+void CombatInstance::resetRound() {
+    _state = CombatState::WAITING;
+    _result = "";
+    _creatures.clear();
+
+    for ( auto& [ sessionId, characterInstance ] : _characters ) {
+        _ready[ sessionId ] = characterInstance->character().combat().autoRepeat();
+    }
 }
 
 void CombatInstance::notifyCombat() {
@@ -214,6 +365,16 @@ void CombatInstance::processCreaturesTurn() {
 
         _combatController->resolveCreatureAttack( *creature, *target );
     }
+}
+
+bool CombatInstance::allCreaturesDead() const {
+    for ( const auto& creature : _creatures ) {
+        if ( creature->vitals().health() > 0 ) {
+            return false;
+        }
+    }
+
+    return true;
 }
 
 Domain::Creature* CombatInstance::firstAliveCreature() {

@@ -14,7 +14,8 @@ ServerConfigurationManager::ServerConfigurationManager() :
     _tickRate( 20 ),
     _threadPool( 4 ),
     _baseExperience( 0.00 ),
-    _growthRate( 0.00 ) {
+    _growthRate( 0.00 ),
+    _combatRestSeconds( 5.0 ) {
 }
 
 void ServerConfigurationManager::initialize( const std::string& configurationPath ) {
@@ -35,6 +36,7 @@ void ServerConfigurationManager::initialize( const std::string& configurationPat
     _tickRate = configurationJson[ "server" ].get( "tickRate", 20 ).asInt();
     _baseExperience = configurationJson[ "rates" ][ "progression" ][ "baseExperience" ].asDouble();
     _growthRate = configurationJson[ "rates" ][ "progression" ][ "growthRate" ].asDouble();
+    _combatRestSeconds = configurationJson[ "rates" ][ "combat" ].get( "restSeconds", 5.0 ).asDouble();
 
     std::cout << "ServerConfigurationManager::initialize"
               << " [TICK_RATE] " << _tickRate
@@ -62,6 +64,10 @@ double ServerConfigurationManager::baseExperience() const {
 
 double ServerConfigurationManager::growthRate() const {
     return _growthRate;
+}
+
+double ServerConfigurationManager::combatRestSeconds() const {
+    return _combatRestSeconds;
 }
 
 } // namespace Manager

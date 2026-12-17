@@ -15,6 +15,10 @@ bool hasInt( const Json::Value& payload, const char* key ) {
     return payload.isMember( key ) && payload[ key ].isInt();
 }
 
+bool hasBool( const Json::Value& payload, const char* key ) {
+    return payload.isMember( key ) && payload[ key ].isBool();
+}
+
 bool hasString( const Json::Value& payload, const char* key ) {
     return payload.isMember( key ) && payload[ key ].isString();
 }
@@ -32,6 +36,12 @@ bool isPayloadValid( const Engine::MessageReceiverType type, const Json::Value& 
 
     case Engine::MessageReceiverType::COMBAT_ROOM_ENTER:
         return hasString( payload, "roomId" );
+
+    case Engine::MessageReceiverType::COMBAT_ROOM_READY:
+        return hasBool( payload, "ready" );
+
+    case Engine::MessageReceiverType::COMBAT_ROOM_AUTO:
+        return hasBool( payload, "enabled" );
 
     case Engine::MessageReceiverType::CHARACTER_HUB_UNLOCK:
     case Engine::MessageReceiverType::CHARACTER_HUB_TRAVEL:

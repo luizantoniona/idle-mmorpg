@@ -26,6 +26,8 @@ public:
     double baseExperience() const;
     double growthRate() const;
 
+    double combatRestSeconds() const;
+
 private:
     VitalRate _vitalsRate;
 
@@ -35,6 +37,7 @@ private:
 
     double _baseExperience;
     double _growthRate;
+    double _combatRestSeconds;
 };
 
 } // namespace Manager

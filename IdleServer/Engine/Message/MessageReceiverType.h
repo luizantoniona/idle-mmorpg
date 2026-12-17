@@ -21,6 +21,8 @@ enum class MessageReceiverType {
     COMBAT_ROOM_CREATE,
     COMBAT_ROOM_ENTER,
     COMBAT_ROOM_EXIT,
+    COMBAT_ROOM_READY,
+    COMBAT_ROOM_AUTO,
 
     // --- OLD: Need Review
     CHARACTER_CAST_SPELL,
