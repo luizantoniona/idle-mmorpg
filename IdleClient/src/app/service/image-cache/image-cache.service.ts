@@ -5,6 +5,7 @@ import { firstValueFrom } from 'rxjs';
 import { ServerManager, StorageManager } from '../../manager/';
 
 const IMAGE_CACHE_TTL_MS = 24 * 60 * 60 * 1000;
+const IMAGE_CACHE_VERSION = 2;
 
 type CachedImage = {
     base64: string;
@@ -33,7 +34,7 @@ export class ImageCacheService {
     }
 
     private cacheKey(baseUrl: string, path: string): string {
-        return `img-cache:${baseUrl}:${path}`;
+        return `img-cache:v${IMAGE_CACHE_VERSION}:${baseUrl}:${path}`;
     }
 
     private isFresh(cached: CachedImage): boolean {
