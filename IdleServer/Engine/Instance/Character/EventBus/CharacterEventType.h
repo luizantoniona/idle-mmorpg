@@ -22,6 +22,7 @@ enum class CharacterEventType {
 
     SKILL_EXPERIENCE_GAINED,
     SKILL_LEVEL_GAINED,
+    SKILL_NODE_BOUGHT,
 
     STAGE_LEVEL_CHANGED,
 

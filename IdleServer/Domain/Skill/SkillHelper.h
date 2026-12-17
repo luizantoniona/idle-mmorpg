@@ -4,6 +4,7 @@
 #include <string>
 
 #include "SkillMilestoneType.h"
+#include "SkillNodeEffectType.h"
 #include "SkillType.h"
 
 namespace Domain {
@@ -15,6 +16,9 @@ public:
 
     static SkillMilestoneType stringToMilestoneType( const std::string& type );
     static std::string milestoneTypeToString( SkillMilestoneType type );
+
+    static SkillNodeEffectType stringToNodeEffectType( const std::string& type );
+    static std::string nodeEffectTypeToString( SkillNodeEffectType type );
 };
 
 } // namespace Domain

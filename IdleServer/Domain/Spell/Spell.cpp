@@ -9,7 +9,6 @@ Spell::Spell() :
     _icon( "" ),
     _type( "" ),
     _skill( SkillType::UNKNOWN ),
-    _minSkillLevel( 0 ),
     _manaCost( 0 ),
     _cooldown( 0 ),
     _effect() {
@@ -61,14 +60,6 @@ SkillType Spell::skill() const {
 
 void Spell::setSkill( SkillType skill ) {
     _skill = skill;
-}
-
-int Spell::minSkillLevel() const {
-    return _minSkillLevel;
-}
-
-void Spell::setMinSkillLevel( int minSkillLevel ) {
-    _minSkillLevel = minSkillLevel;
 }
 
 int Spell::manaCost() const {

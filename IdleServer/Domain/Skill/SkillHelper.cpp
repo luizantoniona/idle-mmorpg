@@ -32,38 +32,60 @@ constexpr std::array<std::pair<std::string_view, SkillMilestoneType>, static_cas
     { "VITAL_MANA", SkillMilestoneType::VITAL_MANA },
     { "VITAL_STAMINA", SkillMilestoneType::VITAL_STAMINA },
 } };
-}
+
+constexpr std::array<std::pair<std::string_view, SkillNodeEffectType>, static_cast<int>( SkillNodeEffectType::UNKNOWN )> SKILL_NODE_EFFECT_TYPE_TABLE = { {
+    { "SPELL", SkillNodeEffectType::SPELL },
+    { "ATTACK_BONUS", SkillNodeEffectType::ATTACK_BONUS },
+    { "DEFENSE_BONUS", SkillNodeEffectType::DEFENSE_BONUS },
+} };
+} // namespace
 
 SkillType SkillHelper::stringToType( const std::string& type ) {
-    auto it = std::find_if( SKILL_TYPE_TABLE.begin(), SKILL_TYPE_TABLE.end(), [&]( const auto& pair ) {
-            return pair.first == type;
-        } );
+    auto it = std::find_if( SKILL_TYPE_TABLE.begin(), SKILL_TYPE_TABLE.end(), [ & ]( const auto& pair ) {
+        return pair.first == type;
+    } );
 
     return it != SKILL_TYPE_TABLE.end() ? it->second : SkillType::UNKNOWN;
 }
 
 std::string SkillHelper::typeToString( SkillType type ) {
-    auto it = std::find_if( SKILL_TYPE_TABLE.begin(), SKILL_TYPE_TABLE.end(), [&]( const auto& pair ) {
-            return pair.second == type;
-        } );
+    auto it = std::find_if( SKILL_TYPE_TABLE.begin(), SKILL_TYPE_TABLE.end(), [ & ]( const auto& pair ) {
+        return pair.second == type;
+    } );
 
     return it != SKILL_TYPE_TABLE.end() ? std::string( it->first ) : "";
 }
 
 SkillMilestoneType SkillHelper::stringToMilestoneType( const std::string& type ) {
-    auto it = std::find_if( SKILL_MILESTONE_TYPE_TABLE.begin(), SKILL_MILESTONE_TYPE_TABLE.end(), [&]( const auto& pair ) {
-            return pair.first == type;
-        } );
+    auto it = std::find_if( SKILL_MILESTONE_TYPE_TABLE.begin(), SKILL_MILESTONE_TYPE_TABLE.end(), [ & ]( const auto& pair ) {
+        return pair.first == type;
+    } );
 
     return it != SKILL_MILESTONE_TYPE_TABLE.end() ? it->second : SkillMilestoneType::UNKNOWN;
 }
 
 std::string SkillHelper::milestoneTypeToString( SkillMilestoneType type ) {
-    auto it = std::find_if( SKILL_MILESTONE_TYPE_TABLE.begin(), SKILL_MILESTONE_TYPE_TABLE.end(), [&]( const auto& pair ) {
-            return pair.second == type;
-        } );
+    auto it = std::find_if( SKILL_MILESTONE_TYPE_TABLE.begin(), SKILL_MILESTONE_TYPE_TABLE.end(), [ & ]( const auto& pair ) {
+        return pair.second == type;
+    } );
 
     return it != SKILL_MILESTONE_TYPE_TABLE.end() ? std::string( it->first ) : "";
+}
+
+SkillNodeEffectType SkillHelper::stringToNodeEffectType( const std::string& type ) {
+    auto it = std::find_if( SKILL_NODE_EFFECT_TYPE_TABLE.begin(), SKILL_NODE_EFFECT_TYPE_TABLE.end(), [ & ]( const auto& pair ) {
+        return pair.first == type;
+    } );
+
+    return it != SKILL_NODE_EFFECT_TYPE_TABLE.end() ? it->second : SkillNodeEffectType::UNKNOWN;
+}
+
+std::string SkillHelper::nodeEffectTypeToString( SkillNodeEffectType type ) {
+    auto it = std::find_if( SKILL_NODE_EFFECT_TYPE_TABLE.begin(), SKILL_NODE_EFFECT_TYPE_TABLE.end(), [ & ]( const auto& pair ) {
+        return pair.second == type;
+    } );
+
+    return it != SKILL_NODE_EFFECT_TYPE_TABLE.end() ? std::string( it->first ) : "";
 }
 
 } // namespace Domain

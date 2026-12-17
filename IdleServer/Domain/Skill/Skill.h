@@ -7,6 +7,7 @@
 #include <json/json.h>
 
 #include "SkillMilestone.h"
+#include "SkillTree.h"
 #include "SkillType.h"
 
 namespace Domain {
@@ -32,6 +33,9 @@ public:
     SkillMilestone milestone() const;
     void setMilestone( const SkillMilestone& milestone );
 
+    const SkillTree& tree() const;
+    void setTree( const SkillTree& tree );
+
     double baseExperience() const;
     void setBaseExperience( double baseExperience );
 
@@ -46,6 +50,7 @@ private:
     std::string _name;
     std::string _description;
     SkillMilestone _milestone;
+    SkillTree _tree;
 
     double _baseExperience;
     double _growthRate;

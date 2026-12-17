@@ -5,7 +5,8 @@
 namespace Manager {
 
 SpellManager::SpellManager() :
-    _spells() {}
+    _spells() {
+}
 
 void SpellManager::initialize( const std::string& spellsPath ) {
     _spells = SpellFactory::createSpells( spellsPath );
@@ -18,6 +19,10 @@ Domain::Spell* SpellManager::spellById( const std::string& spellId ) {
     }
 
     return nullptr;
+}
+
+const std::unordered_map<std::string, std::unique_ptr<Domain::Spell>>& SpellManager::spells() const {
+    return _spells;
 }
 
 } // namespace Manager

@@ -1,6 +1,9 @@
 #ifndef CHARACTERSKILL_H
 #define CHARACTERSKILL_H
 
+#include <string>
+#include <unordered_map>
+
 #include <json/json.h>
 
 #include <Domain/Skill/Skill.h>
@@ -32,7 +35,15 @@ public:
     Skill* skill() const;
     void setSkill( Skill* skill );
 
+    const std::unordered_map<std::string, int>& nodeRanks() const;
+    int nodeRank( const std::string& idNode ) const;
+    void setNodeRank( const std::string& idNode, int rank );
+
+    int spentPoints() const;
+    int availablePoints() const;
+
 private:
+    std::unordered_map<std::string, int> _nodeRanks;
     SkillType _type;
     int _level;
     int _bonusLevel;

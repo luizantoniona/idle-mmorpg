@@ -26,13 +26,7 @@ bool CombatController::resolveCharacterSpell( CharacterInstance& caster, Domain:
         return false;
     }
 
-    if ( caster.character().skills().skillLevel( spell->skill() ) < spell->minSkillLevel() ) {
-        return false;
-    }
-
-    auto& equipment = caster.character().equipment();
-
-    if ( !CombatHelper::itemEnablesSkill( equipment.weapon().item(), spell->skill() ) && !CombatHelper::itemEnablesSkill( equipment.offhand().item(), spell->skill() ) ) {
+    if ( !CombatHelper::hasSpellNode( caster.character(), *spell ) || !CombatHelper::isSkillActive( caster.character(), spell->skill() ) ) {
         return false;
     }
 
@@ -92,7 +86,7 @@ void CombatController::resolveCharacterAttack( CharacterInstance& attacker, Doma
     staminaPayload[ "value" ] = -1.0;
     attacker.publishEvent( CharacterEventType::VITAL_STAMINA_CHANGED, staminaPayload );
 
-    double attack = attackerCombat.attack();
+    double attack = attackerCombat.attack() + CombatHelper::skillTreeBonus( attacker.character(), Domain::SkillNodeEffectType::ATTACK_BONUS );
     double defense = target.combat().defense();
 
     double damage = ( attack * attack ) / ( std::max )( 1.0, attack + defense );
@@ -132,7 +126,7 @@ void CombatController::resolveCreatureAttack( Domain::Creature& attacker, Charac
     }
 
     double attack = attackerCombat.attack();
-    double defense = target.character().combat().defense();
+    double defense = target.character().combat().defense() + CombatHelper::skillTreeBonus( target.character(), Domain::SkillNodeEffectType::DEFENSE_BONUS );
 
     double damage = ( attack * attack ) / ( std::max )( 1.0, attack + defense );
 

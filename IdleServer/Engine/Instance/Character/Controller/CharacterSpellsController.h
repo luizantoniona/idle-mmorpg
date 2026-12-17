@@ -20,6 +20,10 @@ public:
     void onTick() override;
 
 private:
+    void resolveSpell( Domain::CharacterSpell& characterSpell, int tickRate );
+
+    void onSkillNodeBought( const CharacterEvent& event );
+
     Domain::CharacterSpells& _characterSpells;
     Manager::SpellManager& _spellManager;
 };

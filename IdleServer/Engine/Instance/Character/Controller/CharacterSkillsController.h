@@ -3,9 +3,9 @@
 
 #include <Domain/Character/Character.h>
 #include <Domain/Skill/SkillType.h>
-#include <Engine/Manager/Skill/SkillManager.h>
 #include <Engine/Instance/Character/EventBus/CharacterEvent.h>
 #include <Engine/Instance/Character/EventBus/CharacterEventType.h>
+#include <Engine/Manager/Skill/SkillManager.h>
 
 #include "CharacterController.h"
 
@@ -22,8 +22,12 @@ public:
 
     void onTick() override;
 
+    void handleMessage( MessageReceiverType type, const Json::Value& payload ) override;
+
 private:
     // -- Message methods ---
+    void buySkillNode( const std::string& idSkill, const std::string& idNode );
+    void sendSkillTrees();
 
     // --- EventBus methods ---
     void onSkillExperienceGained( const CharacterEvent& event );

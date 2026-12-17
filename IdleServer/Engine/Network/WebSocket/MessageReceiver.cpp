@@ -37,6 +37,9 @@ bool isPayloadValid( const Engine::MessageReceiverType type, const Json::Value& 
     case Engine::MessageReceiverType::CHARACTER_CAST_SPELL:
         return hasString( payload, "id" );
 
+    case Engine::MessageReceiverType::CHARACTER_SKILL_NODE_BUY:
+        return hasString( payload, "skill" ) && hasString( payload, "node" );
+
     case Engine::MessageReceiverType::COMBAT_ROOM_ENTER:
         return hasString( payload, "roomId" );
 

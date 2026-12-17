@@ -13,8 +13,10 @@ Skill::Skill() :
     _name( "" ),
     _description( "" ),
     _milestone(),
+    _tree(),
     _baseExperience( 0.0 ),
-    _growthRate( 0.0 ) {}
+    _growthRate( 0.0 ) {
+}
 
 Json::Value Skill::toJson() {
     Json::Value root;
@@ -63,6 +65,14 @@ SkillMilestone Skill::milestone() const {
 
 void Skill::setMilestone( const SkillMilestone& milestone ) {
     _milestone = milestone;
+}
+
+const SkillTree& Skill::tree() const {
+    return _tree;
+}
+
+void Skill::setTree( const SkillTree& tree ) {
+    _tree = tree;
 }
 
 double Skill::baseExperience() const {

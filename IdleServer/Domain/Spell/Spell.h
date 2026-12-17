@@ -31,9 +31,6 @@ public:
     SkillType skill() const;
     void setSkill( SkillType skill );
 
-    int minSkillLevel() const;
-    void setMinSkillLevel( int minSkillLevel );
-
     int manaCost() const;
     void setManaCost( int manaCost );
 
@@ -50,7 +47,6 @@ private:
     std::string _icon;
     std::string _type;
     SkillType _skill;
-    int _minSkillLevel;
     int _manaCost;
     int _cooldown;
     SpellEffect _effect;

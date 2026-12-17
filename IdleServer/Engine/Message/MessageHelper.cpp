@@ -9,6 +9,8 @@ MessageReceiverType MessageHelper::stringToType( const std::string& type ) {
         { "CHARACTER_ACTION_SET", MessageReceiverType::CHARACTER_ACTION_SET },
         { "CHARACTER_ITEM_EQUIP", MessageReceiverType::CHARACTER_ITEM_EQUIP },
         { "CHARACTER_ITEM_USE", MessageReceiverType::CHARACTER_ITEM_USE },
+        { "CHARACTER_CAST_SPELL", MessageReceiverType::CHARACTER_CAST_SPELL },
+        { "CHARACTER_SKILL_NODE_BUY", MessageReceiverType::CHARACTER_SKILL_NODE_BUY },
 
         { "CHARACTER_STAGE_NEXT", MessageReceiverType::CHARACTER_STAGE_NEXT },
 
@@ -20,9 +22,6 @@ MessageReceiverType MessageHelper::stringToType( const std::string& type ) {
         { "COMBAT_ROOM_EXIT", MessageReceiverType::COMBAT_ROOM_EXIT },
         { "COMBAT_ROOM_READY", MessageReceiverType::COMBAT_ROOM_READY },
         { "COMBAT_ROOM_AUTO", MessageReceiverType::COMBAT_ROOM_AUTO },
-
-        // REVIEW
-        { "CHARACTER_CAST_SPELL", MessageReceiverType::CHARACTER_CAST_SPELL },
     };
 
     auto it = map.find( type );
@@ -49,6 +48,8 @@ std::string MessageHelper::typeToString( const MessageSenderType type ) {
         return "CHARACTER_PROGRESSION";
     case MessageSenderType::CHARACTER_SKILLS:
         return "CHARACTER_SKILLS";
+    case MessageSenderType::CHARACTER_SKILL_TREES:
+        return "CHARACTER_SKILL_TREES";
     case MessageSenderType::CHARACTER_SPELLS:
         return "CHARACTER_SPELLS";
     case MessageSenderType::CHARACTER_STAGE:

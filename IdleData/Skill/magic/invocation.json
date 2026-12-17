@@ -7,5 +7,18 @@
         "base": 100,
         "growth": 1.05
     },
-    "milestone": {}
+    "milestone": {},
+    "tree": {
+        "branches": [
+            { "id": "storm", "name": "Storm" }
+        ],
+        "nodes": [
+            {
+                "id": "lightning_bolt", "branch": "storm", "name": "Lightning Bolt",
+                "description": "Strikes the target with a bolt of lightning.",
+                "minSkillLevel": 0, "maxRank": 1, "cost": 1,
+                "effect": { "type": "SPELL", "spell": "lightning_bolt" }
+            }
+        ]
+    }
 }

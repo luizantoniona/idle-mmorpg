@@ -135,6 +135,7 @@ int main( int argc, char* argv[] ) {
 
     // --- Spells ---
     Commons::Singleton<Manager::SpellManager>::instance().initialize( worldPath + SPELL_FOLDER );
+    Commons::Singleton<Manager::SkillManager>::instance().validateTrees( Commons::Singleton<Manager::SpellManager>::instance() );
 
     // --- Actions ---
     Commons::Singleton<Manager::ActionManager>::instance().initialize( worldPath + ACTION_FOLDER );

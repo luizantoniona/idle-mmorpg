@@ -6,7 +6,8 @@
 namespace Repository {
 
 CharacterSkillsRepository::CharacterSkillsRepository() :
-    Repository() {}
+    Repository() {
+}
 
 bool CharacterSkillsRepository::createSkills( int idCharacter ) {
     return true;
@@ -21,7 +22,7 @@ bool CharacterSkillsRepository::updateSkills( int idCharacter, Domain::Character
             level = excluded.level
     )SQL";
 
-    for ( auto& [type, skill] : characterSkills.skills() ) {
+    for ( auto& [ type, skill ] : characterSkills.skills() ) {
 
         Database::Query query( _db, upsertSql );
         query.bindInt( 1, idCharacter );
@@ -31,6 +32,28 @@ bool CharacterSkillsRepository::updateSkills( int idCharacter, Domain::Character
 
         if ( !query.exec() ) {
             return false;
+        }
+    }
+
+    const std::string nodeUpsertSql = R"SQL(
+        INSERT INTO character_skill_nodes (id_character, id_skill, id_node, nr_rank)
+        VALUES (?, ?, ?, ?)
+        ON CONFLICT(id_character, id_skill, id_node) DO UPDATE SET
+            nr_rank = excluded.nr_rank
+    )SQL";
+
+    for ( auto& [ type, skill ] : characterSkills.skills() ) {
+        for ( const auto& [ idNode, rank ] : skill.nodeRanks() ) {
+
+            Database::Query query( _db, nodeUpsertSql );
+            query.bindInt( 1, idCharacter );
+            query.bindText( 2, Domain::SkillHelper::typeToString( type ) );
+            query.bindText( 3, idNode );
+            query.bindInt( 4, rank );
+
+            if ( !query.exec() ) {
+                return false;
+            }
         }
     }
 
@@ -54,6 +77,21 @@ std::unique_ptr<Domain::CharacterSkills> CharacterSkillsRepository::findByCharac
         characterSkill.setLevel( query.getColumnInt( 2 ) );
 
         skills->addSkill( characterSkill );
+    }
+
+    const std::string nodesSql = R"SQL(
+        SELECT id_skill, id_node, nr_rank FROM character_skill_nodes WHERE id_character = ?
+    )SQL";
+
+    Database::Query nodesQuery( _db, nodesSql );
+    nodesQuery.bindInt( 1, idCharacter );
+
+    while ( nodesQuery.step() ) {
+        Domain::CharacterSkill* characterSkill = skills->skill( Domain::SkillHelper::stringToType( nodesQuery.getColumnText( 0 ) ) );
+
+        if ( characterSkill ) {
+            characterSkill->setNodeRank( nodesQuery.getColumnText( 1 ), nodesQuery.getColumnInt( 2 ) );
+        }
     }
 
     return skills;

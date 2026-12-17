@@ -7,5 +7,18 @@
         "base": 100,
         "growth": 1.05
     },
-    "milestone": {}
+    "milestone": {},
+    "tree": {
+        "branches": [
+            { "id": "mending", "name": "Mending" }
+        ],
+        "nodes": [
+            {
+                "id": "minor_healing", "branch": "mending", "name": "Minor Healing",
+                "description": "Restores a small amount of health.",
+                "minSkillLevel": 0, "maxRank": 1, "cost": 1,
+                "effect": { "type": "SPELL", "spell": "minor_healing" }
+            }
+        ]
+    }
 }

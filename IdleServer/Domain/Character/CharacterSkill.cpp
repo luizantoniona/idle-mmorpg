@@ -5,11 +5,13 @@
 namespace Domain {
 
 CharacterSkill::CharacterSkill() :
+    _nodeRanks(),
     _type( SkillType::UNKNOWN ),
     _level( 0 ),
     _bonusLevel( 0 ),
     _experience( 0 ),
-    _skill( nullptr ) {}
+    _skill( nullptr ) {
+}
 
 Json::Value CharacterSkill::toJson() {
     Json::Value values;
@@ -68,6 +70,42 @@ Skill* CharacterSkill::skill() const {
 
 void CharacterSkill::setSkill( Skill* skill ) {
     _skill = skill;
+}
+
+const std::unordered_map<std::string, int>& CharacterSkill::nodeRanks() const {
+    return _nodeRanks;
+}
+
+int CharacterSkill::nodeRank( const std::string& idNode ) const {
+    auto it = _nodeRanks.find( idNode );
+
+    return it != _nodeRanks.end() ? it->second : 0;
+}
+
+void CharacterSkill::setNodeRank( const std::string& idNode, int rank ) {
+    _nodeRanks[ idNode ] = rank;
+}
+
+int CharacterSkill::spentPoints() const {
+    if ( !_skill ) {
+        return 0;
+    }
+
+    int spent = 0;
+
+    for ( const auto& [ idNode, rank ] : _nodeRanks ) {
+        const SkillNode* node = _skill->tree().nodeById( idNode );
+
+        if ( node ) {
+            spent += node->cost() * rank;
+        }
+    }
+
+    return spent;
+}
+
+int CharacterSkill::availablePoints() const {
+    return _level - spentPoints();
 }
 
 } // namespace Domain

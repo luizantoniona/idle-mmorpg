@@ -125,6 +125,9 @@ void CharacterInstance::handleMessage( MessageReceiverType type, const Json::Val
     case MessageReceiverType::CHARACTER_ITEM_USE:
         _itemController->handleMessage( type, payload );
         break;
+    case MessageReceiverType::CHARACTER_SKILL_NODE_BUY:
+        _skillsController->handleMessage( type, payload );
+        break;
     case Engine::MessageReceiverType::CHARACTER_STAGE_NEXT:
         _stageController->handleMessage( type, payload );
         break;

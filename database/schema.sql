@@ -54,6 +54,16 @@ CREATE TABLE character_skills (
     FOREIGN KEY (id_character) REFERENCES 'character'(id_character) ON DELETE CASCADE
 );
 
+CREATE TABLE character_skill_nodes (
+    id_character INTEGER NOT NULL,
+    id_skill TEXT NOT NULL,
+    id_node TEXT NOT NULL,
+    nr_rank INTEGER NOT NULL DEFAULT 0,
+
+    PRIMARY KEY (id_character, id_skill, id_node),
+    FOREIGN KEY (id_character) REFERENCES 'character'(id_character) ON DELETE CASCADE
+);
+
 CREATE TABLE character_spells (
     id_character INTEGER NOT NULL,
     id_spell TEXT NOT NULL,

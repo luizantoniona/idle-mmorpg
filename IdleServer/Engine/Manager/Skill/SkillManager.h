@@ -6,6 +6,7 @@
 #include <unordered_map>
 
 #include <Domain/Skill/Skill.h>
+#include <Engine/Manager/Spell/SpellManager.h>
 
 namespace Manager {
 
@@ -14,11 +15,14 @@ public:
     SkillManager();
 
     void initialize( const std::string& skillsPath );
+    void validateTrees( const SpellManager& spellManager ) const;
 
     Domain::Skill* skill( Domain::SkillType skillType ) const;
 
+    const std::unordered_map<Domain::SkillType, std::unique_ptr<Domain::Skill>>& skills() const;
+
 private:
-    std::unordered_map<Domain::SkillType, std::unique_ptr<Domain::Skill> > _skills;
+    std::unordered_map<Domain::SkillType, std::unique_ptr<Domain::Skill>> _skills;
 };
 
 } // namespace Manager

@@ -17,8 +17,10 @@ public:
 
     Domain::Spell* spellById( const std::string& spellId );
 
+    const std::unordered_map<std::string, std::unique_ptr<Domain::Spell>>& spells() const;
+
 private:
-    std::unordered_map<std::string, std::unique_ptr<Domain::Spell> > _spells;
+    std::unordered_map<std::string, std::unique_ptr<Domain::Spell>> _spells;
 };
 
 } // namespace Manager
