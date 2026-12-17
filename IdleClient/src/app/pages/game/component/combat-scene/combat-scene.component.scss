@@ -20,10 +20,6 @@ $edge: 24px;
     display: block;
 }
 
-.fighter {
-    animation: fighter-breathe 3.2s ease-in-out infinite;
-}
-
 .creature-art {
     width: 100%;
     height: 100%;
@@ -284,7 +280,6 @@ $edge: 24px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .fighter,
     .creature-art,
     .popup {
         animation: none;

@@ -1,5 +1,7 @@
 import { Component, EventEmitter, Input, Output } from "@angular/core";
 
+import { HeroAppearance, HeroFigureComponent } from "../../../../component/game";
+
 export type HotspotTone = "action" | "danger";
 
 /** Ponto clicável sobre a cena; `x` e `y` estão nas coordenadas do desenho (1280 x 900). */
@@ -26,12 +28,16 @@ const HOTSPOT_HEIGHT = 90;
     selector: "app-hub-scene",
     templateUrl: "./hub-scene.component.html",
     styleUrls: ["./hub-scene.component.scss"],
+    imports: [
+        HeroFigureComponent,
+    ],
 })
 
 export class HubSceneComponent {
     @Input() hotspots: SceneHotspot[] = [];
     @Input() activity: SceneActivity | null = null;
     @Input() battle = false;
+    @Input() appearance: Partial<HeroAppearance> | null = null;
     @Output() hotspotSelected = new EventEmitter<string>();
 
     readonly hotspotWidth = HOTSPOT_WIDTH;

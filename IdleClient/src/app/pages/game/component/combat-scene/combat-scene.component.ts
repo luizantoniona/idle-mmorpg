@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnChanges, OnDestroy, Output, SimpleChanges, inject } from "@angular/core";
 
 import { ImageComponent } from "../../../../component/ui";
-import { SpellComponent } from "../../../../component/game";
+import { HeroFigureComponent, SpellComponent } from "../../../../component/game";
 
 import { Character, Combat, Spell } from "../../../../model";
 
@@ -50,6 +50,7 @@ const CREATURE_FORMATION: Formation = { originX: 840, step: 150, perRow: 3, tagO
     templateUrl: "./combat-scene.component.html",
     styleUrls: ["./combat-scene.component.scss"],
     imports: [
+        HeroFigureComponent,
         ImageComponent,
         SpellComponent,
     ],

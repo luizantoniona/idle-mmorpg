@@ -35,10 +35,6 @@
     animation: beam-sweep 9s ease-in-out infinite;
 }
 
-.hero {
-    animation: hero-breathe 3.2s ease-in-out infinite;
-}
-
 .drone {
     animation: drone-fly 8s ease-in-out infinite alternate;
 
@@ -182,12 +178,6 @@
 @keyframes beam-sweep {
     50% {
         transform: rotate(14deg);
-    }
-}
-
-@keyframes hero-breathe {
-    50% {
-        transform: translateY(-4px);
     }
 }
 

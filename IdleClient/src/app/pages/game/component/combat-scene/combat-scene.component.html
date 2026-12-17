@@ -1,21 +1,6 @@
 <div class="battle">
     <svg class="field" viewBox="0 0 1280 900" preserveAspectRatio="xMidYMax slice" role="img"
         aria-label="Battle between the party and the creatures">
-        <defs>
-            <g id="battle-hero">
-                <ellipse cy="2" rx="30" ry="6" fill="#000000" opacity="0.4" />
-                <g class="fighter">
-                    <path d="M-17 -40 H17 L13 0 H3 L0 -22 L-3 0 H-13Z" fill="#2a3d44" />
-                    <path d="M-22 -104 H22 L26 -40 H-26Z" fill="#3d5a63" stroke="#d4af37" stroke-width="2" />
-                    <circle cy="-70" r="7" fill="#00f0ff" />
-                    <circle cy="-120" r="16" fill="#3d5a63" stroke="#d4af37" stroke-width="2" />
-                    <rect x="-10" y="-124" width="20" height="7" fill="#00f0ff" />
-                    <ellipse cx="-36" cy="-68" rx="12" ry="22" fill="#243238" stroke="#d4af37" stroke-width="2" />
-                    <path d="M34 -96 L56 -60" stroke="#e8efe6" stroke-width="5" stroke-linecap="round" />
-                </g>
-            </g>
-        </defs>
-
         @for (creature of creatures; track creature.key) {
         <ellipse [attr.cx]="creature.x" [attr.cy]="creature.y + 2" rx="52" ry="9" fill="#000000" opacity="0.4" />
         <foreignObject [attr.x]="creature.x - 70" [attr.y]="creature.y - 130" width="140" height="130">
@@ -26,7 +11,7 @@
         }
 
         @for (member of party; track member.key) {
-        <use href="#battle-hero" [attr.transform]="'translate(' + member.x + ' ' + member.y + ') scale(1.5)'" />
+        <g app-hero-figure pose="battle" [attr.transform]="'translate(' + member.x + ' ' + member.y + ') scale(1.5)'"></g>
         }
 
         @for (fighter of fighters; track fighter.key) {
