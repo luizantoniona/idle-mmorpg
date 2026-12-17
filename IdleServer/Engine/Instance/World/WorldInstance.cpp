@@ -246,6 +246,8 @@ void WorldInstance::handleMessage( const std::string& sessionId, const MessageRe
 
         moveCharacter( sessionId, characterInstance, stageInstance, nextStage );
 
+        characterInstance->sendMessage( MessageSenderType::CHARACTER_STAGE, characterInstance->character().stage().toJson() );
+
         break;
     }
 

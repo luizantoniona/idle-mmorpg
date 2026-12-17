@@ -131,6 +131,8 @@ void CharacterActionsController::handleActionSet( const Json::Value& payload ) {
 void CharacterActionsController::refreshActions() {
     _characterActions.clearActions();
 
+    addIdleAction();
+
     const Domain::Hub* hub = _world.hubById( _character.idHub() );
 
     if ( hub ) {
@@ -174,6 +176,27 @@ void CharacterActionsController::refreshActions() {
     stopUnavailableAction();
 
     _messageSender.sendMessage( MessageSenderType::CHARACTER_ACTIONS, _characterActions.toJson() );
+}
+
+void CharacterActionsController::addIdleAction() {
+    const Domain::Action* definition = _actionManager.actionById( Domain::ActionType::IDLE );
+
+    if ( !definition ) {
+        return;
+    }
+
+    Domain::CharacterActionOption idleOption;
+    idleOption.setMinSkillLevel( 0 );
+    idleOption.setDuration( 0.0 );
+    idleOption.setExperience( 0 );
+    idleOption.setDescription( definition->description() );
+
+    Domain::CharacterAction idleAction;
+    idleAction.setType( Domain::ActionType::IDLE );
+    idleAction.setDescription( definition->description() );
+    idleAction.setOptions( std::vector<Domain::CharacterActionOption>( 1, idleOption ) );
+
+    _characterActions.addAction( idleAction );
 }
 
 void CharacterActionsController::stopUnavailableAction() {

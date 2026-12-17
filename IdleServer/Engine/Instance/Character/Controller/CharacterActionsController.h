@@ -31,6 +31,7 @@ private:
 
     // --- EventBus methods ---
     void refreshActions();
+    void addIdleAction();
     void stopUnavailableAction();
 
     int actionSkillLevel( Domain::ActionType type );
