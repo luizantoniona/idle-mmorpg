@@ -5,7 +5,7 @@ namespace Engine {
 CharacterStageController::CharacterStageController( CharacterEventBus& eventBus, CharacterMessageSender& messageSender,
                                                     Domain::Character& character ) :
     CharacterController( eventBus, messageSender ),
-    _characterStage( character.stage() ) {
+    _character( character ) {
 
     _eventBus.subscribe( CharacterEventType::CREATURE_KILLED, [ this ]( const CharacterEvent& event ) {
         onCreatureKilled( event );
@@ -13,7 +13,7 @@ CharacterStageController::CharacterStageController( CharacterEventBus& eventBus,
 }
 
 void CharacterStageController::onEnterWorld() {
-    _messageSender.sendMessage( MessageSenderType::CHARACTER_STAGE, _characterStage.toJson() );
+    _messageSender.sendMessage( MessageSenderType::CHARACTER_STAGE, _character.stage().toJson() );
 }
 
 void CharacterStageController::onLeaveWorld() {
@@ -33,13 +33,15 @@ void CharacterStageController::handleMessage( MessageReceiverType type, const Js
 }
 
 void CharacterStageController::handleNextStage() {
-    _characterStage.setStageLevel( _characterStage.stageLevel() + 1 );
-    _characterStage.setCompleted( false );
-    _characterStage.setObjectives( std::vector<Domain::CharacterStageObjective>() );
+    Domain::CharacterStage& characterStage = _character.stage();
 
-    _eventBus.publish( CharacterEvent( CharacterEventType::STAGE_LEVEL_CHANGED, Json::Value{} ) );
+    characterStage.setStageLevel( characterStage.stageLevel() + 1 );
+    characterStage.setCompleted( false );
+    characterStage.setObjectives( std::vector<Domain::CharacterStageObjective>() );
 
-    _messageSender.sendMessage( MessageSenderType::CHARACTER_STAGE, _characterStage.toJson() );
+    _eventBus.publish( CharacterEvent( CharacterEventType::STAGE_LEVEL_CHANGED, Json::Value() ) );
+
+    _messageSender.sendMessage( MessageSenderType::CHARACTER_STAGE, characterStage.toJson() );
 }
 
 void CharacterStageController::onCreatureKilled( const CharacterEvent& event ) {
@@ -52,7 +54,7 @@ void CharacterStageController::onCreatureKilled( const CharacterEvent& event ) {
 
     bool updated = false;
 
-    auto& objectives = _characterStage.objectives();
+    auto& objectives = _character.stage().objectives();
 
     for ( auto& objective : objectives ) {
         // TODO: Change type from string to enum
@@ -81,13 +83,16 @@ void CharacterStageController::onCreatureKilled( const CharacterEvent& event ) {
 }
 
 void CharacterStageController::updateStageCompletion() {
-    for ( const auto& objective : _characterStage.objectives() ) {
+    Domain::CharacterStage& characterStage = _character.stage();
+
+    for ( const auto& objective : characterStage.objectives() ) {
         if ( objective.currentAmount() < objective.stageAmount() ) {
             return;
         }
     }
-    _characterStage.setCompleted( true );
-    _messageSender.sendMessage( MessageSenderType::CHARACTER_STAGE, _characterStage.toJson() );
+
+    characterStage.setCompleted( true );
+    _messageSender.sendMessage( MessageSenderType::CHARACTER_STAGE, characterStage.toJson() );
 }
 
 } // namespace Engine

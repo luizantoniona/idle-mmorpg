@@ -49,6 +49,10 @@ bool WorldInstance::addCharacter( const std::string& sessionId, std::unique_ptr<
 
     Domain::CharacterStage& characterStage = character.stage();
 
+    if ( !hub->hasUnlock() ) {
+        characterStage.setUnlocked( true );
+    }
+
     Domain::Stage* stage = hub->stageByLevel( characterStage.stageLevel() );
 
     if ( !stage ) {
@@ -77,6 +81,8 @@ bool WorldInstance::addCharacter( const std::string& sessionId, std::unique_ptr<
         _characterToStage[ sessionId ] = stageInstance.get();
 
         _characters[ sessionId ]->onEnterWorld();
+
+        sendHubMessages( _characters[ sessionId ].get() );
 
         return true;
     }
@@ -196,6 +202,15 @@ void WorldInstance::handleMessage( const std::string& sessionId, const MessageRe
         characterInstance->handleMessage( type, payload );
         break;
 
+        // --- Hubs ---
+    case Engine::MessageReceiverType::CHARACTER_HUB_UNLOCK:
+        unlockHub( characterInstance, payload[ "hub" ].asString() );
+        break;
+
+    case Engine::MessageReceiverType::CHARACTER_HUB_TRAVEL:
+        travelToHub( sessionId, characterInstance, stageInstance, payload[ "hub" ].asString() );
+        break;
+
         // --- Character and Stage ---
     case Engine::MessageReceiverType::CHARACTER_STAGE_NEXT: {
         if ( !characterInstance->character().stage().completed() ) {
@@ -221,6 +236,148 @@ void WorldInstance::handleMessage( const std::string& sessionId, const MessageRe
     default:
         break;
     }
+}
+
+void WorldInstance::unlockHub( CharacterInstance* characterInstance, const std::string& idHub ) {
+    Domain::Character& character = characterInstance->character();
+
+    Domain::Hub* hub = _world->hubById( idHub );
+
+    if ( !hub || !hub->hasUnlock() || !_world->connected( character.idHub(), idHub ) ) {
+        return;
+    }
+
+    if ( isHubUnlocked( character, *hub ) ) {
+        return;
+    }
+
+    if ( character.progression().level() < hub->unlockMinLevel() ) {
+        return;
+    }
+
+    if ( !characterInstance->canPay( hub->unlockCosts() ) ) {
+        return;
+    }
+
+    characterInstance->pay( hub->unlockCosts() );
+
+    Domain::CharacterStage& hubProgress = character.hubs()[ idHub ];
+    hubProgress.setIdHub( idHub );
+    hubProgress.setUnlocked( true );
+
+    if ( hubProgress.stageLevel() < 1 ) {
+        hubProgress.setStageLevel( 1 );
+    }
+
+    sendHubMessages( characterInstance );
+}
+
+void WorldInstance::travelToHub( const std::string& sessionId, CharacterInstance* characterInstance, StageInstance* currentStageInstance, const std::string& idHub ) {
+    Domain::Character& character = characterInstance->character();
+
+    if ( idHub == character.idHub() ) {
+        return;
+    }
+
+    Domain::Hub* hub = _world->hubById( idHub );
+
+    if ( !hub || !_world->connected( character.idHub(), idHub ) || !isHubUnlocked( character, *hub ) ) {
+        return;
+    }
+
+    Domain::CharacterStage& hubProgress = character.hubs()[ idHub ];
+    hubProgress.setIdHub( idHub );
+    hubProgress.setUnlocked( true );
+
+    if ( hubProgress.stageLevel() < 1 ) {
+        hubProgress.setStageLevel( 1 );
+    }
+
+    Domain::Stage* stage = hub->stageByLevel( hubProgress.stageLevel() );
+
+    if ( !stage ) {
+        if ( hub->stages().empty() ) {
+            return;
+        }
+
+        stage = hub->stages().front().get();
+        hubProgress.setStageLevel( stage->level() );
+    }
+
+    const std::string previousIdHub = character.idHub();
+    character.setIdHub( idHub );
+
+    if ( !moveCharacter( sessionId, characterInstance, currentStageInstance, stage ) ) {
+        character.setIdHub( previousIdHub );
+        return;
+    }
+
+    characterInstance->publishEvent( CharacterEventType::STAGE_LEVEL_CHANGED, Json::Value() );
+    characterInstance->sendMessage( MessageSenderType::CHARACTER_STAGE, character.stage().toJson() );
+
+    sendHubMessages( characterInstance );
+}
+
+void WorldInstance::sendHubMessages( CharacterInstance* characterInstance ) {
+    Domain::Character& character = characterInstance->character();
+
+    Domain::Hub* currentHub = _world->hubById( character.idHub() );
+
+    if ( !currentHub ) {
+        return;
+    }
+
+    Json::Value hubJson;
+    hubJson[ "id" ] = currentHub->id();
+    hubJson[ "name" ] = currentHub->name();
+    hubJson[ "description" ] = currentHub->description();
+
+    Json::Value hubPayload;
+    hubPayload[ "hub" ] = hubJson;
+    characterInstance->sendMessage( MessageSenderType::HUB, hubPayload );
+
+    Json::Value routesJson( Json::arrayValue );
+
+    for ( const std::string& neighborId : _world->neighbors( currentHub->id() ) ) {
+        Domain::Hub* neighbor = _world->hubById( neighborId );
+
+        if ( !neighbor ) {
+            continue;
+        }
+
+        Json::Value costsJson( Json::arrayValue );
+
+        for ( const auto& cost : neighbor->unlockCosts() ) {
+            Json::Value costJson;
+            costJson[ "id" ] = cost.id();
+            costJson[ "amount" ] = cost.amount();
+            costsJson.append( costJson );
+        }
+
+        Json::Value routeJson;
+        routeJson[ "id" ] = neighbor->id();
+        routeJson[ "name" ] = neighbor->name();
+        routeJson[ "description" ] = neighbor->description();
+        routeJson[ "unlocked" ] = isHubUnlocked( character, *neighbor );
+        routeJson[ "minLevel" ] = neighbor->unlockMinLevel();
+        routeJson[ "cost" ] = costsJson;
+
+        routesJson.append( routeJson );
+    }
+
+    Json::Value routesPayload;
+    routesPayload[ "routes" ] = routesJson;
+    characterInstance->sendMessage( MessageSenderType::HUB_ROUTES, routesPayload );
+}
+
+bool WorldInstance::isHubUnlocked( Domain::Character& character, const Domain::Hub& hub ) const {
+    if ( !hub.hasUnlock() ) {
+        return true;
+    }
+
+    auto iterator = character.hubs().find( hub.id() );
+
+    return iterator != character.hubs().end() && iterator->second.unlocked();
 }
 
 void WorldInstance::processCommands() {

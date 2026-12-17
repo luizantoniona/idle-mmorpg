@@ -21,6 +21,10 @@ enum class MessageSenderType {
     // --- Stage Updates ---
     STAGE,
 
+    // --- Hub Updates ---
+    HUB,
+    HUB_ROUTES,
+
     // --- Combat Rooms Updates ---
     COMBAT_ROOMS,
 

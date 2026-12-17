@@ -4,9 +4,12 @@ namespace Domain {
 
 Hub::Hub() :
     _stages(),
+    _unlockCosts(),
     _id( "" ),
     _name( "" ),
-    _description( "" ) {
+    _description( "" ),
+    _unlockMinLevel( 0 ),
+    _hasUnlock( false ) {
 }
 
 std::string Hub::id() const {
@@ -61,6 +64,30 @@ bool Hub::hasStageByLevel( int stageLevel ) const {
         }
     }
     return false;
+}
+
+bool Hub::hasUnlock() const {
+    return _hasUnlock;
+}
+
+void Hub::setHasUnlock( bool hasUnlock ) {
+    _hasUnlock = hasUnlock;
+}
+
+int Hub::unlockMinLevel() const {
+    return _unlockMinLevel;
+}
+
+void Hub::setUnlockMinLevel( int unlockMinLevel ) {
+    _unlockMinLevel = unlockMinLevel;
+}
+
+const std::vector<HubCost>& Hub::unlockCosts() const {
+    return _unlockCosts;
+}
+
+void Hub::addUnlockCost( const HubCost& cost ) {
+    _unlockCosts.push_back( cost );
 }
 
 } // namespace Domain

@@ -1,7 +1,10 @@
 #ifndef CHARACTERITEMCONTROLLER_H
 #define CHARACTERITEMCONTROLLER_H
 
+#include <vector>
+
 #include <Domain/Character/Character.h>
+#include <Domain/World/HubCost.h>
 #include <Engine/Manager/Item/ItemManager.h>
 
 #include "CharacterController.h"
@@ -20,6 +23,9 @@ public:
     void onTick() override;
 
     void handleMessage( MessageReceiverType type, const Json::Value& payload ) override;
+
+    bool canPay( const std::vector<Domain::HubCost>& costs );
+    void pay( const std::vector<Domain::HubCost>& costs );
 
 private:
     // -- Message methods ---

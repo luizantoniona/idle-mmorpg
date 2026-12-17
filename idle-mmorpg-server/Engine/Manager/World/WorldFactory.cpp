@@ -1,6 +1,9 @@
 #include "WorldFactory.h"
 
 #include <iostream>
+#include <set>
+#include <string>
+#include <vector>
 
 #include <Shared/Helper/JsonHelper.h>
 
@@ -41,6 +44,45 @@ std::unique_ptr<Domain::World> WorldFactory::createWorld( const std::string& map
     if ( world->hubs().empty() ) {
         std::cerr << "WorldFactory::createWorld no hub could be loaded" << std::endl;
         return nullptr;
+    }
+
+    if ( world->hubs().size() > 1 ) {
+        Json::Value routesJson = Helper::JsonHelper::loadJsonFile( mapPath + "routes.json" );
+
+        for ( const Json::Value& routeJson : routesJson[ "routes" ] ) {
+            const std::string idHubA = routeJson[ "from" ].asString();
+            const std::string idHubB = routeJson[ "to" ].asString();
+
+            if ( !world->hubById( idHubA ) || !world->hubById( idHubB ) || idHubA == idHubB ) {
+                std::cerr << "WorldFactory::createWorld [INVALID ROUTE] " << idHubA << " -> " << idHubB << std::endl;
+                continue;
+            }
+
+            world->addRoute( idHubA, idHubB );
+        }
+
+        std::set<std::string> reachable;
+        std::vector<std::string> pending;
+        pending.push_back( world->startingHub()->id() );
+
+        while ( !pending.empty() ) {
+            const std::string idHub = pending.back();
+            pending.pop_back();
+
+            if ( !reachable.insert( idHub ).second ) {
+                continue;
+            }
+
+            for ( const std::string& neighborId : world->neighbors( idHub ) ) {
+                pending.push_back( neighborId );
+            }
+        }
+
+        for ( const auto& hub : world->hubs() ) {
+            if ( reachable.find( hub->id() ) == reachable.end() ) {
+                std::cerr << "WorldFactory::createWorld [UNREACHABLE HUB] " << hub->id() << " has no route from the starting hub" << std::endl;
+            }
+        }
     }
 
     std::cout << "WorldFactory::createWorld Number of hubs loaded: " << world->hubs().size() << std::endl;

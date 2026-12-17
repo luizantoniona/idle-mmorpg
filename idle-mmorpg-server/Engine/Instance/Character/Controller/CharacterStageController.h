@@ -29,7 +29,7 @@ private:
     void updateStageCompletion();
 
 private:
-    Domain::CharacterStage& _characterStage;
+    Domain::Character& _character;
 };
 
 } // namespace Engine

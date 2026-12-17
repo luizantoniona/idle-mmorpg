@@ -3,6 +3,7 @@
 
 #include <memory>
 #include <string>
+#include <utility>
 #include <vector>
 
 #include "Hub.h"
@@ -21,8 +22,13 @@ public:
     Hub* hubById( const std::string& idHub );
     Hub* startingHub();
 
+    void addRoute( const std::string& idHubA, const std::string& idHubB );
+    bool connected( const std::string& idHubA, const std::string& idHubB ) const;
+    std::vector<std::string> neighbors( const std::string& idHub ) const;
+
 private:
     std::vector<std::unique_ptr<Hub>> _hubs;
+    std::vector<std::pair<std::string, std::string>> _routes;
 };
 
 } // namespace Domain

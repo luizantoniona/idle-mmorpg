@@ -51,6 +51,63 @@ void CharacterItemController::handleMessage( MessageReceiverType type, const Jso
     }
 }
 
+bool CharacterItemController::canPay( const std::vector<Domain::HubCost>& costs ) {
+    for ( const auto& cost : costs ) {
+        if ( cost.id() == "coin_copper" ) {
+            if ( _characterWallet.copper() < cost.amount() ) {
+                return false;
+            }
+
+        } else if ( cost.id() == "coin_silver" ) {
+            if ( _characterWallet.silver() < cost.amount() ) {
+                return false;
+            }
+
+        } else if ( cost.id() == "coin_gold" ) {
+            if ( _characterWallet.gold() < cost.amount() ) {
+                return false;
+            }
+
+        } else if ( !_characterInventory.hasItem( cost.id(), cost.amount() ) ) {
+            return false;
+        }
+    }
+
+    return true;
+}
+
+void CharacterItemController::pay( const std::vector<Domain::HubCost>& costs ) {
+    bool walletChanged = false;
+    bool inventoryChanged = false;
+
+    for ( const auto& cost : costs ) {
+        if ( cost.id() == "coin_copper" ) {
+            _characterWallet.setCopper( _characterWallet.copper() - cost.amount() );
+            walletChanged = true;
+
+        } else if ( cost.id() == "coin_silver" ) {
+            _characterWallet.setSilver( _characterWallet.silver() - cost.amount() );
+            walletChanged = true;
+
+        } else if ( cost.id() == "coin_gold" ) {
+            _characterWallet.setGold( _characterWallet.gold() - cost.amount() );
+            walletChanged = true;
+
+        } else {
+            _characterInventory.removeItem( cost.id(), cost.amount() );
+            inventoryChanged = true;
+        }
+    }
+
+    if ( walletChanged ) {
+        _messageSender.sendMessage( MessageSenderType::CHARACTER_WALLET, _characterWallet.toJson() );
+    }
+
+    if ( inventoryChanged ) {
+        _messageSender.sendMessage( MessageSenderType::CHARACTER_INVENTORY, _characterInventory.toJson() );
+    }
+}
+
 void CharacterItemController::handleEquip( const Json::Value& payload ) {
     std::string itemId = payload[ "item" ].asString();
     std::string slotId = payload[ "slot" ].asString();
@@ -263,7 +320,7 @@ Domain::CharacterEquipmentItem* CharacterItemController::resolveSlot( const std:
     }
     if ( slot == "SICKLE" ) {
         return &_characterEquipment.sickle();
-    } 
+    }
 
     return nullptr;
 }

@@ -13,6 +13,10 @@ enum class MessageReceiverType {
 
     CHARACTER_STAGE_NEXT,
 
+    // --- Hubs ---
+    CHARACTER_HUB_UNLOCK,
+    CHARACTER_HUB_TRAVEL,
+
     // --- Combat Rooms Updates ---
     COMBAT_ROOM_CREATE,
     COMBAT_ROOM_ENTER,

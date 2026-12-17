@@ -34,6 +34,11 @@ public:
     void handleMessage( const std::string& sessionId, const MessageReceiverType type, const Json::Value& payload );
 
 private:
+    void unlockHub( CharacterInstance* characterInstance, const std::string& idHub );
+    void travelToHub( const std::string& sessionId, CharacterInstance* characterInstance, StageInstance* currentStageInstance, const std::string& idHub );
+    void sendHubMessages( CharacterInstance* characterInstance );
+    bool isHubUnlocked( Domain::Character& character, const Domain::Hub& hub ) const;
+
     void processCommands();
 
     bool hasCharacterLocked( const std::string& sessionId, const int idCharacter ) const;

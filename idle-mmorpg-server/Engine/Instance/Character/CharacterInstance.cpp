@@ -125,4 +125,12 @@ void CharacterInstance::publishEvent( CharacterEventType type, const Json::Value
     _eventBus.publish( CharacterEvent( type, payload ) );
 }
 
+bool CharacterInstance::canPay( const std::vector<Domain::HubCost>& costs ) {
+    return _itemController->canPay( costs );
+}
+
+void CharacterInstance::pay( const std::vector<Domain::HubCost>& costs ) {
+    _itemController->pay( costs );
+}
+
 } // namespace Engine

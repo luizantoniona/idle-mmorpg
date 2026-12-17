@@ -2,6 +2,9 @@
 
 #include <iostream>
 
+#include <Domain/Item/ItemHelper.h>
+#include <Engine/Manager/Item/ItemManager.h>
+#include <Shared/Commons/Singleton.h>
 #include <Shared/Helper/JsonHelper.h>
 
 #include "StageFactory.h"
@@ -29,6 +32,35 @@ std::unique_ptr<Domain::Hub> HubFactory::createHub( const std::string& worldPath
     hub->setId( idHub );
     hub->setName( hubJson[ "name" ].asString() );
     hub->setDescription( hubJson[ "description" ].asString() );
+
+    const Json::Value& unlockJson = hubJson[ "unlock" ];
+
+    if ( unlockJson.isObject() ) {
+        hub->setHasUnlock( true );
+        hub->setUnlockMinLevel( unlockJson[ "minLevel" ].asInt() );
+
+        if ( hub->unlockMinLevel() < 1 ) {
+            std::cerr << "HubFactory::createHub [INVALID UNLOCK LEVEL] " << idHub << std::endl;
+            return nullptr;
+        }
+
+        for ( const Json::Value& costJson : unlockJson[ "cost" ] ) {
+            Domain::HubCost cost;
+            cost.setId( costJson[ "id" ].asString() );
+            cost.setAmount( costJson[ "amount" ].asInt() );
+
+            if ( costJson[ "type" ].asString() != "ITEM" || cost.amount() <= 0 ) {
+                std::cerr << "HubFactory::createHub [INVALID UNLOCK COST] " << cost.id() << " in hub " << idHub << std::endl;
+                return nullptr;
+            }
+
+            if ( !Domain::ItemHelper::isCurrencyId( cost.id() ) && !Commons::Singleton<Manager::ItemManager>::instance().itemById( cost.id() ) ) {
+                std::cerr << "HubFactory::createHub [UNKNOWN UNLOCK COST ITEM] " << cost.id() << " in hub " << idHub << std::endl;
+            }
+
+            hub->addUnlockCost( cost );
+        }
+    }
 
     for ( const Json::Value& stageEntry : hubJson[ "stages" ] ) {
         const std::string stageFile = hubPath + stageEntry.asString() + ".json";

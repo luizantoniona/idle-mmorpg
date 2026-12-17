@@ -7,6 +7,8 @@
 
 #include <Domain/Stage/Stage.h>
 
+#include "HubCost.h"
+
 namespace Domain {
 
 class Hub {
@@ -30,11 +32,23 @@ public:
     Stage* stageByLevel( int stageLevel );
     bool hasStageByLevel( int stageLevel ) const;
 
+    bool hasUnlock() const;
+    void setHasUnlock( bool hasUnlock );
+
+    int unlockMinLevel() const;
+    void setUnlockMinLevel( int unlockMinLevel );
+
+    const std::vector<HubCost>& unlockCosts() const;
+    void addUnlockCost( const HubCost& cost );
+
 private:
     std::vector<std::unique_ptr<Stage>> _stages;
+    std::vector<HubCost> _unlockCosts;
     std::string _id;
     std::string _name;
     std::string _description;
+    int _unlockMinLevel;
+    bool _hasUnlock;
 };
 
 } // namespace Domain

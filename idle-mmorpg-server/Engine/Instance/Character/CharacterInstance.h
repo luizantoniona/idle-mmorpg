@@ -37,6 +37,9 @@ public:
     void sendMessage( MessageSenderType type, const Json::Value& payload );
     void publishEvent( CharacterEventType type, const Json::Value& payload );
 
+    bool canPay( const std::vector<Domain::HubCost>& costs );
+    void pay( const std::vector<Domain::HubCost>& costs );
+
 private:
     std::string _sessionId;
     std::unique_ptr<Domain::Character> _character;

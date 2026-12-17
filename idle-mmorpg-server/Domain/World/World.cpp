@@ -3,7 +3,8 @@
 namespace Domain {
 
 World::World() :
-    _hubs() {
+    _hubs(),
+    _routes() {
 }
 
 std::vector<std::unique_ptr<Hub>>& World::hubs() {
@@ -29,6 +30,34 @@ Hub* World::hubById( const std::string& idHub ) {
 
 Hub* World::startingHub() {
     return _hubs.empty() ? nullptr : _hubs.front().get();
+}
+
+void World::addRoute( const std::string& idHubA, const std::string& idHubB ) {
+    _routes.push_back( std::make_pair( idHubA, idHubB ) );
+}
+
+bool World::connected( const std::string& idHubA, const std::string& idHubB ) const {
+    for ( const auto& route : _routes ) {
+        if ( ( route.first == idHubA && route.second == idHubB ) || ( route.first == idHubB && route.second == idHubA ) ) {
+            return true;
+        }
+    }
+    return false;
+}
+
+std::vector<std::string> World::neighbors( const std::string& idHub ) const {
+    std::vector<std::string> neighborIds;
+
+    for ( const auto& route : _routes ) {
+        if ( route.first == idHub ) {
+            neighborIds.push_back( route.second );
+
+        } else if ( route.second == idHub ) {
+            neighborIds.push_back( route.first );
+        }
+    }
+
+    return neighborIds;
 }
 
 } // namespace Domain

@@ -33,6 +33,10 @@ bool isPayloadValid( const Engine::MessageReceiverType type, const Json::Value& 
     case Engine::MessageReceiverType::COMBAT_ROOM_ENTER:
         return hasString( payload, "roomId" );
 
+    case Engine::MessageReceiverType::CHARACTER_HUB_UNLOCK:
+    case Engine::MessageReceiverType::CHARACTER_HUB_TRAVEL:
+        return hasString( payload, "hub" );
+
     case Engine::MessageReceiverType::CHARACTER_STAGE_NEXT:
     case Engine::MessageReceiverType::COMBAT_ROOM_CREATE:
     case Engine::MessageReceiverType::COMBAT_ROOM_EXIT:
