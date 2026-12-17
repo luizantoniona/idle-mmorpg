@@ -11,7 +11,6 @@ export type ActionOption = {
     minSkillLevel: number;
     duration: number;
     experience: number;
-    skill: number;
     item?: string;
 };
 
