@@ -29,8 +29,12 @@ void ServerConfigurationManager::initialize( const std::string& configurationPat
     _vitalsRate.stamina = configurationJson[ "rates" ][ "levelUp" ][ "stamina" ].asInt();
 
     // --- Server Images ---
-    std::string logoFile = configurationJson[ "server" ][ "logo" ].asString();
-    Commons::Singleton<Manager::ServerImageManager>::instance().loadImage( "logo.png", configurationPath + logoFile );
+    const std::string logoFile = configurationJson[ "server" ][ "logo" ].asString();
+    const std::string iconFile = configurationJson[ "server" ].get( "icon", logoFile ).asString();
+
+    auto& imageManager = Commons::Singleton<Manager::ServerImageManager>::instance();
+    imageManager.loadImage( "logo.png", configurationPath + logoFile );
+    imageManager.loadImage( "icon.png", configurationPath + iconFile );
 
     // TODO: Create separated structs for general configurations
     _tickRate = configurationJson[ "server" ].get( "tickRate", 20 ).asInt();
