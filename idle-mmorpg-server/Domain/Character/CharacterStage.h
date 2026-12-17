@@ -26,6 +26,7 @@ public:
     void setUnlocked( bool unlocked );
 
     std::vector<CharacterStageObjective>& objectives();
+    const std::vector<CharacterStageObjective>& objectives() const;
     void setObjectives( const std::vector<CharacterStageObjective>& objectives );
     void addObjective( const CharacterStageObjective& objective );
 

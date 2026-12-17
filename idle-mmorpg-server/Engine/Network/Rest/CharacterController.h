@@ -1,5 +1,5 @@
-#ifndef CHARACTERCONTROLLER_H
-#define CHARACTERCONTROLLER_H
+#ifndef NETWORKCHARACTERCONTROLLER_H
+#define NETWORKCHARACTERCONTROLLER_H
 
 #include <drogon/HttpController.h>
 
@@ -24,4 +24,4 @@ public:
 
 } // namespace Network
 
-#endif // CHARACTERCONTROLLER_H
+#endif // NETWORKCHARACTERCONTROLLER_H

@@ -60,6 +60,10 @@ std::vector<CharacterStageObjective>& CharacterStage::objectives() {
     return _objectives;
 }
 
+const std::vector<CharacterStageObjective>& CharacterStage::objectives() const {
+    return _objectives;
+}
+
 void CharacterStage::setObjectives( const std::vector<CharacterStageObjective>& objectives ) {
     _objectives = objectives;
 }
