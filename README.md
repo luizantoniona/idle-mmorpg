@@ -1,7 +1,7 @@
 # 🛡️🧙 iMMO — Idle-MMORPG
 
 <p align="center">
-  <img src="IdleData/idle-mmorpg-configuration/logo/logo.png" alt="iMMO Logo" height="300"/>
+  <img src="IdleData/Configuration/logo/logo.png" alt="iMMO Logo" height="300"/>
 </p>
 
 # 💡 Motivation
@@ -70,13 +70,13 @@ This project was envisioned, created, and is maintained by:
     READMEs](IdleData/README.md) for schema details and examples.
   - Modules are split into subpackages so tooling can operate on a focused
     set of files:
-    - [⚡ `idle-mmorpg-action`](IdleData/idle-mmorpg-action/README.md)
-    - [🐾 `idle-mmorpg-creature`](IdleData/idle-mmorpg-creature/README.md)
-    - [🗡️ `idle-mmorpg-item`](IdleData/idle-mmorpg-item/README.md)
-    - [🤺 `idle-mmorpg-skill`](IdleData/idle-mmorpg-skill/README.md)
-    - [🔮 `idle-mmorpg-spell`](IdleData/idle-mmorpg-spell/README.md)
-    - [🗺️ `idle-mmorpg-world`](IdleData/idle-mmorpg-world/README.md)
-    - [⚙️ `idle-mmorpg-configuration`](IdleData/idle-mmorpg-configuration/README.md)
+    - [⚡ `Action`](IdleData/Action/README.md)
+    - [🐾 `Creature`](IdleData/Creature/README.md)
+    - [🗡️ `Item`](IdleData/Item/README.md)
+    - [🤺 `Skill`](IdleData/Skill/README.md)
+    - [🔮 `Spell`](IdleData/Spell/README.md)
+    - [🗺️ `World`](IdleData/World/README.md)
+    - [⚙️ `Configuration`](IdleData/Configuration/README.md)
 
 ---
 
@@ -106,6 +106,19 @@ cd ./IdleServer
 ```
 
 TODO: Add server building process
+
+### 🌍 Choosing the world
+The server loads its world (items, creatures, skills, actions, stages...) from
+a folder of JSON files. By default that is `IdleData/` next to the project;
+to run another world, point the server to its folder:
+
+```bash
+IdleServer --world /path/to/my-world
+```
+
+or set the `IDLE_WORLD` environment variable. The folder must follow the same
+layout as [`IdleData`](IdleData/README.md). If the folder does not exist the
+server stops with an error.
 
 ## 🌐 Running the Client (Web)
 1 - Navigate to the client folder:
