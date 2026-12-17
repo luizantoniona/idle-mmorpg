@@ -1,0 +1,25 @@
+<app-panel>
+    <div class="hub-column">
+        @if(hub) {
+        <h3>{{ hub.name }}</h3>
+        <span>{{ hub.description }}</span>
+
+        @for(route of routes; track route.id) {
+        <div class="hub-route">
+            <span>{{ route.name }}</span>
+
+            @if(route.unlocked) {
+            <app-button text="Travel" (clickEvent)="onTravel(route)"></app-button>
+
+            } @else {
+            <span>Level {{ route.minLevel }} - {{ costText(route) }}</span>
+            <app-button text="Unlock" [disabled]="!canUnlock(route)" (clickEvent)="onUnlock(route)"></app-button>
+            }
+        </div>
+        }
+
+        } @else {
+        <app-loading></app-loading>
+        }
+    </div>
+</app-panel>

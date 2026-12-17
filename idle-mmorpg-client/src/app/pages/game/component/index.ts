@@ -6,5 +6,6 @@ export { CharacterInventoryPanel } from "./panel-character-inventory/character-i
 export { CharacterSkillsPanel } from "./panel-character-skills/character-skills.panel";
 export { CharacterSpellsPanel } from "./panel-character-spells/character-spells.panel"
 export { CombatPanel } from './panel-combat/combat.panel'
+export { HubPanel } from './panel-hub/hub.panel';
 export { StagePanel } from './panel-stage/stage.panel';
 export { OptionsPanel } from "./panel-options/options.panel";

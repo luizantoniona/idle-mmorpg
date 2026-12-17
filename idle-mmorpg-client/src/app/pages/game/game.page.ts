@@ -5,10 +5,10 @@ import { Subscription } from "rxjs";
 import {
     CharacterActionPanel, CharacterDataPanel, CharacterEquipmentPanel, CharacterInventoryPanel,
     CharacterSkillsPanel, CharacterSpellsPanel,
-    CombatPanel, OptionsPanel, StagePanel
+    CombatPanel, HubPanel, OptionsPanel, StagePanel
 } from "./component";
 
-import { Character, CombatInstance, Stage } from "../../model";
+import { Character, CombatInstance, Hub, HubRoute, Stage } from "../../model";
 
 import { WebsocketService } from "../../service";
 
@@ -24,6 +24,7 @@ import { WebsocketService } from "../../service";
         CharacterSkillsPanel,
         CharacterSpellsPanel,
         CombatPanel,
+        HubPanel,
         OptionsPanel,
         StagePanel
     ],
@@ -35,6 +36,8 @@ export class GamePage implements OnInit, OnDestroy {
 
     character: Character | null = null;
     stage: Stage | null = null;
+    hub: Hub | null = null;
+    hubRoutes: HubRoute[] = [];
     combatInstances: CombatInstance[] = [];
 
     connectionStatus = 'Desconectado';
@@ -190,6 +193,18 @@ export class GamePage implements OnInit, OnDestroy {
                         ...this.character!,
                         wallet: data.payload.wallet,
                     };
+                }
+                break;
+
+            case 'HUB':
+                if (data.payload?.hub) {
+                    this.hub = data.payload.hub;
+                }
+                break;
+
+            case 'HUB_ROUTES':
+                if (Array.isArray(data.payload?.routes)) {
+                    this.hubRoutes = data.payload.routes;
                 }
                 break;
 
