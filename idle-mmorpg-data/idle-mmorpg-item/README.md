@@ -7,8 +7,8 @@ Defines every item that may exist in the world.
 - `items.json` – `{ "items": [ "weapon/sword_iron", ... ] }`, paths relative to
   this folder without `.json`.
 - One folder per item `type` (`consumable/`, `diverse/`, `equipment/`,
-  `offhand/`, `tool/`, `weapon/`). Each item is a JSON file plus its icon next
-  to it.
+  `offhand/`, `weapon/`). Each item is a JSON file plus its icon next to it.
+  There are no tool items or tool slots: gathering depends only on skills.
 
 ## Item schema
 
@@ -35,11 +35,10 @@ Defines every item that may exist in the world.
 ### Fields
 
 - `id` – unique, stable identifier.
-- `type` – one of `CONSUMABLE`, `DIVERSE`, `EQUIPMENT`, `OFFHAND`, `TOOL`,
+- `type` – one of `CONSUMABLE`, `DIVERSE`, `EQUIPMENT`, `OFFHAND`,
   `WEAPON`.
 - `category` – one of `FOOD`, `POTION`, `MATERIAL`, `ORE`, `HELMET`, `ARMOR`,
-  `LEG`, `BOOT`, `AMULET`, `RING`, `SHIELD`, `FISHINGROD`, `SICKLE`,
-  `PICKAXE`, `WOODAXE`, `AXE`, `DAGGER`, `SWORD`. The weapon category decides
+  `LEG`, `BOOT`, `AMULET`, `RING`, `SHIELD`, `AXE`, `DAGGER`, `SWORD`. The weapon category decides
   the trained skill and the attack speed.
 - `name`, `description`, `icon`, `price`.
 - `bonus` – `{ "skill": "MINING", "value": 1 }`; empty when there is none.
