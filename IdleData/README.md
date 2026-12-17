@@ -1,4 +1,4 @@
-## 🧩 [`idle-mmorpg-data`](https://github.com/luizantoniona/idle-mmorpg/tree/main/idle-mmorpg-data)
+## 🧩 [`IdleData`](https://github.com/luizantoniona/idle-mmorpg/tree/main/IdleData)
 
 This package stores all of the static JSON content consumed by the server at
 startup. Data is split into modules; each has its own README with the exact

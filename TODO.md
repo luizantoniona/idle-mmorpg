@@ -1,7 +1,7 @@
 # 📋 Idle MMORPG - Development Roadmap
 
 ### Action System → CharacterActionsController ✅ (PARTIAL)
-**Location:** [Engine/Instance/Character/Controller/CharacterActionsController.cpp](idle-mmorpg-server/Engine/Instance/Character/Controller/CharacterActionsController.cpp)
+**Location:** [Engine/Instance/Character/Controller/CharacterActionsController.cpp](IdleServer/Engine/Instance/Character/Controller/CharacterActionsController.cpp)
 
 **Status & TODO:**
 - ✅ Basic action framework exists (executeCurrentAction, executeTraining)
@@ -14,7 +14,7 @@
 - [ ] Ensure action events are published - missing event publishing
 
 ### Regeneration System → CharacterVitalsController ✅ (PARTIAL)
-**Location:** [Engine/Instance/Character/Controller/CharacterVitalsController.cpp](idle-mmorpg-server/Engine/Instance/Character/Controller/CharacterVitalsController.cpp)
+**Location:** [Engine/Instance/Character/Controller/CharacterVitalsController.cpp](IdleServer/Engine/Instance/Character/Controller/CharacterVitalsController.cpp)
 
 **Status & TODO:**
 - ✅ Health regeneration framework exists (onTick method)
@@ -27,7 +27,7 @@
 - [ ] See formula: `baseRegen + (skillLevel * VITAL_SKILL_REGENERATION_MULTIPLIER)`
 
 ### Spell System → CharacterSpellsController ✅ (PARTIAL)
-**Location:** [Engine/Instance/Character/Controller/CharacterSpellsController.cpp](idle-mmorpg-server/Engine/Instance/Character/Controller/CharacterSpellsController.cpp)
+**Location:** [Engine/Instance/Character/Controller/CharacterSpellsController.cpp](IdleServer/Engine/Instance/Character/Controller/CharacterSpellsController.cpp)
 
 **Status & TODO:**
 - ✅ Basic spell controller exists
@@ -72,7 +72,7 @@
   - [ ] Create WebSocket chat endpoints
 
 ### Server Configuration & Balancing
-- **File:** [idle-mmorpg-data/idle-mmorpg-configuration/configuration.json](idle-mmorpg-data/idle-mmorpg-configuration/configuration.json)
+- **File:** [IdleData/idle-mmorpg-configuration/configuration.json](IdleData/idle-mmorpg-configuration/configuration.json)
 - **Status:** Configuration system exists but needs extensive adjustment
 
 **Missing Configuration Values (to be added)**
@@ -93,7 +93,7 @@
 - [ ] Add hot-reload capability for configuration changes
 
 ### Deployment & Infrastructure
-- **File:** [idle-mmorpg-server/main.cpp](idle-mmorpg-server/main.cpp#L14)
+- **File:** [IdleServer/main.cpp](IdleServer/main.cpp#L14)
 - ⚠️ **TODO:** Implement deployment strategy
 - [ ] Create Docker deployment configuration
 - [ ] Setup environment variable configuration
@@ -104,7 +104,7 @@
 - [ ] Implement auto-save mechanism for character data
 
 ### Database & Persistence
-- **File:** [idle-mmorpg-server/Infrastructure/Database/Database.cpp](idle-mmorpg-server/Infrastructure/Database/Database.cpp#L44)
+- **File:** [IdleServer/Infrastructure/Database/Database.cpp](IdleServer/Infrastructure/Database/Database.cpp#L44)
 - ⚠️ **TODO:** Implement SQL migration system (run migrations on startup if not yet executed)
 - [ ] Add character save interval
 - [ ] Implement transaction system for multi-step operations

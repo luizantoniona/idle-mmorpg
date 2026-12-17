@@ -1,7 +1,7 @@
 # 🛡️🧙 iMMO — Idle-MMORPG
 
 <p align="center">
-  <img src="idle-mmorpg-data/idle-mmorpg-configuration/logo/logo.png" alt="iMMO Logo" height="300"/>
+  <img src="IdleData/idle-mmorpg-configuration/logo/logo.png" alt="iMMO Logo" height="300"/>
 </p>
 
 # 💡 Motivation
@@ -19,7 +19,7 @@ This project was envisioned, created, and is maintained by:
 
 # 📦 Project Organization:
 
-## 🛡️ [`idle-mmorpg-server`](https://github.com/luizantoniona/idle-mmorpg/tree/main/idle-mmorpg-server)
+## 🛡️ [`IdleServer`](https://github.com/luizantoniona/idle-mmorpg/tree/main/IdleServer)
 - **C++ Server**
   - Central game logic and state management.
   - Manages user sessions, world state, entities, and events.
@@ -35,7 +35,7 @@ This project was envisioned, created, and is maintained by:
 - **For now, you need to run the schema manually.**
 - **Once all tables are defined and only minor changes are needed, we will create the migration steps.**
 
-## ⚔️ [`idle-mmorpg-client`](https://github.com/luizantoniona/idle-mmorpg/tree/main/idle-mmorpg-client)
+## ⚔️ [`IdleClient`](https://github.com/luizantoniona/idle-mmorpg/tree/main/IdleClient)
 - **Web Client**
   - Responsible for rendering the game UI, receiving real-time updates via WebSocket, and sending player actions to the server.
   - Built with **Angular** and **Typescript**.
@@ -61,22 +61,22 @@ This project was envisioned, created, and is maintained by:
   <img src="documentation/images/04_combat.png" alt="Game" height="400"/>
 </p>
 
-## 🧩 [`idle-mmorpg-data`](https://github.com/luizantoniona/idle-mmorpg/tree/main/idle-mmorpg-data)
+## 🧩 [`IdleData`](https://github.com/luizantoniona/idle-mmorpg/tree/main/IdleData)
 - **Data Project** – static JSON definitions consumed by the server at
   deployment.
   - Contains all game content (creatures, items, spells, skills, world stages,
     idle actions and global configuration).
   - Easily editable without recompilation; see the [module
-    READMEs](idle-mmorpg-data/README.md) for schema details and examples.
+    READMEs](IdleData/README.md) for schema details and examples.
   - Modules are split into subpackages so tooling can operate on a focused
     set of files:
-    - [⚡ `idle-mmorpg-action`](idle-mmorpg-data/idle-mmorpg-action/README.md)
-    - [🐾 `idle-mmorpg-creature`](idle-mmorpg-data/idle-mmorpg-creature/README.md)
-    - [🗡️ `idle-mmorpg-item`](idle-mmorpg-data/idle-mmorpg-item/README.md)
-    - [🤺 `idle-mmorpg-skill`](idle-mmorpg-data/idle-mmorpg-skill/README.md)
-    - [🔮 `idle-mmorpg-spell`](idle-mmorpg-data/idle-mmorpg-spell/README.md)
-    - [🗺️ `idle-mmorpg-world`](idle-mmorpg-data/idle-mmorpg-world/README.md)
-    - [⚙️ `idle-mmorpg-configuration`](idle-mmorpg-data/idle-mmorpg-configuration/README.md)
+    - [⚡ `idle-mmorpg-action`](IdleData/idle-mmorpg-action/README.md)
+    - [🐾 `idle-mmorpg-creature`](IdleData/idle-mmorpg-creature/README.md)
+    - [🗡️ `idle-mmorpg-item`](IdleData/idle-mmorpg-item/README.md)
+    - [🤺 `idle-mmorpg-skill`](IdleData/idle-mmorpg-skill/README.md)
+    - [🔮 `idle-mmorpg-spell`](IdleData/idle-mmorpg-spell/README.md)
+    - [🗺️ `idle-mmorpg-world`](IdleData/idle-mmorpg-world/README.md)
+    - [⚙️ `idle-mmorpg-configuration`](IdleData/idle-mmorpg-configuration/README.md)
 
 ---
 
@@ -102,7 +102,7 @@ cd idle-mmorpg
 ## 🖥️ Running the Server (C++)
 1 - Navigate to the server directory:
 ```bash
-cd ./idle-mmorpg-server
+cd ./IdleServer
 ```
 
 TODO: Add server building process
@@ -110,7 +110,7 @@ TODO: Add server building process
 ## 🌐 Running the Client (Web)
 1 - Navigate to the client folder:
 ```bash
-cd ./idle-mmorpg-client
+cd ./IdleClient
 ```
 
 2 - Install dependencies:

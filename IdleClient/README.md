@@ -1,4 +1,4 @@
-## ⚔️ [`idle-mmorpg-client`](https://github.com/luizantoniona/idle-mmorpg/tree/main/idle-mmorpg-client)
+## ⚔️ [`IdleClient`](https://github.com/luizantoniona/idle-mmorpg/tree/main/IdleClient)
 - **Web Client**
   - Responsible for rendering the game UI, receiving real-time updates via WebSocket, and sending player updates to the server.
   - Built with **Angular** and **Typescript**.

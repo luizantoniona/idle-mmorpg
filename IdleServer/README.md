@@ -1,4 +1,4 @@
-## 🛡️ [`idle-mmorpg-server`](https://github.com/luizantoniona/idle-mmorpg/tree/main/idle-mmorpg-server)
+## 🛡️ [`IdleServer`](https://github.com/luizantoniona/idle-mmorpg/tree/main/IdleServer)
 - **C++ Server**
   - Central game logic and state management.
   - Manages user sessions, world state, entities, and events.
