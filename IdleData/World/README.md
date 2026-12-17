@@ -21,9 +21,11 @@ designed.
     "name": "Main City",
     "description": "The largest city left, kept alive by its beacon.",
     "scene": {
+        "background": "backgrounds/main_city.svg",
+        "hero": { "x": 400, "y": 698 },
         "hotspots": [
-            { "id": "mine", "label": "Copper Mine", "caption": "Mine", "x": 1160, "y": 575, "tone": "action", "action": "MINING" },
-            { "id": "arena", "label": "Arena Gate", "caption": "Combat", "x": 650, "y": 540, "tone": "danger", "screen": "combat" }
+            { "id": "mine", "label": "Copper Mine", "caption": "Mine", "x": 1165, "y": 656, "tone": "action", "action": "MINING", "art": "buildings/copper_mine.svg", "scale": 1 },
+            { "id": "arena", "label": "Arena Gate", "caption": "Combat", "x": 650, "y": 656, "tone": "danger", "screen": "combat", "art": "buildings/arena_gate.svg" }
         ]
     },
     "actions": [
@@ -48,6 +50,25 @@ designed.
   (`hero`, `bag`, `map` or `combat`). A hub should have one `screen: "combat"`
   hotspot, since it is the only way to open the combat screen. A hub without
   `scene` has no hotspots.
+- `scene.background` – optional SVG under `art/backgrounds/<name>.svg`.
+- `scene.hero` – optional `x`/`y` where the hero's feet stand (default
+  `400, 698`).
+- Hotspot `art` – optional SVG under `art/buildings/<name>.svg`, and `scale`
+  (default `1`, from `0.25` to `4`). With `art`, `x`/`y` is the
+  **bottom-center** of the building; without it, the center of the marker.
+  The building is drawn with the `width` x `height` of the SVG root, times
+  `scale`, so the root needs `width`, `height` and `viewBox`.
+
+### Hub art
+
+Art files live in the shared library `art/` (one file can serve many hubs).
+Names are `snake_case` (`a-z`, `0-9`, `_`) with the `.svg` extension; the
+server publishes them as images `bg-<name>` and `bld-<name>`. An invalid art
+is dropped and the hub loads without it (logged at boot): missing file, not an
+`.svg`, `<script`, `<foreignObject`, `data:` or an external `href`, `scale` out
+of range, `x`/`y` outside `0..1280` x `0..900`. It only warns about a root
+without `width`/`height`/`viewBox`, `<text` or `<image`, and about size above
+the budget (background 60 KB, building 8 KB, whole hub 120 KB).
 - `actions` – the actions available in this hub and their options (schema in
   `Action/README.md`). A hub without `actions` offers none.
 - `stages` – stage files of the hub, relative to the hub folder and written

@@ -167,7 +167,7 @@ Each character is in one hub (a city) and has its own stage progress per hub. Hu
 
 Server → Client:
 
-- **HUB** – the current hub: `{ "hub": { "id", "name", "description", "hotspots" } }`. Sent on entering the world and after travelling. Each hotspot is a clickable point of the hub scene: `{ "id", "label", "caption", "x", "y", "tone" }` plus either `actionType` (an action type; show it only while the character has that action) or `screen` (`hero`, `bag`, `map` or `combat`).
+- **HUB** – the current hub: `{ "hub": { "id", "name", "description", "scene", "hotspots" } }`. Sent on entering the world and after travelling. `scene` is optional and may hold `background` (an image id such as `bg-main_city`) and `hero` (`{ "x", "y" }`, where the hero's feet stand). Each hotspot is a clickable point of the hub scene: `{ "id", "label", "caption", "x", "y", "tone" }` plus either `actionType` (an action type; show it only while the character has that action) or `screen` (`hero`, `bag`, `map` or `combat`). A hotspot may also carry `art` (an image id such as `bld-copper_mine`) and `scale`; then `x`/`y` is the bottom-center of that building in the 1280 x 900 scene, otherwise it is the center of the marker. Image ids are fetched with `GET /image/{id}` and are SVG files.
 - **HUB_ROUTES** – hubs linked to the current one:
 ```json
 {
