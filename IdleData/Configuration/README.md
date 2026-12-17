@@ -24,6 +24,9 @@ Global values read by the server at startup. Changing them requires a restart.
             "health": 10,
             "mana": 10,
             "stamina": 10
+        },
+        "combat": {
+            "restSeconds": 5
         }
     }
 }
@@ -36,6 +39,9 @@ Global values read by the server at startup. Changing them requires a restart.
 - `server.logo` – logo path relative to this folder.
 - `rates.progression.baseExperience` / `growthRate` – character level curve.
 - `rates.levelUp` – maximum health, mana and stamina gained per level.
+- `rates.combat.restSeconds` – seconds a combat room waits after a round
+  ends (vitals regenerate meanwhile) before it repeats or closes; optional,
+  default `5`.
 
 Balancing numbers that are still hardcoded in the server (such as vitals
 regeneration) are meant to move here.

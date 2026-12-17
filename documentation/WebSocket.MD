@@ -147,6 +147,16 @@ An empty `item` unequips the slot.
 
 - **COMBAT_ROOM_EXIT** – simply send `{}`.
 
+## Combat rooms
+
+A combat room goes through three states, sent in `COMBAT` as `state`:
+
+1. `WAITING` – characters can join (`COMBAT_ROOM_ENTER`) and each one marks `COMBAT_ROOM_READY { "ready": true|false }`. The round starts as soon as every living character is ready. Only `WAITING` rooms appear in `COMBAT_ROOMS`.
+2. `RUNNING` – the stage's creatures are spawned once and nobody else can join. Resting vitals regeneration is paused for the fighters.
+3. `FINISHED` – the round ended with `result` `VICTORY` (all creatures dead; loot and experience are granted) or `DEFEAT` (all characters dead). After a rest period (`rates.combat.restSeconds`) the room closes and the characters leave it.
+
+`COMBAT_ROOM_AUTO { "enabled": true|false }` toggles **auto repeat** for the character (`character.combat.autoRepeat`, also valid outside a room). While every character in a room has it on, a victory sends the room back to `WAITING` with everyone already ready, so a solo player keeps farming without clicking. Each character in `COMBAT` also carries `ready`.
+
 ## Equipment
 
 `CHARACTER_EQUIPMENT` carries one entry per slot (`helmet`, `armor`, `leg`, `boot`, `weapon`, `offhand`, `amulet`, `ring`) plus `slots`, the slot definitions of the world: `[ { "id": "WEAPON", "name": "Weapon", "categories": [ "AXE", "DAGGER", "SWORD" ] }, ... ]`. `CHARACTER_ITEM_EQUIP` is ignored when the item's category is not accepted by the slot. Items carry `usable`, which tells whether `CHARACTER_ITEM_USE` can consume them.
@@ -201,7 +211,7 @@ Client messages are validated at the edge and silently dropped (and logged) when
 
 - The message must be at most 4096 bytes, a JSON object, with a string `type` that is a known client event.
 - `payload` must be an object (a missing or null payload is treated as `{}`).
-- Required fields per event: `CHARACTER_ACTION_SET` needs integer `type` and `optionStage`; `CHARACTER_ITEM_EQUIP` needs string `item` and `slot`; `CHARACTER_ITEM_USE` needs string `item`; `COMBAT_ROOM_ENTER` needs string `roomId`; `CHARACTER_HUB_UNLOCK` and `CHARACTER_HUB_TRAVEL` need string `hub`.
+- Required fields per event: `CHARACTER_ACTION_SET` needs integer `type` and `optionStage`; `CHARACTER_ITEM_EQUIP` needs string `item` and `slot`; `CHARACTER_ITEM_USE` needs string `item`; `COMBAT_ROOM_ENTER` needs string `roomId`; `COMBAT_ROOM_READY` needs boolean `ready`; `COMBAT_ROOM_AUTO` needs boolean `enabled`; `CHARACTER_HUB_UNLOCK` and `CHARACTER_HUB_TRAVEL` need string `hub`.
 
 Accepted messages are not applied immediately: the server queues them and applies them at the start of its next tick, in arrival order.
 
