@@ -53,7 +53,7 @@ export class CharacterEquipPanel {
         }
 
         return this.character.inventory.items.filter(item => {
-            if (!["EQUIPMENT", "WEAPON", "OFFHAND", "TOOL"].includes(item.type)) {
+            if (!["EQUIPMENT", "WEAPON", "OFFHAND"].includes(item.type)) {
                 return false;
             }
 

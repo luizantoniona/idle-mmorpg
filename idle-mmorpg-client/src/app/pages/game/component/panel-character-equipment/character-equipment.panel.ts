@@ -25,9 +25,9 @@ import { Character } from "../../../../model";
 export class CharacterEquipmentPanel {
     @Input() character!: Character;
 
-    activeTab: 'EQUIPMENT' | 'TOOLS' | 'WALLET' = 'EQUIPMENT';
+    activeTab: 'EQUIPMENT' | 'WALLET' = 'EQUIPMENT';
 
-    setTab(tab: 'EQUIPMENT' | 'TOOLS' | 'WALLET') {
+    setTab(tab: 'EQUIPMENT' | 'WALLET') {
         this.activeTab = tab;
     }
 

@@ -1,7 +1,6 @@
 <app-panel>
     <nav class="tabs">
         <app-button text="Equip" (click)="setTab('EQUIPMENT')" [disabled]="activeTab === 'EQUIPMENT'"></app-button>
-        <app-button text="Tools" (click)="setTab('TOOLS')" [disabled]="activeTab === 'TOOLS'"></app-button>
         <app-button text="Wallet" (click)="setTab('WALLET')" [disabled]="activeTab === 'WALLET'"></app-button>
     </nav>
 
@@ -30,24 +29,6 @@
             (equip)="onSlotClick($event)"></app-item>
 
         <app-item class="offhand" [item]="character.equipment.offhand!" [slot]="'OFFHAND'" mode="slot"
-            (equip)="onSlotClick($event)"></app-item>
-    </div>
-    }
-    }
-
-    @if(activeTab == 'TOOLS'){
-    @if(character.equipment){
-    <div class="tools-layout">
-        <app-item [item]="character.equipment.pickaxe!" [slot]="'PICKAXE'" mode="slot"
-            (equip)="onSlotClick($event)"></app-item>
-
-        <app-item [item]="character.equipment.woodaxe!" [slot]="'WOODAXE'" mode="slot"
-            (equip)="onSlotClick($event)"></app-item>
-
-        <app-item [item]="character.equipment.fishingrod!" [slot]="'FISHINGROD'" mode="slot"
-            (equip)="onSlotClick($event)"></app-item>
-
-        <app-item [item]="character.equipment.sickle!" [slot]="'SICKLE'" mode="slot"
             (equip)="onSlotClick($event)"></app-item>
     </div>
     }

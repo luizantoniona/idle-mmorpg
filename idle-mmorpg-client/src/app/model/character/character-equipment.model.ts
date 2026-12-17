@@ -11,9 +11,4 @@ export type CharacterEquipment = {
 
     amulet: Item;
     ring: Item;
-
-    pickaxe: Item;
-    woodaxe: Item;
-    fishingrod: Item;
-    sickle: Item;
 };
