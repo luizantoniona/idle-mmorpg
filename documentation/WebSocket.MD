@@ -147,6 +147,10 @@ An empty `item` unequips the slot.
 
 - **COMBAT_ROOM_EXIT** – simply send `{}`.
 
+## Equipment
+
+`CHARACTER_EQUIPMENT` carries one entry per slot (`helmet`, `armor`, `leg`, `boot`, `weapon`, `offhand`, `amulet`, `ring`) plus `slots`, the slot definitions of the world: `[ { "id": "WEAPON", "name": "Weapon", "categories": [ "AXE", "DAGGER", "SWORD" ] }, ... ]`. `CHARACTER_ITEM_EQUIP` is ignored when the item's category is not accepted by the slot. Items carry `usable`, which tells whether `CHARACTER_ITEM_USE` can consume them.
+
 ## Hubs
 
 Each character is in one hub (a city) and has its own stage progress per hub. Hubs are linked by routes; a hub with an unlock must be unlocked once (level and cost, paid once per character) before the character can travel to it.
