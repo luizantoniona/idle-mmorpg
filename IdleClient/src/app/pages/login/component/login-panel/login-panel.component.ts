@@ -63,9 +63,6 @@ export class LoginPanel implements OnInit {
     private normalizeUrl(url: string): string {
         let normalized = url.trim();
 
-        // TODO: In the future, we can change the server API to use https: or http: as prefix
-        // TODO: We need to handle both http or https
-
         if (!normalized.startsWith('http://') && !normalized.startsWith('https://')) {
             normalized = `http://${normalized}`;
         }

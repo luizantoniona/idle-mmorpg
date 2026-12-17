@@ -1,6 +1,4 @@
-<app-panel>
-    <h2>Delete character</h2>
-
+<app-panel title="Delete character">
     @if (characters && characters.length) {
     <form class="delete-column" (ngSubmit)="handleDelete()">
         <select class="selection" id="characterSelect" [(ngModel)]="selectedCharacterId" name="character" required>
@@ -14,10 +12,10 @@
         <app-button text="Delete" type="submit"></app-button>
     </form>
     } @else {
-    <h3>No characters to delete</h3>
+    <p class="empty">No characters to delete.</p>
     }
 
     @if (error) {
-    <p style="color: red;">Error: {{ error }}</p>
+    <p class="error">{{ error }}</p>
     }
 </app-panel>

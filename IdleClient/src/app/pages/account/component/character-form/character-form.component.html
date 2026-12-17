@@ -1,13 +1,11 @@
 <form [formGroup]="form" (ngSubmit)="handleSubmit()">
-    <app-panel>
-        <h2>Create character</h2>
-
-        <app-input-field label="" type="text" formControlName="name" placeholder="Enter character name" />
+    <app-panel title="New character">
+        <app-input-field label="Name" type="text" formControlName="name" placeholder="Enter character name" />
 
         <app-button text="Create" type="submit" [disabled]="form.invalid" />
 
         @if(error){
-        <p style="color: red;">Error: {{ error }}</p>
+        <p class="error">{{ error }}</p>
         }
     </app-panel>
 </form>

@@ -1,23 +1,33 @@
 .login-layout {
+    position: relative;
     display: flex;
-    flex-direction: row;
-    background-color: var(--color-bg);
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 24px;
+    box-sizing: border-box;
     color: var(--color-text);
-    gap: 12px;
-    padding: 12px;
+    background:
+        radial-gradient(ellipse at 50% 30%, var(--color-surface-raised), transparent 65%),
+        var(--color-bg);
 }
 
-.left-panel,
-.right-panel {
-    width: 50%;
-    height: 100%;
+.login-card {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    max-width: 440px;
+}
+
+.logo {
     display: flex;
     justify-content: center;
-    align-items: center;
+    height: 160px;
 }
 
 .appearance-button {
-    position: fixed;
-    bottom: 12px;
+    position: absolute;
+    top: 12px;
     right: 12px;
 }

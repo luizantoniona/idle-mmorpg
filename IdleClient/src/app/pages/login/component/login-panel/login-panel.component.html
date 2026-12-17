@@ -1,49 +1,44 @@
-<div class="login-column">
-    <app-panel>
-        <form [formGroup]="formServer">
-            <div class="login-column">
-                <h2>Server:</h2>
-                <app-status-circle [status]="status" />
+<app-panel>
+    <form class="section" [formGroup]="formServer" (ngSubmit)="handleServer()">
+        <div class="section-title">
+            <span>Server</span>
+            <app-status-circle [status]="status" />
+        </div>
 
-                <div class="login-row">
-                    <app-input-field label="Server URL" type="text" formControlName="baseUrl"
-                        placeholder="http://127.0.0.1:8080" />
-                </div>
+        <div class="inline">
+            <app-input-field label="" type="text" formControlName="baseUrl" placeholder="http://127.0.0.1:8080" />
+            <app-button text="Connect" [disabled]="formServer.invalid || status === 'loading'" />
+        </div>
 
-                <app-button text="Connect" type="button" [disabled]="formServer.invalid || status === 'loading'"
-                    (click)="handleServer()" />
+        @if(errorServer){
+        <p class="message error">{{ errorServer }}</p>
+        }
+    </form>
 
-                @if(errorServer){
-                <p style="color: red;">Error: {{ errorServer }}</p>
-                }
-            </div>
-        </form>
-    </app-panel>
+    <hr class="divider" />
 
-    <app-panel>
-        <form [formGroup]="formLogin">
-            <div class="login-column">
-                <h2>Login</h2>
+    <form class="section" [formGroup]="formLogin" (ngSubmit)="handleLogin()">
+        <div class="section-title">
+            <span>Account</span>
+        </div>
 
-                <div class="login-row">
-                    <app-input-field label="Username" type="text" formControlName="username"
-                        placeholder="Enter your username" />
+        <app-input-field label="Username" type="text" formControlName="username" placeholder="Enter your username" />
 
-                    <app-input-field label="Password" type="password" formControlName="password"
-                        placeholder="Enter your password" />
-                </div>
+        <app-input-field label="Password" type="password" formControlName="password"
+            placeholder="Enter your password" />
 
-                <div class="login-column">
-                    <app-button text="Login" type="button" [disabled]="formLogin.invalid  || status !== 'online'"
-                        (click)="handleLogin()" />
-                    <app-button text="Register" type="button" [disabled]="formLogin.invalid || status !== 'online'"
-                        (click)="handleRegister()" />
-                </div>
+        <div class="actions">
+            <app-button text="Login" [disabled]="formLogin.invalid || status !== 'online'" />
+            <app-button text="Register" type="button" [disabled]="formLogin.invalid || status !== 'online'"
+                (clickEvent)="handleRegister()" />
+        </div>
 
-                @if(errorLogin){
-                <p style="color: red;">Error: {{ errorLogin }}</p>
-                }
-            </div>
-        </form>
-    </app-panel>
-</div>
+        @if(status !== 'online') {
+        <p class="message hint">Connect to a server to log in.</p>
+        }
+
+        @if(errorLogin){
+        <p class="message error">{{ errorLogin }}</p>
+        }
+    </form>
+</app-panel>

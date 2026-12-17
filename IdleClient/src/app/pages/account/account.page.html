@@ -1,27 +1,35 @@
 <div class="account-layout">
-    <div class="left-panel">
-        <app-panel>
-            <h2>Account: {{ getUsername() }}</h2>
-            Session ID: {{ getSessionId() }}
-            <app-button text="Logout" (clickEvent)="logout()"></app-button>
-        </app-panel>
-    </div>
+    <header class="topbar">
+        <span class="brand">iMMO</span>
 
-    <div class="main-panel">
-        <app-panel>
-            <h2>Characters</h2>
-            <app-character-list [characters]="characters" (onSelect)="handleStartGame($event)"></app-character-list>
+        <div class="account">
+            <span class="account-name" [title]="'Session: ' + getSessionId()">{{ getUsername() }}</span>
+            <app-button text="Appearance" type="button" (clickEvent)="showAppearance = true"></app-button>
+            <app-button text="Logout" type="button" (clickEvent)="logout()"></app-button>
+        </div>
+    </header>
+
+    <div class="content">
+        <app-panel title="Choose your character">
             @if(loading){
             <app-loading></app-loading>
+            } @else if(characters.length) {
+            <app-character-list [characters]="characters" (onSelect)="handleStartGame($event)"></app-character-list>
+            } @else if(!error) {
+            <p class="empty">No characters yet. Create your first one on the right.</p>
             }
+
             @if(error){
-            <p style="color: red;">Error: {{ error }}</p>
+            <p class="error">{{ error }}</p>
             }
         </app-panel>
-    </div>
 
-    <div class="right-panel">
-        <app-character-form />
-        <app-character-delete [characters]="characters" />
+        <aside class="sidebar">
+            <app-character-form />
+            <app-character-delete [characters]="characters" />
+        </aside>
     </div>
 </div>
+
+<app-appearance-popup [visible]="showAppearance" (closed)="showAppearance = false">
+</app-appearance-popup>

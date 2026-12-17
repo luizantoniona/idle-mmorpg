@@ -1,31 +1,70 @@
 .account-layout {
     display: flex;
-    flex-direction: row;
-    background-color: var(--color-bg);
+    flex-direction: column;
+    gap: 16px;
+    min-height: 100vh;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 12px 12px;
+    box-sizing: border-box;
     color: var(--color-text);
-    gap: 12px;
-    padding: 12px;
 }
 
-.left-panel {
+.topbar {
     display: flex;
-    flex-direction: column;
-    gap: 12px;
-    flex: 0 0 350px;
-    max-width: 350px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--color-border);
 }
 
-.main-panel {
-    flex: 1;
+.brand {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-action);
+}
+
+.account {
     display: flex;
-    flex-direction: column;
+    align-items: center;
     gap: 12px;
 }
 
-.right-panel {
+.account-name {
+    font-weight: bold;
+    color: var(--color-text-muted);
+}
+
+.content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 16px;
+    align-items: start;
+}
+
+.sidebar {
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    flex: 0 0 350px;
-    max-width: 350px;
+    gap: 16px;
+}
+
+.empty {
+    margin: 24px 0;
+    text-align: center;
+    color: var(--color-text-muted);
+}
+
+.error {
+    margin: 0;
+    color: var(--color-negative);
+}
+
+@media (max-width: 900px) {
+    .content {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }

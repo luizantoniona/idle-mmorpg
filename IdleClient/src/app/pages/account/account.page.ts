@@ -2,7 +2,7 @@ import { Component, OnInit, inject } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { Router } from "@angular/router";
 
-import { ButtonComponent, LoadingComponent, PanelComponent } from "../../component/ui";
+import { AppearancePopupComponent, ButtonComponent, LoadingComponent, PanelComponent } from "../../component/ui";
 
 import { CharacterDeleteComponent } from "./component/character-delete/character-delete.component";
 import { CharacterFormComponent } from "./component/character-form/character-form.component";
@@ -18,6 +18,7 @@ import { APIService, AuthService } from "../../service/";
     styleUrls: ["./account.page.scss"],
     imports: [
         CommonModule,
+        AppearancePopupComponent,
         ButtonComponent,
         LoadingComponent,
         PanelComponent,
@@ -34,6 +35,7 @@ export class AccountPage implements OnInit {
 
     characters: Character[] = [];
     loading = true;
+    showAppearance = false;
     error: string | null = null;
 
     async ngOnInit(): Promise<void> {

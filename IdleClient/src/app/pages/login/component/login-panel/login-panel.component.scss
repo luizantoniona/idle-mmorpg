@@ -1,17 +1,57 @@
-.login-column {
-    flex: 1;
+:host {
+    display: block;
+}
+
+.section {
     display: flex;
     flex-direction: column;
     gap: 12px;
-    align-items: center;
-    padding-left: 16px;
-    padding-right: 16px;
 }
 
-.login-row {
-    flex: 1;
+.section-title {
     display: flex;
-    flex-direction: row;
-    gap: 32px;
     align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-action);
+}
+
+.inline {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+
+    app-input-field {
+        flex: 1;
+    }
+}
+
+.actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.divider {
+    width: 100%;
+    margin: 4px 0;
+    border: none;
+    border-top: 1px solid var(--color-border);
+}
+
+.message {
+    margin: 0;
+    font-size: 13px;
+}
+
+.message.error {
+    color: var(--color-negative);
+}
+
+.message.hint {
+    color: var(--color-text-muted);
 }
