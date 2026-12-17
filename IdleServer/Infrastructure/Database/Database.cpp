@@ -6,7 +6,8 @@ namespace Database {
 
 Database::Database() :
     _database( nullptr ),
-    _databasePath( "" ) {}
+    _databasePath( "" ) {
+}
 
 Database::~Database() {
     close();
@@ -68,6 +69,9 @@ bool Database::open() {
     }
 
     sqlite3_exec( _database, "PRAGMA foreign_keys = ON;", nullptr, nullptr, nullptr );
+    sqlite3_exec( _database, "PRAGMA journal_mode = WAL;", nullptr, nullptr, nullptr );
+    sqlite3_exec( _database, "PRAGMA synchronous = NORMAL;", nullptr, nullptr, nullptr );
+    sqlite3_busy_timeout( _database, 5000 );
 
     return true;
 }

@@ -164,6 +164,20 @@ void WorldInstance::tick() {
     }
 }
 
+void WorldInstance::saveAll() {
+    std::lock_guard lock( _mutex );
+
+    int saved = 0;
+
+    for ( auto& [ sessionId, characterInstance ] : _characters ) {
+        if ( characterInstance->save() ) {
+            ++saved;
+        }
+    }
+
+    std::cout << "WorldInstance::saveAll [SAVED] " << saved << " / " << _characters.size() << std::endl;
+}
+
 void WorldInstance::handleMessage( const std::string& sessionId, const MessageReceiverType type, const Json::Value& payload ) {
     CharacterInstance* characterInstance = nullptr;
     StageInstance* stageInstance = nullptr;

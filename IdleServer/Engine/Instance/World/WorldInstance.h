@@ -31,6 +31,8 @@ public:
 
     void tick();
 
+    void saveAll();
+
     void handleMessage( const std::string& sessionId, const MessageReceiverType type, const Json::Value& payload );
 
 private:

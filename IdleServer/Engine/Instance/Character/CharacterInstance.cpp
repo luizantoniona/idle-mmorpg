@@ -1,5 +1,7 @@
 #include "CharacterInstance.h"
 
+#include <iostream>
+
 #include <Engine/Manager/Action/ActionManager.h>
 #include <Engine/Manager/Item/ItemManager.h>
 #include <Engine/Manager/Server/ServerConfigurationManager.h>
@@ -87,7 +89,21 @@ void CharacterInstance::onLeaveWorld() {
         controller->onLeaveWorld();
     }
 
-    Repository::CharacterRepository().updateCharacter( *_character );
+    save();
+}
+
+bool CharacterInstance::save() {
+    if ( !_character ) {
+        return false;
+    }
+
+    const bool saved = Repository::CharacterRepository().updateCharacter( *_character );
+
+    if ( !saved ) {
+        std::cout << "CharacterInstance::save [FAILED] [CHARACTER] " << _character->idCharacter() << std::endl;
+    }
+
+    return saved;
 }
 
 void CharacterInstance::onTick() {

@@ -65,6 +65,10 @@ void WorldManager::finalize() {
     if ( _thread.joinable() ) {
         _thread.join();
     }
+
+    if ( _worldInstance ) {
+        _worldInstance->saveAll();
+    }
 }
 
 std::string WorldManager::startingHubId() const {

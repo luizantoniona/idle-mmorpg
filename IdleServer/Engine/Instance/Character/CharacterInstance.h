@@ -32,6 +32,8 @@ public:
     void onLeaveWorld();
 
     void onTick();
+    bool save();
+
 
     void handleMessage( MessageReceiverType type, const Json::Value& payload );
     void sendMessage( MessageSenderType type, const Json::Value& payload );

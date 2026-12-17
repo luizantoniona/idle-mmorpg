@@ -1,6 +1,7 @@
 #include "CharacterRepository.h"
 
 #include <Infrastructure/Database/Query.h>
+#include <Infrastructure/Database/Transaction.h>
 
 #include "CharacterEquipmentRepository.h"
 #include "CharacterHubRepository.h"
@@ -18,6 +19,12 @@ CharacterRepository::CharacterRepository() :
 }
 
 int CharacterRepository::createCharacter( const int idUser, const std::string& dsName, const std::string& idHub ) {
+    Database::Transaction transaction( _db );
+
+    if ( !transaction.valid() ) {
+        return 0;
+    }
+
     const std::string sql = R"SQL(
         INSERT INTO character (
             id_user,
@@ -32,7 +39,7 @@ int CharacterRepository::createCharacter( const int idUser, const std::string& d
     query.bindText( 3, idHub );
 
     if ( !query.exec() ) {
-        return false;
+        return 0;
     }
 
     int idCharacter = static_cast<int>( sqlite3_last_insert_rowid( _db ) );
@@ -48,11 +55,21 @@ int CharacterRepository::createCharacter( const int idUser, const std::string& d
     success &= CharacterVitalsRepository().createVitals( idCharacter );
     success &= CharacterWalletRepository().createWallet( idCharacter );
 
-    return success ? idCharacter : 0;
+    if ( !success ) {
+        return 0;
+    }
+
+    return transaction.commit() ? idCharacter : 0;
 }
 
 bool CharacterRepository::updateCharacter( Domain::Character character ) {
     const int idCharacter = character.idCharacter();
+
+    Database::Transaction transaction( _db );
+
+    if ( !transaction.valid() ) {
+        return false;
+    }
 
     bool success = true;
 
@@ -66,7 +83,11 @@ bool CharacterRepository::updateCharacter( Domain::Character character ) {
     success &= CharacterVitalsRepository().updateVitals( idCharacter, character.vitals() );
     success &= CharacterWalletRepository().updateWallet( idCharacter, character.wallet() );
 
-    return success;
+    if ( !success ) {
+        return false;
+    }
+
+    return transaction.commit();
 }
 
 bool CharacterRepository::deleteCharacter( int idCharacter ) {

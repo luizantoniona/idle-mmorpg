@@ -154,5 +154,7 @@ int main( int argc, char* argv[] ) {
 
     std::cout << "Ending Server" << std::endl;
 
+    Commons::Singleton<Manager::WorldManager>::instance().finalize();
+
     return 0;
 }
