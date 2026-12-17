@@ -35,8 +35,15 @@ export class CharacterEquipPanel {
         this.websocketService.send(data);
     }
 
+    getSlotDefinition() {
+        return this.character?.equipment?.slots?.find(slot => slot.id === this.slot);
+    }
+
     getSlotName(): string {
         if (!this.slot) return "";
+
+        const definition = this.getSlotDefinition();
+        if (definition) return definition.name;
 
         const treated = this.slot
             .replace(/([a-z])([A-Z])/g, "$1 $2");
@@ -52,25 +59,12 @@ export class CharacterEquipPanel {
             return [];
         }
 
-        return this.character.inventory.items.filter(item => {
-            if (!["EQUIPMENT", "WEAPON", "OFFHAND"].includes(item.type)) {
-                return false;
-            }
+        const definition = this.getSlotDefinition();
+        if (!definition) {
+            return [];
+        }
 
-            if (item.category === this.slot) {
-                return true;
-            }
-
-            if (["OFFHAND"].includes(this.slot) && item.type === "OFFHAND") {
-                return true;
-            }
-
-            if (["WEAPON"].includes(this.slot) && item.type === "WEAPON") {
-                return true;
-            }
-
-            return false;
-        });
+        return this.character.inventory.items.filter(item => definition.categories.includes(item.category));
     }
 
     equipItem(item: Item | null) {

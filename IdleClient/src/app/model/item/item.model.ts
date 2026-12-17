@@ -7,6 +7,7 @@ export type Item = {
     amount: number;
     type: string;
     category: string;
+    usable: boolean;
     name: string;
     description: string;
     icon: string;

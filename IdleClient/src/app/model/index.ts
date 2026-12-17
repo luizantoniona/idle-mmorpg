@@ -4,7 +4,7 @@ export type { Character } from "./character/character.model";
 export type { CharacterActions } from "./character/character-action.model";
 export type { CharacterCombat } from "./character/character-combat.model";
 export type { CharacterEffect } from "./character/character-effect.model";
-export type { CharacterEquipment } from "./character/character-equipment.model";
+export type { CharacterEquipment, EquipmentSlot } from "./character/character-equipment.model";
 export type { CharacterInventory } from "./character/character-inventory.model";
 export type { CharacterProgression } from "./character/character-progression.model";
 export type { CharacterSkill } from "./character/character-skill.model";
