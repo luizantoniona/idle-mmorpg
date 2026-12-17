@@ -8,19 +8,19 @@ database/server_data
 
 
 #--------------------------------#
-#-------idle-mmorpg-client-------#
+#-------IdleClient-------#
 #------------Folders-------------#
-idle-mmorpg-client/.angular
-idle-mmorpg-client/.vscode
-idle-mmorpg-client/dist
-idle-mmorpg-client/node_modules
+IdleClient/.angular
+IdleClient/.vscode
+IdleClient/dist
+IdleClient/node_modules
 #-------------Files--------------#
-idle-mmorpg-client/package-lock.json
+IdleClient/package-lock.json
 #--------------------------------#
 
 
 #--------------------------------#
-#--------idle-mmorpg-data--------#
+#--------IdleData--------#
 #------------Folders-------------#
 #-------------Files--------------#
 #--------------------------------#
@@ -38,11 +38,11 @@ idle-mmorpg-editor/*.txt.user*
 
 
 #--------------------------------#
-#-------idle-mmorpg-server-------#
+#-------IdleServer-------#
 #------------Folders-------------#
-idle-mmorpg-server/.qtcreator/
-idle-mmorpg-server/.vs/
-idle-mmorpg-server/build/
+IdleServer/.qtcreator/
+IdleServer/.vs/
+IdleServer/build/
 #-------------Files--------------#
-idle-mmorpg-server/*.txt.user*
+IdleServer/*.txt.user*
 #--------------------------------#

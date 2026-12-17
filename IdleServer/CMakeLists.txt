@@ -8,7 +8,7 @@ if(DEFINED ENV{VCPKG_ROOT})
     )
 endif()
 
-project(idle-mmorpg-server LANGUAGES CXX)
+project(IdleServer LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)

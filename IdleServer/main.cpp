@@ -13,13 +13,13 @@
 namespace {
 // TODO See how to deploy
 constexpr const char* DATABASE_PATH = "../../../database/server_data";
-constexpr const char* CONFIGURATION_PATH = "../../../idle-mmorpg-data/idle-mmorpg-configuration/";
-constexpr const char* ITEM_DATA_PATH = "../../../idle-mmorpg-data/idle-mmorpg-item/";
-constexpr const char* ACTION_DATA_PATH = "../../../idle-mmorpg-data/idle-mmorpg-action/";
-constexpr const char* CREATURE_DATA_PATH = "../../../idle-mmorpg-data/idle-mmorpg-creature/";
-constexpr const char* SKILL_DATA_PATH = "../../../idle-mmorpg-data/idle-mmorpg-skill/";
-constexpr const char* SPELL_DATA_PATH = "../../../idle-mmorpg-data/idle-mmorpg-spell/";
-constexpr const char* WORLD_DATA_PATH = "../../../idle-mmorpg-data/idle-mmorpg-world/";
+constexpr const char* CONFIGURATION_PATH = "../../../IdleData/idle-mmorpg-configuration/";
+constexpr const char* ITEM_DATA_PATH = "../../../IdleData/idle-mmorpg-item/";
+constexpr const char* ACTION_DATA_PATH = "../../../IdleData/idle-mmorpg-action/";
+constexpr const char* CREATURE_DATA_PATH = "../../../IdleData/idle-mmorpg-creature/";
+constexpr const char* SKILL_DATA_PATH = "../../../IdleData/idle-mmorpg-skill/";
+constexpr const char* SPELL_DATA_PATH = "../../../IdleData/idle-mmorpg-spell/";
+constexpr const char* WORLD_DATA_PATH = "../../../IdleData/idle-mmorpg-world/";
 } // namespace
 
 int main() {

@@ -3,7 +3,7 @@
     "version": 1,
     "newProjectRoot": "projects",
     "projects": {
-        "idle-mmorpg-client": {
+        "idle-client": {
             "projectType": "application",
             "schematics": {
                 "@schematics/angular:component": {
@@ -17,7 +17,7 @@
                 "build": {
                     "builder": "@angular/build:application",
                     "options": {
-                        "outputPath": "dist/idle-mmorpg-client",
+                        "outputPath": "dist/idle-client",
                         "baseHref": "/idle-mmorpg/",
                         "browser": "src/main.ts",
                         "polyfills": [
@@ -64,10 +64,10 @@
                     "builder": "@angular/build:dev-server",
                     "configurations": {
                         "production": {
-                            "buildTarget": "idle-mmorpg-client:build:production"
+                            "buildTarget": "idle-client:build:production"
                         },
                         "development": {
-                            "buildTarget": "idle-mmorpg-client:build:development"
+                            "buildTarget": "idle-client:build:development"
                         }
                     },
                     "defaultConfiguration": "development"
