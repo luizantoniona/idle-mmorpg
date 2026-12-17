@@ -12,7 +12,6 @@ const HEX_COLOR = /^#[0-9a-fA-F]{6}$/;
 })
 
 export class ThemeManager {
-    // `themes` vem antes: load() usa a lista ao inicializar o subject.
     readonly themes: readonly Theme[] = THEMES;
 
     private readonly settingsSubject = new BehaviorSubject<ThemeSettings>( this.load() );

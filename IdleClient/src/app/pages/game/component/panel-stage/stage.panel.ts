@@ -15,7 +15,6 @@ type TrailNode = {
     done: boolean;
 };
 
-// Faixa do trilho (em %) que o cenário reserva para o caminho; o resto é largada e farol.
 const TRAIL_START = 6;
 const TRAIL_SPAN = 80;
 

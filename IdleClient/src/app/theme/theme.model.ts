@@ -4,7 +4,6 @@
  * um tema novo é só um objeto que preenche todos eles (o compilador cobra).
  */
 export const THEME_TOKENS = [
-    // superfícies
     "color-bg",
     "color-surface",
     "color-surface-raised",
@@ -12,30 +11,25 @@ export const THEME_TOKENS = [
     "color-border",
     "color-overlay",
 
-    // texto
     "color-text",
     "color-text-muted",
 
-    // interação
     "color-accent",
     "color-action",
     "color-on-action",
     "color-action-disabled",
 
-    // estado
     "color-positive",
     "color-negative",
     "color-warning",
     "color-info",
 
-    // jogo
     "color-health",
     "color-mana",
     "color-stamina",
     "color-experience",
     "color-skill",
 
-    // forma e tipografia
     "box-shadow",
     "glow",
     "border-radius",

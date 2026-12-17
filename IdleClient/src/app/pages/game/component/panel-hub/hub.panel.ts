@@ -12,7 +12,6 @@ type MapNode = {
     y: number;
 };
 
-// Área do desenho (viewBox 400x260): o hub atual fica no centro e as rotas numa elipse em volta.
 const CENTER_X = 200;
 const CENTER_Y = 120;
 const RADIUS_X = 140;

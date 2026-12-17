@@ -1,5 +1,3 @@
-// Sem cor, fonte ou raio fixos aqui: os tokens (--color-*, --font-*, ...) vêm
-// do tema ativo e são aplicados no :root pelo ThemeManager (src/app/theme/).
 :root {
     font-family: var(--font-body);
     color: var(--color-text);
@@ -18,7 +16,6 @@ h3 {
     font-family: var(--font-display);
 }
 
-// Escolha do jogador (ThemeManager) ou preferência do sistema.
 :root[data-reduce-motion="true"] *,
 :root[data-reduce-motion="true"] *::before,
 :root[data-reduce-motion="true"] *::after {
