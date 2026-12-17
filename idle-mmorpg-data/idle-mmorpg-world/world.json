@@ -1,5 +1,6 @@
 {
     "hubs": [
-        "main_city"
+        "main_city",
+        "outpost"
     ]
 }

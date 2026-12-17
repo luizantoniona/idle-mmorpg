@@ -1,0 +1,5 @@
+{
+    "routes": [
+        { "from": "main_city", "to": "outpost" }
+    ]
+}
