@@ -1,7 +1,10 @@
+#include <charconv>
+#include <cstdint>
 #include <cstdlib>
 #include <filesystem>
 #include <iostream>
 #include <string>
+#include <system_error>
 
 #include <drogon/drogon.h>
 
@@ -23,6 +26,10 @@ constexpr const char* DEFAULT_WORLD_PATH = "../../../IdleData/";
 constexpr const char* WORLD_ARGUMENT = "--world";
 constexpr const char* WORLD_ENVIRONMENT_VARIABLE = "IDLE_WORLD";
 
+constexpr int DEFAULT_PORT = 8080;
+constexpr const char* PORT_ARGUMENT = "--port";
+constexpr const char* PORT_ENVIRONMENT_VARIABLE = "IDLE_PORT";
+
 constexpr const char* CONFIGURATION_FOLDER = "Configuration/";
 constexpr const char* ITEM_FOLDER = "Item/";
 constexpr const char* ACTION_FOLDER = "Action/";
@@ -31,13 +38,13 @@ constexpr const char* SKILL_FOLDER = "Skill/";
 constexpr const char* SPELL_FOLDER = "Spell/";
 constexpr const char* WORLD_FOLDER = "World/";
 
-std::string worldPathFromArguments( int argc, char* argv[] ) {
-    const std::string argumentWithValue = std::string( WORLD_ARGUMENT ) + "=";
+std::string valueFromArguments( int argc, char* argv[], const char* name ) {
+    const std::string argumentWithValue = std::string( name ) + "=";
 
     for ( int index = 1; index < argc; ++index ) {
         const std::string argument = argv[ index ];
 
-        if ( argument == WORLD_ARGUMENT && index + 1 < argc ) {
+        if ( argument == name && index + 1 < argc ) {
             return argv[ index + 1 ];
         }
 
@@ -49,8 +56,33 @@ std::string worldPathFromArguments( int argc, char* argv[] ) {
     return "";
 }
 
+int resolvePort( int argc, char* argv[] ) {
+    std::string value = valueFromArguments( argc, argv, PORT_ARGUMENT );
+
+    if ( value.empty() ) {
+        const char* environmentValue = std::getenv( PORT_ENVIRONMENT_VARIABLE );
+        value = environmentValue ? environmentValue : "";
+    }
+
+    if ( value.empty() ) {
+        return DEFAULT_PORT;
+    }
+
+    int port = 0;
+    const char* first = value.data();
+    const char* last = first + value.size();
+
+    const std::from_chars_result result = std::from_chars( first, last, port );
+
+    if ( result.ec != std::errc() || result.ptr != last || port < 1 || port > 65535 ) {
+        return 0;
+    }
+
+    return port;
+}
+
 std::string resolveWorldPath( int argc, char* argv[] ) {
-    std::string worldPath = worldPathFromArguments( argc, argv );
+    std::string worldPath = valueFromArguments( argc, argv, WORLD_ARGUMENT );
 
     if ( worldPath.empty() ) {
         const char* environmentValue = std::getenv( WORLD_ENVIRONMENT_VARIABLE );
@@ -77,7 +109,14 @@ int main( int argc, char* argv[] ) {
         return 1;
     }
 
-    std::cout << "Starting Server [WORLD] " << worldPath << std::endl;
+    const int port = resolvePort( argc, argv );
+
+    if ( port == 0 ) {
+        std::cerr << "main [INVALID PORT] Use --port <1-65535> or the " << PORT_ENVIRONMENT_VARIABLE << " variable." << std::endl;
+        return 1;
+    }
+
+    std::cout << "Starting Server [WORLD] " << worldPath << " [PORT] " << port << std::endl;
 
     // --- Database ---
     Commons::Singleton<Database::Database>::instance().initialize( DATABASE_PATH );
@@ -104,7 +143,7 @@ int main( int argc, char* argv[] ) {
     Commons::Singleton<Manager::WorldManager>::instance().initialize( worldPath + WORLD_FOLDER );
 
     drogon::app()
-        .addListener( "0.0.0.0", 8080 )
+        .addListener( "0.0.0.0", static_cast<std::uint16_t>( port ) )
         .setThreadNum( std::thread::hardware_concurrency() )
         .registerPostHandlingAdvice( []( const drogon::HttpRequestPtr& request, const drogon::HttpResponsePtr& response ) {
             response->addHeader( "Access-Control-Allow-Origin", "*" );
