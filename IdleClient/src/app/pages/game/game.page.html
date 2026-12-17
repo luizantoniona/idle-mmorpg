@@ -6,13 +6,13 @@
 
     <div class="main-panel">
         <app-stage-panel [character]="character!" [stage]="stage!" [hub]="hub"></app-stage-panel>
+        <app-hub-panel [character]="character!" [hub]="hub!" [routes]="hubRoutes"></app-hub-panel>
         <app-character-action-panel [character]="character!"></app-character-action-panel>
         <app-character-spells-panel [character]="character!"></app-character-spells-panel>
         <app-combat-panel [character]="character!"></app-combat-panel>
     </div>
 
     <div class="right-panel">
-        <app-hub-panel [character]="character!" [hub]="hub!" [routes]="hubRoutes"></app-hub-panel>
         <app-character-equipment-panel [character]="character!"></app-character-equipment-panel>
         <app-character-inventory-panel [character]="character!"></app-character-inventory-panel>
         <app-options-panel [character]="character!" [stage]="stage!"></app-options-panel>

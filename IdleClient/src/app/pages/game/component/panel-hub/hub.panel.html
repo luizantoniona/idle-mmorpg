@@ -1,25 +1,71 @@
 <app-panel>
+    @if(hub) {
     <div class="hub-column">
-        @if(hub) {
-        <h3>{{ hub.name }}</h3>
-        <span>{{ hub.description }}</span>
+        <header class="header">
+            <span class="caption">Beacon network</span>
+            <h3>{{ hub.name }}</h3>
+        </header>
 
-        @for(route of routes; track route.id) {
-        <div class="hub-route">
-            <span>{{ route.name }}</span>
+        <svg class="map" viewBox="0 0 400 260" role="img" aria-label="Map of connected hubs">
+            <!-- zonas fora do alcance dos faróis -->
+            <g class="wild" aria-hidden="true">
+                <path class="monster" d="M10 232 q10 -26 22 0 t22 0 t22 0 q4 -16 16 -14 l8 3 -8 7" />
+                <path class="monster" d="M300 40 q8 -20 18 0 t18 0 q4 -12 14 -10 l6 2 -6 6" />
+                <text class="coords" x="10" y="18">N ??.?? / W ??.??</text>
+                <text class="coords" x="390" y="250" text-anchor="end">SIGNAL LOST</text>
+            </g>
+
+            @for(node of nodes; track node.route.id) {
+            <line class="link" [class.lit]="node.route.unlocked" [attr.x1]="centerX" [attr.y1]="centerY"
+                [attr.x2]="node.x" [attr.y2]="node.y" />
+            }
+
+            @for(node of nodes; track node.route.id) {
+            <g class="node" tabindex="0" role="button" [class.unlocked]="node.route.unlocked"
+                [class.selected]="node.route.id === selectedId" [attr.aria-label]="node.route.name"
+                (click)="select(node.route)" (keydown.enter)="select(node.route)">
+                <circle class="node-ring" [attr.cx]="node.x" [attr.cy]="node.y" r="14" />
+                <circle class="node-core" [attr.cx]="node.x" [attr.cy]="node.y" r="6" />
+                <text class="node-name" [attr.x]="node.x" [attr.y]="node.y + 28" text-anchor="middle">{{
+                    node.route.name }}</text>
+                @if(!node.route.unlocked) {
+                <text class="node-level" [attr.x]="node.x" [attr.y]="node.y + 40" text-anchor="middle">Lv {{
+                    node.route.minLevel }}</text>
+                }
+            </g>
+            }
+
+            <g class="here">
+                <circle class="here-pulse" [attr.cx]="centerX" [attr.cy]="centerY" r="20" />
+                <circle class="here-ring" [attr.cx]="centerX" [attr.cy]="centerY" r="18" />
+                <circle class="here-core" [attr.cx]="centerX" [attr.cy]="centerY" r="8" />
+                <text class="here-label" [attr.x]="centerX" [attr.y]="centerY + 36" text-anchor="middle">You are
+                    here</text>
+            </g>
+        </svg>
+
+        @if(selected; as route) {
+        <div class="detail">
+            <div class="detail-text">
+                <strong>{{ route.name }}</strong>
+                <span>{{ route.description }}</span>
+                @if(!route.unlocked) {
+                <span class="requirement">Level {{ route.minLevel }} · {{ costText(route) }}</span>
+                }
+            </div>
 
             @if(route.unlocked) {
             <app-button text="Travel" (clickEvent)="onTravel(route)"></app-button>
-
             } @else {
-            <span>Level {{ route.minLevel }} - {{ costText(route) }}</span>
             <app-button text="Unlock" [disabled]="!canUnlock(route)" (clickEvent)="onUnlock(route)"></app-button>
             }
         </div>
-        }
-
         } @else {
-        <app-loading></app-loading>
+        <span class="hint">{{ routes.length ? "Select a connected hub." : "No routes from here." }}</span>
         }
     </div>
+
+    } @else {
+    <app-loading></app-loading>
+    }
 </app-panel>

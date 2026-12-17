@@ -1,14 +1,174 @@
 .hub-column {
     display: flex;
     flex-direction: column;
-    flex: 1;
     gap: 12px;
+    width: 100%;
 }
 
-.hub-route {
+.header {
+    h3 {
+        margin: 0;
+    }
+}
+
+.caption {
+    font-size: 12px;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+}
+
+.map {
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    background: radial-gradient(circle at 50% 46%, var(--color-surface-raised), var(--color-surface-sunken) 75%);
+    font-family: var(--font-body);
+}
+
+.wild {
+    .monster {
+        fill: none;
+        stroke: var(--color-negative);
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        opacity: 0.35;
+    }
+
+    .coords {
+        font-size: 9px;
+        font-family: monospace;
+        fill: var(--color-text-muted);
+        opacity: 0.6;
+    }
+}
+
+.link {
+    stroke: var(--color-text-muted);
+    stroke-width: 1.5;
+    stroke-dasharray: 4 5;
+    opacity: 0.5;
+
+    &.lit {
+        stroke: var(--color-accent);
+        stroke-dasharray: none;
+        stroke-width: 2;
+        opacity: 0.9;
+        filter: drop-shadow(0 0 3px var(--color-accent));
+    }
+}
+
+.node {
+    cursor: pointer;
+    outline: none;
+
+    .node-ring {
+        fill: var(--color-surface-sunken);
+        stroke: var(--color-text-muted);
+        stroke-width: 2;
+        transition: stroke 0.2s ease;
+    }
+
+    .node-core {
+        fill: var(--color-text-muted);
+    }
+
+    .node-name {
+        font-size: 11px;
+        fill: var(--color-text);
+    }
+
+    .node-level {
+        font-size: 10px;
+        fill: var(--color-warning);
+    }
+
+    &.unlocked {
+        .node-ring {
+            stroke: var(--color-accent);
+        }
+
+        .node-core {
+            fill: var(--color-accent);
+            filter: drop-shadow(0 0 4px var(--color-accent));
+        }
+    }
+
+    &:hover .node-ring,
+    &:focus-visible .node-ring,
+    &.selected .node-ring {
+        stroke: var(--color-action);
+        stroke-width: 3;
+    }
+}
+
+.here {
+    pointer-events: none;
+
+    .here-ring {
+        fill: var(--color-surface-sunken);
+        stroke: var(--color-action);
+        stroke-width: 3;
+    }
+
+    .here-core {
+        fill: var(--color-action);
+        filter: drop-shadow(0 0 5px var(--color-action));
+    }
+
+    .here-pulse {
+        fill: none;
+        stroke: var(--color-action);
+        stroke-width: 1;
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: ping 2.4s ease-out infinite;
+    }
+
+    .here-label {
+        font-size: 11px;
+        font-weight: bold;
+        fill: var(--color-action);
+    }
+}
+
+@keyframes ping {
+    from {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+
+    to {
+        transform: scale(1.8);
+        opacity: 0;
+    }
+}
+
+.detail {
     display: flex;
-    flex-direction: row;
-    align-items: center;
     justify-content: space-between;
+    align-items: center;
     gap: 12px;
+    padding: 10px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    background-color: var(--color-surface-raised);
+}
+
+.detail-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 12px;
+}
+
+.requirement {
+    color: var(--color-warning);
+}
+
+.hint {
+    font-size: 12px;
+    color: var(--color-text-muted);
+    text-align: center;
 }
