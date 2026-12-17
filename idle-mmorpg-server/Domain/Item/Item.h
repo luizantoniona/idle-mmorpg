@@ -8,11 +8,9 @@
 #include <Domain/Skill/SkillType.h>
 
 #include "ItemBonus.h"
+#include "ItemCategory.h"
 #include "ItemCombat.h"
 #include "ItemEffect.h"
-
-#include "ItemCategoryType.h"
-#include "ItemType.h"
 
 namespace Domain {
 
@@ -25,11 +23,14 @@ public:
     std::string id() const;
     void setId( const std::string& id );
 
-    ItemType type() const;
-    void setType( ItemType type );
+    std::string type() const;
+    void setType( const std::string& type );
 
-    ItemCategoryType category() const;
-    void setCategory( ItemCategoryType category );
+    std::string category() const;
+    void setCategory( const std::string& category );
+
+    const ItemCategory* categoryDefinition() const;
+    void setCategoryDefinition( const ItemCategory* categoryDefinition );
 
     std::string name() const;
     void setName( const std::string& name );
@@ -57,8 +58,9 @@ public:
 
 private:
     std::string _id;
-    ItemType _type;
-    ItemCategoryType _category;
+    std::string _type;
+    std::string _category;
+    const ItemCategory* _categoryDefinition;
     std::string _name;
     std::string _description;
     std::string _icon;

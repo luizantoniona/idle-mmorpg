@@ -21,7 +21,7 @@ void CombatController::resolveCharacterAttack( CharacterInstance& attacker, Doma
         return;
     }
 
-    if ( attacker.character().vitals().health() <= 0 ||  attacker.character().vitals().stamina() <= 0 ) {
+    if ( attacker.character().vitals().health() <= 0 || attacker.character().vitals().stamina() <= 0 ) {
         return;
     }
 
@@ -36,12 +36,12 @@ void CombatController::resolveCharacterAttack( CharacterInstance& attacker, Doma
     double attack = attackerCombat.attack();
     double defense = target.combat().defense();
 
-    double damage = ( attack * attack ) / (std::max)( 1.0, attack + defense );
+    double damage = ( attack * attack ) / ( std::max )( 1.0, attack + defense );
 
     double targetHealth = target.vitals().health();
-    double effectiveDamage = (std::min)( damage, targetHealth );
+    double effectiveDamage = ( std::min )( damage, targetHealth );
 
-    double newHealth = (std::max)( 0.0, targetHealth - damage );
+    double newHealth = ( std::max )( 0.0, targetHealth - damage );
     target.vitals().setHealth( newHealth );
 
     attackerCombat.setAttackCounter( 0 );
@@ -51,7 +51,7 @@ void CombatController::resolveCharacterAttack( CharacterInstance& attacker, Doma
     if ( skill != Domain::SkillType::UNKNOWN ) {
         Json::Value xpPayload;
         xpPayload[ "skill" ] = static_cast<int>( skill );
-        xpPayload[ "experience" ] = (std::max)( 1.0, effectiveDamage );
+        xpPayload[ "experience" ] = ( std::max )( 1.0, effectiveDamage );
         attacker.publishEvent( CharacterEventType::SKILL_EXPERIENCE_GAINED, xpPayload );
     }
 }
@@ -75,34 +75,38 @@ void CombatController::resolveCreatureAttack( Domain::Creature& attacker, Charac
     double attack = attackerCombat.attack();
     double defense = target.character().combat().defense();
 
-    double damage = ( attack * attack ) / (std::max)( 1.0, attack + defense );
+    double damage = ( attack * attack ) / ( std::max )( 1.0, attack + defense );
 
     attackerCombat.setAttackCounter( 0 );
 
     const Domain::Item* offhand = target.character().equipment().offhand().item();
-    if ( offhand && offhand->category() == Domain::ItemCategoryType::SHIELD ) {
+    const Domain::ItemCategory* offhandCategory = offhand ? offhand->categoryDefinition() : nullptr;
 
-        int blockLevel = target.character().skills().skillLevel( Domain::SkillType::SHIELD_MASTERY );
+    if ( offhandCategory && offhandCategory->blocks() ) {
+
+        const Domain::SkillType blockSkill = offhandCategory->skill();
+
+        int blockLevel = target.character().skills().skillLevel( blockSkill );
 
         double blockChance = blockLevel / ( blockLevel + attack );
-        blockChance = (std::min)( 0.75, blockChance );
+        blockChance = ( std::min )( 0.75, blockChance );
 
         double roll = static_cast<double>( rand() ) / RAND_MAX;
 
         if ( roll < blockChance ) {
             double targetHealth = target.character().vitals().health();
-            double effectiveDamage = (std::min)( damage, targetHealth );
+            double effectiveDamage = ( std::min )( damage, targetHealth );
 
             Json::Value xpPayload;
-            xpPayload[ "skill" ] = static_cast<int>( Domain::SkillType::SHIELD_MASTERY );
-            xpPayload[ "experience" ] = (std::max)( 1.0, effectiveDamage );
+            xpPayload[ "skill" ] = static_cast<int>( blockSkill );
+            xpPayload[ "experience" ] = ( std::max )( 1.0, effectiveDamage );
             target.publishEvent( CharacterEventType::SKILL_EXPERIENCE_GAINED, xpPayload );
 
             return;
         }
 
         Json::Value xpPayload;
-        xpPayload[ "skill" ] = static_cast<int>( Domain::SkillType::SHIELD_MASTERY );
+        xpPayload[ "skill" ] = static_cast<int>( blockSkill );
         xpPayload[ "experience" ] = ( 1.0 );
         target.publishEvent( CharacterEventType::SKILL_EXPERIENCE_GAINED, xpPayload );
     }

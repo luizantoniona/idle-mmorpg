@@ -35,6 +35,8 @@ private:
     // --- EventBus methods ---
     void onItemGained( const CharacterEvent& event );
 
+    void sendEquipment();
+
     void resolveInventory();
     void resolveItem( Domain::CharacterInventoryItem& item );
 

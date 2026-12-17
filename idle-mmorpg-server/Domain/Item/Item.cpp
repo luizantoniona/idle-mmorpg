@@ -1,26 +1,27 @@
 #include "Item.h"
 
-#include "ItemHelper.h"
-
 namespace Domain {
 
 Item::Item() :
     _id( "" ),
-    _type( ItemType::UNKNOWN ),
-    _category( ItemCategoryType::UNKNOWN ),
+    _type( "" ),
+    _category( "" ),
+    _categoryDefinition( nullptr ),
     _name( "" ),
     _description( "" ),
     _icon( "" ),
     _price( 0 ),
     _bonus(),
     _combat(),
-    _effect() {}
+    _effect() {
+}
 
 Json::Value Item::toJson() const {
     Json::Value root;
     root[ "id" ] = _id;
-    root[ "type" ] = ItemHelper::typeToString( _type );
-    root[ "category" ] = ItemHelper::categoryTypeToString( _category );
+    root[ "type" ] = _type;
+    root[ "category" ] = _category;
+    root[ "usable" ] = _categoryDefinition && _categoryDefinition->usable();
     root[ "name" ] = _name;
     root[ "description" ] = _description;
     root[ "icon" ] = _icon;
@@ -41,20 +42,28 @@ void Item::setId( const std::string& id ) {
     _id = id;
 }
 
-ItemType Item::type() const {
+std::string Item::type() const {
     return _type;
 }
 
-void Item::setType( ItemType type ) {
+void Item::setType( const std::string& type ) {
     _type = type;
 }
 
-ItemCategoryType Item::category() const {
+std::string Item::category() const {
     return _category;
 }
 
-void Item::setCategory( ItemCategoryType category ) {
+void Item::setCategory( const std::string& category ) {
     _category = category;
+}
+
+const ItemCategory* Item::categoryDefinition() const {
+    return _categoryDefinition;
+}
+
+void Item::setCategoryDefinition( const ItemCategory* categoryDefinition ) {
+    _categoryDefinition = categoryDefinition;
 }
 
 std::string Item::name() const {

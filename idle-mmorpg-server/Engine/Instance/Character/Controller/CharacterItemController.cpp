@@ -22,7 +22,7 @@ void CharacterItemController::onEnterWorld() {
 
     _messageSender.sendMessage( MessageSenderType::CHARACTER_INVENTORY, _characterInventory.toJson() );
 
-    _messageSender.sendMessage( MessageSenderType::CHARACTER_EQUIPMENT, _characterEquipment.toJson() );
+    sendEquipment();
 
     _messageSender.sendMessage( MessageSenderType::CHARACTER_WALLET, _characterWallet.toJson() );
 
@@ -151,6 +151,12 @@ void CharacterItemController::handleEquip( const Json::Value& payload ) {
             return;
         }
 
+        const Domain::EquipmentSlot* slotDefinition = _itemManager.slotById( slotId );
+
+        if ( !slotDefinition || !slotDefinition->accepts( item->category() ) ) {
+            return;
+        }
+
         if ( !equipmentSlot->id().empty() ) {
             _characterInventory.addItem( equipmentSlot->id(), 1 );
         }
@@ -165,7 +171,7 @@ void CharacterItemController::handleEquip( const Json::Value& payload ) {
 
     _messageSender.sendMessage( MessageSenderType::CHARACTER_INVENTORY, _characterInventory.toJson() );
 
-    _messageSender.sendMessage( MessageSenderType::CHARACTER_EQUIPMENT, _characterEquipment.toJson() );
+    sendEquipment();
 
     Json::Value eventPayload;
     _eventBus.publish( CharacterEvent( CharacterEventType::ITEM_EQUIPPED, eventPayload ) );
@@ -184,7 +190,7 @@ void CharacterItemController::handleUseItem( const Json::Value& payload ) {
         return;
     }
 
-    if ( item->type() != Domain::ItemType::CONSUMABLE ) {
+    if ( !item->categoryDefinition() || !item->categoryDefinition()->usable() ) {
         return;
     }
 
@@ -235,6 +241,20 @@ void CharacterItemController::onItemGained( const CharacterEvent& event ) {
     }
 
     _messageSender.sendMessage( MessageSenderType::CHARACTER_INVENTORY, _characterInventory.toJson() );
+}
+
+void CharacterItemController::sendEquipment() {
+    Json::Value payload = _characterEquipment.toJson();
+
+    Json::Value slotsJson( Json::arrayValue );
+
+    for ( const auto& slot : _itemManager.slots() ) {
+        slotsJson.append( slot.toJson() );
+    }
+
+    payload[ "equipment" ][ "slots" ] = slotsJson;
+
+    _messageSender.sendMessage( MessageSenderType::CHARACTER_EQUIPMENT, payload );
 }
 
 void CharacterItemController::resolveInventory() {
