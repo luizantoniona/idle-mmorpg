@@ -31,6 +31,7 @@ const HOTSPOT_HEIGHT = 90;
 export class HubSceneComponent {
     @Input() hotspots: SceneHotspot[] = [];
     @Input() activity: SceneActivity | null = null;
+    @Input() battle = false;
     @Output() hotspotSelected = new EventEmitter<string>();
 
     readonly hotspotWidth = HOTSPOT_WIDTH;

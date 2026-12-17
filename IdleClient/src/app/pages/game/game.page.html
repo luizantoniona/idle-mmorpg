@@ -1,7 +1,11 @@
 <div class="game-layout">
-    <app-hub-scene [hotspots]="hotspots" [activity]="activity"
+    <app-hub-scene [hotspots]="hotspots" [activity]="activity" [battle]="inCombat"
         (hotspotSelected)="onHotspotSelected($event)"></app-hub-scene>
 
+    @if (inCombat) {
+    <app-combat-scene [character]="character!" [combat]="combat" (spellCast)="onSpellCast($event)"></app-combat-scene>
+
+    } @else {
     <header class="hud">
         <app-stage-panel [character]="character!" [stage]="stage!" [hub]="hub"></app-stage-panel>
 
@@ -16,6 +20,7 @@
     <app-dock class="dock" [character]="character!" [activeScreen]="screen" (screenSelected)="toggleScreen($event)"
         (idleSelected)="onIdleSelected()" (actionPicked)="onActionPicked($event)" (spellCast)="onSpellCast($event)"
         (leave)="leave()"></app-dock>
+    }
 
     <app-screen [title]="screenTitle" [visible]="screen !== null" (closed)="closeScreen()">
         @switch (screen) {
@@ -31,7 +36,7 @@
         <app-hub-panel class="fill" [character]="character!" [hub]="hub!" [routes]="hubRoutes"></app-hub-panel>
         }
         @case ('combat') {
-        <app-combat-panel class="fill" [character]="character!"></app-combat-panel>
+        <app-combat-rooms-panel class="fill" [character]="character!" [rooms]="combatRooms"></app-combat-rooms-panel>
         }
         }
     </app-screen>

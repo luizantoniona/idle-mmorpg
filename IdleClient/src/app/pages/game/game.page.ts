@@ -4,14 +4,16 @@ import { Subscription } from "rxjs";
 
 import {
     ActionChoicePopup, CharacterDataPanel, CharacterEquipmentPanel, CharacterInventoryPanel,
-    CharacterSkillsPanel, CharacterSpellsPanel, CombatPanel, DockComponent, HubPanel,
+    CharacterSkillsPanel, CharacterSpellsPanel, CombatRoomsPanel, CombatSceneComponent, DockComponent, HubPanel,
     HubSceneComponent, OptionsPanel, StagePanel, WalletComponent
 } from "./component";
 import type { SceneActivity, SceneHotspot } from "./component";
 
 import { ScreenComponent } from "../../component/ui";
 
-import { Action, ActionOption, ActionType, Character, Hub, HubHotspot, HubRoute, Spell, Stage } from "../../model";
+import {
+    Action, ActionOption, ActionType, Character, Combat, CombatInstance, Hub, HubHotspot, HubRoute, Spell, Stage
+} from "../../model";
 
 import { WebsocketService } from "../../service";
 
@@ -28,7 +30,8 @@ import { GameScreen, SCREEN_TITLES } from "./game-screen";
         CharacterInventoryPanel,
         CharacterSkillsPanel,
         CharacterSpellsPanel,
-        CombatPanel,
+        CombatRoomsPanel,
+        CombatSceneComponent,
         DockComponent,
         HubPanel,
         HubSceneComponent,
@@ -47,6 +50,8 @@ export class GamePage implements OnInit, OnDestroy {
     activity: SceneActivity | null = null;
     stage: Stage | null = null;
     hubRoutes: HubRoute[] = [];
+    combat: Combat | null = null;
+    combatRooms: CombatInstance[] = [];
     screen: GameScreen | null = null;
     choosingAction: Action | null = null;
 
@@ -140,12 +145,22 @@ export class GamePage implements OnInit, OnDestroy {
             case 'CHARACTER_COMBAT':
                 if (data.payload?.combat) {
                     if (this.hasJoinedCombat(data.payload.combat)) {
-                        this.screen = 'combat';
+                        this.screen = null;
                     }
                     this.character = {
                         ...this.character!,
                         combat: data.payload.combat,
                     };
+                }
+                break;
+
+            case 'COMBAT':
+                this.combat = data.payload?.combat ?? null;
+                break;
+
+            case 'COMBAT_ROOMS':
+                if (Array.isArray(data.payload?.combatInstances)) {
+                    this.combatRooms = data.payload.combatInstances;
                 }
                 break;
 
@@ -256,11 +271,19 @@ export class GamePage implements OnInit, OnDestroy {
         }
     }
 
+    get inCombat(): boolean {
+        return !!this.character?.combat?.inCombat;
+    }
+
     get screenTitle(): string {
         return this.screen ? SCREEN_TITLES[this.screen] : '';
     }
 
     private buildHotspots(): SceneHotspot[] {
+        if (this.character?.combat?.inCombat) {
+            return [];
+        }
+
         const currentType = this.character?.actions?.currentAction?.type;
 
         return (this.hub?.hotspots ?? [])

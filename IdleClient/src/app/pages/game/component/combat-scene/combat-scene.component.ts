@@ -1,0 +1,221 @@
+import { Component, EventEmitter, Input, OnChanges, OnDestroy, Output, SimpleChanges, inject } from "@angular/core";
+
+import { ImageComponent } from "../../../../component/ui";
+import { SpellComponent } from "../../../../component/game";
+
+import { Character, Combat, Spell } from "../../../../model";
+
+import { WebsocketService } from "../../../../service";
+
+type Fighter = {
+    key: string;
+    name: string;
+    x: number;
+    y: number;
+    tagY: number;
+    health: number;
+    maxHealth: number;
+    attackPercent: number;
+    own: boolean;
+    icon?: string;
+};
+
+type Popup = {
+    id: number;
+    text: string;
+    heal: boolean;
+    x: number;
+    y: number;
+};
+
+type Formation = {
+    originX: number;
+    step: number;
+    perRow: number;
+    tagOffset: number;
+};
+
+const FEET_Y = 716;
+const ROW_GAP = 56;
+const POPUP_GAP = 6;
+const POPUP_LIFETIME_MS = 1500;
+const MIN_VISIBLE_CHANGE = 1;
+
+const PARTY_FORMATION: Formation = { originX: 250, step: 170, perRow: 3, tagOffset: 265 };
+const CREATURE_FORMATION: Formation = { originX: 840, step: 150, perRow: 3, tagOffset: 195 };
+
+/** Batalha desenhada sobre a cena do hub: grupo à esquerda, criaturas à direita e a barra de ações embaixo. */
+@Component({
+    selector: "app-combat-scene",
+    templateUrl: "./combat-scene.component.html",
+    styleUrls: ["./combat-scene.component.scss"],
+    imports: [
+        ImageComponent,
+        SpellComponent,
+    ],
+})
+
+export class CombatSceneComponent implements OnChanges, OnDestroy {
+    @Input() character!: Character;
+    @Input() combat: Combat | null = null;
+    @Output() spellCast = new EventEmitter<Spell>();
+
+    party: Fighter[] = [];
+    creatures: Fighter[] = [];
+    fighters: Fighter[] = [];
+    popups: Popup[] = [];
+
+    private websocketService = inject(WebsocketService);
+    private lastHealth = new Map<string, number>();
+    private timers = new Set<ReturnType<typeof setTimeout>>();
+    private nextPopupId = 0;
+
+    ngOnChanges(changes: SimpleChanges): void {
+        if (changes['combat']) {
+            this.updateFighters();
+        }
+    }
+
+    ngOnDestroy(): void {
+        this.timers.forEach(timer => clearTimeout(timer));
+    }
+
+    get state(): string {
+        return this.combat?.state ?? 'WAITING';
+    }
+
+    get waiting(): boolean {
+        return this.state === 'WAITING';
+    }
+
+    get finished(): boolean {
+        return this.state === 'FINISHED';
+    }
+
+    get won(): boolean {
+        return this.combat?.result === 'VICTORY';
+    }
+
+    get ready(): boolean {
+        const own = this.combat?.characters.find(member => member.idCharacter === this.character.idCharacter);
+        return !!own?.ready;
+    }
+
+    get autoRepeat(): boolean {
+        return !!this.character?.combat?.autoRepeat;
+    }
+
+    get headline(): string {
+        if (this.waiting) {
+            return 'Waiting for the party';
+        }
+
+        if (this.finished) {
+            return this.won ? 'Round won' : 'Round lost';
+        }
+
+        return 'Round in progress';
+    }
+
+    get chip(): string {
+        if (this.waiting) {
+            return 'READY CHECK';
+        }
+
+        if (this.finished) {
+            return this.won ? 'VICTORY' : 'DEFEAT';
+        }
+
+        return 'FIGHTING';
+    }
+
+    onReady(): void {
+        this.websocketService.send({ type: 'COMBAT_ROOM_READY', payload: { ready: !this.ready } });
+    }
+
+    onAutoRepeat(): void {
+        this.websocketService.send({ type: 'COMBAT_ROOM_AUTO', payload: { enabled: !this.autoRepeat } });
+    }
+
+    onLeave(): void {
+        this.websocketService.send({ type: 'COMBAT_ROOM_EXIT', payload: {} });
+    }
+
+    private updateFighters(): void {
+        if (!this.combat) {
+            this.party = [];
+            this.creatures = [];
+            this.fighters = [];
+            this.lastHealth.clear();
+            return;
+        }
+
+        this.party = this.combat.characters.map((member, index) => this.fighter(
+            `character-${member.idCharacter}`, member.name, member.vitals, member.combat, index, PARTY_FORMATION,
+            member.idCharacter === this.character.idCharacter
+        ));
+
+        this.creatures = this.combat.creatures.map((creature, index) => ({
+            ...this.fighter(`creature-${creature.id}`, creature.name, creature.vitals, creature.combat, index, CREATURE_FORMATION, false),
+            icon: creature.icon,
+        }));
+
+        this.fighters = [...this.party, ...this.creatures];
+        this.fighters.forEach(fighter => this.showHealthChange(fighter));
+    }
+
+    private fighter(
+        key: string,
+        name: string,
+        vitals: { health: number; maxHealth: number },
+        combat: { attackCounter: number; attackDuration: number },
+        index: number,
+        formation: Formation,
+        own: boolean
+    ): Fighter {
+        const y = FEET_Y - Math.floor(index / formation.perRow) * ROW_GAP;
+
+        return {
+            key,
+            name,
+            x: formation.originX + (index % formation.perRow) * formation.step,
+            y,
+            tagY: y - formation.tagOffset,
+            health: vitals.health,
+            maxHealth: vitals.maxHealth,
+            attackPercent: combat.attackDuration > 0 ? Math.min(100, Math.round(combat.attackCounter / combat.attackDuration * 100)) : 0,
+            own,
+        };
+    }
+
+    private showHealthChange(fighter: Fighter): void {
+        const previous = this.lastHealth.get(fighter.key);
+        this.lastHealth.set(fighter.key, fighter.health);
+
+        if (previous === undefined) {
+            return;
+        }
+
+        const change = fighter.health - previous;
+        if (Math.abs(change) < MIN_VISIBLE_CHANGE) {
+            return;
+        }
+
+        const popup: Popup = {
+            id: this.nextPopupId++,
+            text: `${change > 0 ? '+' : '-'}${Math.round(Math.abs(change))}`,
+            heal: change > 0,
+            x: fighter.x,
+            y: fighter.tagY - POPUP_GAP,
+        };
+
+        this.popups = [...this.popups, popup];
+
+        const timer = setTimeout(() => {
+            this.popups = this.popups.filter(candidate => candidate.id !== popup.id);
+            this.timers.delete(timer);
+        }, POPUP_LIFETIME_MS);
+
+        this.timers.add(timer);
+    }
+}

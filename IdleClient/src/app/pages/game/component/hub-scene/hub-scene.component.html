@@ -112,6 +112,7 @@
     <path d="M1130 656 Q1162 586 1200 656Z" fill="#050607" />
     <path d="M1120 656 V620 M1210 656 V620 M1118 622 H1212" stroke="#8a5a2a" stroke-width="5" fill="none" />
 
+    @if (!battle) {
     <g transform="translate(400 698) scale(1.5)">
         <ellipse cy="2" rx="30" ry="6" fill="#000000" opacity="0.35" />
         <g class="hero">
@@ -124,6 +125,7 @@
             <path d="M34 -96 L44 -40" stroke="#e8efe6" stroke-width="5" stroke-linecap="round" />
         </g>
     </g>
+    }
 
     @if (activity) {
     <foreignObject x="290" y="408" width="220" height="64">
