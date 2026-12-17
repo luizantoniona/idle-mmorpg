@@ -13,9 +13,13 @@ public:
     bool hasImage( const std::string& id ) const;
 
     const std::vector<unsigned char>* imageById( const std::string& id ) const;
+    std::string contentTypeById( const std::string& id ) const;
 
 private:
+    static std::string contentTypeFor( const std::string& filePath );
+
     std::unordered_map<std::string, std::vector<unsigned char>> _images;
+    std::unordered_map<std::string, std::string> _contentTypes;
 };
 
 } // namespace Manager

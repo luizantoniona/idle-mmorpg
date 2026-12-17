@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="iMMO icon">
+    <defs>
+        <radialGradient id="bg" cx="0.5" cy="0.45" r="0.6">
+            <stop offset="0" stop-color="#18364f" />
+            <stop offset="0.7" stop-color="#0b1626" />
+            <stop offset="1" stop-color="#070d18" />
+        </radialGradient>
+        <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fff0b0" />
+            <stop offset="0.4" stop-color="#f2c14e" />
+            <stop offset="1" stop-color="#a86a14" />
+        </linearGradient>
+        <linearGradient id="infinity" gradientUnits="userSpaceOnUse" x1="78" y1="0" x2="434" y2="0">
+            <stop offset="0" stop-color="#ffcf5a" />
+            <stop offset="0.42" stop-color="#f4e6b4" />
+            <stop offset="0.58" stop-color="#8defff" />
+            <stop offset="1" stop-color="#2bb8ff" />
+        </linearGradient>
+        <linearGradient id="bladeGold" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#a86a14" />
+            <stop offset="0.5" stop-color="#ffd978" />
+            <stop offset="1" stop-color="#d29a2a" />
+        </linearGradient>
+        <linearGradient id="bladeBlue" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#2a7fb8" />
+            <stop offset="0.5" stop-color="#eafcff" />
+            <stop offset="1" stop-color="#5cc8ff" />
+        </linearGradient>
+        <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#bfeaff" stop-opacity="0.38" />
+            <stop offset="0.5" stop-color="#bfeaff" stop-opacity="0.12" />
+            <stop offset="1" stop-color="#bfeaff" stop-opacity="0.3" />
+        </linearGradient>
+        <linearGradient id="crystal" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#c8f6ff" />
+            <stop offset="0.45" stop-color="#2fb1ee" />
+            <stop offset="1" stop-color="#0d5a9c" />
+        </linearGradient>
+        <radialGradient id="aura" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stop-color="#3fd0ff" stop-opacity="0.35" />
+            <stop offset="1" stop-color="#3fd0ff" stop-opacity="0" />
+        </radialGradient>
+        <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="4" result="blur" />
+            <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+            </feMerge>
+        </filter>
+
+        <g id="gem">
+            <polygon points="0,-28 28,0 0,28 -28,0" fill="url(#gold)" stroke="#5a3a10" stroke-width="3" stroke-linejoin="round" />
+            <polygon points="0,-12 12,0 0,12 -12,0" fill="#ffb347" stroke="#7a4a10" stroke-width="1.5" />
+        </g>
+
+        <g id="gear">
+            <circle r="34" fill="none" stroke="#b97a1a" stroke-width="11" stroke-dasharray="10.68 10.68" />
+            <circle r="29" fill="#8a5a12" stroke="#5a3a10" stroke-width="2" />
+            <circle r="12" fill="#0b1626" stroke="#d29a2a" stroke-width="3" />
+        </g>
+
+        <polygon id="blade" points="-12,-84 12,-84 10,140 0,176 -10,140" stroke="#3a2a10" stroke-width="2" stroke-linejoin="round" />
+        <g id="hilt" stroke="#3a2a10" stroke-width="2" stroke-linejoin="round">
+            <circle cy="-152" r="9" fill="url(#gold)" />
+            <rect x="-6" y="-144" width="12" height="50" fill="#2b2140" />
+            <path d="M-44,-94 Q-24,-110 0,-100 Q24,-110 44,-94 L40,-82 Q0,-92 -40,-82 Z" fill="url(#gold)" />
+            <polygon points="0,-102 6,-94 0,-86 -6,-94" fill="#ffb347" stroke-width="1" />
+        </g>
+    </defs>
+
+    <circle cx="256" cy="256" r="250" fill="url(#bg)" />
+    <circle cx="256" cy="256" r="236" fill="none" stroke="url(#gold)" stroke-width="14" />
+    <circle cx="256" cy="256" r="217" fill="none" stroke="#5a3a10" stroke-width="3" opacity="0.8" />
+    <circle cx="256" cy="256" r="200" fill="none" stroke="#3fd0ff" stroke-width="1.5" opacity="0.35" />
+    <circle cx="256" cy="262" r="170" fill="url(#aura)" />
+
+    <use href="#gem" x="256" y="28" />
+    <use href="#gem" x="484" y="256" />
+    <use href="#gem" x="256" y="484" />
+    <use href="#gem" x="28" y="256" />
+
+    <use href="#gear" transform="translate(150,300) scale(0.95)" />
+    <use href="#gear" transform="translate(206,384) scale(0.7)" />
+    <use href="#gear" transform="translate(362,300) scale(0.95)" />
+    <use href="#gear" transform="translate(306,388) scale(0.7)" />
+
+    <path d="M256,262 C205,170 78,170 78,262 C78,354 205,354 256,262 C307,170 434,170 434,262 C434,354 307,354 256,262 Z"
+        fill="none" stroke="url(#infinity)" stroke-width="9" stroke-linejoin="round" filter="url(#glow)" />
+
+    <g transform="translate(256,256) rotate(-45) scale(1.2)">
+        <use href="#blade" fill="url(#bladeGold)" />
+        <line x1="0" y1="-76" x2="0" y2="140" stroke="#fff6d6" stroke-width="2" opacity="0.6" />
+        <use href="#hilt" />
+    </g>
+    <g transform="translate(256,256) rotate(45) scale(1.2)">
+        <use href="#blade" fill="url(#bladeBlue)" filter="url(#glow)" />
+        <line x1="0" y1="-76" x2="0" y2="140" stroke="#ffffff" stroke-width="2" opacity="0.7" />
+        <use href="#hilt" />
+    </g>
+
+    <rect x="186" y="134" width="12" height="244" rx="5" fill="url(#gold)" stroke="#5a3a10" stroke-width="2" />
+    <rect x="314" y="134" width="12" height="244" rx="5" fill="url(#gold)" stroke="#5a3a10" stroke-width="2" />
+    <rect x="182" y="250" width="20" height="12" rx="4" fill="url(#gold)" stroke="#5a3a10" stroke-width="2" />
+    <rect x="310" y="250" width="20" height="12" rx="4" fill="url(#gold)" stroke="#5a3a10" stroke-width="2" />
+
+    <path d="M204,138 H308 C308,196 276,230 264,256 C276,282 308,316 308,376 H204 C204,316 236,282 248,256 C236,230 204,196 204,138 Z"
+        fill="url(#glass)" stroke="#9fe6ff" stroke-width="2" stroke-linejoin="round" />
+
+    <g filter="url(#glow)">
+        <polygon points="256,166 274,188 256,210 238,188" fill="url(#crystal)" stroke="#f2c14e" stroke-width="3" stroke-linejoin="round" />
+        <polygon points="242,226 270,226 276,262 268,338 256,352 244,338 236,262" fill="url(#crystal)" stroke="#f2c14e" stroke-width="3" stroke-linejoin="round" />
+        <line x1="256" y1="234" x2="256" y2="338" stroke="#ffffff" stroke-width="2" opacity="0.55" />
+    </g>
+
+    <rect x="172" y="114" width="168" height="22" rx="8" fill="url(#gold)" stroke="#5a3a10" stroke-width="3" />
+    <rect x="172" y="376" width="168" height="22" rx="8" fill="url(#gold)" stroke="#5a3a10" stroke-width="3" />
+
+    <g fill="#ffcf5a" opacity="0.9">
+        <circle cx="132" cy="206" r="3" />
+        <circle cx="388" cy="400" r="2.5" />
+        <circle cx="352" cy="200" r="2" fill="#8defff" />
+        <circle cx="160" cy="410" r="2" fill="#8defff" />
+    </g>
+</svg>

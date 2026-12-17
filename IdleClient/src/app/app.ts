@@ -4,7 +4,7 @@ import { Subscription } from "rxjs";
 
 import { ImageCacheService, ServerService } from "./service";
 
-const FAVICON_PATH = 'icon.png';
+const FAVICON_PATH = 'icon';
 
 @Component({
     selector: "app-root",
@@ -51,7 +51,7 @@ export class App implements OnInit, OnDestroy {
 
             const link = document.createElement("link");
             link.rel = "icon";
-            link.type = "image/png";
+            link.type = blob.type;
             link.href = this.faviconUrl;
 
             document.head.appendChild(link);

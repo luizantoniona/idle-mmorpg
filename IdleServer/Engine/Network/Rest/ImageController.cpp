@@ -17,30 +17,9 @@ void ImageController::image( const drogon::HttpRequestPtr& request, std::functio
         return;
     }
 
-    std::string contentType = "application/octet-stream";
-
-    size_t dot = name.rfind( '.' );
-    if ( dot != std::string::npos ) {
-        std::string ext = name.substr( dot + 1 );
-        std::transform( ext.begin(), ext.end(), ext.begin(), ::tolower );
-
-        if ( ext == "png" ) {
-            contentType = "image/png";
-
-        } else if ( ext == "jpg" ) {
-            contentType = "image/jpeg";
-
-        } else if ( ext == "jpeg" ) {
-            contentType = "image/jpeg";
-
-        } else if ( ext == "gif" ) {
-            contentType = "image/gif";
-        }
-    }
-
     auto resp = drogon::HttpResponse::newHttpResponse();
     resp->setStatusCode( drogon::k200OK );
-    resp->setContentTypeString( contentType );
+    resp->setContentTypeString( imageManager.contentTypeById( name ) );
 
     resp->setBody( std::string( imageBuffer->begin(), imageBuffer->end() ) );
 

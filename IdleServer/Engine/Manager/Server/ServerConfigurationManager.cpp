@@ -33,8 +33,8 @@ void ServerConfigurationManager::initialize( const std::string& configurationPat
     const std::string iconFile = configurationJson[ "server" ].get( "icon", logoFile ).asString();
 
     auto& imageManager = Commons::Singleton<Manager::ServerImageManager>::instance();
-    imageManager.loadImage( "logo.png", configurationPath + logoFile );
-    imageManager.loadImage( "icon.png", configurationPath + iconFile );
+    imageManager.loadImage( "logo", configurationPath + logoFile );
+    imageManager.loadImage( "icon", configurationPath + iconFile );
 
     // TODO: Create separated structs for general configurations
     _tickRate = configurationJson[ "server" ].get( "tickRate", 20 ).asInt();

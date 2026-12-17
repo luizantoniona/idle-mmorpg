@@ -1,7 +1,8 @@
 {
     "server": {
         "tickRate": 20,
-        "logo": "logo/logo.png"
+        "logo": "logo/logo.svg",
+        "icon": "logo/icon.svg"
     },
     "rates": {
         "progression": {
