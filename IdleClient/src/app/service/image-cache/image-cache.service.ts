@@ -4,6 +4,13 @@ import { firstValueFrom } from 'rxjs';
 
 import { ServerManager, StorageManager } from '../../manager/';
 
+const IMAGE_CACHE_TTL_MS = 24 * 60 * 60 * 1000;
+
+type CachedImage = {
+    base64: string;
+    timestamp: number;
+};
+
 @Injectable({ providedIn: 'root' })
 export class ImageCacheService {
 
@@ -21,19 +28,44 @@ export class ImageCacheService {
         return serverData.baseUrl;
     }
 
-    async loadImage(path: string): Promise<string> {
-        const key = `img-cache:${path}`;
+    private imageUrl(baseUrl: string, path: string): string {
+        return `${baseUrl}/image/${encodeURIComponent(path)}`;
+    }
 
-        const cached = StorageManager.get<{ base64: string, timestamp: number }>(key);
-        if (cached) {
+    private cacheKey(baseUrl: string, path: string): string {
+        return `img-cache:${baseUrl}:${path}`;
+    }
+
+    private isFresh(cached: CachedImage): boolean {
+        return Date.now() - cached.timestamp < IMAGE_CACHE_TTL_MS;
+    }
+
+    private tryStore(key: string, base64: string): void {
+        try {
+            StorageManager.set<CachedImage>(key, { base64, timestamp: Date.now() });
+
+        } catch (e) {
+            console.warn("Image cache is full, skipping:", key);
+        }
+    }
+
+    /**
+     * Carrega a imagem do servidor atual, usando o cache local enquanto ele for
+     * recente. O cache é separado por servidor e expira em 24 horas.
+     * @throws se não houver servidor configurado ou a requisição falhar.
+     */
+    async loadImage(path: string): Promise<string> {
+        const baseUrl = this.getBaseUrl();
+        const key = this.cacheKey(baseUrl, path);
+
+        const cached = StorageManager.get<CachedImage>(key);
+        if (cached && this.isFresh(cached)) {
             return cached.base64;
         }
 
-        const url = `${this.getBaseUrl()}/image/${encodeURIComponent(path)}`;
-
         let blob: Blob;
         try {
-            blob = await firstValueFrom(this.http.get(url, { responseType: 'blob' }));
+            blob = await firstValueFrom(this.http.get(this.imageUrl(baseUrl, path), { responseType: 'blob' }));
 
         } catch (e) {
             console.error("Erro ao carregar imagem:", e);
@@ -42,7 +74,7 @@ export class ImageCacheService {
 
         const base64 = await this.blobToBase64(blob);
 
-        StorageManager.set(key, { base64, timestamp: Date.now() });
+        this.tryStore(key, base64);
 
         return base64;
     }
@@ -55,8 +87,12 @@ export class ImageCacheService {
         });
     }
 
+    /**
+     * Baixa a imagem do servidor atual sem passar pelo cache.
+     * @throws se não houver servidor configurado ou a requisição falhar.
+     */
     async loadImageBlob(path: string): Promise<Blob> {
-        const url = `${this.getBaseUrl()}/image/${encodeURIComponent(path)}`;
+        const url = this.imageUrl(this.getBaseUrl(), path);
 
         return await firstValueFrom(
             this.http.get(url, { responseType: 'blob' })

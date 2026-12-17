@@ -1,7 +1,10 @@
-import { Component, signal, OnInit } from "@angular/core";
+import { Component, signal, OnDestroy, OnInit } from "@angular/core";
 import { RouterOutlet } from "@angular/router";
+import { Subscription } from "rxjs";
 
-import { ImageCacheService } from "./service";
+import { ImageCacheService, ServerService } from "./service";
+
+const FAVICON_PATH = 'icon.png';
 
 @Component({
     selector: "app-root",
@@ -11,33 +14,57 @@ import { ImageCacheService } from "./service";
         RouterOutlet
     ],
 })
-export class App implements OnInit {
+export class App implements OnInit, OnDestroy {
     protected readonly title = signal("iMMO");
 
-    constructor(private imageCache: ImageCacheService) { }
+    private faviconUrl: string | null = null;
+    private subscription = new Subscription();
 
-    async ngOnInit() {
-        await this.setFavicon('logo.png');
+    constructor(
+        private imageCache: ImageCacheService,
+        private serverService: ServerService
+    ) { }
+
+    ngOnInit(): void {
+        this.subscription.add(
+            this.serverService.server$.subscribe(server => {
+                if (server) {
+                    this.setFavicon(FAVICON_PATH);
+                }
+            })
+        );
+    }
+
+    ngOnDestroy(): void {
+        this.subscription.unsubscribe();
+        this.revokeFavicon();
     }
 
     private async setFavicon(path: string) {
         try {
             const blob = await this.imageCache.loadImageBlob(path);
 
-            const links = document.querySelectorAll("link[rel*='icon']");
-            links.forEach(l => l.remove());
+            document.querySelectorAll("link[rel*='icon']").forEach(l => l.remove());
+            this.revokeFavicon();
+
+            this.faviconUrl = URL.createObjectURL(blob);
 
             const link = document.createElement("link");
             link.rel = "icon";
             link.type = "image/png";
-
-            const blobUrl = URL.createObjectURL(blob);
-            link.href = blobUrl;
+            link.href = this.faviconUrl;
 
             document.head.appendChild(link);
 
         } catch (e) {
             console.error("Erro ao carregar favicon:", e);
+        }
+    }
+
+    private revokeFavicon(): void {
+        if (this.faviconUrl) {
+            URL.revokeObjectURL(this.faviconUrl);
+            this.faviconUrl = null;
         }
     }
 }

@@ -1,6 +1,7 @@
-import { Component, Input, OnInit } from "@angular/core";
+import { Component, Input, OnDestroy, OnInit } from "@angular/core";
+import { Subscription } from "rxjs";
 
-import { ImageCacheService } from "../../../service";
+import { ImageCacheService, ServerService } from "../../../service";
 
 @Component({
     selector: "app-image",
@@ -8,34 +9,71 @@ import { ImageCacheService } from "../../../service";
     styleUrls: ["./image.component.scss"]
 })
 
-export class ImageComponent implements OnInit {
+export class ImageComponent implements OnInit, OnDestroy {
 
     @Input() src!: string;
     @Input() alt = '';
     @Input() width: string | null = null;
     @Input() height: string | null = null;
 
-    loading = true;
+    loading = false;
     error = false;
     dataUrl: string | null = null;
 
-    constructor(private imageCache: ImageCacheService) { }
+    private loadId = 0;
+    private subscription = new Subscription();
 
-    async ngOnInit() {
+    constructor(
+        private imageCache: ImageCacheService,
+        private serverService: ServerService
+    ) { }
+
+    ngOnInit(): void {
         if (!this.src) {
             this.error = true;
             return;
         }
 
+        this.subscription.add(
+            this.serverService.server$.subscribe(server => server ? this.load() : this.reset())
+        );
+    }
+
+    ngOnDestroy(): void {
+        this.subscription.unsubscribe();
+    }
+
+    private reset(): void {
+        this.loadId++;
+        this.loading = false;
+        this.error = false;
+        this.dataUrl = null;
+    }
+
+    private async load(): Promise<void> {
+        const currentLoad = ++this.loadId;
+
+        this.loading = true;
+        this.error = false;
+
         try {
-            this.dataUrl = await this.imageCache.loadImage(this.src);
+            const dataUrl = await this.imageCache.loadImage(this.src);
+
+            if (currentLoad === this.loadId) {
+                this.dataUrl = dataUrl;
+            }
 
         } catch (e) {
             console.error("Erro ao carregar imagem:", e);
-            this.error = true;
+
+            if (currentLoad === this.loadId) {
+                this.error = true;
+            }
 
         } finally {
-            this.loading = false;
+            if (currentLoad === this.loadId) {
+                this.loading = false;
+            }
         }
     }
 }
