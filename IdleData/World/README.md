@@ -20,6 +20,12 @@ designed.
     "id": "main_city",
     "name": "Main City",
     "description": "The largest city left, kept alive by its beacon.",
+    "scene": {
+        "hotspots": [
+            { "id": "mine", "label": "Copper Mine", "caption": "Mine", "x": 1160, "y": 575, "tone": "action", "action": "MINING" },
+            { "id": "arena", "label": "Arena Gate", "caption": "Combat", "x": 650, "y": 540, "tone": "danger", "screen": "combat" }
+        ]
+    },
     "actions": [
         {
             "id": "MINING",
@@ -34,6 +40,14 @@ designed.
 
 - `id` – stable identifier (it will be stored in player saves).
 - `name`, `description` – presentation.
+- `scene.hotspots` – the clickable points drawn over the hub scene. Each has an
+  `id` (unique in the hub), `label`, `caption`, a position `x`/`y` in the
+  scene's 1280 x 900 drawing, an optional `tone` (`action` by default, or
+  `danger`) and **exactly one** of `action` (an action `id`, such as `MINING`;
+  the point only appears while the character has that action) or `screen`
+  (`hero`, `bag`, `map` or `combat`). A hub should have one `screen: "combat"`
+  hotspot, since it is the only way to open the combat screen. A hub without
+  `scene` has no hotspots.
 - `actions` – the actions available in this hub and their options (schema in
   `Action/README.md`). A hub without `actions` offers none.
 - `stages` – stage files of the hub, relative to the hub folder and written

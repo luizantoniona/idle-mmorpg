@@ -167,7 +167,7 @@ Each character is in one hub (a city) and has its own stage progress per hub. Hu
 
 Server → Client:
 
-- **HUB** – the current hub: `{ "hub": { "id", "name", "description" } }`. Sent on entering the world and after travelling.
+- **HUB** – the current hub: `{ "hub": { "id", "name", "description", "hotspots" } }`. Sent on entering the world and after travelling. Each hotspot is a clickable point of the hub scene: `{ "id", "label", "caption", "x", "y", "tone" }` plus either `actionType` (an action type; show it only while the character has that action) or `screen` (`hero`, `bag`, `map` or `combat`).
 - **HUB_ROUTES** – hubs linked to the current one:
 ```json
 {
