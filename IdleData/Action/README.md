@@ -1,4 +1,4 @@
-# ⚡ idle-mmorpg-action
+# ⚡ Action
 
 Activities a character can perform while idle.
 

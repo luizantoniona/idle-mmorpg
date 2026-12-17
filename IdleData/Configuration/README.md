@@ -1,4 +1,4 @@
-# ⚙️ idle-mmorpg-configuration
+# ⚙️ Configuration
 
 Global values read by the server at startup. Changing them requires a restart.
 

@@ -1,4 +1,4 @@
-# 🤺 idle-mmorpg-skill
+# 🤺 Skill
 
 Skills a character levels up by using them.
 

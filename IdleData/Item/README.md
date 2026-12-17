@@ -1,4 +1,4 @@
-# 🗡️ idle-mmorpg-item
+# 🗡️ Item
 
 Defines every item that may exist in the world.
 

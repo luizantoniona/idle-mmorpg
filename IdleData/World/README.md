@@ -1,4 +1,4 @@
-# 🗺️ idle-mmorpg-world
+# 🗺️ World
 
 The world is a set of **hubs** (cities). Each hub has its own ordered list of
 stages. A character completes the objectives of a stage and moves to the next

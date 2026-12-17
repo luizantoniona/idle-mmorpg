@@ -1,4 +1,4 @@
-# 🔮 idle-mmorpg-spell
+# 🔮 Spell
 
 Spell definitions. **Spells are not wired into gameplay yet**: they are loaded
 and shown to the client, but casting does not exist and the magic system is

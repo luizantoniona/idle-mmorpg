@@ -6,19 +6,19 @@ schema the server reads.
 
 ### ✅ Modules
 
-- [🗡️ `idle-mmorpg-item`](./idle-mmorpg-item/README.md) – consumables,
+- [🗡️ `Item`](./Item/README.md) – consumables,
   equipment, weapons, tools and materials.
-- [🐾 `idle-mmorpg-creature`](./idle-mmorpg-creature/README.md) – creatures,
+- [🐾 `Creature`](./Creature/README.md) – creatures,
   their stats and loot.
-- [🤺 `idle-mmorpg-skill`](./idle-mmorpg-skill/README.md) – skills and their
+- [🤺 `Skill`](./Skill/README.md) – skills and their
   experience curves.
-- [🔮 `idle-mmorpg-spell`](./idle-mmorpg-spell/README.md) – spells (not wired
+- [🔮 `Spell`](./Spell/README.md) – spells (not wired
   into gameplay yet).
-- [⚡ `idle-mmorpg-action`](./idle-mmorpg-action/README.md) – idle activities
+- [⚡ `Action`](./Action/README.md) – idle activities
   and their options.
-- [🗺️ `idle-mmorpg-world`](./idle-mmorpg-world/README.md) – stages, creatures,
+- [🗺️ `World`](./World/README.md) – stages, creatures,
   objectives and rewards.
-- [⚙️ `idle-mmorpg-configuration`](./idle-mmorpg-configuration/README.md) –
+- [⚙️ `Configuration`](./Configuration/README.md) –
   global tuning parameters and the logo.
 
 ### 📏 Conventions

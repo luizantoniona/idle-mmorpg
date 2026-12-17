@@ -1,4 +1,4 @@
-# 🐾 idle-mmorpg-creature
+# 🐾 Creature
 
 Creature definitions used by stages and combat.
 
