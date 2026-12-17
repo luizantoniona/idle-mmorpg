@@ -8,6 +8,20 @@
             { "type": "ITEM", "id": "coin_copper", "amount": 20 }
         ]
     },
+    "actions": [
+        {
+            "id": "TRAIN",
+            "options": [
+                { "minSkillLevel": 1, "duration": 2, "experience": 2, "description": "Outpost training" }
+            ]
+        },
+        {
+            "id": "MINING",
+            "options": [
+                { "minSkillLevel": 0, "duration": 10, "experience": 2, "item": "ore_iron", "description": "Mine iron ore" }
+            ]
+        }
+    ],
     "stages": [
         "stages/1",
         "stages/2",

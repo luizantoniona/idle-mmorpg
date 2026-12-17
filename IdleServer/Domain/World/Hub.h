@@ -5,6 +5,7 @@
 #include <string>
 #include <vector>
 
+#include <Domain/Action/Action.h>
 #include <Domain/Stage/Stage.h>
 
 #include "HubCost.h"
@@ -41,8 +42,12 @@ public:
     const std::vector<HubCost>& unlockCosts() const;
     void addUnlockCost( const HubCost& cost );
 
+    const std::vector<Action>& actions() const;
+    void setActions( const std::vector<Action>& actions );
+
 private:
     std::vector<std::unique_ptr<Stage>> _stages;
+    std::vector<Action> _actions;
     std::vector<HubCost> _unlockCosts;
     std::string _id;
     std::string _name;

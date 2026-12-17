@@ -4,6 +4,7 @@ namespace Domain {
 
 Hub::Hub() :
     _stages(),
+    _actions(),
     _unlockCosts(),
     _id( "" ),
     _name( "" ),
@@ -88,6 +89,14 @@ const std::vector<HubCost>& Hub::unlockCosts() const {
 
 void Hub::addUnlockCost( const HubCost& cost ) {
     _unlockCosts.push_back( cost );
+}
+
+const std::vector<Action>& Hub::actions() const {
+    return _actions;
+}
+
+void Hub::setActions( const std::vector<Action>& actions ) {
+    _actions = actions;
 }
 
 } // namespace Domain

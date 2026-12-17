@@ -9,8 +9,8 @@ class CharacterActionOption {
 public:
     CharacterActionOption();
 
-    int stage() const;
-    void setStage( int stage );
+    int minSkillLevel() const;
+    void setMinSkillLevel( int minSkillLevel );
 
     double duration() const;
     void setDuration( double duration );
@@ -28,7 +28,7 @@ private:
     std::string _itemId;
     std::string _description;
     double _duration;
-    int _stage;
+    int _minSkillLevel;
     int _experience;
 };
 

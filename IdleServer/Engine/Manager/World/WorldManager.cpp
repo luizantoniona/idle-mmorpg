@@ -86,7 +86,7 @@ void WorldManager::addCharacter( const std::string& sessionId, std::unique_ptr<D
         character->setIdHub( _world->startingHub()->id() );
     }
 
-    std::unique_ptr<Engine::CharacterInstance> characterInstance = std::make_unique<Engine::CharacterInstance>( std::move( character ) );
+    std::unique_ptr<Engine::CharacterInstance> characterInstance = std::make_unique<Engine::CharacterInstance>( std::move( character ), *_world );
 
     _worldInstance->enqueueCommand( std::make_unique<Engine::AddCharacterCommand>( sessionId, std::move( characterInstance ), std::move( onResult ) ) );
 }

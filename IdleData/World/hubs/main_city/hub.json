@@ -2,6 +2,22 @@
     "id": "main_city",
     "name": "Main City",
     "description": "The largest city left, kept alive by its beacon.",
+    "actions": [
+        {
+            "id": "TRAIN",
+            "options": [
+                { "minSkillLevel": 1, "duration": 2, "experience": 1, "description": "Initial training" },
+                { "minSkillLevel": 5, "duration": 2, "experience": 2, "description": "Advanced training" }
+            ]
+        },
+        {
+            "id": "MINING",
+            "options": [
+                { "minSkillLevel": 0, "duration": 5, "experience": 1, "item": "ore_copper", "description": "Mine copper ore" },
+                { "minSkillLevel": 5, "duration": 15, "experience": 2, "item": "ore_iron", "description": "Mine iron ore" }
+            ]
+        }
+    ],
     "stages": [
         "stages/1",
         "stages/2",

@@ -1,11 +1,4 @@
 {
     "id": "IDLE",
-    "description": "Do nothing",
-    "options": [
-        {
-            "stage": 0,
-            "duration": 0,
-            "experience": 0
-        }
-    ]
+    "description": "Do nothing"
 }

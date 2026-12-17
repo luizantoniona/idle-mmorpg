@@ -34,4 +34,13 @@ std::string ActionHelper::typeToString( ActionType type ) {
     return it != ACTION_TYPE_TABLE.end() ? std::string( it->first ) : "";
 }
 
+SkillType ActionHelper::skillType( ActionType type ) {
+    switch ( type ) {
+    case ActionType::MINING:
+        return SkillType::MINING;
+    default:
+        return SkillType::UNKNOWN;
+    }
+}
+
 } // namespace Domain

@@ -1,5 +1,5 @@
 export type ActionOption = {
-    stage: number;
+    minSkillLevel: number;
     duration: number;
     experience: number;
     skill: number;

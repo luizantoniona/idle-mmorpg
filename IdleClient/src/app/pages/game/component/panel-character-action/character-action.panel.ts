@@ -50,7 +50,7 @@ export class CharacterActionPanel {
             type: 'CHARACTER_ACTION_SET',
             payload: {
                 type: action.type,
-                optionStage: option.stage
+                minSkillLevel: option.minSkillLevel
             },
         });
     }
@@ -64,7 +64,7 @@ export class CharacterActionPanel {
             type: 'CHARACTER_ACTION_SET',
             payload: {
                 type: this.selectedActionType,
-                optionStage: option.stage
+                minSkillLevel: option.minSkillLevel
             },
         });
 

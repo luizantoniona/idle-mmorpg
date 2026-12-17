@@ -3,27 +3,38 @@
 #include <algorithm>
 #include <cmath>
 
+#include <Domain/Action/ActionHelper.h>
 #include <Engine/Instance/Character/Helper/CombatHelper.h>
 
 namespace Engine {
 
 CharacterActionsController::CharacterActionsController( CharacterEventBus& eventBus, CharacterMessageSender& messageSender,
                                                         Domain::Character& character,
+                                                        Domain::World& world,
                                                         Manager::ActionManager& actionManager,
                                                         Manager::ServerConfigurationManager& configurationManager ) :
     CharacterController( eventBus, messageSender ),
     _character( character ),
+    _world( world ),
     _characterActions( character.actions() ),
     _actionManager( actionManager ),
     _configurationManager( configurationManager ) {
 
     _eventBus.subscribe( CharacterEventType::STAGE_LEVEL_CHANGED, [ this ]( const CharacterEvent& ) {
-        onStageLevelChanged();
+        refreshActions();
+    } );
+
+    _eventBus.subscribe( CharacterEventType::SKILL_LEVEL_GAINED, [ this ]( const CharacterEvent& ) {
+        refreshActions();
+    } );
+
+    _eventBus.subscribe( CharacterEventType::PROGRESSION_LEVEL_GAINED, [ this ]( const CharacterEvent& ) {
+        refreshActions();
     } );
 }
 
 void CharacterActionsController::onEnterWorld() {
-    onStageLevelChanged();
+    refreshActions();
 }
 
 void CharacterActionsController::onLeaveWorld() {
@@ -90,14 +101,14 @@ void CharacterActionsController::handleActionSet( const Json::Value& payload ) {
         return;
     }
 
-    if ( !payload.isMember( "optionStage" ) ) {
+    if ( !payload.isMember( "minSkillLevel" ) ) {
         return;
     }
-    int optionStage = payload[ "optionStage" ].asInt();
+    const int optionLevel = payload[ "minSkillLevel" ].asInt();
 
     const Domain::CharacterActionOption* selectedOption = nullptr;
     for ( const auto& option : options ) {
-        if ( option.stage() == optionStage ) {
+        if ( option.minSkillLevel() == optionLevel ) {
             selectedOption = &option;
             break;
         }
@@ -117,42 +128,88 @@ void CharacterActionsController::handleActionSet( const Json::Value& payload ) {
     _messageSender.sendMessage( MessageSenderType::CHARACTER_ACTIONS, _characterActions.toJson() );
 }
 
-void CharacterActionsController::onStageLevelChanged() {
+void CharacterActionsController::refreshActions() {
     _characterActions.clearActions();
 
-    const auto& allActions = _actionManager.actions();
+    const Domain::Hub* hub = _world.hubById( _character.idHub() );
 
-    for ( const auto& [ type, actionPtr ] : allActions ) {
-        if ( !actionPtr ) {
-            continue;
-        }
+    if ( hub ) {
+        for ( const Domain::Action& hubAction : hub->actions() ) {
+            const Domain::Action* definition = _actionManager.actionById( hubAction.type() );
 
-        std::vector<Domain::CharacterActionOption> filtered;
-        for ( const auto& option : actionPtr->options() ) {
-            if ( _character.stage().stageLevel() >= option.stage() ) {
-                Domain::CharacterActionOption charOpt;
-                charOpt.setStage( option.stage() );
-                charOpt.setDuration( option.duration() );
-                charOpt.setExperience( option.experience() );
-                charOpt.setDescription( option.description() );
-                charOpt.setItemId( option.itemId() );
-                filtered.push_back( charOpt );
+            if ( !definition ) {
+                continue;
             }
+
+            const int level = actionSkillLevel( hubAction.type() );
+
+            std::vector<Domain::CharacterActionOption> filtered;
+            for ( const auto& option : hubAction.options() ) {
+                if ( level < option.minSkillLevel() ) {
+                    continue;
+                }
+
+                Domain::CharacterActionOption characterOption;
+                characterOption.setMinSkillLevel( option.minSkillLevel() );
+                characterOption.setDuration( option.duration() );
+                characterOption.setExperience( option.experience() );
+                characterOption.setDescription( option.description() );
+                characterOption.setItemId( option.itemId() );
+                filtered.push_back( characterOption );
+            }
+
+            if ( filtered.empty() ) {
+                continue;
+            }
+
+            Domain::CharacterAction characterAction;
+            characterAction.setType( hubAction.type() );
+            characterAction.setDescription( definition->description() );
+            characterAction.setOptions( filtered );
+
+            _characterActions.addAction( characterAction );
         }
-
-        if ( filtered.empty() ) {
-            continue;
-        }
-
-        Domain::CharacterAction characterAction;
-        characterAction.setType( type );
-        characterAction.setDescription( actionPtr->description() );
-        characterAction.setOptions( filtered );
-
-        _characterActions.addAction( characterAction );
     }
 
+    stopUnavailableAction();
+
     _messageSender.sendMessage( MessageSenderType::CHARACTER_ACTIONS, _characterActions.toJson() );
+}
+
+void CharacterActionsController::stopUnavailableAction() {
+    const Domain::CharacterAction& currentAction = _characterActions.currentAction();
+
+    if ( currentAction.type() == Domain::ActionType::UNKNOWN || currentAction.type() == Domain::ActionType::IDLE ) {
+        return;
+    }
+
+    const int selectedLevel = currentAction.selectedOption().minSkillLevel();
+
+    for ( auto& action : _characterActions.actions() ) {
+        if ( action.type() != currentAction.type() ) {
+            continue;
+        }
+
+        for ( const auto& option : action.options() ) {
+            if ( option.minSkillLevel() == selectedLevel ) {
+                return;
+            }
+        }
+    }
+
+    _characterActions.setCurrentAction( Domain::CharacterAction() );
+    _characterActions.setDuration( 0 );
+    _characterActions.setCounter( 0 );
+}
+
+int CharacterActionsController::actionSkillLevel( Domain::ActionType type ) {
+    const Domain::SkillType skill = Domain::ActionHelper::skillType( type );
+
+    if ( skill == Domain::SkillType::UNKNOWN ) {
+        return _character.progression().level();
+    }
+
+    return _character.skills().skillLevel( skill );
 }
 
 void CharacterActionsController::executeCurrentAction() {
@@ -162,6 +219,10 @@ void CharacterActionsController::executeCurrentAction() {
     switch ( currentAction.type() ) {
     case Domain::ActionType::TRAIN:
         executeTraining( option );
+        break;
+
+    case Domain::ActionType::MINING:
+        executeGathering( option, Domain::SkillType::MINING );
         break;
 
     default:
@@ -178,6 +239,22 @@ void CharacterActionsController::executeTraining( const Domain::CharacterActionO
 
         _eventBus.publish( CharacterEvent( CharacterEventType::SKILL_EXPERIENCE_GAINED, payload ) );
     }
+}
+
+void CharacterActionsController::executeGathering( const Domain::CharacterActionOption& option, Domain::SkillType skill ) {
+    if ( !option.itemId().empty() ) {
+        Json::Value itemPayload;
+        itemPayload[ "item" ] = option.itemId();
+        itemPayload[ "amount" ] = 1;
+
+        _eventBus.publish( CharacterEvent( CharacterEventType::ITEM_GAINED, itemPayload ) );
+    }
+
+    Json::Value experiencePayload;
+    experiencePayload[ "skill" ] = static_cast<int>( skill );
+    experiencePayload[ "experience" ] = option.experience();
+
+    _eventBus.publish( CharacterEvent( CharacterEventType::SKILL_EXPERIENCE_GAINED, experiencePayload ) );
 }
 
 std::vector<Domain::SkillType> CharacterActionsController::combatSkill( Domain::Character* character ) {
@@ -211,23 +288,3 @@ int CharacterActionsController::durationInTicks( const Domain::CharacterActionOp
 }
 
 } // namespace Engine
-    case Domain::ActionType::MINING:
-        executeGathering( option, Domain::SkillType::MINING );
-        break;
-
-void CharacterActionsController::executeGathering( const Domain::CharacterActionOption& option, Domain::SkillType skill ) {
-    if ( !option.itemId().empty() ) {
-        Json::Value itemPayload;
-        itemPayload[ "item" ] = option.itemId();
-        itemPayload[ "amount" ] = 1;
-
-        _eventBus.publish( CharacterEvent( CharacterEventType::ITEM_GAINED, itemPayload ) );
-    }
-
-    Json::Value experiencePayload;
-    experiencePayload[ "skill" ] = static_cast<int>( skill );
-    experiencePayload[ "experience" ] = option.experience();
-
-    _eventBus.publish( CharacterEvent( CharacterEventType::SKILL_EXPERIENCE_GAINED, experiencePayload ) );
-}
-

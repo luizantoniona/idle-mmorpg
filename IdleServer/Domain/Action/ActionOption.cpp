@@ -6,16 +6,16 @@ ActionOption::ActionOption() :
     _itemId( "" ),
     _description( "" ),
     _duration( 0.0 ),
-    _stage( 0 ),
+    _minSkillLevel( 0 ),
     _experience( 0 ) {
 }
 
-int ActionOption::stage() const {
-    return _stage;
+int ActionOption::minSkillLevel() const {
+    return _minSkillLevel;
 }
 
-void ActionOption::setStage( int stage ) {
-    _stage = stage;
+void ActionOption::setMinSkillLevel( int minSkillLevel ) {
+    _minSkillLevel = minSkillLevel;
 }
 
 double ActionOption::duration() const {

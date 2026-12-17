@@ -3,6 +3,7 @@
 #include <iostream>
 
 #include <Domain/Item/ItemHelper.h>
+#include <Engine/Manager/Action/ActionFactory.h>
 #include <Engine/Manager/Item/ItemManager.h>
 #include <Shared/Commons/Singleton.h>
 #include <Shared/Helper/JsonHelper.h>
@@ -61,6 +62,8 @@ std::unique_ptr<Domain::Hub> HubFactory::createHub( const std::string& worldPath
             hub->addUnlockCost( cost );
         }
     }
+
+    hub->setActions( ActionFactory::createHubActions( hubJson[ "actions" ], hubPath + "hub.json" ) );
 
     for ( const Json::Value& stageEntry : hubJson[ "stages" ] ) {
         const std::string stageFile = hubPath + stageEntry.asString() + ".json";

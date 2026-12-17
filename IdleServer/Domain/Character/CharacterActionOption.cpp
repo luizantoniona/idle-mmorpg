@@ -6,16 +6,16 @@ CharacterActionOption::CharacterActionOption() :
     _itemId( "" ),
     _description( "" ),
     _duration( 0.0 ),
-    _stage( 0 ),
+    _minSkillLevel( 0 ),
     _experience( 0 ) {
 }
 
-int CharacterActionOption::stage() const {
-    return _stage;
+int CharacterActionOption::minSkillLevel() const {
+    return _minSkillLevel;
 }
 
-void CharacterActionOption::setStage( int stage ) {
-    _stage = stage;
+void CharacterActionOption::setMinSkillLevel( int minSkillLevel ) {
+    _minSkillLevel = minSkillLevel;
 }
 
 double CharacterActionOption::duration() const {

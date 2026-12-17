@@ -19,7 +19,7 @@ Json::Value CharacterAction::toJson() const {
 
         for ( const auto& option : _options ) {
             Json::Value optionJson;
-            optionJson[ "stage" ] = option.stage();
+            optionJson[ "minSkillLevel" ] = option.minSkillLevel();
             optionJson[ "duration" ] = option.duration();
             optionJson[ "experience" ] = option.experience();
             optionJson[ "description" ] = option.description();
@@ -35,7 +35,7 @@ Json::Value CharacterAction::toJson() const {
 
     if ( _selectedOption.duration() > 0 ) {
         Json::Value selectedJson;
-        selectedJson[ "stage" ] = _selectedOption.stage();
+        selectedJson[ "minSkillLevel" ] = _selectedOption.minSkillLevel();
         selectedJson[ "duration" ] = _selectedOption.duration();
         selectedJson[ "experience" ] = _selectedOption.experience();
         selectedJson[ "description" ] = _selectedOption.description();

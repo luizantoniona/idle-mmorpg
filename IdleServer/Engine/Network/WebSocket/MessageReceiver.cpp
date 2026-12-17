@@ -26,7 +26,7 @@ bool hasString( const Json::Value& payload, const char* key ) {
 bool isPayloadValid( const Engine::MessageReceiverType type, const Json::Value& payload ) {
     switch ( type ) {
     case Engine::MessageReceiverType::CHARACTER_ACTION_SET:
-        return hasInt( payload, "type" ) && hasInt( payload, "optionStage" );
+        return hasInt( payload, "type" ) && hasInt( payload, "minSkillLevel" );
 
     case Engine::MessageReceiverType::CHARACTER_ITEM_EQUIP:
         return hasString( payload, "item" ) && hasString( payload, "slot" );

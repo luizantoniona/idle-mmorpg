@@ -2,6 +2,7 @@
 #define CHARACTERINSTANCE_H
 
 #include <Domain/Character/Character.h>
+#include <Domain/World/World.h>
 #include <Engine/Message/MessageReceiverType.h>
 #include <Engine/Message/MessageSenderType.h>
 
@@ -21,7 +22,7 @@ namespace Engine {
 
 class CharacterInstance {
 public:
-    explicit CharacterInstance( std::unique_ptr<Domain::Character> character );
+    explicit CharacterInstance( std::unique_ptr<Domain::Character> character, Domain::World& world );
 
     std::string sessionId() const;
     void setSessionId( const std::string& sessionId );
@@ -31,9 +32,9 @@ public:
     void onEnterWorld();
     void onLeaveWorld();
 
-    void onTick();
     bool save();
 
+    void onTick();
 
     void handleMessage( MessageReceiverType type, const Json::Value& payload );
     void sendMessage( MessageSenderType type, const Json::Value& payload );

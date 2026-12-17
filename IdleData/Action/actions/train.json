@@ -1,18 +1,4 @@
 {
     "id": "TRAIN",
-    "description": "Train your combat skills",
-    "options": [
-        {
-            "stage": 1,
-            "duration": 2,
-            "experience": 1,
-            "description": "Initial training"
-        },
-        {
-            "stage": 5,
-            "duration": 2,
-            "experience": 2,
-            "description": "Advanced training"
-        }
-    ]
+    "description": "Train your combat skills"
 }

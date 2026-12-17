@@ -13,7 +13,7 @@
 
 namespace Engine {
 
-CharacterInstance::CharacterInstance( std::unique_ptr<Domain::Character> character ) :
+CharacterInstance::CharacterInstance( std::unique_ptr<Domain::Character> character, Domain::World& world ) :
     _sessionId( "" ),
     _character( std::move( character ) ),
     _messageSender( _character->idCharacter() ),
@@ -28,7 +28,7 @@ CharacterInstance::CharacterInstance( std::unique_ptr<Domain::Character> charact
     _controllers.push_back( _progressionController.get() );
 
     // --- Actions ---
-    _actionsController = std::make_unique<CharacterActionsController>( _eventBus, _messageSender, *_character, Commons::Singleton<Manager::ActionManager>::instance(), Commons::Singleton<Manager::ServerConfigurationManager>::instance() );
+    _actionsController = std::make_unique<CharacterActionsController>( _eventBus, _messageSender, *_character, world, Commons::Singleton<Manager::ActionManager>::instance(), Commons::Singleton<Manager::ServerConfigurationManager>::instance() );
     _controllers.push_back( _actionsController.get() );
 
     // --- Equipment --- Inventory --- Wallet ---

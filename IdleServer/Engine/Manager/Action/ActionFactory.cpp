@@ -50,26 +50,52 @@ std::unique_ptr<Domain::Action> ActionFactory::createAction( const std::string& 
     action->setType( type );
     action->setDescription( actionJson[ "description" ].asString() );
 
-    // --- Options ---
     if ( actionJson.isMember( "options" ) ) {
-        for ( const auto& optionJson : actionJson[ "options" ] ) {
-            Domain::ActionOption option;
-
-            option.setStage( optionJson[ "stage" ].asInt() );
-            option.setDuration( optionJson[ "duration" ].asDouble() );
-            option.setExperience( optionJson[ "experience" ].asInt() );
-            option.setItemId( optionJson[ "item" ].asString() );
-
-            if ( !option.itemId().empty() && !Commons::Singleton<Manager::ItemManager>::instance().itemById( option.itemId() ) ) {
-                std::cerr << "ActionFactory::createAction [UNKNOWN ITEM] " << option.itemId() << " in " << actionPath << std::endl;
-            }
-            option.setDescription( optionJson[ "description" ].asString() );
-
-            action->addOption( option );
-        }
+        std::cerr << "ActionFactory::createAction [OPTIONS IGNORED] options now live in hub.json: " << actionPath << std::endl;
     }
 
     return action;
+}
+
+std::vector<Domain::Action> ActionFactory::createHubActions( const Json::Value& actionsJson, const std::string& source ) {
+    std::vector<Domain::Action> actions;
+
+    for ( const auto& actionJson : actionsJson ) {
+        const std::string actionId = actionJson[ "id" ].asString();
+        const Domain::ActionType type = Domain::ActionHelper::stringToType( actionId );
+
+        if ( type == Domain::ActionType::UNKNOWN ) {
+            std::cerr << "ActionFactory::createHubActions [UNKNOWN ACTION] " << actionId << " in " << source << std::endl;
+            continue;
+        }
+
+        Domain::Action action;
+        action.setType( type );
+
+        for ( const auto& optionJson : actionJson[ "options" ] ) {
+            Domain::ActionOption option;
+
+            option.setMinSkillLevel( optionJson[ "minSkillLevel" ].asInt() );
+            option.setDuration( optionJson[ "duration" ].asDouble() );
+            option.setExperience( optionJson[ "experience" ].asInt() );
+            option.setItemId( optionJson[ "item" ].asString() );
+            option.setDescription( optionJson[ "description" ].asString() );
+
+            if ( !option.itemId().empty() && !Commons::Singleton<Manager::ItemManager>::instance().itemById( option.itemId() ) ) {
+                std::cerr << "ActionFactory::createHubActions [UNKNOWN ITEM] " << option.itemId() << " in " << source << std::endl;
+            }
+
+            if ( option.duration() <= 0.0 ) {
+                std::cerr << "ActionFactory::createHubActions [INVALID DURATION] " << actionId << " in " << source << std::endl;
+            }
+
+            action.addOption( option );
+        }
+
+        actions.push_back( action );
+    }
+
+    return actions;
 }
 
 } // namespace Manager
