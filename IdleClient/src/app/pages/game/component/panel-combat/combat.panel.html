@@ -8,11 +8,27 @@
         }
         }
         <app-button text="Create new" (clickEvent)="onCreateClicked()"></app-button>
+        <app-button [text]="character.combat.autoRepeat ? 'Auto repeat: on' : 'Auto repeat: off'"
+            (clickEvent)="onAutoRepeatClicked()"></app-button>
     </div>
 
     } @else {
 
     <app-button text="Exit combat" (clickEvent)="onExitCombatClicked()"></app-button>
+
+    <div class="combat-status">
+        <strong>{{ combat.state }}</strong>
+        @if(combat.result) {
+        <span> - {{ combat.result }}</span>
+        }
+    </div>
+
+    @if(combat.state === 'WAITING') {
+    <app-button [text]="isReady() ? 'Not ready' : 'Ready'" (clickEvent)="onReadyClicked()"></app-button>
+    }
+
+    <app-button [text]="character.combat.autoRepeat ? 'Auto repeat: on' : 'Auto repeat: off'"
+        (clickEvent)="onAutoRepeatClicked()"></app-button>
 
     <div class="combat-panel">
 

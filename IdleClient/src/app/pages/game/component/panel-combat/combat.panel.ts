@@ -79,6 +79,25 @@ export class CombatPanel {
         });
     }
 
+    isReady(): boolean {
+        const own = this.combat?.characters.find((member) => member.idCharacter === this.character.idCharacter);
+        return !!own?.ready;
+    }
+
+    onReadyClicked(): void {
+        this.sendMessage({
+            type: 'COMBAT_ROOM_READY',
+            payload: { ready: !this.isReady() },
+        });
+    }
+
+    onAutoRepeatClicked(): void {
+        this.sendMessage({
+            type: 'COMBAT_ROOM_AUTO',
+            payload: { enabled: !this.character.combat.autoRepeat },
+        });
+    }
+
     onExitCombatClicked(): void {
         this.sendMessage({
             type: 'COMBAT_ROOM_EXIT',
