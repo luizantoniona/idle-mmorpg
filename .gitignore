@@ -4,11 +4,13 @@
 .vscode/
 #-------------Files--------------#
 database/server_data
+database/server_data-shm
+database/server_data-wal
 #--------------------------------#
 
 
 #--------------------------------#
-#-------IdleClient-------#
+#-----------IdleClient-----------#
 #------------Folders-------------#
 IdleClient/.angular
 IdleClient/.vscode
@@ -20,25 +22,14 @@ IdleClient/package-lock.json
 
 
 #--------------------------------#
-#--------IdleData--------#
+#------------IdleData------------#
 #------------Folders-------------#
 #-------------Files--------------#
 #--------------------------------#
 
 
 #--------------------------------#
-#-------idle-mmorpg-editor-------#
-#------------Folders-------------#
-idle-mmorpg-editor/.qtcreator/
-idle-mmorpg-editor/.vs/
-idle-mmorpg-editor/build/
-#-------------Files--------------#
-idle-mmorpg-editor/*.txt.user*
-#--------------------------------#
-
-
-#--------------------------------#
-#-------IdleServer-------#
+#-----------IdleServer-----------#
 #------------Folders-------------#
 IdleServer/.qtcreator/
 IdleServer/.vs/
