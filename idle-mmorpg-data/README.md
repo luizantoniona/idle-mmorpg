@@ -46,8 +46,9 @@ schema the server reads.
 At boot the server logs (to stderr) content problems it can detect:
 
 - a stage that references an unknown creature is **skipped**;
-- a stage with an invalid `level`, or stage levels that are not sequential
-  from 1 and unique;
+- a stage with an invalid `level`, or stage levels inside a hub that are not
+  sequential from 1 and unique;
+- a hub whose `id` does not match its folder, or that has no stages;
 - a `KILL` objective whose target is not one of the stage's creatures;
 - loot, rewards or action items that do not exist;
 - images that cannot be read.
