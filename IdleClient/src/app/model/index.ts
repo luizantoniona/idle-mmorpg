@@ -31,4 +31,7 @@ export type { ItemEffect } from "./item/item-effect.model";
 export type { Stage } from "./stage/stage.model";
 
 export type { Skill } from "./skill/skill.model";
+export type {
+    CharacterSkillTree, SkillBranch, SkillNode, SkillNodeEffect, SkillNodeRequirement, SkillTree
+} from "./skill/skill-tree.model";
 export type { Spell } from "./spell/spell.model"

@@ -1,0 +1,16 @@
+<app-panel title="Hero">
+
+    <svg class="portrait" viewBox="-80 -150 160 170" role="img" [attr.aria-label]="character.name">
+        <ellipse cx="0" cy="2" rx="48" ry="8" class="shadow" />
+        <g app-hero-figure transform="scale(1.4)"></g>
+    </svg>
+
+    <h3 class="name">{{ character.name }}</h3>
+
+    @if (character.progression) {
+    <p class="level">Level {{ character.progression.level }}</p>
+    }
+
+    <app-character-data-panel [character]="character"></app-character-data-panel>
+
+</app-panel>

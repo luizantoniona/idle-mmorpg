@@ -34,10 +34,7 @@ export class CharacterSpellsPanel {
     onSpellClicked(spell: Spell): void {
         this.sendMessage({
             type: 'CHARACTER_CAST_SPELL',
-            payload: {
-                id: spell.id,
-                type: spell.type
-            },
+            payload: { id: spell.id },
         });
     }
 }

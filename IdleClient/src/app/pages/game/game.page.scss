@@ -51,6 +51,16 @@ $hub-card-width: 330px;
     min-width: 0;
 }
 
+.hero {
+    flex: 0 1 280px;
+    min-width: 240px;
+}
+
+.spells {
+    flex: 0 1 300px;
+    min-width: 240px;
+}
+
 .equipment {
     flex: 0 1 560px;
     min-width: 380px;

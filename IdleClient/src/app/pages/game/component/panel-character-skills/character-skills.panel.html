@@ -1,34 +1,49 @@
 <app-panel title="Skills">
 
-    <div class="scrollable-panel">
+    @if (character && character.skills && character.skills.length) {
+    <div class="skills-layout">
 
-        @if(character && character.skills) {
+        <div class="skill-list">
+            @for (category of groupSkillsByCategory(character.skills) | keyvalue; track category.key) {
+            <strong class="category-title">{{ category.key | titlecase }}</strong>
 
-        @for (category of groupSkillsByCategory(character.skills) | keyvalue; track category.key) {
-        <strong class="category-title">{{ category.key | titlecase }}</strong>
-
-        @for (characterSkill of category.value; track characterSkill.type) {
-        <app-tooltip>
-            <div tooltip-target>
+            @for (characterSkill of category.value; track characterSkill.type) {
+            <button type="button" class="skill" [class.selected]="characterSkill.type === selectedType"
+                [attr.title]="getTooltip(characterSkill)" (click)="select(characterSkill.type)">
+                @if (pointsOf(characterSkill.type) > 0) {
+                <span class="skill-points" aria-label="Unspent skill points">{{ pointsOf(characterSkill.type) }}</span>
+                }
                 <app-bar
                     [label]="characterSkill.skill.name + ' (LVL ' + characterSkill.level + ')' + (characterSkill.bonusLevel ? ' [+' + characterSkill.bonusLevel + ']' : '')"
-                    [value]="characterSkill.experience" [max]="characterSkill.experienceNextLevel" color="var(--color-skill)">
+                    [value]="characterSkill.experience" [max]="characterSkill.experienceNextLevel"
+                    color="var(--color-skill)">
                 </app-bar>
-            </div>
+            </button>
+            }
+            }
+        </div>
 
-            <div tooltip-content>
-                <strong>{{ characterSkill.skill.name }}</strong><br />
-                Level: {{ characterSkill.level }}<br />
-                Experience: {{ characterSkill.experience }} / {{ characterSkill.experienceNextLevel }}<br />
-                {{ characterSkill.skill.description }}
-            </div>
-        </app-tooltip>
-        }
-        }
-        } @else {
-        <strong class="category-title">No skills</strong>
-        }
+        <div class="skill-detail">
+            @if (selectedSkill; as skill) {
+            <h3 class="detail-title">{{ skill.skill.name }}</h3>
+            <p class="detail-description">{{ skill.skill.description }}</p>
+
+            @if (selectedTree) {
+            <app-skill-tree [entry]="selectedTree" (nodeBuy)="buyNode($event)"></app-skill-tree>
+
+            } @else {
+            <p class="empty">This skill has no tree yet.</p>
+            }
+
+            } @else {
+            <p class="empty">Select a skill.</p>
+            }
+        </div>
 
     </div>
+
+    } @else {
+    <strong class="category-title">No skills</strong>
+    }
 
 </app-panel>

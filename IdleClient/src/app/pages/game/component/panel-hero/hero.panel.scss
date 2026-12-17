@@ -1,0 +1,25 @@
+.portrait {
+    width: 100%;
+    max-height: 220px;
+    flex: none;
+}
+
+.shadow {
+    fill: var(--color-surface-sunken);
+}
+
+.name,
+.level {
+    margin: 0;
+    text-align: center;
+}
+
+.name {
+    font-family: var(--font-display);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.level {
+    color: var(--color-text-muted);
+}

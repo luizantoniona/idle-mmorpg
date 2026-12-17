@@ -1,5 +1,7 @@
 #include "SkillNode.h"
 
+#include "SkillHelper.h"
+
 namespace Domain {
 
 SkillNode::SkillNode() :
@@ -22,6 +24,7 @@ Json::Value SkillNode::toJson() const {
     values[ "branch" ] = _branch;
     values[ "name" ] = _name;
     values[ "description" ] = _description;
+    values[ "effect" ] = SkillHelper::nodeEffectTypeToString( _effectType );
     values[ "minSkillLevel" ] = _minSkillLevel;
     values[ "maxRank" ] = _maxRank;
     values[ "cost" ] = _cost;

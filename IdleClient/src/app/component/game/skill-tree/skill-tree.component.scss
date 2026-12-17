@@ -1,0 +1,123 @@
+:host {
+    display: block;
+}
+
+.tree {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.tree-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    color: var(--color-text-muted);
+    background-color: var(--color-surface-sunken);
+    border-radius: var(--border-radius);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 12px;
+}
+
+.points {
+    font-family: var(--font-display);
+    font-size: 20px;
+    color: var(--color-text-muted);
+
+    &.has-points {
+        color: var(--color-action);
+    }
+}
+
+.branches {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+    align-items: start;
+}
+
+.branch {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.branch-title {
+    margin: 0;
+    padding: 6px 10px;
+    font-family: var(--font-display);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-align: center;
+    text-transform: uppercase;
+    color: var(--color-text);
+    background-color: var(--color-surface-raised);
+    border-radius: var(--border-radius);
+}
+
+.node {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2px 8px;
+    padding: 8px 10px;
+    text-align: left;
+    color: var(--color-text);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    font: inherit;
+    cursor: default;
+
+    &.available {
+        border-color: var(--color-action);
+        cursor: pointer;
+
+        &:hover,
+        &:focus-visible {
+            outline: none;
+            background-color: var(--color-surface-raised);
+            border-color: var(--color-accent);
+        }
+    }
+
+    &.maxed {
+        border-color: var(--color-positive);
+    }
+
+    &.locked {
+        opacity: 0.6;
+    }
+}
+
+.node-name {
+    font-weight: 600;
+}
+
+.node-rank {
+    font-family: var(--font-display);
+    color: var(--color-skill);
+}
+
+.node-effect,
+.node-hint {
+    grid-column: 1 / -1;
+    font-size: 12px;
+}
+
+.node-effect {
+    color: var(--color-text-muted);
+}
+
+.node-hint {
+    color: var(--color-info);
+
+    .locked & {
+        color: var(--color-warning);
+    }
+
+    .maxed & {
+        color: var(--color-positive);
+    }
+}

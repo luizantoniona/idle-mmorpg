@@ -7,6 +7,7 @@ export { CharacterSpellsPanel } from "./panel-character-spells/character-spells.
 export { CombatRoomsPanel } from "./panel-combat-rooms/combat-rooms.panel";
 export { CombatSceneComponent } from "./combat-scene/combat-scene.component";
 export { DockComponent } from "./dock/dock.component";
+export { HeroPanel } from "./panel-hero/hero.panel";
 export { HotbarComponent } from "./hotbar/hotbar.component";
 export { HubPanel } from './panel-hub/hub.panel';
 export { HubSceneComponent } from "./hub-scene/hub-scene.component";

@@ -4,15 +4,16 @@ import { Subscription } from "rxjs";
 
 import {
     ActionChoicePopup, CharacterDataPanel, CharacterEquipmentPanel, CharacterInventoryPanel,
-    CharacterSkillsPanel, CharacterSpellsPanel, CombatRoomsPanel, CombatSceneComponent, DockComponent, HubPanel,
-    HubSceneComponent, OptionsPanel, StagePanel, WalletComponent
+    CharacterSkillsPanel, CharacterSpellsPanel, CombatRoomsPanel, CombatSceneComponent, DockComponent, HeroPanel,
+    HubPanel, HubSceneComponent, OptionsPanel, StagePanel, WalletComponent
 } from "./component";
 import type { SceneActivity, SceneHotspot } from "./component";
 
 import { ScreenComponent } from "../../component/ui";
 
 import {
-    Action, ActionOption, ActionType, Character, Combat, CombatInstance, Hub, HubHotspot, HubRoute, Spell, Stage
+    Action, ActionOption, ActionType, Character, CharacterSkillTree, Combat, CombatInstance, Hub, HubHotspot, HubRoute,
+    Spell, Stage
 } from "../../model";
 
 import { WebsocketService } from "../../service";
@@ -33,6 +34,7 @@ import { GameScreen, SCREEN_TITLES } from "./game-screen";
         CombatRoomsPanel,
         CombatSceneComponent,
         DockComponent,
+        HeroPanel,
         HubPanel,
         HubSceneComponent,
         OptionsPanel,
@@ -50,6 +52,7 @@ export class GamePage implements OnInit, OnDestroy {
     activity: SceneActivity | null = null;
     stage: Stage | null = null;
     hubRoutes: HubRoute[] = [];
+    skillTrees: CharacterSkillTree[] = [];
     combat: Combat | null = null;
     combatRooms: CombatInstance[] = [];
     screen: GameScreen | null = null;
@@ -227,6 +230,12 @@ export class GamePage implements OnInit, OnDestroy {
                 }
                 break;
 
+            case 'CHARACTER_SKILL_TREES':
+                if (Array.isArray(data.payload?.trees)) {
+                    this.skillTrees = data.payload.trees;
+                }
+                break;
+
             case 'CHARACTER_VITALS':
                 if (data.payload?.vitals) {
                     this.character = {
@@ -372,7 +381,7 @@ export class GamePage implements OnInit, OnDestroy {
     onSpellCast(spell: Spell): void {
         this.sendMessage({
             type: 'CHARACTER_CAST_SPELL',
-            payload: { id: spell.id, type: spell.type },
+            payload: { id: spell.id },
         });
     }
 

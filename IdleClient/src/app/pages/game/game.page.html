@@ -26,8 +26,9 @@
     <app-screen [title]="screenTitle" [visible]="screen !== null" (closed)="closeScreen()">
         @switch (screen) {
         @case ('hero') {
-        <app-character-skills-panel class="fill" [character]="character!"></app-character-skills-panel>
-        <app-character-spells-panel class="fill" [character]="character!"></app-character-spells-panel>
+        <app-hero-panel class="hero" [character]="character!"></app-hero-panel>
+        <app-character-skills-panel class="fill" [character]="character!" [trees]="skillTrees"></app-character-skills-panel>
+        <app-character-spells-panel class="spells" [character]="character!"></app-character-spells-panel>
         }
         @case ('bag') {
         <app-character-equipment-panel class="equipment" [character]="character!"></app-character-equipment-panel>
