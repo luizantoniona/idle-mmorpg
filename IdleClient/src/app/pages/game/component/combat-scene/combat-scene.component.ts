@@ -39,7 +39,9 @@ const FEET_Y = 716;
 const ROW_GAP = 56;
 const POPUP_GAP = 6;
 const POPUP_LIFETIME_MS = 1500;
-const MIN_VISIBLE_CHANGE = 1;
+const MIN_VISIBLE_DAMAGE = 0.05;
+const MIN_VISIBLE_HEAL = 1;
+const FRACTION_DIGITS = 1;
 
 const PARTY_FORMATION: Formation = { originX: 250, step: 170, perRow: 3, tagOffset: 265 };
 const CREATURE_FORMATION: Formation = { originX: 840, step: 150, perRow: 3, tagOffset: 195 };
@@ -198,14 +200,16 @@ export class CombatSceneComponent implements OnChanges, OnDestroy {
         }
 
         const change = fighter.health - previous;
-        if (Math.abs(change) < MIN_VISIBLE_CHANGE) {
+        const heal = change > 0;
+        const amount = Math.abs(change);
+        if (amount < (heal ? MIN_VISIBLE_HEAL : MIN_VISIBLE_DAMAGE)) {
             return;
         }
 
         const popup: Popup = {
             id: this.nextPopupId++,
-            text: `${change > 0 ? '+' : '-'}${Math.round(Math.abs(change))}`,
-            heal: change > 0,
+            text: `${heal ? '+' : '-'}${this.formatAmount(amount)}`,
+            heal,
             x: fighter.x,
             y: fighter.tagY - POPUP_GAP,
         };
@@ -218,5 +222,9 @@ export class CombatSceneComponent implements OnChanges, OnDestroy {
         }, POPUP_LIFETIME_MS);
 
         this.timers.add(timer);
+    }
+
+    private formatAmount(amount: number): string {
+        return amount < 1 ? amount.toFixed(FRACTION_DIGITS) : `${Math.round(amount)}`;
     }
 }
