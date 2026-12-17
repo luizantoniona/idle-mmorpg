@@ -10,11 +10,7 @@ CharacterEquipment::CharacterEquipment() :
     _weapon(),
     _offhand(),
     _amulet(),
-    _ring(),
-    _pickaxe(),
-    _woodaxe(),
-    _fishingrod(),
-    _sickle() {
+    _ring() {
 }
 
 Json::Value CharacterEquipment::toJson() {
@@ -27,10 +23,6 @@ Json::Value CharacterEquipment::toJson() {
     values[ "offhand" ] = offhand().toJson();
     values[ "amulet" ] = amulet().toJson();
     values[ "ring" ] = ring().toJson();
-    values[ "pickaxe" ] = pickaxe().toJson();
-    values[ "woodaxe" ] = woodaxe().toJson();
-    values[ "fishingrod" ] = fishingrod().toJson();
-    values[ "sickle" ] = sickle().toJson();
 
     Json::Value equipment;
     equipment[ "equipment" ] = values;
@@ -99,38 +91,6 @@ CharacterEquipmentItem& CharacterEquipment::ring() {
 
 void CharacterEquipment::setRing( const CharacterEquipmentItem& ring ) {
     _ring = ring;
-}
-
-CharacterEquipmentItem& CharacterEquipment::pickaxe() {
-    return _pickaxe;
-}
-
-void CharacterEquipment::setPickaxe( const CharacterEquipmentItem& pickaxe ) {
-    _pickaxe = pickaxe;
-}
-
-CharacterEquipmentItem& CharacterEquipment::woodaxe() {
-    return _woodaxe;
-}
-
-void CharacterEquipment::setWoodaxe( const CharacterEquipmentItem& woodaxe ) {
-    _woodaxe = woodaxe;
-}
-
-CharacterEquipmentItem& CharacterEquipment::fishingrod() {
-    return _fishingrod;
-}
-
-void CharacterEquipment::setFishingrod( const CharacterEquipmentItem& fishingrod ) {
-    _fishingrod = fishingrod;
-}
-
-CharacterEquipmentItem& CharacterEquipment::sickle() {
-    return _sickle;
-}
-
-void CharacterEquipment::setSickle( const CharacterEquipmentItem& sickle ) {
-    _sickle = sickle;
 }
 
 } // namespace Domain

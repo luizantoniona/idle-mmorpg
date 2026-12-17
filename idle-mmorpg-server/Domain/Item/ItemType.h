@@ -8,7 +8,6 @@ enum class ItemType {
     DIVERSE,
     EQUIPMENT,
     OFFHAND,
-    TOOL,
     WEAPON,
 
     UNKNOWN,

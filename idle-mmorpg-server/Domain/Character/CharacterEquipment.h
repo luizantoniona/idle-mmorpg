@@ -37,18 +37,6 @@ public:
     CharacterEquipmentItem& ring();
     void setRing( const CharacterEquipmentItem& ring );
 
-    CharacterEquipmentItem& pickaxe();
-    void setPickaxe( const CharacterEquipmentItem& pickaxe );
-
-    CharacterEquipmentItem& woodaxe();
-    void setWoodaxe( const CharacterEquipmentItem& woodaxe );
-
-    CharacterEquipmentItem& fishingrod();
-    void setFishingrod( const CharacterEquipmentItem& fishingrod );
-
-    CharacterEquipmentItem& sickle();
-    void setSickle( const CharacterEquipmentItem& sickle );
-
 private:
     CharacterEquipmentItem _helmet;
     CharacterEquipmentItem _armor;
@@ -60,11 +48,6 @@ private:
 
     CharacterEquipmentItem _amulet;
     CharacterEquipmentItem _ring;
-
-    CharacterEquipmentItem _pickaxe;
-    CharacterEquipmentItem _woodaxe;
-    CharacterEquipmentItem _fishingrod;
-    CharacterEquipmentItem _sickle;
 };
 
 } // namespace Domain

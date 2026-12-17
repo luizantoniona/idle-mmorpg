@@ -6,7 +6,8 @@
 namespace Repository {
 
 CharacterEquipmentRepository::CharacterEquipmentRepository() :
-    Repository() {}
+    Repository() {
+}
 
 bool CharacterEquipmentRepository::createEquipment( int idCharacter ) {
     const std::string sql = R"SQL(
@@ -29,11 +30,7 @@ bool CharacterEquipmentRepository::updateEquipment( int idCharacter, Domain::Cha
             weapon_item_id = ?,
             offhand_item_id = ?,
             amulet_item_id = ?,
-            ring_item_id = ?,
-            pickaxe_item_id = ?,
-            woodaxe_item_id = ?,
-            fishingrod_item_id = ?,
-            sickle_item_id = ?
+            ring_item_id = ?
         WHERE id_character = ?
     )SQL";
 
@@ -46,11 +43,7 @@ bool CharacterEquipmentRepository::updateEquipment( int idCharacter, Domain::Cha
     query.bindText( 6, equipment.offhand().id() );
     query.bindText( 7, equipment.amulet().id() );
     query.bindText( 8, equipment.ring().id() );
-    query.bindText( 9, equipment.pickaxe().id() );
-    query.bindText( 10, equipment.woodaxe().id() );
-    query.bindText( 11, equipment.fishingrod().id() );
-    query.bindText( 12, equipment.sickle().id() );
-    query.bindInt( 13, idCharacter );
+    query.bindInt( 9, idCharacter );
 
     return query.exec();
 }
@@ -65,11 +58,7 @@ std::unique_ptr<Domain::CharacterEquipment> CharacterEquipmentRepository::findBy
             weapon_item_id,
             offhand_item_id,
             amulet_item_id,
-            ring_item_id,
-            pickaxe_item_id,
-            woodaxe_item_id,
-            fishingrod_item_id,
-            sickle_item_id
+            ring_item_id
         FROM character_equipment
         WHERE id_character = ?
     )SQL";
@@ -108,18 +97,6 @@ std::unique_ptr<Domain::CharacterEquipment> CharacterEquipmentRepository::findBy
 
     item.setId( query.getColumnText( 7 ) );
     equipment->setRing( item );
-
-    item.setId( query.getColumnText( 8 ) );
-    equipment->setPickaxe( item );
-
-    item.setId( query.getColumnText( 9 ) );
-    equipment->setWoodaxe( item );
-
-    item.setId( query.getColumnText( 10 ) );
-    equipment->setFishingrod( item );
-
-    item.setId( query.getColumnText( 11 ) );
-    equipment->setSickle( item );
 
     return equipment;
 }

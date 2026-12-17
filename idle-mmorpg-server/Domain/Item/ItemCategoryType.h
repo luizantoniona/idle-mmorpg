@@ -23,12 +23,6 @@ enum class ItemCategoryType {
     // --- OffHand ---
     SHIELD,
 
-    // --- Tools ---
-    FISHINGROD,
-    SICKLE,
-    PICKAXE,
-    WOODAXE,
-
     // --- Weapons ---
     AXE,
     DAGGER,

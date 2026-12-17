@@ -265,10 +265,6 @@ void CharacterItemController::resolveEquipment() {
     resolveItem( _characterEquipment.offhand() );
     resolveItem( _characterEquipment.amulet() );
     resolveItem( _characterEquipment.ring() );
-    resolveItem( _characterEquipment.pickaxe() );
-    resolveItem( _characterEquipment.woodaxe() );
-    resolveItem( _characterEquipment.fishingrod() );
-    resolveItem( _characterEquipment.sickle() );
 }
 
 void CharacterItemController::resolveItem( Domain::CharacterEquipmentItem& item ) {
@@ -308,18 +304,6 @@ Domain::CharacterEquipmentItem* CharacterItemController::resolveSlot( const std:
     }
     if ( slot == "RING" ) {
         return &_characterEquipment.ring();
-    }
-    if ( slot == "PICKAXE" ) {
-        return &_characterEquipment.pickaxe();
-    }
-    if ( slot == "WOODAXE" ) {
-        return &_characterEquipment.woodaxe();
-    }
-    if ( slot == "FISHINGROD" ) {
-        return &_characterEquipment.fishingrod();
-    }
-    if ( slot == "SICKLE" ) {
-        return &_characterEquipment.sickle();
     }
 
     return nullptr;

@@ -12,7 +12,6 @@ constexpr std::array<std::pair<std::string_view, ItemType>, static_cast<int>( It
     { "DIVERSE", ItemType::DIVERSE },
     { "EQUIPMENT", ItemType::EQUIPMENT },
     { "OFFHAND", ItemType::OFFHAND },
-    { "TOOL", ItemType::TOOL },
     { "WEAPON", ItemType::WEAPON },
 } };
 
@@ -28,10 +27,6 @@ constexpr std::array<std::pair<std::string_view, ItemCategoryType>, static_cast<
     { "AMULET", ItemCategoryType::AMULET },
     { "RING", ItemCategoryType::RING },
     { "SHIELD", ItemCategoryType::SHIELD },
-    { "FISHINGROD", ItemCategoryType::FISHINGROD },
-    { "SICKLE", ItemCategoryType::SICKLE },
-    { "PICKAXE", ItemCategoryType::PICKAXE },
-    { "WOODAXE", ItemCategoryType::WOODAXE },
     { "AXE", ItemCategoryType::AXE },
     { "DAGGER", ItemCategoryType::DAGGER },
     { "SWORD", ItemCategoryType::SWORD },
