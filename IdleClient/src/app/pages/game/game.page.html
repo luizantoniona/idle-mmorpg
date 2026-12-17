@@ -1,5 +1,6 @@
 <div class="game-layout">
     <app-hub-scene [hotspots]="hotspots" [activity]="activity" [battle]="inCombat"
+        [background]="hub?.scene?.background ?? null" [hero]="hub?.scene?.hero ?? null"
         (hotspotSelected)="onHotspotSelected($event)"></app-hub-scene>
 
     @if (inCombat) {

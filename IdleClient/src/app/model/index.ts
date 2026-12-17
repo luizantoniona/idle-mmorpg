@@ -20,7 +20,7 @@ export type { Creature } from "./creature/creature.model";
 export type { CreatureCombat } from "./creature/creature-combat.model";
 export type { CreatureVitals } from "./creature/creature-vitals.model";
 
-export type { Hub, HubHotspot } from "./hub/hub.model";
+export type { Hub, HubHotspot, HubScene } from "./hub/hub.model";
 export type { HubCost, HubRoute } from "./hub/hub-route.model";
 
 export type { Item } from "./item/item.model";

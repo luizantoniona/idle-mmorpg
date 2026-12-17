@@ -11,35 +11,52 @@
     display: block;
 }
 
-.wave {
-    animation: wave-drift 7s linear infinite;
+.ground {
+    fill: var(--color-surface-sunken);
+}
 
-    &.slow {
-        animation-duration: 10s;
+.background,
+.building {
+    animation: scene-fade-in 0.4s ease-out;
+}
+
+.building {
+    pointer-events: none;
+
+    image {
+        filter: brightness(0.55);
+        transition: filter 0.2s ease;
     }
-}
 
-.cloud {
-    animation: cloud-drift 46s ease-in-out infinite alternate;
+    &.available {
+        pointer-events: auto;
+        cursor: pointer;
 
-    &.slow {
-        animation-duration: 62s;
+        image {
+            filter: none;
+        }
+
+        &:hover image,
+        &:focus-visible image {
+            filter: brightness(1.2) drop-shadow(0 0 10px var(--color-accent));
+        }
+
+        &.danger image {
+            filter: drop-shadow(0 0 6px var(--color-negative));
+        }
+
+        &.danger:hover image,
+        &.danger:focus-visible image {
+            filter: brightness(1.2) drop-shadow(0 0 12px var(--color-negative));
+        }
+
+        &.active image {
+            animation: building-glow 1.6s ease-in-out infinite alternate;
+        }
     }
-}
 
-.twinkle {
-    animation: twinkle 3s ease-in-out infinite;
-}
-
-.beam {
-    animation: beam-sweep 9s ease-in-out infinite;
-}
-
-.drone {
-    animation: drone-fly 8s ease-in-out infinite alternate;
-
-    &.slow {
-        animation-duration: 11s;
+    &:focus {
+        outline: none;
     }
 }
 
@@ -95,6 +112,11 @@
     border: 0;
     font: inherit;
     cursor: pointer;
+
+    &.anchored {
+        height: 100%;
+        justify-content: flex-end;
+    }
 
     &:focus-visible {
         outline: 2px solid var(--color-accent);
@@ -157,33 +179,19 @@
     border-color: var(--color-action);
 }
 
-@keyframes wave-drift {
+@keyframes scene-fade-in {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes building-glow {
+    from {
+        filter: drop-shadow(0 0 4px var(--color-action));
+    }
+
     to {
-        transform: translateX(-100px);
-    }
-}
-
-@keyframes cloud-drift {
-    to {
-        transform: translateX(160px);
-    }
-}
-
-@keyframes twinkle {
-    50% {
-        opacity: 0.2;
-    }
-}
-
-@keyframes beam-sweep {
-    50% {
-        transform: rotate(14deg);
-    }
-}
-
-@keyframes drone-fly {
-    to {
-        transform: translate(120px, -30px);
+        filter: brightness(1.15) drop-shadow(0 0 14px var(--color-action));
     }
 }
 
@@ -200,7 +208,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .scene * {
+    .background,
+    .building,
+    .building image,
+    .pulse {
         animation: none;
     }
 }

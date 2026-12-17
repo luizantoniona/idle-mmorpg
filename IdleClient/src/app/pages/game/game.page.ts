@@ -280,23 +280,27 @@ export class GamePage implements OnInit, OnDestroy {
     }
 
     private buildHotspots(): SceneHotspot[] {
-        if (this.character?.combat?.inCombat) {
-            return [];
-        }
-
         const currentType = this.character?.actions?.currentAction?.type;
+        const fighting = !!this.character?.combat?.inCombat;
 
         return (this.hub?.hotspots ?? [])
-            .filter(definition => definition.actionType === undefined || !!this.availableAction(definition.actionType))
-            .map(definition => ({
-                id: definition.id,
-                label: definition.label,
-                caption: definition.caption,
-                x: definition.x,
-                y: definition.y,
-                tone: definition.tone,
-                active: definition.actionType !== undefined && definition.actionType === currentType,
-            }));
+            .map(definition => {
+                const available = !fighting && (definition.actionType === undefined || !!this.availableAction(definition.actionType));
+
+                return {
+                    id: definition.id,
+                    label: definition.label,
+                    caption: definition.caption,
+                    x: definition.x,
+                    y: definition.y,
+                    tone: definition.tone,
+                    active: available && definition.actionType !== undefined && definition.actionType === currentType,
+                    available,
+                    art: definition.art,
+                    scale: definition.scale ?? 1,
+                };
+            })
+            .filter(hotspot => hotspot.available || !!hotspot.art);
     }
 
     private buildActivity(): SceneActivity | null {
