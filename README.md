@@ -107,6 +107,17 @@ cd ./IdleServer
 
 TODO: Add server building process
 
+### 🔌 Choosing the port
+The server listens on port `8080` by default. To use another one, pass
+`--port <number>` or set the `IDLE_PORT` environment variable (1–65535):
+
+```bash
+IdleServer --port 8081
+```
+
+In the web client, type the matching address on the login screen (for
+example `http://127.0.0.1:8081`).
+
 ### 🌍 Choosing the world
 The server loads its world (items, creatures, skills, actions, stages...) from
 a folder of JSON files. By default that is `IdleData/` next to the project;

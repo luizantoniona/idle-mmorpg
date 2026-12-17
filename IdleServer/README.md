@@ -5,7 +5,7 @@
   - Communicates with the client via API and WebSocket.
   - Loads static game data (items, maps, skills) at runtime from JSON files.
 
-Base URL: http://localhost:8080
+Base URL: http://localhost:8080 (default; change it with `--port <number>` or the `IDLE_PORT` environment variable)
 
 ### 📖 **Documentation**:  
 [`API`](https://github.com/luizantoniona/idle-mmorpg/tree/main/documentation/API.md) – API requests documentation.  

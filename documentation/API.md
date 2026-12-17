@@ -1,6 +1,6 @@
 # 📘 API Documentation
 
-This document lists the HTTP endpoints exposed by the **idle‑mmorpg** server. All routes are relative to the base URL (by default `http://localhost:8080`).
+This document lists the HTTP endpoints exposed by the **idle‑mmorpg** server. All routes are relative to the base URL (by default `http://localhost:8080`; the port can be changed with `--port` or `IDLE_PORT`).
 
 ### ✋ Authentication
 - Most endpoints require a valid session token in the `Authorization` header.
