@@ -280,6 +280,10 @@ export class GamePage implements OnInit, OnDestroy {
         }
     }
 
+    get freeSkillPoints(): number {
+        return this.skillTrees.reduce((total, tree) => total + tree.points, 0);
+    }
+
     get inCombat(): boolean {
         return !!this.character?.combat?.inCombat;
     }

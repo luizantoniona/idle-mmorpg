@@ -19,6 +19,9 @@
                 <path [attr.d]="screen.icon" />
             </svg>
             {{ screen.label }}
+            @if (pendingOf(screen.id) > 0) {
+            <span class="pending" aria-label="Unspent skill points">{{ pendingOf(screen.id) }}</span>
+            }
         </button>
         }
     </nav>

@@ -18,7 +18,8 @@
         </div>
     </header>
 
-    <app-dock class="dock" [character]="character!" [activeScreen]="screen" (screenSelected)="toggleScreen($event)"
+    <app-dock class="dock" [character]="character!" [activeScreen]="screen" [heroPoints]="freeSkillPoints"
+        (screenSelected)="toggleScreen($event)"
         (idleSelected)="onIdleSelected()" (actionPicked)="onActionPicked($event)" (spellCast)="onSpellCast($event)"
         (leave)="leave()"></app-dock>
     }

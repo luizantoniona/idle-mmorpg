@@ -19,6 +19,9 @@ export class DockComponent {
     @Input() character!: Character;
     @Input() activeScreen: GameScreen | null = null;
 
+    /** Pontos de skill ainda não gastos, somando todas as árvores; aparecem como selo no botão Hero. */
+    @Input() heroPoints = 0;
+
     @Output() screenSelected = new EventEmitter<GameScreen>();
     @Output() idleSelected = new EventEmitter<void>();
     @Output() actionPicked = new EventEmitter<Action>();
@@ -33,5 +36,9 @@ export class DockComponent {
 
     get level(): number | null {
         return this.character?.progression?.level ?? null;
+    }
+
+    pendingOf(screen: GameScreen): number {
+        return screen === "hero" ? this.heroPoints : 0;
     }
 }
