@@ -1,7 +1,7 @@
-<app-panel>
+<app-panel title="Combat">
     @if(!combat || !character.combat.inCombat) {
     <div class="combat-selection">
-        <h2>Combat Selection</h2>
+        <h3>Choose a combat room</h3>
         @if(combatInstances){
         @for(combat of combatInstances; track combat.id){
         <app-card (click)="onJoinClicked(combat.id)"><strong>{{combat.name}}</strong>: {{combat.characters}}</app-card>

@@ -10,4 +10,7 @@ import { CommonModule } from "@angular/common";
     ],
 })
 
-export class PanelComponent { }
+export class PanelComponent {
+    /** Título opcional, mostrado numa faixa no topo do painel. */
+    @Input() title: string = '';
+}

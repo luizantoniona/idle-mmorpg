@@ -1,4 +1,4 @@
-<app-panel>
+<app-panel title="Action">
     @if(character && character.actions){
     @for(action of character.actions.availableActions; track action.type){
     <app-button text="{{action.description}}" (clickEvent)="onActionClicked(action)"></app-button>

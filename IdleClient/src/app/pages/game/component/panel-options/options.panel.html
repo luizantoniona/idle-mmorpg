@@ -1,10 +1,7 @@
-<app-panel>
-    <div class="options">
-        <app-button text="Chat" (clickEvent)="onChatClick()"></app-button>
-        <app-button text="Appearance" (clickEvent)="onAppearanceClick()"></app-button>
-        <!-- TODO:<app-button text="Bestiary"></app-button> -->
-    </div>
-</app-panel>
+<div class="options">
+    <app-button text="Chat" (clickEvent)="onChatClick()"></app-button>
+    <app-button text="Appearance" (clickEvent)="onAppearanceClick()"></app-button>
+</div>
 
 <app-chat-popup [visible]="showChat" (closed)="onClose()">
 </app-chat-popup>

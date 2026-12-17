@@ -1,72 +1,90 @@
-.tabs {
-    display: flex;
-    gap: 8px;
+:host {
+    display: block;
 }
 
-.slot {
-    width: 40px;
-    height: 40px;
+.paperdoll {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 8px 0;
+}
+
+.identity {
+    text-align: center;
+
+    .name {
+        margin: 0;
+        font-size: 28px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+    }
+
+    .level {
+        font-size: 13px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--color-action);
+    }
+}
+
+.board {
+    display: grid;
+    grid-template-columns: 96px minmax(180px, 280px) 96px;
+    grid-template-rows: repeat(5, auto);
+    justify-content: center;
+    justify-items: center;
+    align-items: center;
+    gap: 14px 24px;
+    padding: 24px 8px;
+    border-radius: var(--border-radius);
+    background:
+        radial-gradient(ellipse at 50% 70%, var(--color-surface-raised), transparent 70%),
+        var(--color-surface-sunken);
+}
+
+.slot-cell {
+    --item-size: 76px;
+}
+
+.slot-cell.big {
+    --item-size: 92px;
+}
+
+.helmet { grid-column: 1; grid-row: 1; }
+.armor { grid-column: 1; grid-row: 2; }
+.leg { grid-column: 1; grid-row: 3; }
+.boot { grid-column: 1; grid-row: 4; }
+.weapon { grid-column: 1; grid-row: 5; }
+
+.amulet { grid-column: 3; grid-row: 1; }
+.ring { grid-column: 3; grid-row: 2; }
+.offhand { grid-column: 3; grid-row: 5; }
+
+.figure {
+    grid-column: 2;
+    grid-row: 1 / span 5;
+    width: 100%;
+    height: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
+
+    svg {
+        width: 100%;
+        max-height: 440px;
+        filter: drop-shadow(0 0 18px var(--color-accent));
+    }
 }
 
-.equipment-layout {
-    display: grid;
-    grid-template-areas:
-        "amulet helmet ring"
-        "weapon armor offhand"
-        ". leg ."
-        ". boot .";
-    grid-template-columns: repeat(3, 40px);
-    gap: 8px;
-    justify-items: center;
-    align-items: center;
-    padding: 8px;
-}
+.platform { fill: var(--color-surface-sunken); stroke: var(--color-border); stroke-width: 1; }
+.head { fill: var(--color-surface-raised); stroke: var(--color-border); stroke-width: 2; }
+.visor { fill: var(--color-accent); opacity: 0.8; }
+.shoulders { fill: var(--color-action); opacity: 0.85; }
+.torso { fill: var(--color-surface-raised); stroke: var(--color-border); stroke-width: 2; }
+.legs { fill: var(--color-surface-raised); stroke: var(--color-border); stroke-width: 2; }
+.core { fill: var(--color-accent); }
 
-.amulet {
-    grid-area: amulet;
-}
-
-.ring {
-    grid-area: ring;
-}
-
-.helmet {
-    grid-area: helmet;
-}
-
-.armor {
-    grid-area: armor;
-}
-
-.leg {
-    grid-area: leg;
-}
-
-.boot {
-    grid-area: boot;
-}
-
-.weapon {
-    grid-area: weapon;
-}
-
-.offhand {
-    grid-area: offhand;
-}
-
-.wallet-layout {
-    width: 100%;
-}
-
-.copper,
-.silver,
-.gold {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    width: 100%;
-    gap: 4px;
+.empty {
+    text-align: center;
+    color: var(--color-text-muted);
 }

@@ -40,10 +40,4 @@ export class CharacterSpellsPanel {
             },
         });
     }
-
-    onLearnSpellClicked(): void {
-        this.sendMessage({
-            // TODO: Learn new spell -> open new popup?
-        });
-    }
 }

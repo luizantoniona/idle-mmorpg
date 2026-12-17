@@ -2,7 +2,7 @@ import { Component, Input, inject } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { Router } from "@angular/router";
 
-import { BarComponent, ButtonComponent, LoadingComponent, PanelComponent } from "../../../../component/ui";
+import { BarComponent, LoadingComponent, PanelComponent } from "../../../../component/ui";
 
 import { Character } from "../../../../model";
 
@@ -13,7 +13,6 @@ import { Character } from "../../../../model";
     imports: [
         CommonModule,
         BarComponent,
-        ButtonComponent,
         LoadingComponent,
         PanelComponent,
     ],
@@ -28,9 +27,4 @@ export class CharacterDataPanel {
         this.router.navigate(['/account']);
     }
 
-    get nameLevel(): string {
-        return this.character?.progression
-            ? `${this.character.name} (${this.character.progression.level})`
-            : this.character?.name || '...';
-    }
 }

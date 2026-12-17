@@ -1,14 +1,32 @@
+:host {
+    display: block;
+    min-width: 0;
+}
 
 .panel {
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--border-radius);
     box-shadow: var(--box-shadow);
-    padding: 10px;
     color: var(--color-text);
-    align-items: center;
+    overflow: hidden;
+}
 
+.panel-title {
+    padding: 8px 12px;
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-action);
+    background-color: var(--color-surface-raised);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.panel-body {
     display: flex;
     flex-direction: column;
     gap: 12px;
+    padding: 12px;
 }

@@ -8,3 +8,5 @@ export { LoadingComponent } from "./loading/loading.component";
 export { PanelComponent } from "./panel/panel.component";
 export { PopupComponent } from "./popup/popup.component";
 export { TooltipComponent } from "./tooltip/tooltip.component";
+export { TabsComponent } from "./tabs/tabs.component";
+export type { TabItem } from "./tabs/tabs.component";

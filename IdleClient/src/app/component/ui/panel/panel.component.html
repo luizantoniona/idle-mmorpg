@@ -1,3 +1,8 @@
-<div class="panel">
-    <ng-content></ng-content>
-</div>
+<section class="panel">
+    @if(title) {
+    <header class="panel-title">{{ title }}</header>
+    }
+    <div class="panel-body">
+        <ng-content></ng-content>
+    </div>
+</section>

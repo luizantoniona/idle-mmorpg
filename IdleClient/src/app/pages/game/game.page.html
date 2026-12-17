@@ -1,20 +1,57 @@
 <div class="game-layout">
-    <div class="left-panel">
-        <app-character-data-panel [character]="character!"></app-character-data-panel>
-        <app-character-skills-panel [character]="character!"></app-character-skills-panel>
-    </div>
-
-    <div class="main-panel">
-        <app-stage-panel [character]="character!" [stage]="stage!" [hub]="hub"></app-stage-panel>
-        <app-hub-panel [character]="character!" [hub]="hub!" [routes]="hubRoutes"></app-hub-panel>
-        <app-character-action-panel [character]="character!"></app-character-action-panel>
-        <app-character-spells-panel [character]="character!"></app-character-spells-panel>
-        <app-combat-panel [character]="character!"></app-combat-panel>
-    </div>
-
-    <div class="right-panel">
-        <app-character-equipment-panel [character]="character!"></app-character-equipment-panel>
-        <app-character-inventory-panel [character]="character!"></app-character-inventory-panel>
+    <header class="topbar">
+        <span class="brand">iMMO</span>
+        <app-tabs class="nav" [tabs]="sections" [active]="section" (activeChange)="section = $event"></app-tabs>
         <app-options-panel [character]="character!" [stage]="stage!"></app-options-panel>
-    </div>
+    </header>
+
+    <app-character-data-panel [character]="character!"></app-character-data-panel>
+
+    <main class="view">
+        @switch (section) {
+
+        @case ('home') {
+        <app-stage-panel [character]="character!" [stage]="stage!" [hub]="hub"></app-stage-panel>
+
+        <div class="home-grid">
+            <div class="column">
+                <app-character-action-panel [character]="character!"></app-character-action-panel>
+                <app-character-spells-panel [character]="character!"></app-character-spells-panel>
+            </div>
+            <app-character-skills-panel [character]="character!"></app-character-skills-panel>
+        </div>
+        }
+
+        @case ('hero') {
+        <div class="hero-grid">
+            <app-character-equipment-panel [character]="character!"></app-character-equipment-panel>
+
+            <div class="hero-side">
+                <app-tabs [tabs]="heroTabs" [active]="heroTab" (activeChange)="heroTab = $event"></app-tabs>
+
+                @switch (heroTab) {
+                @case ('items') {
+                <app-character-inventory-panel [character]="character!"></app-character-inventory-panel>
+                }
+                @case ('skills') {
+                <app-character-skills-panel [character]="character!"></app-character-skills-panel>
+                }
+                @case ('spells') {
+                <app-character-spells-panel [character]="character!"></app-character-spells-panel>
+                }
+                }
+            </div>
+        </div>
+        }
+
+        @case ('combat') {
+        <app-combat-panel [character]="character!"></app-combat-panel>
+        }
+
+        @case ('map') {
+        <app-hub-panel [character]="character!" [hub]="hub!" [routes]="hubRoutes"></app-hub-panel>
+        }
+
+        }
+    </main>
 </div>

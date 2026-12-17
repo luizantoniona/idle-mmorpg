@@ -1,32 +1,82 @@
 .game-layout {
     display: flex;
-    flex-direction: row;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 100vh;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 0 12px 12px;
+    box-sizing: border-box;
     background-color: var(--color-bg);
     color: var(--color-text);
-    gap: 12px;
-    padding: 8px;
-    // overflow-x: hidden;
 }
 
-.left-panel {
+.topbar {
     display: flex;
-    flex-direction: column;
-    gap: 12px;
-    flex: 0 0 300px;
-    max-width: 300px;
+    align-items: flex-end;
+    gap: 24px;
+    padding-top: 10px;
+
+    app-options-panel {
+        padding-bottom: 6px;
+    }
 }
 
-.main-panel {
+.brand {
+    padding-bottom: 6px;
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-action);
+}
+
+.nav {
     flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
 }
 
-.right-panel {
+.view {
     display: flex;
     flex-direction: column;
     gap: 12px;
-    flex: 0 0 300px;
-    max-width: 300px;
+    min-width: 0;
+}
+
+.home-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+}
+
+.column,
+.hero-side {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 420px;
+    gap: 12px;
+    align-items: start;
+}
+
+@media (max-width: 1000px) {
+    .topbar {
+        flex-wrap: wrap;
+    }
+
+    .nav {
+        order: 3;
+        flex-basis: 100%;
+    }
+
+    .home-grid,
+    .hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }

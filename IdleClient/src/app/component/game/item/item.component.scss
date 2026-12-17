@@ -27,20 +27,28 @@
 }
 
 .slot {
-    width: 40px;
-    height: 40px;
+    width: var(--item-size, 40px);
+    height: var(--item-size, 40px);
+    box-sizing: border-box;
     background: var(--color-surface-raised);
+    border: 2px solid var(--color-border);
     border-radius: var(--border-radius);
     display: flex;
     align-items: center;
     justify-content: center;
     box-shadow: inset var(--box-shadow);
     cursor: pointer;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.slot:hover {
+    border-color: var(--color-accent);
+    box-shadow: var(--glow);
 }
 
 .slot-icon {
-    width: 32px;
-    height: 32px;
+    width: calc(var(--item-size, 40px) * 0.75);
+    height: calc(var(--item-size, 40px) * 0.75);
     border-radius: var(--border-radius);
 }
 

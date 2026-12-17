@@ -1,7 +1,7 @@
 import { Component, Input } from "@angular/core";
 import { CommonModule } from "@angular/common";
 
-import { ButtonComponent, PanelComponent } from "../../../../component/ui";
+import { PanelComponent } from "../../../../component/ui";
 
 import { ItemComponent } from "../../../../component/game";
 
@@ -15,7 +15,6 @@ import { Character } from "../../../../model";
     styleUrls: ["./character-equipment.panel.scss"],
     imports: [
         CommonModule,
-        ButtonComponent,
         PanelComponent,
         CharacterEquipPanel,
         ItemComponent,
@@ -24,12 +23,6 @@ import { Character } from "../../../../model";
 
 export class CharacterEquipmentPanel {
     @Input() character!: Character;
-
-    activeTab: 'EQUIPMENT' | 'WALLET' = 'EQUIPMENT';
-
-    setTab(tab: 'EQUIPMENT' | 'WALLET') {
-        this.activeTab = tab;
-    }
 
     selectedSlot: string = "";
 

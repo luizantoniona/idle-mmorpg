@@ -8,6 +8,8 @@ import {
     CombatPanel, HubPanel, OptionsPanel, StagePanel
 } from "./component";
 
+import { TabItem, TabsComponent } from "../../component/ui";
+
 import { Character, CombatInstance, Hub, HubRoute, Stage } from "../../model";
 
 import { WebsocketService } from "../../service";
@@ -26,7 +28,8 @@ import { WebsocketService } from "../../service";
         CombatPanel,
         HubPanel,
         OptionsPanel,
-        StagePanel
+        StagePanel,
+        TabsComponent
     ],
 })
 
@@ -39,6 +42,21 @@ export class GamePage implements OnInit, OnDestroy {
     hub: Hub | null = null;
     hubRoutes: HubRoute[] = [];
     combatInstances: CombatInstance[] = [];
+
+    sections: TabItem[] = [
+        { id: 'home', label: 'Home' },
+        { id: 'hero', label: 'Hero' },
+        { id: 'combat', label: 'Combat' },
+        { id: 'map', label: 'Map' },
+    ];
+    section = 'home';
+
+    heroTabs: TabItem[] = [
+        { id: 'items', label: 'Items' },
+        { id: 'skills', label: 'Skills' },
+        { id: 'spells', label: 'Spells' },
+    ];
+    heroTab = 'items';
 
     connectionStatus = 'Desconectado';
 
@@ -108,6 +126,9 @@ export class GamePage implements OnInit, OnDestroy {
 
             case 'CHARACTER_COMBAT':
                 if (data.payload?.combat) {
+                    if (this.hasJoinedCombat(data.payload.combat)) {
+                        this.section = 'combat';
+                    }
                     this.character = {
                         ...this.character!,
                         combat: data.payload.combat,
@@ -220,6 +241,10 @@ export class GamePage implements OnInit, OnDestroy {
             default:
                 break;
         }
+    }
+
+    private hasJoinedCombat(incoming: { inCombat: boolean }): boolean {
+        return incoming.inCombat && !this.character?.combat?.inCombat;
     }
 
     sendMessage(data: any): void {

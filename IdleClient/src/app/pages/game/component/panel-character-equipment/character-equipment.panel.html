@@ -1,57 +1,48 @@
 <app-panel>
-    <nav class="tabs">
-        <app-button text="Equip" (click)="setTab('EQUIPMENT')" [disabled]="activeTab === 'EQUIPMENT'"></app-button>
-        <app-button text="Wallet" (click)="setTab('WALLET')" [disabled]="activeTab === 'WALLET'"></app-button>
-    </nav>
+    <div class="paperdoll">
+        <header class="identity">
+            <h2 class="name">{{ character && character.name ? character.name : '...' }}</h2>
+            @if(character && character.progression) {
+            <span class="level">Level {{ character.progression.level }}</span>
+            }
+        </header>
 
-    @if(activeTab == 'EQUIPMENT'){
-    @if(character.equipment){
-    <div class="equipment-layout">
-        <app-item class="amulet" [item]="character.equipment.amulet!" [slot]="'AMULET'" mode="slot"
-            (equip)="onSlotClick($event)"></app-item>
+        @if(character && character.equipment) {
+        <div class="board">
+            <app-item class="slot-cell helmet" [item]="character.equipment.helmet!" [slot]="'HELMET'" mode="slot"
+                (equip)="onSlotClick($event)"></app-item>
+            <app-item class="slot-cell armor" [item]="character.equipment.armor!" [slot]="'ARMOR'" mode="slot"
+                (equip)="onSlotClick($event)"></app-item>
+            <app-item class="slot-cell leg" [item]="character.equipment.leg!" [slot]="'LEG'" mode="slot"
+                (equip)="onSlotClick($event)"></app-item>
+            <app-item class="slot-cell boot" [item]="character.equipment.boot!" [slot]="'BOOT'" mode="slot"
+                (equip)="onSlotClick($event)"></app-item>
+            <app-item class="slot-cell big weapon" [item]="character.equipment.weapon!" [slot]="'WEAPON'" mode="slot"
+                (equip)="onSlotClick($event)"></app-item>
 
-        <app-item class="ring" [item]="character.equipment.ring!" [slot]="'RING'" mode="slot"
-            (equip)="onSlotClick($event)"></app-item>
+            <app-item class="slot-cell amulet" [item]="character.equipment.amulet!" [slot]="'AMULET'" mode="slot"
+                (equip)="onSlotClick($event)"></app-item>
+            <app-item class="slot-cell ring" [item]="character.equipment.ring!" [slot]="'RING'" mode="slot"
+                (equip)="onSlotClick($event)"></app-item>
+            <app-item class="slot-cell big offhand" [item]="character.equipment.offhand!" [slot]="'OFFHAND'"
+                mode="slot" (equip)="onSlotClick($event)"></app-item>
 
-        <app-item class="helmet" [item]="character.equipment.helmet!" [slot]="'HELMET'" mode="slot"
-            (equip)="onSlotClick($event)"></app-item>
-
-        <app-item class="armor" [item]="character.equipment.armor!" [slot]="'ARMOR'" mode="slot"
-            (equip)="onSlotClick($event)"></app-item>
-
-        <app-item class="leg" [item]="character.equipment.leg!" [slot]="'LEG'" mode="slot"
-            (equip)="onSlotClick($event)"></app-item>
-
-        <app-item class="boot" [item]="character.equipment.boot!" [slot]="'BOOT'" mode="slot"
-            (equip)="onSlotClick($event)"></app-item>
-
-        <app-item class="weapon" [item]="character.equipment.weapon!" [slot]="'WEAPON'" mode="slot"
-            (equip)="onSlotClick($event)"></app-item>
-
-        <app-item class="offhand" [item]="character.equipment.offhand!" [slot]="'OFFHAND'" mode="slot"
-            (equip)="onSlotClick($event)"></app-item>
+            <div class="figure" aria-hidden="true">
+                <svg viewBox="0 0 120 220">
+                    <ellipse class="platform" cx="60" cy="208" rx="52" ry="8" />
+                    <circle class="head" cx="60" cy="34" r="20" />
+                    <path class="visor" d="M48 30 H72 V38 H48Z" />
+                    <path class="shoulders" d="M22 66 Q60 48 98 66 L104 96 H16Z" />
+                    <path class="torso" d="M30 70 H90 L96 142 H24Z" />
+                    <circle class="core" cx="60" cy="98" r="9" />
+                    <path class="legs" d="M30 142 H90 L84 204 H66 L60 160 L54 204 H36Z" />
+                </svg>
+            </div>
+        </div>
+        } @else {
+        <p class="empty">No equipment data.</p>
+        }
     </div>
-    }
-    }
-
-    @if(activeTab == 'WALLET'){
-    @if(character.wallet){
-    <div class="wallet-layout">
-        <div class="copper">
-            <img [src]="'assets/coins/copper.gif'" alt="Copper" />
-            <strong>Copper:</strong> {{ character.wallet.copper }}
-        </div>
-        <div class="silver">
-            <img [src]="'assets/coins/silver.gif'" alt="Silver" />
-            <strong>Silver:</strong> {{ character.wallet.silver }}
-        </div>
-        <div class="gold">
-            <img [src]="'assets/coins/gold.gif'" alt="Gold" />
-            <strong>Gold:</strong> {{ character.wallet.gold }}
-        </div>
-    </div>
-    }
-    }
 </app-panel>
 
 <app-character-equip-panel [character]="character" [slot]="selectedSlot" [visible]="showEquip" (closed)="onClose()">
