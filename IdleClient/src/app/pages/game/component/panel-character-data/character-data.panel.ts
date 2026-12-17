@@ -1,8 +1,7 @@
-import { Component, Input, inject } from "@angular/core";
+import { Component, Input } from "@angular/core";
 import { CommonModule } from "@angular/common";
-import { Router } from "@angular/router";
 
-import { BarComponent, LoadingComponent, PanelComponent } from "../../../../component/ui";
+import { BarComponent, LoadingComponent } from "../../../../component/ui";
 
 import { Character } from "../../../../model";
 
@@ -14,17 +13,9 @@ import { Character } from "../../../../model";
         CommonModule,
         BarComponent,
         LoadingComponent,
-        PanelComponent,
     ],
 })
 
 export class CharacterDataPanel {
     @Input() character!: Character;
-
-    private router = inject(Router);
-
-    handleClick() {
-        this.router.navigate(['/account']);
-    }
-
 }

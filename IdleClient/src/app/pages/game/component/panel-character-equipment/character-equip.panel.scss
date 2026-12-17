@@ -13,10 +13,10 @@
     align-items: center;
     justify-content: center;
     box-shadow: inset var(--box-shadow);
+    cursor: pointer;
 }
 
-.item-box img {
-    width: 32px;
-    height: 32px;
-    border-radius: var(--border-radius);
+.item-box app-slot-icon {
+    width: 26px;
+    height: 26px;
 }

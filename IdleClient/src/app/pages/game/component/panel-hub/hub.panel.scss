@@ -1,13 +1,35 @@
-.hub-column {
+.hub-layout {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 16px;
+}
+
+.map-area {
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.side {
+    min-height: 0;
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    width: 100%;
+    gap: 16px;
+    overflow: auto;
 }
 
 .header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
     h3 {
         margin: 0;
+        font-size: 24px;
     }
 }
 
@@ -17,9 +39,20 @@
     color: var(--color-text-muted);
 }
 
+.description {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--color-text-muted);
+}
+
 .map {
     width: 100%;
-    height: auto;
+    height: 100%;
+    max-width: 760px;
+    max-height: 500px;
+    min-width: 0;
+    min-height: 0;
     border: 1px solid var(--color-border);
     border-radius: var(--border-radius);
     background: radial-gradient(circle at 50% 46%, var(--color-surface-raised), var(--color-surface-sunken) 75%);
@@ -147,20 +180,29 @@
 
 .detail {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    padding: 10px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 14px;
     border: 1px solid var(--color-border);
     border-radius: var(--border-radius);
     background-color: var(--color-surface-raised);
+    font-size: 13px;
+
+    strong {
+        font-size: 16px;
+    }
+
+    app-button {
+        margin-top: 4px;
+    }
 }
 
-.detail-text {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    font-size: 12px;
+@media (max-width: 900px) {
+    .hub-layout {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: minmax(240px, 1fr) auto;
+    }
 }
 
 .requirement {

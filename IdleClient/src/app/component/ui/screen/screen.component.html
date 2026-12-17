@@ -1,0 +1,14 @@
+@if (visible) {
+<div class="backdrop" (click)="close()">
+    <section class="screen" role="dialog" [attr.aria-label]="title" (click)="$event.stopPropagation()">
+        <header class="header">
+            <h2 class="title">{{ title }}</h2>
+            <app-button text="Close" type="button" [compact]="true" (clickEvent)="close()"></app-button>
+        </header>
+
+        <div class="body">
+            <ng-content></ng-content>
+        </div>
+    </section>
+</div>
+}

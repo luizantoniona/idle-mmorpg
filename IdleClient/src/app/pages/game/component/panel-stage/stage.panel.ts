@@ -1,7 +1,7 @@
 import { Component, Input, inject } from "@angular/core";
 import { CommonModule } from "@angular/common";
 
-import { ButtonComponent, LoadingComponent, PanelComponent } from "../../../../component/ui";
+import { ButtonComponent, LoadingComponent } from "../../../../component/ui";
 
 import { Character, Hub, Stage } from "../../../../model";
 import { CharacterStageObjective } from "../../../../model/character/character-stage.model";
@@ -15,14 +15,12 @@ type TrailNode = {
     done: boolean;
 };
 
-const TRAIL_START = 6;
-const TRAIL_SPAN = 80;
-
 const OBJECTIVE_LABELS: Record<string, string> = {
     KILL: "Defeat",
     COLLECT: "Deliver",
 };
 
+/** Cartão do hub atual: nome, descrição, trilha do stage, objetivos e avanço de stage. */
 @Component({
     selector: "app-stage-panel",
     templateUrl: "./stage.panel.html",
@@ -31,7 +29,6 @@ const OBJECTIVE_LABELS: Record<string, string> = {
         CommonModule,
         ButtonComponent,
         LoadingComponent,
-        PanelComponent,
     ],
 })
 
@@ -78,20 +75,6 @@ export class StagePanel {
                 done: objective.currentAmount >= objective.stageAmount,
             };
         });
-    }
-
-    get activity(): string {
-        if (this.character?.combat?.inCombat) {
-            return "In combat";
-        }
-
-        return this.character?.actions?.currentAction?.description ?? "Idle";
-    }
-
-    readonly span = TRAIL_SPAN;
-
-    at(fraction: number): number {
-        return TRAIL_START + fraction * TRAIL_SPAN;
     }
 
     objectiveLabel(objective: CharacterStageObjective): string {

@@ -3,7 +3,7 @@ import { CommonModule } from "@angular/common";
 
 import { ButtonComponent, PopupComponent, TooltipComponent } from "../../../../component/ui";
 
-import { ItemComponent } from "../../../../component/game";
+import { ItemComponent, SlotIconComponent } from "../../../../component/game";
 
 import { Character } from "../../../../model";
 import { Item } from "../../../../model";
@@ -20,6 +20,7 @@ import { WebsocketService } from "../../../../service";
         PopupComponent,
         TooltipComponent,
         ItemComponent,
+        SlotIconComponent,
     ],
 })
 

@@ -350,6 +350,12 @@ void WorldInstance::sendHubMessages( CharacterInstance* characterInstance ) {
     hubJson[ "name" ] = currentHub->name();
     hubJson[ "description" ] = currentHub->description();
 
+    hubJson[ "hotspots" ] = Json::Value( Json::arrayValue );
+
+    for ( const auto& hotspot : currentHub->hotspots() ) {
+        hubJson[ "hotspots" ].append( hotspot.toJson() );
+    }
+
     Json::Value hubPayload;
     hubPayload[ "hub" ] = hubJson;
     characterInstance->sendMessage( MessageSenderType::HUB, hubPayload );

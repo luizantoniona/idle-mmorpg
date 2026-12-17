@@ -10,6 +10,10 @@
     transition: background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
+.custom-button.compact {
+    padding: 8px 14px;
+}
+
 .custom-button:hover:not(:disabled),
 .custom-button:focus-visible {
     background-color: var(--color-accent);

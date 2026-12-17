@@ -9,7 +9,7 @@
 
         <app-tooltip>
             <div tooltip-target class="item-box" (click)="equipItem(null)">
-                <img [src]="'assets/slots/' + slot + '.png'" alt="Remove" />
+                <app-slot-icon [slot]="slot"></app-slot-icon>
             </div>
             <div tooltip-content>
                 <strong>Unequip</strong><br />

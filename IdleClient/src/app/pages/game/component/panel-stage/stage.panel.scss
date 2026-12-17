@@ -1,220 +1,96 @@
-.expedition {
+.hub-card {
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    width: 100%;
+    gap: 10px;
+    padding: 16px;
+    color: var(--color-text);
+    background-color: var(--color-overlay);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
 }
 
-.header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-
-    h3 {
-        margin: 0;
-    }
+.caption {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-action);
 }
 
 .hub-name {
-    font-size: 12px;
-    text-transform: uppercase;
+    margin: 0;
+    font-size: 30px;
+    line-height: 1.1;
+}
+
+.description {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.4;
     color: var(--color-text-muted);
 }
 
-.activity {
+.stage {
+    display: flex;
+    align-items: center;
+    gap: 10px;
     font-size: 12px;
-    padding: 4px 10px;
-    border: 1px solid var(--color-border);
-    border-radius: 999px;
-    background-color: var(--color-surface-raised);
+    color: var(--color-text-muted);
 }
 
-.scene {
-    position: relative;
-    height: 160px;
-    overflow: hidden;
-    border: 1px solid var(--color-border);
-    border-radius: var(--border-radius);
-    background: linear-gradient(to bottom, var(--color-surface-sunken), var(--color-surface-raised));
-}
-
-.scenery {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-
-    .hill-far {
-        fill: var(--color-surface);
-    }
-
-    .hill-near {
-        fill: var(--color-bg);
-    }
-}
-
-.beacon {
-    position: absolute;
-    right: 3%;
-    bottom: 44px;
-    width: 24px;
-    height: 48px;
-    overflow: visible;
-
-    svg {
-        overflow: visible;
-    }
-
-    .beacon-tower {
-        fill: var(--color-border);
-    }
-
-    .beacon-lamp {
-        fill: var(--color-text-muted);
-    }
-
-    .beacon-light {
-        fill: var(--color-accent);
-        opacity: 0;
-        transition: opacity 0.6s ease;
-    }
-}
-
-.scene.completed .beacon {
-    .beacon-lamp {
-        fill: var(--color-accent);
-        filter: drop-shadow(0 0 6px var(--color-accent));
-    }
-
-    .beacon-light {
-        opacity: 0.35;
-    }
+.stage-label {
+    white-space: nowrap;
 }
 
 .track {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 44px;
-    height: 0;
-}
-
-.track-line,
-.track-fill {
-    position: absolute;
-    left: 6%;
-    height: 4px;
-    border-radius: 2px;
-}
-
-.track-line {
-    width: 80%;
-    background-color: var(--color-border);
-    opacity: 0.6;
+    position: relative;
+    flex: 1;
+    height: 6px;
+    background-color: var(--color-surface-sunken);
+    border-radius: 4px;
 }
 
 .track-fill {
-    background-color: var(--color-accent);
-    box-shadow: var(--glow);
-    transition: width 0.4s ease;
+    height: 100%;
+    background-color: var(--color-action);
+    border-radius: 4px;
+    transition: width 0.3s ease;
 }
 
 .node {
     position: absolute;
-    top: -5px;
-    transform: translateX(-50%);
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    flex-direction: column-reverse;
-}
-
-.node-dot {
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    background-color: var(--color-surface-sunken);
+    top: -3px;
+    width: 12px;
+    height: 12px;
+    box-sizing: border-box;
+    transform: translateX(-100%);
+    background-color: var(--color-surface-raised);
     border: 2px solid var(--color-border);
-}
+    border-radius: 50%;
 
-.node-count {
-    font-size: 11px;
-    font-weight: bold;
-    padding: 1px 6px;
-    border-radius: 999px;
-    background-color: var(--color-overlay);
-    white-space: nowrap;
-}
-
-.node.done .node-dot {
-    background-color: var(--color-accent);
-    border-color: var(--color-accent);
-    box-shadow: var(--glow);
-}
-
-.walker {
-    position: absolute;
-    bottom: 48px;
-    width: 24px;
-    height: 40px;
-    transform: translateX(-50%);
-    transition: left 0.4s ease;
-    animation: bob 1.4s ease-in-out infinite;
-
-    .walker-head,
-    .walker-body {
-        fill: var(--color-text);
-    }
-
-    .walker-core {
-        fill: var(--color-accent);
-        filter: drop-shadow(0 0 4px var(--color-accent));
-    }
-}
-
-@keyframes bob {
-    0%,
-    100% {
-        margin-bottom: 0;
-    }
-
-    50% {
-        margin-bottom: 3px;
+    &.done {
+        background-color: var(--color-action);
+        border-color: var(--color-action);
     }
 }
 
 .objectives {
-    list-style: none;
     margin: 0;
     padding: 0;
+    list-style: none;
     display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
 
     li {
         display: flex;
-        gap: 8px;
-        font-size: 12px;
-        padding: 4px 10px;
-        border: 1px solid var(--color-border);
-        border-radius: var(--border-radius);
-        background-color: var(--color-surface-raised);
+        justify-content: space-between;
+        gap: 12px;
     }
 
     li.done {
-        border-color: var(--color-positive);
-        color: var(--color-positive);
+        color: var(--color-text-muted);
     }
-}
-
-.footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-}
-
-.hint {
-    font-size: 12px;
-    color: var(--color-text-muted);
 }

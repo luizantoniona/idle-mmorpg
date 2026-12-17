@@ -2,6 +2,14 @@
     "id": "main_city",
     "name": "Main City",
     "description": "The largest city left, kept alive by its beacon.",
+    "scene": {
+        "hotspots": [
+            { "id": "training", "label": "Training Yard", "caption": "Train", "x": 185, "y": 566, "tone": "action", "action": "TRAIN" },
+            { "id": "mine", "label": "Copper Mine", "caption": "Mine", "x": 1160, "y": 575, "tone": "action", "action": "MINING" },
+            { "id": "arena", "label": "Arena Gate", "caption": "Combat", "x": 650, "y": 540, "tone": "danger", "screen": "combat" },
+            { "id": "beacon", "label": "Beacon Tower", "caption": "Travel", "x": 930, "y": 400, "tone": "action", "screen": "map" }
+        ]
+    },
     "actions": [
         {
             "id": "TRAIN",

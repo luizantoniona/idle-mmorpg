@@ -1,20 +1,18 @@
-:host {
-    display: block;
-}
-
 .paperdoll {
+    flex: 1;
+    min-height: 0;
     display: flex;
     flex-direction: column;
-    gap: 16px;
-    padding: 8px 0;
+    gap: 12px;
 }
 
 .identity {
+    flex: none;
     text-align: center;
 
     .name {
         margin: 0;
-        font-size: 28px;
+        font-size: clamp(20px, 3.4vh, 28px);
         letter-spacing: 0.12em;
         text-transform: uppercase;
     }
@@ -28,14 +26,15 @@
 }
 
 .board {
+    flex: 1;
+    min-height: 0;
     display: grid;
-    grid-template-columns: 96px minmax(180px, 280px) 96px;
-    grid-template-rows: repeat(5, auto);
-    justify-content: center;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: repeat(5, minmax(0, 1fr));
     justify-items: center;
     align-items: center;
-    gap: 14px 24px;
-    padding: 24px 8px;
+    gap: 8px 24px;
+    padding: 12px 8px;
     border-radius: var(--border-radius);
     background:
         radial-gradient(ellipse at 50% 70%, var(--color-surface-raised), transparent 70%),
@@ -43,11 +42,11 @@
 }
 
 .slot-cell {
-    --item-size: 76px;
+    --item-size: clamp(44px, 8.5vh, 76px);
 }
 
 .slot-cell.big {
-    --item-size: 92px;
+    --item-size: clamp(52px, 10.5vh, 92px);
 }
 
 .helmet { grid-column: 1; grid-row: 1; }
@@ -65,13 +64,14 @@
     grid-row: 1 / span 5;
     width: 100%;
     height: 100%;
+    min-height: 0;
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     justify-content: center;
 
     svg {
-        width: 100%;
-        max-height: 440px;
+        height: 100%;
+        max-width: 100%;
         filter: drop-shadow(0 0 18px var(--color-accent));
     }
 }

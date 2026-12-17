@@ -1,66 +1,31 @@
-<app-panel>
-    @if(character && character.stage) {
-    <div class="expedition">
-        <header class="header">
-            <div>
-                <span class="hub-name">{{ hub?.name }}</span>
-                <h3>Stage {{ stageLevel }}</h3>
-            </div>
-            <span class="activity">{{ activity }}</span>
-        </header>
+<section class="hub-card">
+    @if (character && character.stage) {
+    <span class="caption">Beacon network</span>
+    <h1 class="hub-name">{{ hub?.name }}</h1>
+    <p class="description">{{ hub?.description }}</p>
 
-        <div class="scene" [class.completed]="completed">
-            <svg class="scenery" viewBox="0 0 600 160" preserveAspectRatio="none" aria-hidden="true">
-                <path class="hill-far" d="M0 100 C80 60 160 95 240 72 S400 50 480 82 S560 70 600 62 V160 H0Z" />
-                <path class="hill-near" d="M0 132 C100 112 180 138 280 122 S440 106 600 128 V160 H0Z" />
-            </svg>
-
-            <div class="beacon" aria-hidden="true">
-                <svg viewBox="0 0 24 48">
-                    <path class="beacon-light" d="M12 12 L-40 4 L-40 20 Z" />
-                    <path class="beacon-tower" d="M8 46 L10 16 H14 L16 46 Z" />
-                    <rect class="beacon-lamp" x="9" y="9" width="6" height="7" rx="1.5" />
-                </svg>
-            </div>
-
-            <div class="track">
-                <div class="track-line"></div>
-                <div class="track-fill" [style.width.%]="progress * span"></div>
-
-                @for(node of nodes; track $index) {
-                <div class="node" [class.done]="node.done" [style.left.%]="at(node.position)">
-                    <span class="node-count">{{ node.objective.currentAmount }}/{{ node.objective.stageAmount }}</span>
-                    <span class="node-dot"></span>
-                </div>
-                }
-            </div>
-
-            <div class="walker" [style.left.%]="at(progress)" aria-hidden="true">
-                <svg viewBox="0 0 24 40">
-                    <circle class="walker-head" cx="12" cy="7" r="5" />
-                    <path class="walker-body" d="M6 14 H18 L20 30 H15 L14 40 H10 L9 30 H4 Z" />
-                    <circle class="walker-core" cx="12" cy="21" r="2.4" />
-                </svg>
-            </div>
-        </div>
-
-        <ul class="objectives">
-            @for(objective of objectives; track $index) {
-            <li [class.done]="objective.currentAmount >= objective.stageAmount">
-                <span>{{ objectiveLabel(objective) }} {{ objective.targetName }}</span>
-                <strong>{{ objective.currentAmount }} / {{ objective.stageAmount }}</strong>
-            </li>
+    <div class="stage">
+        <span class="stage-label">Stage {{ stageLevel }}</span>
+        <div class="track">
+            <div class="track-fill" [style.width.%]="progress * 100"></div>
+            @for (node of nodes; track $index) {
+            <span class="node" [class.done]="node.done" [style.left.%]="node.position * 100"></span>
             }
-        </ul>
-
-        <footer class="footer">
-            <span class="hint">{{ completed ? "Trail cleared. The way ahead is open." : "Complete every objective to
-                advance." }}</span>
-            <app-button text="Next stage" (clickEvent)="onNextStage()" [disabled]="!completed"></app-button>
-        </footer>
+        </div>
     </div>
+
+    <ul class="objectives">
+        @for (objective of objectives; track $index) {
+        <li [class.done]="objective.currentAmount >= objective.stageAmount">
+            <span>{{ objectiveLabel(objective) }} {{ objective.targetName }}</span>
+            <strong>{{ objective.currentAmount }} / {{ objective.stageAmount }}</strong>
+        </li>
+        }
+    </ul>
+
+    <app-button text="Next stage" type="button" (clickEvent)="onNextStage()" [disabled]="!completed"></app-button>
 
     } @else {
     <app-loading></app-loading>
     }
-</app-panel>
+</section>

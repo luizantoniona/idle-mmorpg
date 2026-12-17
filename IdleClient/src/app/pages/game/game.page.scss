@@ -1,82 +1,70 @@
+$edge: 24px;
+$hub-card-width: 330px;
+
 .game-layout {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    min-height: 100vh;
-    max-width: 1500px;
-    margin: 0 auto;
-    padding: 0 12px 12px;
-    box-sizing: border-box;
-    background-color: var(--color-bg);
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
     color: var(--color-text);
+    background-color: var(--color-bg);
 }
 
-.topbar {
+.hud {
+    position: absolute;
+    top: $edge;
+    left: $edge;
+    right: $edge;
+    display: grid;
+    grid-template-columns: $hub-card-width minmax(0, 1fr) auto;
+    gap: $edge;
+    align-items: start;
+    pointer-events: none;
+
+    > * {
+        pointer-events: auto;
+    }
+}
+
+.vitals {
+    width: 100%;
+    max-width: 520px;
+    justify-self: center;
+}
+
+.account {
     display: flex;
+    flex-direction: column;
     align-items: flex-end;
-    gap: 24px;
-    padding-top: 10px;
-
-    app-options-panel {
-        padding-bottom: 6px;
-    }
+    gap: 8px;
 }
 
-.brand {
-    padding-bottom: 6px;
-    font-family: var(--font-display);
-    font-size: 24px;
-    font-weight: bold;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--color-action);
+.dock {
+    position: absolute;
+    left: $edge;
+    right: $edge;
+    bottom: 16px;
+    z-index: 20;
 }
 
-.nav {
+.fill {
     flex: 1;
-}
-
-.view {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
     min-width: 0;
 }
 
-.home-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 12px;
-    align-items: start;
+.equipment {
+    flex: 0 1 560px;
+    min-width: 380px;
 }
 
-.column,
-.hero-side {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    min-width: 0;
-}
-
-.hero-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 420px;
-    gap: 12px;
-    align-items: start;
-}
-
-@media (max-width: 1000px) {
-    .topbar {
-        flex-wrap: wrap;
-    }
-
-    .nav {
-        order: 3;
-        flex-basis: 100%;
-    }
-
-    .home-grid,
-    .hero-grid {
+@media (max-width: 900px) {
+    .hud {
         grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .account {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
     }
 }

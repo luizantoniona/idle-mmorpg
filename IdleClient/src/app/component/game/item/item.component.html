@@ -5,7 +5,7 @@
         @if(item && item.id){
         <app-image [class.slot-icon]="mode === 'slot'" [src]="item.icon" [alt]="item.name"></app-image>
         } @else if(mode === 'slot') {
-        <img class="slot-icon" [src]="'assets/slots/' + slot + '.png'" />
+        <app-slot-icon class="slot-icon" [slot]="slot ?? ''"></app-slot-icon>
         }
 
         @if(mode === 'inventory' && item && item.amount > 0){

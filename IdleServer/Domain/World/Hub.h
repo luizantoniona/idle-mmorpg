@@ -9,6 +9,7 @@
 #include <Domain/Stage/Stage.h>
 
 #include "HubCost.h"
+#include "HubHotspot.h"
 
 namespace Domain {
 
@@ -45,9 +46,13 @@ public:
     const std::vector<Action>& actions() const;
     void setActions( const std::vector<Action>& actions );
 
+    const std::vector<HubHotspot>& hotspots() const;
+    void setHotspots( const std::vector<HubHotspot>& hotspots );
+
 private:
     std::vector<std::unique_ptr<Stage>> _stages;
     std::vector<Action> _actions;
+    std::vector<HubHotspot> _hotspots;
     std::vector<HubCost> _unlockCosts;
     std::string _id;
     std::string _name;

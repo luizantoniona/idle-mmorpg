@@ -3,33 +3,39 @@ import { Router } from "@angular/router";
 import { Subscription } from "rxjs";
 
 import {
-    CharacterActionPanel, CharacterDataPanel, CharacterEquipmentPanel, CharacterInventoryPanel,
-    CharacterSkillsPanel, CharacterSpellsPanel,
-    CombatPanel, HubPanel, OptionsPanel, StagePanel
+    ActionChoicePopup, CharacterDataPanel, CharacterEquipmentPanel, CharacterInventoryPanel,
+    CharacterSkillsPanel, CharacterSpellsPanel, CombatPanel, DockComponent, HubPanel,
+    HubSceneComponent, OptionsPanel, StagePanel, WalletComponent
 } from "./component";
+import type { SceneActivity, SceneHotspot } from "./component";
 
-import { TabItem, TabsComponent } from "../../component/ui";
+import { ScreenComponent } from "../../component/ui";
 
-import { Character, CombatInstance, Hub, HubRoute, Stage } from "../../model";
+import { Action, ActionOption, ActionType, Character, Hub, HubHotspot, HubRoute, Spell, Stage } from "../../model";
 
 import { WebsocketService } from "../../service";
+
+import { GameScreen, SCREEN_TITLES } from "./game-screen";
 
 @Component({
     selector: "app-game-page",
     templateUrl: "./game.page.html",
     styleUrls: ["./game.page.scss"],
     imports: [
-        CharacterActionPanel,
+        ActionChoicePopup,
         CharacterDataPanel,
         CharacterEquipmentPanel,
         CharacterInventoryPanel,
         CharacterSkillsPanel,
         CharacterSpellsPanel,
         CombatPanel,
+        DockComponent,
         HubPanel,
+        HubSceneComponent,
         OptionsPanel,
+        ScreenComponent,
         StagePanel,
-        TabsComponent
+        WalletComponent
     ],
 })
 
@@ -37,30 +43,37 @@ export class GamePage implements OnInit, OnDestroy {
     private router = inject(Router);
     private websocketService = inject(WebsocketService);
 
-    character: Character | null = null;
+    hotspots: SceneHotspot[] = [];
+    activity: SceneActivity | null = null;
     stage: Stage | null = null;
-    hub: Hub | null = null;
     hubRoutes: HubRoute[] = [];
-    combatInstances: CombatInstance[] = [];
-
-    sections: TabItem[] = [
-        { id: 'home', label: 'Home' },
-        { id: 'hero', label: 'Hero' },
-        { id: 'combat', label: 'Combat' },
-        { id: 'map', label: 'Map' },
-    ];
-    section = 'home';
-
-    heroTabs: TabItem[] = [
-        { id: 'items', label: 'Items' },
-        { id: 'skills', label: 'Skills' },
-        { id: 'spells', label: 'Spells' },
-    ];
-    heroTab = 'items';
+    screen: GameScreen | null = null;
+    choosingAction: Action | null = null;
 
     connectionStatus = 'Desconectado';
 
     private subscriptions = new Subscription();
+    private currentCharacter: Character | null = null;
+    private currentHub: Hub | null = null;
+
+    get hub(): Hub | null {
+        return this.currentHub;
+    }
+
+    set hub(value: Hub | null) {
+        this.currentHub = value;
+        this.hotspots = this.buildHotspots();
+    }
+
+    get character(): Character | null {
+        return this.currentCharacter;
+    }
+
+    set character(value: Character | null) {
+        this.currentCharacter = value;
+        this.hotspots = this.buildHotspots();
+        this.activity = this.buildActivity();
+    }
 
     ngOnInit(): void {
         const navState = this.router.currentNavigation()?.extras.state;
@@ -127,7 +140,7 @@ export class GamePage implements OnInit, OnDestroy {
             case 'CHARACTER_COMBAT':
                 if (data.payload?.combat) {
                     if (this.hasJoinedCombat(data.payload.combat)) {
-                        this.section = 'combat';
+                        this.screen = 'combat';
                     }
                     this.character = {
                         ...this.character!,
@@ -241,6 +254,112 @@ export class GamePage implements OnInit, OnDestroy {
             default:
                 break;
         }
+    }
+
+    get screenTitle(): string {
+        return this.screen ? SCREEN_TITLES[this.screen] : '';
+    }
+
+    private buildHotspots(): SceneHotspot[] {
+        const currentType = this.character?.actions?.currentAction?.type;
+
+        return (this.hub?.hotspots ?? [])
+            .filter(definition => definition.actionType === undefined || !!this.availableAction(definition.actionType))
+            .map(definition => ({
+                id: definition.id,
+                label: definition.label,
+                caption: definition.caption,
+                x: definition.x,
+                y: definition.y,
+                tone: definition.tone,
+                active: definition.actionType !== undefined && definition.actionType === currentType,
+            }));
+    }
+
+    private buildActivity(): SceneActivity | null {
+        const actions = this.character?.actions;
+
+        if (!actions?.currentAction || actions.currentAction.type === ActionType.IDLE || this.character?.combat?.inCombat) {
+            return null;
+        }
+
+        return {
+            label: actions.currentAction.description,
+            percent: actions.duration > 0 ? Math.min(100, Math.round(actions.counter / actions.duration * 100)) : 0,
+        };
+    }
+
+    toggleScreen(screen: GameScreen): void {
+        this.screen = this.screen === screen ? null : screen;
+    }
+
+    closeScreen(): void {
+        this.screen = null;
+    }
+
+    leave(): void {
+        this.router.navigate(['/account']);
+    }
+
+    onHotspotSelected(id: string): void {
+        const definition: HubHotspot | undefined = this.hub?.hotspots.find(candidate => candidate.id === id);
+        if (!definition) {
+            return;
+        }
+
+        if (definition.screen) {
+            this.screen = definition.screen as GameScreen;
+            return;
+        }
+
+        const action = definition.actionType === undefined ? undefined : this.availableAction(definition.actionType);
+        if (action) {
+            this.onActionPicked(action);
+        }
+    }
+
+    onIdleSelected(): void {
+        this.sendMessage({
+            type: 'CHARACTER_ACTION_SET',
+            payload: { type: ActionType.IDLE, minSkillLevel: 0 },
+        });
+    }
+
+    onActionPicked(action: Action): void {
+        const options = action.options ?? [];
+
+        if (options.length === 1) {
+            this.startAction(action, options[0]);
+
+        } else if (options.length > 1) {
+            this.choosingAction = action;
+        }
+    }
+
+    onOptionChosen(option: ActionOption): void {
+        if (this.choosingAction) {
+            this.startAction(this.choosingAction, option);
+        }
+    }
+
+    onSpellCast(spell: Spell): void {
+        this.sendMessage({
+            type: 'CHARACTER_CAST_SPELL',
+            payload: { id: spell.id, type: spell.type },
+        });
+    }
+
+    private availableAction(type: number): Action | undefined {
+        return this.character?.actions?.availableActions?.find(action => action.type === type);
+    }
+
+    private startAction(action: Action, option: ActionOption): void {
+        this.sendMessage({
+            type: 'CHARACTER_ACTION_SET',
+            payload: { type: action.type, minSkillLevel: option.minSkillLevel },
+        });
+
+        this.choosingAction = null;
     }
 
     private hasJoinedCombat(incoming: { inCombat: boolean }): boolean {

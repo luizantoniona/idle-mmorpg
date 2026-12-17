@@ -8,6 +8,14 @@
             { "type": "ITEM", "id": "coin_copper", "amount": 20 }
         ]
     },
+    "scene": {
+        "hotspots": [
+            { "id": "training", "label": "Outpost Yard", "caption": "Train", "x": 185, "y": 566, "tone": "action", "action": "TRAIN" },
+            { "id": "mine", "label": "Outpost Quarry", "caption": "Mine", "x": 1160, "y": 575, "tone": "action", "action": "MINING" },
+            { "id": "arena", "label": "Outpost Pit", "caption": "Combat", "x": 650, "y": 540, "tone": "danger", "screen": "combat" },
+            { "id": "beacon", "label": "Beacon", "caption": "Travel", "x": 930, "y": 400, "tone": "action", "screen": "map" }
+        ]
+    },
     "actions": [
         {
             "id": "TRAIN",

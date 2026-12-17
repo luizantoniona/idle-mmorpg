@@ -5,6 +5,7 @@ namespace Domain {
 Hub::Hub() :
     _stages(),
     _actions(),
+    _hotspots(),
     _unlockCosts(),
     _id( "" ),
     _name( "" ),
@@ -97,6 +98,14 @@ const std::vector<Action>& Hub::actions() const {
 
 void Hub::setActions( const std::vector<Action>& actions ) {
     _actions = actions;
+}
+
+const std::vector<HubHotspot>& Hub::hotspots() const {
+    return _hotspots;
+}
+
+void Hub::setHotspots( const std::vector<HubHotspot>& hotspots ) {
+    _hotspots = hotspots;
 }
 
 } // namespace Domain

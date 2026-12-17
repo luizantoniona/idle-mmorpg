@@ -3,6 +3,8 @@ import { CommonModule } from "@angular/common";
 
 import { ButtonComponent, ImageComponent, TooltipComponent } from "../../ui";
 
+import { SlotIconComponent } from "../slot-icon/slot-icon.component";
+
 import { Item } from "../../../model";
 
 export type ItemMode = "inventory" | "slot" | "equip";
@@ -15,6 +17,7 @@ export type ItemMode = "inventory" | "slot" | "equip";
         CommonModule,
         ButtonComponent,
         ImageComponent,
+        SlotIconComponent,
         TooltipComponent,
     ],
 })

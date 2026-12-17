@@ -2,6 +2,7 @@
 
 #include <iostream>
 
+#include <Domain/Action/ActionHelper.h>
 #include <Domain/Item/ItemHelper.h>
 #include <Engine/Manager/Action/ActionFactory.h>
 #include <Engine/Manager/Item/ItemManager.h>
@@ -65,6 +66,8 @@ std::unique_ptr<Domain::Hub> HubFactory::createHub( const std::string& worldPath
 
     hub->setActions( ActionFactory::createHubActions( hubJson[ "actions" ], hubPath + "hub.json" ) );
 
+    hub->setHotspots( createHotspots( hubJson[ "scene" ], *hub ) );
+
     for ( const Json::Value& stageEntry : hubJson[ "stages" ] ) {
         const std::string stageFile = hubPath + stageEntry.asString() + ".json";
 
@@ -87,6 +90,85 @@ std::unique_ptr<Domain::Hub> HubFactory::createHub( const std::string& worldPath
     std::cout << "HubFactory::createHub Number of stages loaded: " << hub->stages().size() << std::endl;
 
     return hub;
+}
+
+std::vector<Domain::HubHotspot> HubFactory::createHotspots( const Json::Value& sceneJson, const Domain::Hub& hub ) {
+    std::vector<Domain::HubHotspot> hotspots;
+    bool hasCombatHotspot = false;
+
+    for ( const Json::Value& hotspotJson : sceneJson[ "hotspots" ] ) {
+        Domain::HubHotspot hotspot;
+        hotspot.setId( hotspotJson[ "id" ].asString() );
+        hotspot.setLabel( hotspotJson[ "label" ].asString() );
+        hotspot.setCaption( hotspotJson[ "caption" ].asString() );
+        hotspot.setTone( hotspotJson.get( "tone", "action" ).asString() );
+        hotspot.setX( hotspotJson[ "x" ].asInt() );
+        hotspot.setY( hotspotJson[ "y" ].asInt() );
+
+        const bool hasAction = hotspotJson.isMember( "action" );
+        const bool hasScreen = hotspotJson.isMember( "screen" );
+
+        if ( hotspot.id().empty() || hasAction == hasScreen ) {
+            std::cerr << "HubFactory::createHotspots [INVALID HOTSPOT] '" << hotspot.id() << "' in hub " << hub.id() << " (needs an id and exactly one of action or screen)" << std::endl;
+            continue;
+        }
+
+        if ( hotspot.tone() != "action" && hotspot.tone() != "danger" ) {
+            std::cerr << "HubFactory::createHotspots [UNKNOWN TONE] " << hotspot.tone() << " in hotspot " << hotspot.id() << " of hub " << hub.id() << std::endl;
+            continue;
+        }
+
+        bool duplicated = false;
+
+        for ( const auto& existing : hotspots ) {
+            duplicated = duplicated || existing.id() == hotspot.id();
+        }
+
+        if ( duplicated ) {
+            std::cerr << "HubFactory::createHotspots [DUPLICATE HOTSPOT] " << hotspot.id() << " in hub " << hub.id() << std::endl;
+            continue;
+        }
+
+        if ( hasScreen ) {
+            const std::string screen = hotspotJson[ "screen" ].asString();
+
+            if ( screen != "hero" && screen != "bag" && screen != "map" && screen != "combat" ) {
+                std::cerr << "HubFactory::createHotspots [UNKNOWN SCREEN] " << screen << " in hotspot " << hotspot.id() << " of hub " << hub.id() << std::endl;
+                continue;
+            }
+
+            hotspot.setScreen( screen );
+            hasCombatHotspot = hasCombatHotspot || screen == "combat";
+
+        } else {
+            const Domain::ActionType actionType = Domain::ActionHelper::stringToType( hotspotJson[ "action" ].asString() );
+
+            if ( actionType == Domain::ActionType::UNKNOWN ) {
+                std::cerr << "HubFactory::createHotspots [UNKNOWN ACTION] " << hotspotJson[ "action" ].asString() << " in hotspot " << hotspot.id() << " of hub " << hub.id() << std::endl;
+                continue;
+            }
+
+            bool inHub = false;
+
+            for ( const auto& action : hub.actions() ) {
+                inHub = inHub || action.type() == actionType;
+            }
+
+            if ( !inHub ) {
+                std::cerr << "HubFactory::createHotspots [ACTION NOT IN HUB] " << hotspotJson[ "action" ].asString() << " in hotspot " << hotspot.id() << " of hub " << hub.id() << std::endl;
+            }
+
+            hotspot.setActionType( actionType );
+        }
+
+        hotspots.push_back( hotspot );
+    }
+
+    if ( !hasCombatHotspot ) {
+        std::cerr << "HubFactory::createHotspots [NO COMBAT HOTSPOT] hub " << hub.id() << " has no way to open the combat screen" << std::endl;
+    }
+
+    return hotspots;
 }
 
 } // namespace Manager

@@ -1,57 +1,41 @@
 <div class="game-layout">
-    <header class="topbar">
-        <span class="brand">iMMO</span>
-        <app-tabs class="nav" [tabs]="sections" [active]="section" (activeChange)="section = $event"></app-tabs>
-        <app-options-panel [character]="character!" [stage]="stage!"></app-options-panel>
-    </header>
+    <app-hub-scene [hotspots]="hotspots" [activity]="activity"
+        (hotspotSelected)="onHotspotSelected($event)"></app-hub-scene>
 
-    <app-character-data-panel [character]="character!"></app-character-data-panel>
-
-    <main class="view">
-        @switch (section) {
-
-        @case ('home') {
+    <header class="hud">
         <app-stage-panel [character]="character!" [stage]="stage!" [hub]="hub"></app-stage-panel>
 
-        <div class="home-grid">
-            <div class="column">
-                <app-character-action-panel [character]="character!"></app-character-action-panel>
-                <app-character-spells-panel [character]="character!"></app-character-spells-panel>
-            </div>
-            <app-character-skills-panel [character]="character!"></app-character-skills-panel>
-        </div>
-        }
+        <app-character-data-panel class="vitals" [character]="character!"></app-character-data-panel>
 
+        <div class="account">
+            <app-wallet [wallet]="character!.wallet"></app-wallet>
+            <app-options-panel [character]="character!" [stage]="stage!"></app-options-panel>
+        </div>
+    </header>
+
+    <app-dock class="dock" [character]="character!" [activeScreen]="screen" (screenSelected)="toggleScreen($event)"
+        (idleSelected)="onIdleSelected()" (actionPicked)="onActionPicked($event)" (spellCast)="onSpellCast($event)"
+        (leave)="leave()"></app-dock>
+
+    <app-screen [title]="screenTitle" [visible]="screen !== null" (closed)="closeScreen()">
+        @switch (screen) {
         @case ('hero') {
-        <div class="hero-grid">
-            <app-character-equipment-panel [character]="character!"></app-character-equipment-panel>
-
-            <div class="hero-side">
-                <app-tabs [tabs]="heroTabs" [active]="heroTab" (activeChange)="heroTab = $event"></app-tabs>
-
-                @switch (heroTab) {
-                @case ('items') {
-                <app-character-inventory-panel [character]="character!"></app-character-inventory-panel>
-                }
-                @case ('skills') {
-                <app-character-skills-panel [character]="character!"></app-character-skills-panel>
-                }
-                @case ('spells') {
-                <app-character-spells-panel [character]="character!"></app-character-spells-panel>
-                }
-                }
-            </div>
-        </div>
+        <app-character-skills-panel class="fill" [character]="character!"></app-character-skills-panel>
+        <app-character-spells-panel class="fill" [character]="character!"></app-character-spells-panel>
         }
-
-        @case ('combat') {
-        <app-combat-panel [character]="character!"></app-combat-panel>
+        @case ('bag') {
+        <app-character-equipment-panel class="equipment" [character]="character!"></app-character-equipment-panel>
+        <app-character-inventory-panel class="fill" [character]="character!"></app-character-inventory-panel>
         }
-
         @case ('map') {
-        <app-hub-panel [character]="character!" [hub]="hub!" [routes]="hubRoutes"></app-hub-panel>
+        <app-hub-panel class="fill" [character]="character!" [hub]="hub!" [routes]="hubRoutes"></app-hub-panel>
         }
+        @case ('combat') {
+        <app-combat-panel class="fill" [character]="character!"></app-combat-panel>
+        }
+        }
+    </app-screen>
 
-        }
-    </main>
+    <app-action-choice-popup [action]="choosingAction" (chosen)="onOptionChosen($event)"
+        (closed)="choosingAction = null"></app-action-choice-popup>
 </div>

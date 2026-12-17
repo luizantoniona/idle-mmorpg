@@ -1,0 +1,25 @@
+<footer class="dock">
+    <button type="button" class="identity" title="Back to character selection" (click)="leave.emit()">
+        <span class="badge">{{ level }}</span>
+        <span class="who">
+            <strong>{{ name }}</strong>
+            <span class="level">Level {{ level }}</span>
+        </span>
+    </button>
+
+    <app-hotbar [character]="character" (idleSelected)="idleSelected.emit()"
+        (actionPicked)="actionPicked.emit($event)"
+        (spellCast)="spellCast.emit($event)"></app-hotbar>
+
+    <nav class="screens">
+        @for (screen of screens; track screen.id) {
+        <button type="button" class="screen-button" [class.active]="screen.id === activeScreen"
+            (click)="screenSelected.emit(screen.id)">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path [attr.d]="screen.icon" />
+            </svg>
+            {{ screen.label }}
+        </button>
+        }
+    </nav>
+</footer>

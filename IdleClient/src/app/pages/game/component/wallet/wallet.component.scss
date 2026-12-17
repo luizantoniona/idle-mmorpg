@@ -1,0 +1,22 @@
+.wallet {
+    display: flex;
+    gap: 14px;
+    padding: 9px 14px;
+    color: var(--color-text);
+    background-color: var(--color-overlay);
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.coin {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    img {
+        width: 14px;
+        height: 14px;
+    }
+}

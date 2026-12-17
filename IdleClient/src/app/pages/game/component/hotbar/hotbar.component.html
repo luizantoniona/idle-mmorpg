@@ -1,0 +1,20 @@
+<div class="hotbar">
+    <button type="button" class="slot" [class.current]="idle" title="Stop and rest" (click)="idleSelected.emit()">
+        <span class="slot-label">Idle</span>
+    </button>
+
+    @for (slot of slots; track slot.key) {
+    @if (slot.action; as action) {
+    <button type="button" class="slot" [class.current]="isCurrent(action)" [title]="action.description"
+        (click)="actionPicked.emit(action)">
+        <span class="slot-label">{{ action.description }}</span>
+    </button>
+    } @else if (slot.spell; as spell) {
+    <div class="slot spell">
+        <app-spell [spell]="spell" (spellClick)="spellCast.emit($event)"></app-spell>
+    </div>
+    } @else {
+    <span class="slot empty"></span>
+    }
+    }
+</div>
