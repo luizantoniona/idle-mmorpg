@@ -12,11 +12,7 @@ Activities a character can perform while idle.
 ```json
 {
     "id": "TRAIN",
-    "description": "Train your combat skills",
-    "options": [
-        { "stage": 1, "duration": 2, "experience": 1, "description": "Initial training" },
-        { "stage": 5, "duration": 2, "experience": 2, "description": "Advanced training" }
-    ]
+    "description": "Train your combat skills"
 }
 ```
 
@@ -24,18 +20,41 @@ Activities a character can perform while idle.
 
 - `id` – one of `IDLE`, `TRAIN`, `MINING`. A new action needs server code.
 - `description` – shown in the client.
-- `options` – progression tiers:
-  - `stage` – minimum stage level that unlocks the option.
-  - `duration` – **seconds** one cycle takes (decimals allowed).
-  - `experience` – experience granted per completed cycle.
-  - `item` *(optional)* – item id the action produces.
-  - `description`.
+
+## Options live in the hub
+
+An action only exists in a hub that lists it in its `hub.json` (see
+`World/README.md`). Each hub declares the options it offers:
+
+```json
+"actions": [
+    {
+        "id": "MINING",
+        "options": [
+            { "minSkillLevel": 0, "duration": 5, "experience": 1, "item": "ore_copper", "description": "Mine copper ore" }
+        ]
+    }
+]
+```
+
+- `minSkillLevel` – level the character needs to run the option. `MINING`
+  uses the `MINING` skill; actions with no skill of their own (`TRAIN`) use
+  the character level. It is also the option's identifier inside the
+  action, so it must be unique per action.
+- `duration` – **seconds** one cycle takes (decimals allowed).
+- `experience` – experience granted per completed cycle.
+- `item` *(optional)* – item id the action produces.
+- `description`.
+
+If the character travels somewhere that does not offer the running option,
+the action stops.
 
 ## Current behaviour
 
-Only `TRAIN` has an effect today: each cycle grants `experience` to the skills
-of the equipped weapon and off-hand. `MINING` is selectable but does not
-produce anything yet, and its `copper_ore` item does not exist.
+- `TRAIN`: each cycle grants `experience` to the skills of the equipped
+  weapon and off-hand.
+- `MINING`: each cycle gives one `item` and grants `experience` to the
+  `MINING` skill.
 
 ## Editing tips
 

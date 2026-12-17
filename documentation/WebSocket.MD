@@ -108,7 +108,7 @@ The client sends events to the server to perform actions or request changes:
   "type": "CHARACTER_ACTION_SET",
   "payload": {
     "type": 3,
-    "optionStage": 2
+    "minSkillLevel": 0
   }
 }
 ```
@@ -211,7 +211,7 @@ Client messages are validated at the edge and silently dropped (and logged) when
 
 - The message must be at most 4096 bytes, a JSON object, with a string `type` that is a known client event.
 - `payload` must be an object (a missing or null payload is treated as `{}`).
-- Required fields per event: `CHARACTER_ACTION_SET` needs integer `type` and `optionStage`; `CHARACTER_ITEM_EQUIP` needs string `item` and `slot`; `CHARACTER_ITEM_USE` needs string `item`; `COMBAT_ROOM_ENTER` needs string `roomId`; `COMBAT_ROOM_READY` needs boolean `ready`; `COMBAT_ROOM_AUTO` needs boolean `enabled`; `CHARACTER_HUB_UNLOCK` and `CHARACTER_HUB_TRAVEL` need string `hub`.
+- Required fields per event: `CHARACTER_ACTION_SET` needs integer `type` and `minSkillLevel` (the option to run); `CHARACTER_ITEM_EQUIP` needs string `item` and `slot`; `CHARACTER_ITEM_USE` needs string `item`; `COMBAT_ROOM_ENTER` needs string `roomId`; `COMBAT_ROOM_READY` needs boolean `ready`; `COMBAT_ROOM_AUTO` needs boolean `enabled`; `CHARACTER_HUB_UNLOCK` and `CHARACTER_HUB_TRAVEL` need string `hub`.
 
 Accepted messages are not applied immediately: the server queues them and applies them at the start of its next tick, in arrival order.
 

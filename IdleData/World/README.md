@@ -20,12 +20,22 @@ designed.
     "id": "main_city",
     "name": "Main City",
     "description": "The largest city left, kept alive by its beacon.",
+    "actions": [
+        {
+            "id": "MINING",
+            "options": [
+                { "minSkillLevel": 0, "duration": 5, "experience": 1, "item": "ore_copper", "description": "Mine copper ore" }
+            ]
+        }
+    ],
     "stages": [ "stages/1", "stages/2" ]
 }
 ```
 
 - `id` – stable identifier (it will be stored in player saves).
 - `name`, `description` – presentation.
+- `actions` – the actions available in this hub and their options (schema in
+  `Action/README.md`). A hub without `actions` offers none.
 - `stages` – stage files of the hub, relative to the hub folder and written
   without `.json`.
 
@@ -85,9 +95,12 @@ routes and unlocks.
   1**; it is stored in player saves, so reordering stages moves characters.
 - `creatures` – what spawns in each combat room of the stage (`id` of a
   creature and how many).
-- `objectives` – `type` is currently only `KILL`; `target` is a creature id
-  that should be one of the stage's creatures. The stage is complete when
-  every objective reaches `amount`.
+- `objectives` – the stage is complete when every objective reaches `amount`.
+  - `KILL` – `target` is a creature id that should be one of the stage's
+    creatures.
+  - `COLLECT` – `target` is an item id. Progress follows the amount held in
+    the inventory, and the items are **delivered** (removed) when the
+    character moves to the next stage.
 - `rewards` – `type` is currently only `ITEM`; `id` is an item id or a
   currency (`coin_copper`, ...). Granted when the character moves to the next
   stage.
@@ -99,5 +112,4 @@ routes and unlocks.
   loaded; if no hub loads, the server cannot start the world.
 - A stage that references an unknown creature is skipped (logged at boot),
   which leaves a gap in the levels and blocks progression there.
-- Progress is stored per hub for every character. Hub actions, collect
-  objectives and hub-specific items are still planned in `DESIGN.md`.
+- Progress is stored per hub for every character.
