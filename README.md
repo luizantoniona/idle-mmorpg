@@ -61,10 +61,6 @@ This project was envisioned, created, and is maintained by:
   <img src="documentation/images/04_combat.png" alt="Game" height="400"/>
 </p>
 
-## 🎨 [`idle-mmorpg-editor`](https://github.com/luizantoniona/idle-mmorpg/tree/main/idle-mmorpg-editor)
-- **Data Editor**
-  - TODO
-
 ## 🧩 [`idle-mmorpg-data`](https://github.com/luizantoniona/idle-mmorpg/tree/main/idle-mmorpg-data)
 - **Data Project** – static JSON definitions consumed by the server at
   deployment.
@@ -72,8 +68,8 @@ This project was envisioned, created, and is maintained by:
     idle actions and global configuration).
   - Easily editable without recompilation; see the [module
     READMEs](idle-mmorpg-data/README.md) for schema details and examples.
-  - Modules are split into subpackages so tooling and editors can operate on a
-    focused set of files:
+  - Modules are split into subpackages so tooling can operate on a focused
+    set of files:
     - [⚡ `idle-mmorpg-action`](idle-mmorpg-data/idle-mmorpg-action/README.md)
     - [🐾 `idle-mmorpg-creature`](idle-mmorpg-data/idle-mmorpg-creature/README.md)
     - [🗡️ `idle-mmorpg-item`](idle-mmorpg-data/idle-mmorpg-item/README.md)
@@ -91,12 +87,11 @@ These instructions will help you set up the project locally for development and 
 Each part of the project has its own dependencies. Make sure you have the following tools installed:
 - **CMake** (version 3.16 or higher)
 - **C++** compiler compatible with C++20 (e.g. GCC, Clang, MSVC)
-- **Node.js** (required for running the web client and build editor)
+- **Node.js** (required for running the web client)
 
 ### 🔧 Dependency management:
 - The server uses **vcpkg** for C++ dependencies
-- The client and editor uses package.json (via **npm**)
-- The editor project uses vcpkg and a Qt6
+- The client uses package.json (via **npm**)
 
 ## 📁 Clone the Repository
 ```bash
@@ -111,14 +106,6 @@ cd ./idle-mmorpg-server
 ```
 
 TODO: Add server building process
-
-## 💡 Running the Editor
-1 - Navigate to the editor folder:
-```bash
-cd ./idle-mmorpg-editor
-```
-
-TODO: Add editor building process
 
 ## 🌐 Running the Client (Web)
 1 - Navigate to the client folder:

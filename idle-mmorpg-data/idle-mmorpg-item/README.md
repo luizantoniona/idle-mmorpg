@@ -1,48 +1,56 @@
 # 🗡️ idle-mmorpg-item
 
-Defines all items that may exist in the world: consumables, equipment, weapons, off‑hands, tools, and miscellaneous objects.
+Defines every item that may exist in the world.
 
 ## Structure
 
-- `items.json` – flat index listing every item by its relative path.
-- Subfolders by category (e.g. `consumable/`, `weapon/`, `equipment/`, `offhand/`, `tool/`, `diverse/`).
-  Each file within a category defines a single item.
+- `items.json` – `{ "items": [ "weapon/sword_iron", ... ] }`, paths relative to
+  this folder without `.json`.
+- One folder per item `type` (`consumable/`, `diverse/`, `equipment/`,
+  `offhand/`, `tool/`, `weapon/`). Each item is a JSON file plus its icon next
+  to it.
 
-## Item object schema
-
-A typical consumable item looks like:
+## Item schema
 
 ```json
 {
-  "id": "food_meat",
-  "type": "consumable",
-  "category": "food",
-  "name": "Meat",
-  "description": "A simple meat.",
-  "icon": "food_meat.gif",
-  "price": 5,
-  "effects": [
-    {"type":"vital","category":"health","value":2,"duration":10},
-    {"type":"vital","category":"stamina","value":2,"duration":10},
-    {"type":"vital","category":"mana","value":2,"duration":10}
-  ]
+    "id": "food_cheese",
+    "type": "CONSUMABLE",
+    "category": "FOOD",
+    "name": "Cheese",
+    "description": "A simple chunk of cheese.",
+    "icon": "food_cheese.gif",
+    "price": 5,
+    "bonus": {},
+    "combat": {},
+    "effects": {
+        "duration": 10,
+        "health": 1,
+        "mana": 1,
+        "stamina": 1
+    }
 }
 ```
 
-### Common fields
+### Fields
 
-- `id`: unique string identifier.
-- `type`: high‑level kind (consumable, equipment, etc.).
-- `category`: further subdivision (for consumables: food, potion; for weapons: sword, axe, etc.).
+- `id` – unique, stable identifier.
+- `type` – one of `CONSUMABLE`, `DIVERSE`, `EQUIPMENT`, `OFFHAND`, `TOOL`,
+  `WEAPON`.
+- `category` – one of `FOOD`, `POTION`, `MATERIAL`, `ORE`, `HELMET`, `ARMOR`,
+  `LEG`, `BOOT`, `AMULET`, `RING`, `SHIELD`, `FISHINGROD`, `SICKLE`,
+  `PICKAXE`, `WOODAXE`, `AXE`, `DAGGER`, `SWORD`. The weapon category decides
+  the trained skill and the attack speed.
 - `name`, `description`, `icon`, `price`.
-- `effects`: array of effect objects that modify vitals or attributes.
-
-Effects may include `vital`, `buff`, `damage`, etc., depending on the item's purpose.
+- `bonus` – `{ "skill": "MINING", "value": 1 }`; empty when there is none.
+- `combat` – `{ "attack": 2.0, "defense": 0.0 }`; used by equipment, weapons
+  and off-hands.
+- `effects` – used by consumables: `health`, `mana` and `stamina` are applied
+  **every second** for `duration` **seconds**.
 
 ## Editing tips
 
-- Update `items.json` whenever you add, remove, or relocate an item file.
-- Maintain consistent `category` values for proper UI grouping.
-- JSON formatting is forgiving but take care with commas and value types.
-
-See the root data README or the project documentation for general guidelines.
+- Add the item path to `items.json`.
+- `type` and `category` must be values listed above, otherwise the item is
+  skipped.
+- The icon file name must be unique across all modules.

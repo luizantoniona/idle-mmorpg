@@ -118,11 +118,12 @@ The client sends events to the server to perform actions or request changes:
 {
   "type": "CHARACTER_ITEM_EQUIP",
   "payload": {
-    "item": "iron_sword",
-    "slot": "weapon"
+    "item": "sword_iron",
+    "slot": "WEAPON"
   }
 }
 ```
+An empty `item` unequips the slot.
 
 - **CHARACTER_ITEM_USE** - request to use item:
 ```json
@@ -140,8 +141,35 @@ The client sends events to the server to perform actions or request changes:
 ```json
 {
   "type": "COMBAT_ROOM_ENTER",
-  "payload": { "id": "room1" }
+  "payload": { "roomId": "room1" }
 }
 ```
 
 - **COMBAT_ROOM_EXIT** – simply send `{}`.
+
+## Connection
+
+The handshake validates, in this order: the session, the `character` query parameter, that the session's user owns the character, and that the character is not already online. Only then is the connection registered and the character queued to enter the world. On failure the server sends one JSON error and closes the socket:
+
+| Error | Meaning |
+| --- | --- |
+| `missing_session` | No session in the header or `sid` parameter. |
+| `invalid_session` | The session does not exist or has expired. |
+| `missing_character` | The `character` parameter is absent. |
+| `invalid_character` | The parameter is not a positive integer, or the user does not own the character. |
+| `character_already_online` | Another connection already holds this character. |
+| `enter_world_failed` | The world refused the character (for example, the session already has another character in the world). |
+
+## Client message validation
+
+Client messages are validated at the edge and silently dropped (and logged) when invalid:
+
+- The message must be at most 4096 bytes, a JSON object, with a string `type` that is a known client event.
+- `payload` must be an object (a missing or null payload is treated as `{}`).
+- Required fields per event: `CHARACTER_ACTION_SET` needs integer `type` and `optionStage`; `CHARACTER_ITEM_EQUIP` needs string `item` and `slot`; `CHARACTER_ITEM_USE` needs string `item`; `COMBAT_ROOM_ENTER` needs string `roomId`.
+
+Accepted messages are not applied immediately: the server queues them and applies them at the start of its next tick, in arrival order.
+
+## Time units
+
+Static definitions are in **seconds**: the `duration` of an action option and of an item effect. Runtime progress fields are in **server ticks** and only make sense as a ratio: `counter`/`duration` in `CHARACTER_ACTIONS` and `attackCounter`/`attackDuration` in the combat payloads.

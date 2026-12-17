@@ -1,40 +1,41 @@
 # ⚙️ idle-mmorpg-configuration
 
-Global configuration values used by the server. This file is read at startup and
-may affect game pace and presentation.
+Global values read by the server at startup. Changing them requires a restart.
 
 ## Structure
 
-- `configuration.json` – single JSON object containing key parameters.
-- `logo/` – optional assets referenced by configuration (the current logo image
-  is not interpreted by the server but used by documentation and clients).
+- `configuration.json` – the settings object.
+- `logo/` – the logo served to clients at `/image/logo.png`.
 
-## Configuration fields
+## Schema
 
 ```json
 {
-  "tickRate": 20,
-  "logo": "logo/logo.png",
-  "experience": {
-    "baseExperience": 100,
-    "growthRate": 1.05
-  }
+    "server": {
+        "tickRate": 20,
+        "logo": "logo/logo.png"
+    },
+    "rates": {
+        "progression": {
+            "baseExperience": 100,
+            "growthRate": 1.05
+        },
+        "levelUp": {
+            "health": 10,
+            "mana": 10,
+            "stamina": 10
+        }
+    }
 }
 ```
 
-- `tickRate` – server update frequency in ticks per second.
-- `logo` – path to logo asset (relative to the configuration package root).
-- `experience` – object with experience curve settings:
-  - `baseExperience` – starting value for XP awards.
-  - `growthRate` – multiplicative factor per level or stage.
+### Fields
 
-### Editing tips
+- `server.tickRate` – world updates per second. Content is written in seconds,
+  so changing this does not change the game pace.
+- `server.logo` – logo path relative to this folder.
+- `rates.progression.baseExperience` / `growthRate` – character level curve.
+- `rates.levelUp` – maximum health, mana and stamina gained per level.
 
-- Changing values requires a server restart to take effect.
-- Values here are often exposed to configuration UIs; keep them within
-  reasonable ranges to avoid destabilizing progression.
-- Additional fields may be added as features demand; the server ignores
-  unknown keys.
-
-This package currently only holds a few tuning parameters but may grow
-over time to include rate settings, debug flags, or other global constants.
+Balancing numbers that are still hardcoded in the server (such as vitals
+regeneration) are meant to move here.

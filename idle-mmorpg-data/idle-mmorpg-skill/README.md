@@ -1,27 +1,38 @@
 # 🤺 idle-mmorpg-skill
 
-Skill definitions encompass all non‑magical abilities a player or NPC can use.
+Skills a character levels up by using them.
 
 ## Structure
 
-- `skills.json` – simple list of skill identifiers (paths).
-- Folders under the main directory group skills by type, such as `gathering/`, `magic/`, `vitals/`, `weapon/`, etc. Each JSON file inside defines one skill.
+- `skills.json` – `{ "skills": [ "gathering/mining", ... ] }`.
+- Folders group skills by category: `gathering/`, `magic/`, `vitals/`,
+  `weapon/`.
 
-## Skill object overview
+## Skill schema
 
-Skills vary widely, but they typically include fields like:
+```json
+{
+    "id": "VITALITY",
+    "name": "Vitality",
+    "description": "Through rest and recovery, your body becomes more resilient.",
+    "category": "vitals",
+    "experience": { "base": 100, "growth": 1.05 },
+    "milestone": { "interval": 1, "type": "VITAL_HEALTH", "value": 1 }
+}
+```
 
-- `id`, `name`, `description`, `icon`
-- `cost` (stamina, energy, etc.)
-- `cooldown`, `duration`
-- `effect` or `effects` describing what the skill does (e.g. damage, heal, buff).
+### Fields
 
-Since the format is flexible, inspect existing skill files for examples when adding new ones.
+- `id` – must match a skill known to the server (`MINING`, `SWORD_MASTERY`,
+  `VITALITY`, ...). A new skill needs server code.
+- `category`, `name`, `description`.
+- `experience.base` / `experience.growth` – experience curve per level.
+- `milestone` – optional reward every `interval` levels: `type` is one of
+  `VITAL_HEALTH`, `VITAL_MANA`, `VITAL_STAMINA`, and `value` is added to that
+  vital's maximum. Use `{}` for none.
 
-## Editing tips
+## Current behaviour
 
-- Add the skill's path to `skills.json` after creating the file.
-- Place skills in an appropriate subfolder to keep the directory organised.
-- The server parser performs minimal validation; use a linter or editor to verify JSON syntax.
-
-Refer to the top‑level data README for general conventions.
+Weapon skills grow with combat and training, vitals skills grow when the
+vital is spent or lost. Gathering and magic skills exist as data but nothing
+grants them experience yet.

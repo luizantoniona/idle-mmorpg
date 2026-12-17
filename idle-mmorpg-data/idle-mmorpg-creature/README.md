@@ -1,45 +1,53 @@
 # 🐾 idle-mmorpg-creature
 
-This package contains all of the creature definitions used by the server. Creatures are the opponents and NPCs that populate stages in the game.
+Creature definitions used by stages and combat.
 
 ## Structure
 
-- `creatures.json` – index file grouping creature paths by type.
-- `creatures/<type>/*.json` – individual creature definitions. Files are arranged in subfolders according to whatever taxonomy makes sense (e.g. `animal/rat.json`, `undead/skeleton.json`).
-
-## Creature object schema
-
-Each creature file is a JSON object with the following fields:
+- `creatures.json` – groups creature ids by type:
 
 ```json
 {
-  "id": "rat",
-  "name": "Rat",
-  "description": "Rat.",
-  "icon": "rat.gif",
-  "experience": 3,
-  "vitals": {"health":3,"mana":3,"stamina":3},
-  "combat": {"attack":3.0,"defense":3.0, "speed":1.0},
-  "loot": [
-    {"id":"food_cheese","chance":0.1,"minAmount":1,"maxAmount":1},
-    {"id":"coin_copper","chance":0.35,"minAmount":1,"maxAmount":1}
-  ]
+    "types": [
+        { "type": "animal", "creatures": [ "rat", "cave_rat" ] },
+        { "type": "undead", "creatures": [ "skeleton" ] }
+    ]
+}
+```
+
+- `creatures/<type>/<id>.json` – one file per creature, next to its icon. The
+  file name must be the creature `id`.
+
+## Creature schema
+
+```json
+{
+    "id": "rat",
+    "name": "Rat",
+    "description": "Rat.",
+    "icon": "rat.gif",
+    "experience": 3,
+    "vitals": { "health": 3, "mana": 3, "stamina": 3 },
+    "combat": { "attack": 1.0, "defense": 2.0, "speed": 1.0 },
+    "loot": [
+        { "id": "food_cheese", "chance": 0.1, "minAmount": 1, "maxAmount": 1 },
+        { "id": "coin_copper", "chance": 0.35, "minAmount": 1, "maxAmount": 1 }
+    ]
 }
 ```
 
 ### Fields
 
-- `id` (string): unique identifier used by other data and systems.
-- `name`, `description`, `icon`: presentation information.
-- `experience`: XP awarded when defeated.
-- `vitals`: base health/mana/stamina values.
-- `combat`: attack power and speed modifiers.
-- `loot`: array of possible drops with `chance` and quantity bounds.
+- `experience` – XP shared by the characters in the fight when it dies.
+- `vitals` – starting health, mana and stamina.
+- `combat.attack`, `combat.defense` – combat stats.
+- `combat.speed` – **seconds** between attacks.
+- `loot` – each entry is rolled independently per character: `chance` is
+  `0.0`–`1.0`, the amount is random between `minAmount` and `maxAmount`. `id`
+  is an item id or a currency (`coin_copper`, `coin_silver`, `coin_gold`).
 
 ## Editing tips
 
-- Always add or remove the creature's path from `creatures.json` when modifying the folder structure.
-- The server performs minimal validation; ensure correct JSON syntax.
-- Subfolders are arbitrary but should help with organization.
-
-For more information on the data format and conventions consult the top‑level data README or the project documentation.
+- Add the creature id under its type in `creatures.json`.
+- The creature `id` is what stages and objectives refer to.
+- The type is only organisational (folder and grouping).
