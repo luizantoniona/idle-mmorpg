@@ -1,0 +1,15 @@
+{
+    "id": "tome_invocation",
+    "type": "OFFHAND",
+    "category": "TOME_INVOCATION",
+    "name": "Apprentice Tome of Invocation",
+    "description": "A worn spellbook of attack magic. Needed to cast Invocation spells.",
+    "icon": "tome_invocation.svg",
+    "price": 10,
+    "bonus": {},
+    "combat": {
+        "attack": 0.0,
+        "defense": 0.0
+    },
+    "effects": {}
+}

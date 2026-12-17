@@ -11,6 +11,8 @@ public:
     static double attackSpeedByItem( const Domain::Item* item );
 
     static Domain::SkillType skillTypeByItem( const Domain::Item* item );
+
+    static bool itemEnablesSkill( const Domain::Item* item, Domain::SkillType skill );
 };
 
 } // namespace Engine

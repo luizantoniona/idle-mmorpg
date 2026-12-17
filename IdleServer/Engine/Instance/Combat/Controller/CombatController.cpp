@@ -30,6 +30,12 @@ bool CombatController::resolveCharacterSpell( CharacterInstance& caster, Domain:
         return false;
     }
 
+    auto& equipment = caster.character().equipment();
+
+    if ( !CombatHelper::itemEnablesSkill( equipment.weapon().item(), spell->skill() ) && !CombatHelper::itemEnablesSkill( equipment.offhand().item(), spell->skill() ) ) {
+        return false;
+    }
+
     const std::string effectType = spell->effect().type();
     double experience = 0.0;
 

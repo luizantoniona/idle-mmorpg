@@ -5,7 +5,7 @@
         { "id": "LEG", "name": "Leg", "categories": [ "LEG" ] },
         { "id": "BOOT", "name": "Boot", "categories": [ "BOOT" ] },
         { "id": "WEAPON", "name": "Weapon", "categories": [ "AXE", "DAGGER", "SWORD" ] },
-        { "id": "OFFHAND", "name": "Offhand", "categories": [ "SHIELD" ] },
+        { "id": "OFFHAND", "name": "Offhand", "categories": [ "SHIELD", "TOME_INVOCATION", "TOME_RESTORATION" ] },
         { "id": "AMULET", "name": "Amulet", "categories": [ "AMULET" ] },
         { "id": "RING", "name": "Ring", "categories": [ "RING" ] }
     ]

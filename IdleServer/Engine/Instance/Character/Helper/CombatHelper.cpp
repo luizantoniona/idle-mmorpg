@@ -22,4 +22,10 @@ Domain::SkillType CombatHelper::skillTypeByItem( const Domain::Item* item ) {
     return category ? category->skill() : Domain::SkillType::UNKNOWN;
 }
 
+bool CombatHelper::itemEnablesSkill( const Domain::Item* item, Domain::SkillType skill ) {
+    const Domain::ItemCategory* category = item ? item->categoryDefinition() : nullptr;
+
+    return category && skill != Domain::SkillType::UNKNOWN && category->skill() == skill;
+}
+
 } // namespace Engine
