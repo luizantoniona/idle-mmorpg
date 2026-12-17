@@ -34,5 +34,6 @@ Skills a character levels up by using them.
 ## Current behaviour
 
 Weapon skills grow with combat and training, vitals skills grow when the
-vital is spent or lost. Gathering and magic skills exist as data but nothing
-grants them experience yet.
+vital is spent or lost, and magic skills grow when a spell of that skill is
+cast (`skill` in the spell data, see `Spell/README.md`). Gathering skills exist
+as data but nothing grants them experience yet.

@@ -1,8 +1,8 @@
 # 🔮 Spell
 
-Spell definitions. **Spells are not wired into gameplay yet**: they are loaded
-and shown to the client, but casting does not exist and the magic system is
-still being designed.
+Spell definitions. A character can cast a spell it knows during a combat round
+(`CHARACTER_CAST_SPELL`); the rest of the magic system (learning spells, magic
+skills, elements) is still being designed.
 
 ## Structure
 
@@ -18,6 +18,8 @@ still being designed.
     "description": "Strikes the target with a bolt of lightning.",
     "icon": "lightning_bolt.gif",
     "type": "attack",
+    "skill": "INVOCATION",
+    "minSkillLevel": 0,
     "manaCost": 10,
     "cooldown": 5,
     "effect": { "type": "damage", "value": 10 }
@@ -26,7 +28,15 @@ still being designed.
 
 ### Fields
 
-- `type` – free text for now (`attack`, `heal`).
-- `manaCost` – resource cost; this field will change with the magic design.
+- `type` – free text for now (`attack`, `heal`); only the `effect` decides what
+  the spell does.
+- `skill` – the skill line the spell belongs to (`INVOCATION`, `RESTORATION`,
+  ...). Required: a spell with an unknown skill is not loaded.
+- `minSkillLevel` – level of that skill needed to cast it (0 or more).
+  Casting also grants experience in that skill, like a weapon hit does.
+- `manaCost` – mana paid when the cast succeeds; this field will change with
+  the magic design.
 - `cooldown` – seconds.
-- `effect.type`, `effect.value`.
+- `effect.type` – `damage` (hits the first living creature) or `heal`
+  (restores the caster's health); any other value makes the spell uncastable.
+- `effect.value` – amount of damage or healing.

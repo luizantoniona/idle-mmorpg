@@ -135,6 +135,14 @@ An empty `item` unequips the slot.
 }
 ```
 
+- **CHARACTER_CAST_SPELL** – cast a known spell during a combat round (see [Spells](#spells)):
+```json
+{
+  "type": "CHARACTER_CAST_SPELL",
+  "payload": { "id": "lightning_bolt" }
+}
+```
+
 - **COMBAT_ROOM_CREATE** – payload is an empty object `{}`.
 
 - **COMBAT_ROOM_ENTER** – provide the target room id:
@@ -156,6 +164,12 @@ A combat room goes through three states, sent in `COMBAT` as `state`:
 3. `FINISHED` – the round ended with `result` `VICTORY` (all creatures dead; loot and experience are granted) or `DEFEAT` (all characters dead). After a rest period (`rates.combat.restSeconds`) the room closes and the characters leave it.
 
 `COMBAT_ROOM_AUTO { "enabled": true|false }` toggles **auto repeat** for the character (`character.combat.autoRepeat`, also valid outside a room). While every character in a room has it on, a victory sends the room back to `WAITING` with everyone already ready, so a solo player keeps farming without clicking. Each character in `COMBAT` also carries `ready`.
+
+## Spells
+
+`CHARACTER_CAST_SPELL` only works while the character is in a `RUNNING` combat room, and is ignored when the spell is unknown to the character, still cooling down, costs more mana than the character has, needs a higher level of its skill than the character has, or has no valid target. Every spell belongs to a skill (`skill`, with the level it needs in `minSkillLevel`, both in `CHARACTER_SPELLS`) and a successful cast grants experience in that skill. A `damage` spell hits the first living creature and a `heal` spell restores the caster's health. The cost is paid and the cooldown starts only when the cast succeeds; the result shows up in the next `COMBAT`, `CHARACTER_VITALS` and `CHARACTER_SPELLS`.
+
+In `CHARACTER_SPELLS`, `cooldown` and `count` are in **ticks** (the server tick rate is 20 Hz): the spell is ready when `count >= cooldown`. While any spell is cooling down the server sends `CHARACTER_SPELLS` on every tick.
 
 ## Equipment
 
@@ -211,7 +225,7 @@ Client messages are validated at the edge and silently dropped (and logged) when
 
 - The message must be at most 4096 bytes, a JSON object, with a string `type` that is a known client event.
 - `payload` must be an object (a missing or null payload is treated as `{}`).
-- Required fields per event: `CHARACTER_ACTION_SET` needs integer `type` and `minSkillLevel` (the option to run); `CHARACTER_ITEM_EQUIP` needs string `item` and `slot`; `CHARACTER_ITEM_USE` needs string `item`; `COMBAT_ROOM_ENTER` needs string `roomId`; `COMBAT_ROOM_READY` needs boolean `ready`; `COMBAT_ROOM_AUTO` needs boolean `enabled`; `CHARACTER_HUB_UNLOCK` and `CHARACTER_HUB_TRAVEL` need string `hub`.
+- Required fields per event: `CHARACTER_ACTION_SET` needs integer `type` and `minSkillLevel` (the option to run); `CHARACTER_ITEM_EQUIP` needs string `item` and `slot`; `CHARACTER_ITEM_USE` needs string `item`; `CHARACTER_CAST_SPELL` needs string `id`; `COMBAT_ROOM_ENTER` needs string `roomId`; `COMBAT_ROOM_READY` needs boolean `ready`; `COMBAT_ROOM_AUTO` needs boolean `enabled`; `CHARACTER_HUB_UNLOCK` and `CHARACTER_HUB_TRAVEL` need string `hub`.
 
 Accepted messages are not applied immediately: the server queues them and applies them at the start of its next tick, in arrival order.
 
