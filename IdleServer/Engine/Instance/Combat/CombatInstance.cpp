@@ -289,6 +289,11 @@ void CombatInstance::finishRound( const std::string& result ) {
         characterInstance->character().combat().setIsFighting( false );
     }
 
+    if ( result == "DEFEAT" ) {
+        _restCounter = 0;
+        return;
+    }
+
     auto& configuration = Commons::Singleton<Manager::ServerConfigurationManager>::instance();
     _restCounter = static_cast<int>( std::lround( configuration.combatRestSeconds() * configuration.tickRate() ) );
 }
