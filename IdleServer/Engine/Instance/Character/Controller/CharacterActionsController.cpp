@@ -211,3 +211,23 @@ int CharacterActionsController::durationInTicks( const Domain::CharacterActionOp
 }
 
 } // namespace Engine
+    case Domain::ActionType::MINING:
+        executeGathering( option, Domain::SkillType::MINING );
+        break;
+
+void CharacterActionsController::executeGathering( const Domain::CharacterActionOption& option, Domain::SkillType skill ) {
+    if ( !option.itemId().empty() ) {
+        Json::Value itemPayload;
+        itemPayload[ "item" ] = option.itemId();
+        itemPayload[ "amount" ] = 1;
+
+        _eventBus.publish( CharacterEvent( CharacterEventType::ITEM_GAINED, itemPayload ) );
+    }
+
+    Json::Value experiencePayload;
+    experiencePayload[ "skill" ] = static_cast<int>( skill );
+    experiencePayload[ "experience" ] = option.experience();
+
+    _eventBus.publish( CharacterEvent( CharacterEventType::SKILL_EXPERIENCE_GAINED, experiencePayload ) );
+}
+

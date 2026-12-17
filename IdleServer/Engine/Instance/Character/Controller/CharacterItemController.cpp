@@ -14,6 +14,10 @@ CharacterItemController::CharacterItemController( CharacterEventBus& eventBus, C
     _eventBus.subscribe( CharacterEventType::ITEM_GAINED, [ this ]( const CharacterEvent& event ) {
         onItemGained( event );
     } );
+
+    _eventBus.subscribe( CharacterEventType::ITEM_CONSUMED, [ this ]( const CharacterEvent& event ) {
+        onItemConsumed( event );
+    } );
 }
 
 void CharacterItemController::onEnterWorld() {
@@ -104,7 +108,7 @@ void CharacterItemController::pay( const std::vector<Domain::HubCost>& costs ) {
     }
 
     if ( inventoryChanged ) {
-        _messageSender.sendMessage( MessageSenderType::CHARACTER_INVENTORY, _characterInventory.toJson() );
+        sendInventory();
     }
 }
 
@@ -169,7 +173,7 @@ void CharacterItemController::handleEquip( const Json::Value& payload ) {
         equipmentSlot->setItem( item );
     }
 
-    _messageSender.sendMessage( MessageSenderType::CHARACTER_INVENTORY, _characterInventory.toJson() );
+    sendInventory();
 
     sendEquipment();
 
@@ -200,7 +204,7 @@ void CharacterItemController::handleUseItem( const Json::Value& payload ) {
     eventPayload[ "item" ] = itemId;
     _eventBus.publish( CharacterEvent( CharacterEventType::EFFECT_APPLY, eventPayload ) );
 
-    _messageSender.sendMessage( MessageSenderType::CHARACTER_INVENTORY, _characterInventory.toJson() );
+    sendInventory();
 }
 
 void CharacterItemController::onItemGained( const CharacterEvent& event ) {
@@ -240,7 +244,24 @@ void CharacterItemController::onItemGained( const CharacterEvent& event ) {
         inventoryItem->setItem( item );
     }
 
+    sendInventory();
+}
+
+void CharacterItemController::onItemConsumed( const CharacterEvent& event ) {
+    const Json::Value& payload = event.payload();
+    if ( !payload.isMember( "item" ) || !payload.isMember( "amount" ) ) {
+        return;
+    }
+
+    if ( _characterInventory.removeItem( payload[ "item" ].asString(), payload[ "amount" ].asInt() ) ) {
+        sendInventory();
+    }
+}
+
+void CharacterItemController::sendInventory() {
     _messageSender.sendMessage( MessageSenderType::CHARACTER_INVENTORY, _characterInventory.toJson() );
+
+    _eventBus.publish( CharacterEvent( CharacterEventType::INVENTORY_CHANGED, Json::Value() ) );
 }
 
 void CharacterItemController::sendEquipment() {

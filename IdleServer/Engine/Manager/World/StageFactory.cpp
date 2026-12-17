@@ -60,6 +60,14 @@ std::unique_ptr<Domain::Stage> StageFactory::createStage( const std::string& sta
             }
         }
 
+        if ( objective.type() == "COLLECT" && !Commons::Singleton<Manager::ItemManager>::instance().itemById( objective.target() ) ) {
+            std::cerr << "StageFactory::createStage [UNKNOWN COLLECT ITEM] " << objective.target() << " in " << stageFile << std::endl;
+        }
+
+        if ( objective.type() != "KILL" && objective.type() != "COLLECT" ) {
+            std::cerr << "StageFactory::createStage [UNKNOWN OBJECTIVE TYPE] " << objective.type() << " in " << stageFile << std::endl;
+        }
+
         stage->addObjective( objective );
     }
 

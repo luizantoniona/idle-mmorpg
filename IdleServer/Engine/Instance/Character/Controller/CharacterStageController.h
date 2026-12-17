@@ -25,7 +25,9 @@ private:
 
     // --- EventBus methods ---
     void onCreatureKilled( const CharacterEvent& event );
+    void onInventoryChanged( const CharacterEvent& event );
 
+    bool allObjectivesMet() const;
     void updateStageCompletion();
 
 private:

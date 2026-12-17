@@ -34,7 +34,9 @@ private:
 
     // --- EventBus methods ---
     void onItemGained( const CharacterEvent& event );
+    void onItemConsumed( const CharacterEvent& event );
 
+    void sendInventory();
     void sendEquipment();
 
     void resolveInventory();

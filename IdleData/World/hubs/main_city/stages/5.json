@@ -20,6 +20,11 @@
             "type": "KILL",
             "target": "cave_rat",
             "amount": 5
+        },
+        {
+            "type": "COLLECT",
+            "target": "ore_copper",
+            "amount": 3
         }
     ],
     "rewards": [

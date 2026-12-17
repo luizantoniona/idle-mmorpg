@@ -38,6 +38,7 @@ private:
 
     int durationInTicks( const Domain::CharacterActionOption& option ) const;
 
+    void executeGathering( const Domain::CharacterActionOption& option, Domain::SkillType skill );
 private:
     Domain::Character& _character;
     Domain::CharacterActions& _characterActions;

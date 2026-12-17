@@ -1,0 +1,12 @@
+{
+    "id": "ore_copper",
+    "type": "DIVERSE",
+    "category": "ORE",
+    "name": "Copper Ore",
+    "description": "A soft reddish ore mined from rocks. Used for creating ingots.",
+    "icon": "ore_iron.gif",
+    "price": 1,
+    "bonus": {},
+    "combat": {},
+    "effects": {}
+}

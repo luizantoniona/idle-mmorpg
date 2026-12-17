@@ -9,6 +9,9 @@ enum class CharacterEventType {
 
     CREATURE_KILLED,
 
+    INVENTORY_CHANGED,
+
+    ITEM_CONSUMED,
     ITEM_EQUIPPED,
     ITEM_GAINED,
 

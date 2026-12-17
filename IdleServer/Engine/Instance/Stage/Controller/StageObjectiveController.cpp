@@ -34,6 +34,8 @@ void StageObjectiveController::onCharacterEnter( CharacterInstance* characterIns
 
         characterStage.addObjective( characterObjective );
     }
+
+    characterInstance->publishEvent( CharacterEventType::INVENTORY_CHANGED, Json::Value() );
 }
 
 void StageObjectiveController::onCharacterExit( const std::string& sessionId ) {

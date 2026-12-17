@@ -2,6 +2,7 @@
     "items": [
         "consumable/food_cheese",
         "consumable/food_meat",
+        "diverse/ore_copper",
         "diverse/ore_iron",
         "diverse/wood",
         "equipment/armor_iron",

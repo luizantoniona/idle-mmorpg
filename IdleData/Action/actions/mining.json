@@ -6,7 +6,7 @@
             "stage": 5,
             "duration": 5,
             "experience": 1,
-            "item": "copper_ore",
+            "item": "ore_copper",
             "description": "Mine copper ore"
         },
         {
