@@ -12,6 +12,9 @@
             "health": 10,
             "mana": 10,
             "stamina": 10
+        },
+        "combat": {
+            "restSeconds": 5
         }
     }
 }
