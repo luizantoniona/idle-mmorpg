@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="900" viewBox="0 0 1280 900">
+    <style>
+        .cloud { animation: cloud 52s ease-in-out infinite alternate; }
+        .cloud-slow { animation: cloud 70s ease-in-out infinite alternate; }
+        .twinkle { animation: twinkle 3.4s ease-in-out infinite; }
+        .firefly { animation: firefly 6s ease-in-out infinite alternate; }
+        .firefly-slow { animation: firefly 9s ease-in-out infinite alternate; }
+        .smoke { animation: smoke 5s ease-in-out infinite alternate; }
+        @keyframes cloud { to { transform: translateX(140px); } }
+        @keyframes twinkle { 50% { opacity: 0.25; } }
+        @keyframes firefly { to { transform: translate(40px, -24px); opacity: 0.3; } }
+        @keyframes smoke { to { transform: translate(14px, -18px); opacity: 0.1; } }
+        @media (prefers-reduced-motion: reduce) { * { animation: none; } }
+    </style>
+    <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#16122e" />
+            <stop offset="0.5" stop-color="#4d3568" />
+            <stop offset="0.82" stop-color="#f0a36b" />
+        </linearGradient>
+        <radialGradient id="sun">
+            <stop offset="0" stop-color="#ffd1a0" />
+            <stop offset="1" stop-color="#ffd1a0" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#e9b6a0" stop-opacity="0" />
+            <stop offset="1" stop-color="#e9b6a0" stop-opacity="0.35" />
+        </linearGradient>
+    </defs>
+
+    <rect width="1280" height="900" fill="url(#sky)" />
+    <circle cx="300" cy="520" r="230" fill="url(#sun)" />
+
+    <g fill="#ffffff">
+        <circle class="twinkle" cx="120" cy="80" r="2" />
+        <circle class="twinkle" cx="420" cy="46" r="1.6" />
+        <circle class="twinkle" cx="760" cy="100" r="2" />
+        <circle class="twinkle" cx="1100" cy="64" r="1.8" />
+        <circle class="twinkle" cx="640" cy="160" r="1.4" />
+    </g>
+
+    <g fill="#f3d6d0" opacity="0.28">
+        <g class="cloud">
+            <ellipse cx="240" cy="190" rx="110" ry="22" />
+            <ellipse cx="320" cy="176" rx="64" ry="18" />
+        </g>
+        <g class="cloud-slow">
+            <ellipse cx="860" cy="140" rx="130" ry="24" />
+            <ellipse cx="950" cy="128" rx="72" ry="18" />
+        </g>
+    </g>
+
+    <path fill="#3a2d58" opacity="0.95"
+        d="M0 500 Q120 430 260 480 T520 470 T800 450 T1060 480 T1280 440 V640 H0Z" />
+    <path fill="#2a2147"
+        d="M0 560 Q160 500 320 546 T640 530 T960 540 T1280 510 V640 H0Z" />
+
+    <g fill="#1b1731">
+        <path d="M70 600 L92 540 L114 600Z" />
+        <path d="M96 604 L122 528 L148 604Z" />
+        <path d="M410 604 L430 552 L450 604Z" />
+        <path d="M440 600 L466 534 L492 600Z" />
+        <path d="M1010 604 L1034 540 L1058 604Z" />
+        <path d="M1050 600 L1070 548 L1090 600Z" />
+        <path d="M1190 606 L1216 530 L1242 606Z" />
+    </g>
+
+    <g>
+        <rect x="560" y="566" width="46" height="36" fill="#1b1731" />
+        <path d="M552 568 L583 544 L614 568Z" fill="#2c2347" />
+        <rect x="574" y="578" width="10" height="12" fill="#ffc977" />
+
+        <rect x="690" y="574" width="38" height="30" fill="#1b1731" />
+        <path d="M682 576 L709 554 L736 576Z" fill="#2c2347" />
+        <rect x="702" y="584" width="9" height="11" fill="#ffc977" />
+        <rect x="716" y="548" width="8" height="18" fill="#2c2347" />
+        <g class="smoke" fill="#cdb7c4" opacity="0.4">
+            <circle cx="720" cy="540" r="5" />
+            <circle cx="726" cy="528" r="4" />
+        </g>
+
+        <rect x="800" y="570" width="42" height="34" fill="#1b1731" />
+        <path d="M792 572 L821 548 L850 572Z" fill="#2c2347" />
+        <rect x="812" y="582" width="9" height="12" fill="#ffc977" />
+    </g>
+
+    <rect y="540" width="1280" height="116" fill="url(#mist)" />
+
+    <g fill="#ffe9a0">
+        <circle class="firefly" cx="520" cy="610" r="2.4" />
+        <circle class="firefly-slow" cx="880" cy="600" r="2.2" />
+        <circle class="firefly" cx="1000" cy="620" r="2" />
+        <circle class="firefly-slow" cx="380" cy="626" r="2.2" />
+    </g>
+
+    <path d="M0 656 Q640 632 1280 656 V900H0Z" fill="#3a2e27" />
+    <path d="M0 656 Q640 632 1280 656" fill="none" stroke="#8a6a3a" stroke-width="3" />
+    <path d="M0 702 Q640 678 1280 702M0 752 Q640 728 1280 752M0 810 Q640 786 1280 810" stroke="#2a211c" stroke-width="2"
+        fill="none" />
+</svg>

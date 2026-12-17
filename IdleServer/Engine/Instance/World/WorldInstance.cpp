@@ -350,6 +350,21 @@ void WorldInstance::sendHubMessages( CharacterInstance* characterInstance ) {
     hubJson[ "name" ] = currentHub->name();
     hubJson[ "description" ] = currentHub->description();
 
+    if ( !currentHub->background().empty() || currentHub->hasHero() ) {
+        Json::Value sceneJson;
+
+        if ( !currentHub->background().empty() ) {
+            sceneJson[ "background" ] = currentHub->background();
+        }
+
+        if ( currentHub->hasHero() ) {
+            sceneJson[ "hero" ][ "x" ] = currentHub->heroX();
+            sceneJson[ "hero" ][ "y" ] = currentHub->heroY();
+        }
+
+        hubJson[ "scene" ] = sceneJson;
+    }
+
     hubJson[ "hotspots" ] = Json::Value( Json::arrayValue );
 
     for ( const auto& hotspot : currentHub->hotspots() ) {

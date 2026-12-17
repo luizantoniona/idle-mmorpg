@@ -30,8 +30,14 @@ public:
     std::string screen() const;
     void setScreen( const std::string& screen );
 
+    std::string art() const;
+    void setArt( const std::string& art );
+
     ActionType actionType() const;
     void setActionType( ActionType actionType );
+
+    double scale() const;
+    void setScale( double scale );
 
     int x() const;
     void setX( int x );
@@ -45,7 +51,9 @@ private:
     std::string _caption;
     std::string _tone;
     std::string _screen;
+    std::string _art;
     ActionType _actionType;
+    double _scale;
     int _x;
     int _y;
 };

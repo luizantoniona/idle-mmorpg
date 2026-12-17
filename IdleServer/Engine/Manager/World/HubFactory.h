@@ -16,7 +16,10 @@ public:
     static std::unique_ptr<Domain::Hub> createHub( const std::string& worldPath, const std::string& idHub );
 
 private:
-    static std::vector<Domain::HubHotspot> createHotspots( const Json::Value& sceneJson, const Domain::Hub& hub );
+    static void createScene( const std::string& worldPath, const Json::Value& sceneJson, Domain::Hub& hub );
+    static std::vector<Domain::HubHotspot> createHotspots( const std::string& worldPath, const Json::Value& sceneJson, const Domain::Hub& hub, std::size_t& hubArtBytes );
+
+    static std::string loadArt( const std::string& worldPath, const std::string& folder, const std::string& imageType, const std::string& artPath, const std::string& hubId, std::size_t& hubArtBytes );
 };
 
 } // namespace Manager

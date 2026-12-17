@@ -8,7 +8,9 @@ HubHotspot::HubHotspot() :
     _caption( "" ),
     _tone( "action" ),
     _screen( "" ),
+    _art( "" ),
     _actionType( ActionType::UNKNOWN ),
+    _scale( 1.0 ),
     _x( 0 ),
     _y( 0 ) {
 }
@@ -28,6 +30,11 @@ Json::Value HubHotspot::toJson() const {
 
     if ( !_screen.empty() ) {
         values[ "screen" ] = _screen;
+    }
+
+    if ( !_art.empty() ) {
+        values[ "art" ] = _art;
+        values[ "scale" ] = _scale;
     }
 
     return values;
@@ -71,6 +78,22 @@ std::string HubHotspot::screen() const {
 
 void HubHotspot::setScreen( const std::string& screen ) {
     _screen = screen;
+}
+
+std::string HubHotspot::art() const {
+    return _art;
+}
+
+void HubHotspot::setArt( const std::string& art ) {
+    _art = art;
+}
+
+double HubHotspot::scale() const {
+    return _scale;
+}
+
+void HubHotspot::setScale( double scale ) {
+    _scale = scale;
 }
 
 ActionType HubHotspot::actionType() const {

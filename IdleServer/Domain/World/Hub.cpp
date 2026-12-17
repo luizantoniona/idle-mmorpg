@@ -10,8 +10,12 @@ Hub::Hub() :
     _id( "" ),
     _name( "" ),
     _description( "" ),
+    _background( "" ),
     _unlockMinLevel( 0 ),
-    _hasUnlock( false ) {
+    _heroX( 0 ),
+    _heroY( 0 ),
+    _hasUnlock( false ),
+    _hasHero( false ) {
 }
 
 std::string Hub::id() const {
@@ -106,6 +110,32 @@ const std::vector<HubHotspot>& Hub::hotspots() const {
 
 void Hub::setHotspots( const std::vector<HubHotspot>& hotspots ) {
     _hotspots = hotspots;
+}
+
+std::string Hub::background() const {
+    return _background;
+}
+
+void Hub::setBackground( const std::string& background ) {
+    _background = background;
+}
+
+bool Hub::hasHero() const {
+    return _hasHero;
+}
+
+int Hub::heroX() const {
+    return _heroX;
+}
+
+int Hub::heroY() const {
+    return _heroY;
+}
+
+void Hub::setHero( int x, int y ) {
+    _heroX = x;
+    _heroY = y;
+    _hasHero = true;
 }
 
 } // namespace Domain

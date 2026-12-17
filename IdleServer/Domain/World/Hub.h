@@ -49,6 +49,14 @@ public:
     const std::vector<HubHotspot>& hotspots() const;
     void setHotspots( const std::vector<HubHotspot>& hotspots );
 
+    std::string background() const;
+    void setBackground( const std::string& background );
+
+    bool hasHero() const;
+    int heroX() const;
+    int heroY() const;
+    void setHero( int x, int y );
+
 private:
     std::vector<std::unique_ptr<Stage>> _stages;
     std::vector<Action> _actions;
@@ -57,8 +65,12 @@ private:
     std::string _id;
     std::string _name;
     std::string _description;
+    std::string _background;
     int _unlockMinLevel;
+    int _heroX;
+    int _heroY;
     bool _hasUnlock;
+    bool _hasHero;
 };
 
 } // namespace Domain

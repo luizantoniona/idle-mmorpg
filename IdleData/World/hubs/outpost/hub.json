@@ -9,11 +9,13 @@
         ]
     },
     "scene": {
+        "background": "backgrounds/outpost.svg",
+        "hero": { "x": 400, "y": 698 },
         "hotspots": [
-            { "id": "training", "label": "Outpost Yard", "caption": "Train", "x": 185, "y": 566, "tone": "action", "action": "TRAIN" },
-            { "id": "mine", "label": "Outpost Quarry", "caption": "Mine", "x": 1160, "y": 575, "tone": "action", "action": "MINING" },
-            { "id": "arena", "label": "Outpost Pit", "caption": "Combat", "x": 650, "y": 540, "tone": "danger", "screen": "combat" },
-            { "id": "beacon", "label": "Beacon", "caption": "Travel", "x": 930, "y": 400, "tone": "action", "screen": "map" }
+            { "id": "training", "label": "Outpost Yard", "caption": "Train", "x": 213, "y": 656, "tone": "action", "action": "TRAIN", "art": "buildings/training_yard.svg", "scale": 0.8 },
+            { "id": "mine", "label": "Outpost Quarry", "caption": "Mine", "x": 1165, "y": 656, "tone": "action", "action": "MINING", "art": "buildings/copper_mine.svg" },
+            { "id": "arena", "label": "Outpost Pit", "caption": "Combat", "x": 650, "y": 656, "tone": "danger", "screen": "combat", "art": "buildings/arena_gate.svg", "scale": 0.8 },
+            { "id": "beacon", "label": "Beacon", "caption": "Travel", "x": 930, "y": 656, "tone": "action", "screen": "map", "art": "buildings/beacon_tower.svg", "scale": 0.6 }
         ]
     },
     "actions": [
