@@ -2,9 +2,11 @@
 #define WORLDMANAGER_H
 
 #include <atomic>
+#include <functional>
 #include <memory>
 #include <thread>
 
+#include <Domain/Character/Character.h>
 #include <Domain/World/World.h>
 #include <Engine/Instance/World/WorldInstance.h>
 
@@ -20,10 +22,10 @@ public:
     void initialize( const std::string& mapPath );
     void finalize();
 
-    bool addCharacter( const std::string& sessionId, int idUser, int idCharacter, drogon::WebSocketConnectionPtr connection );
-    void removeCharacter( const std::string& sessionId );
+    void addCharacter( const std::string& sessionId, std::unique_ptr<Domain::Character> character, std::function<void( bool )> onResult );
+    void removeCharacter( const std::string& sessionId, const int idCharacter );
 
-    void handleMessage( const std::string& sessionId, const Json::Value& messageJson );
+    void handleMessage( const std::string& sessionId, const Engine::MessageReceiverType type, const Json::Value& payload );
 
 private:
     std::atomic<bool> _running;

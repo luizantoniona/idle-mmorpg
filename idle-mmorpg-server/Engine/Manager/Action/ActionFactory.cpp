@@ -3,7 +3,7 @@
 #include <iostream>
 
 #include <Domain/Action/ActionHelper.h>
-#include <Engine/Manager/Server/ServerConfigurationManager.h>
+#include <Engine/Manager/Item/ItemManager.h>
 #include <Shared/Commons/Singleton.h>
 #include <Shared/Helper/JsonHelper.h>
 
@@ -56,9 +56,13 @@ std::unique_ptr<Domain::Action> ActionFactory::createAction( const std::string& 
             Domain::ActionOption option;
 
             option.setStage( optionJson[ "stage" ].asInt() );
-            option.setDuration( optionJson[ "duration" ].asInt() * Commons::Singleton<Manager::ServerConfigurationManager>::instance().tickRate() );
+            option.setDuration( optionJson[ "duration" ].asDouble() );
             option.setExperience( optionJson[ "experience" ].asInt() );
             option.setItemId( optionJson[ "item" ].asString() );
+
+            if ( !option.itemId().empty() && !Commons::Singleton<Manager::ItemManager>::instance().itemById( option.itemId() ) ) {
+                std::cerr << "ActionFactory::createAction [UNKNOWN ITEM] " << option.itemId() << " in " << actionPath << std::endl;
+            }
             option.setDescription( optionJson[ "description" ].asString() );
 
             action->addOption( option );

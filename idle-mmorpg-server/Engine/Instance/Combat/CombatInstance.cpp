@@ -1,5 +1,6 @@
 #include "CombatInstance.h"
 
+#include <cmath>
 #include <iostream>
 
 #include <Engine/Manager/Server/ServerConfigurationManager.h>
@@ -165,6 +166,7 @@ void CombatInstance::spawnCreatures() {
     _creatures.clear();
 
     const auto& stageCreatures = _stage->creatures();
+    const int tickRate = Commons::Singleton<Manager::ServerConfigurationManager>::instance().tickRate();
 
     for ( const auto& stageCreature : stageCreatures ) {
 
@@ -172,6 +174,8 @@ void CombatInstance::spawnCreatures() {
             auto creatureInstance = std::make_unique<Domain::Creature>( *stageCreature.creature() );
 
             creatureInstance->setCombatId( _creatures.size() );
+            creatureInstance->combat().setAttackCounter( 0 );
+            creatureInstance->combat().setAttackDuration( static_cast<int>( std::lround( creatureInstance->combat().attackSpeed() * tickRate ) ) );
 
             _creatures.push_back( std::move( creatureInstance ) );
         }

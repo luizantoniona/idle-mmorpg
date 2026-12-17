@@ -1,167 +1,121 @@
 #include "CharacterController.h"
 
-#include <optional>
+#include <iostream>
 
-#include <Infrastructure/Database/Database.h>
-#include <Infrastructure/Network/NetworkServer.h>
-#include <Infrastructure/Network/NetworkSession.h>
+#include <Domain/Character/Character.h>
 #include <Repository/Character/CharacterRepository.h>
-#include <Shared/Commons/Singleton.h>
+
+namespace {
+
+void mergeInto( Json::Value& target, const Json::Value& source ) {
+    for ( const auto& key : source.getMemberNames() ) {
+        target[ key ] = source[ key ];
+    }
+}
+
+Json::Value characterToJson( Domain::Character& character ) {
+    Json::Value characterJson = character.toJson();
+
+    mergeInto( characterJson, character.progression().toJson() );
+    mergeInto( characterJson, character.stage().toJson() );
+    mergeInto( characterJson, character.vitals().toJson() );
+
+    return characterJson;
+}
+
+} // namespace
 
 namespace Network {
 
 void CharacterController::create( const drogon::HttpRequestPtr& request, std::function<void( const drogon::HttpResponsePtr& )>&& callback ) const {
-    auto token = request->getHeader( "Authorization" );
-    const std::string prefix = "X-Session ";
-
-    if ( token.rfind( prefix, 0 ) != 0 ) {
-        auto resp = drogon::HttpResponse::newHttpResponse();
-        resp->setStatusCode( drogon::k401Unauthorized );
-        return callback( resp );
-    }
-
-    std::string sessionId = token.substr( prefix.length() );
-    std::optional<NetworkSession> session = Commons::Singleton<NetworkServer>::instance().getSession( sessionId );
-
-    if ( !session ) {
-        auto resp = drogon::HttpResponse::newHttpResponse();
-        resp->setStatusCode( drogon::k401Unauthorized );
-        return callback( resp );
-    }
+    const NetworkSession& session = AuthFilter::session( request );
 
     Json::Value body = request->getJsonObject() ? *request->getJsonObject() : Json::Value();
 
-    if ( !body.isMember( "name" ) || !body["name"].isString() ) {
-        auto resp = drogon::HttpResponse::newHttpJsonResponse( Json::Value {} );
-        resp->setStatusCode( drogon::k400BadRequest );
-        return callback( resp );
+    if ( !body.isMember( "name" ) || !body[ "name" ].isString() ) {
+        auto response = drogon::HttpResponse::newHttpJsonResponse( Json::Value() );
+        response->setStatusCode( drogon::k400BadRequest );
+        callback( response );
+        return;
     }
 
-    const std::string name = body["name"].asString();
+    const std::string name = body[ "name" ].asString();
 
-    int idUser = session->idUser();
+    std::cout << "CharacterController::create [USER] " << session.idUser() << " [NAME] " << name << std::endl;
 
-    std::cout << "CharacterController::create" << " [ID] " << idUser << " [NAME] " << name << std::endl;
-
-    int idCharacter = Repository::CharacterRepository().createCharacter( idUser, name );
+    int idCharacter = Repository::CharacterRepository().createCharacter( session.idUser(), name );
 
     if ( idCharacter == 0 ) {
-        auto resp = drogon::HttpResponse::newHttpResponse();
-        resp->setStatusCode( drogon::k500InternalServerError );
-        return callback( resp );
+        auto response = drogon::HttpResponse::newHttpResponse();
+        response->setStatusCode( drogon::k500InternalServerError );
+        callback( response );
+        return;
     }
 
     Json::Value responseJson;
-    responseJson["message"] = "Character created";
-    responseJson["idCharacter"] = idCharacter;
+    responseJson[ "message" ] = "Character created";
+    responseJson[ "idCharacter" ] = idCharacter;
 
-    auto resp = drogon::HttpResponse::newHttpJsonResponse( responseJson );
-    resp->setStatusCode( drogon::k201Created );
-    callback( resp );
+    auto response = drogon::HttpResponse::newHttpJsonResponse( responseJson );
+    response->setStatusCode( drogon::k201Created );
+    callback( response );
 }
 
-void CharacterController::remove( const drogon::HttpRequestPtr& request, std::function<void (const drogon::HttpResponsePtr&)>&& callback ) const {
-    auto token = request->getHeader( "Authorization" );
-    const std::string prefix = "X-Session ";
-
-    if ( token.rfind( prefix, 0 ) != 0 ) {
-        auto resp = drogon::HttpResponse::newHttpResponse();
-        resp->setStatusCode( drogon::k401Unauthorized );
-        return callback( resp );
-    }
-
-    std::string sessionId = token.substr( prefix.length() );
-    std::optional<NetworkSession> session = Commons::Singleton<NetworkServer>::instance().getSession( sessionId );
-
-    if ( !session ) {
-        auto resp = drogon::HttpResponse::newHttpResponse();
-        resp->setStatusCode( drogon::k401Unauthorized );
-        return callback( resp );
-    }
+void CharacterController::remove( const drogon::HttpRequestPtr& request, std::function<void( const drogon::HttpResponsePtr& )>&& callback ) const {
+    const NetworkSession& session = AuthFilter::session( request );
 
     Json::Value body = request->getJsonObject() ? *request->getJsonObject() : Json::Value();
 
-    if ( !body.isMember( "characterId" ) || !body["characterId"].isInt() ) {
-        auto resp = drogon::HttpResponse::newHttpJsonResponse( Json::Value {} );
-        resp->setStatusCode( drogon::k400BadRequest );
-        return callback( resp );
+    if ( !body.isMember( "characterId" ) || !body[ "characterId" ].isInt() ) {
+        auto response = drogon::HttpResponse::newHttpJsonResponse( Json::Value() );
+        response->setStatusCode( drogon::k400BadRequest );
+        callback( response );
+        return;
     }
 
-    int idUser = session->idUser();
-    int idCharacter = body["characterId"].asInt();
+    const int idCharacter = body[ "characterId" ].asInt();
 
-    std::cout << "CharacterController::remove" << " [USER] " << idUser << " [CHARACTER] " << idCharacter << std::endl;
+    std::cout << "CharacterController::remove [USER] " << session.idUser() << " [CHARACTER] " << idCharacter << std::endl;
 
-    auto character = Repository::CharacterRepository().findByIdUserAndIdCharacter( idUser, idCharacter );
-    if ( !character || character->idUser() != idUser ) {
-        auto resp = drogon::HttpResponse::newHttpResponse();
-        resp->setStatusCode( drogon::k403Forbidden );
-        return callback( resp );
+    auto character = Repository::CharacterRepository().findByIdUserAndIdCharacter( session.idUser(), idCharacter );
+
+    if ( !character ) {
+        auto response = drogon::HttpResponse::newHttpResponse();
+        response->setStatusCode( drogon::k403Forbidden );
+        callback( response );
+        return;
     }
 
-    bool success = Repository::CharacterRepository().deleteCharacter( idCharacter );
-
-    if ( !success ) {
-        auto resp = drogon::HttpResponse::newHttpResponse();
-        resp->setStatusCode( drogon::k500InternalServerError );
-        return callback( resp );
+    if ( !Repository::CharacterRepository().deleteCharacter( idCharacter ) ) {
+        auto response = drogon::HttpResponse::newHttpResponse();
+        response->setStatusCode( drogon::k500InternalServerError );
+        callback( response );
+        return;
     }
 
     Json::Value responseJson;
-    responseJson["message"] = "Character removed";
+    responseJson[ "message" ] = "Character removed";
 
-    auto resp = drogon::HttpResponse::newHttpJsonResponse( responseJson );
-    resp->setStatusCode( drogon::k200OK );
-    callback( resp );
+    auto response = drogon::HttpResponse::newHttpJsonResponse( responseJson );
+    response->setStatusCode( drogon::k200OK );
+    callback( response );
 }
 
 void CharacterController::list( const drogon::HttpRequestPtr& request, std::function<void( const drogon::HttpResponsePtr& )>&& callback ) const {
-    auto token = request->getHeader( "Authorization" );
-    const std::string prefix = "X-Session ";
+    const NetworkSession& session = AuthFilter::session( request );
 
-    if ( token.rfind( prefix, 0 ) == 0 ) {
-        std::string sessionId = token.substr( prefix.length() );
-        std::optional<NetworkSession> session = Commons::Singleton<NetworkServer>::instance().getSession( sessionId );
+    Json::Value charactersJson( Json::arrayValue );
 
-        if ( session ) {
-            int idUser = session->idUser();
-
-            Json::Value responseJson;
-            Json::Value charactersJson( Json::arrayValue );
-
-            auto characters = Repository::CharacterRepository().findAllByIdUser( idUser );
-
-            for ( const auto& character : characters ) {
-                Json::Value characterJson = character->toJson();
-
-                Json::Value progressionJson = character->progression().toJson();
-                for ( const auto& key : progressionJson.getMemberNames() ) {
-                    characterJson[ key ] = progressionJson[ key ];
-                }
-
-                Json::Value stageJson = character->stage().toJson();
-                for ( const auto& key : stageJson.getMemberNames() ) {
-                    characterJson[ key ] = stageJson[ key ];
-                }
-
-                Json::Value vitalsJson = character->vitals().toJson();
-                for ( const auto& key : vitalsJson.getMemberNames() ) {
-                    characterJson[ key ] = vitalsJson[ key ];
-                }
-
-                charactersJson.append( characterJson );
-            }
-
-            responseJson[ "characters" ] = charactersJson;
-            auto resp = drogon::HttpResponse::newHttpJsonResponse( responseJson );
-            resp->setStatusCode( drogon::k200OK );
-            return callback( resp );
-        }
+    for ( const auto& character : Repository::CharacterRepository().findAllByIdUser( session.idUser() ) ) {
+        charactersJson.append( characterToJson( *character ) );
     }
 
-    auto resp = drogon::HttpResponse::newHttpResponse();
-    resp->setStatusCode( drogon::k401Unauthorized );
-    callback( resp );
+    Json::Value responseJson;
+    responseJson[ "characters" ] = charactersJson;
+
+    auto response = drogon::HttpResponse::newHttpJsonResponse( responseJson );
+    response->setStatusCode( drogon::k200OK );
+    callback( response );
 }
 
 } // namespace Network

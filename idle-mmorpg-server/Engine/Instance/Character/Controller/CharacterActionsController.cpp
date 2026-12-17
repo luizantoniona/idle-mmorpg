@@ -1,16 +1,21 @@
 #include "CharacterActionsController.h"
 
+#include <algorithm>
+#include <cmath>
+
 #include <Engine/Instance/Character/Helper/CombatHelper.h>
 
 namespace Engine {
 
 CharacterActionsController::CharacterActionsController( CharacterEventBus& eventBus, CharacterMessageSender& messageSender,
                                                         Domain::Character& character,
-                                                        Manager::ActionManager& actionManager ) :
+                                                        Manager::ActionManager& actionManager,
+                                                        Manager::ServerConfigurationManager& configurationManager ) :
     CharacterController( eventBus, messageSender ),
     _character( character ),
     _characterActions( character.actions() ),
-    _actionManager( actionManager ) {
+    _actionManager( actionManager ),
+    _configurationManager( configurationManager ) {
 
     _eventBus.subscribe( CharacterEventType::STAGE_LEVEL_CHANGED, [ this ]( const CharacterEvent& ) {
         onStageLevelChanged();
@@ -32,13 +37,15 @@ void CharacterActionsController::onTick() {
     }
 
     const Domain::CharacterActionOption option = currentAction.selectedOption();
-    if ( option.duration() <= 0 ) {
+    const int optionDuration = durationInTicks( option );
+
+    if ( optionDuration <= 0 ) {
         return;
     }
 
     _characterActions.setCounter( _characterActions.counter() + 1 );
 
-    if ( _characterActions.counter() < option.duration() ) {
+    if ( _characterActions.counter() < optionDuration ) {
         _messageSender.sendMessage( MessageSenderType::CHARACTER_ACTIONS, _characterActions.toJson() );
         return;
     }
@@ -104,7 +111,7 @@ void CharacterActionsController::handleActionSet( const Json::Value& payload ) {
     runtimeAction.setSelectedOption( *selectedOption );
 
     _characterActions.setCurrentAction( runtimeAction );
-    _characterActions.setDuration( selectedOption->duration() );
+    _characterActions.setDuration( durationInTicks( *selectedOption ) );
     _characterActions.setCounter( 0 );
 
     _messageSender.sendMessage( MessageSenderType::CHARACTER_ACTIONS, _characterActions.toJson() );
@@ -191,6 +198,16 @@ std::vector<Domain::SkillType> CharacterActionsController::combatSkill( Domain::
     }
 
     return skills;
+}
+
+int CharacterActionsController::durationInTicks( const Domain::CharacterActionOption& option ) const {
+    if ( option.duration() <= 0.0 ) {
+        return 0;
+    }
+
+    const int ticks = static_cast<int>( std::lround( option.duration() * _configurationManager.tickRate() ) );
+
+    return ( std::max )( 1, ticks );
 }
 
 } // namespace Engine

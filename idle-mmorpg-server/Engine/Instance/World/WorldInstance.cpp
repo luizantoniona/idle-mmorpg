@@ -1,28 +1,29 @@
 #include "WorldInstance.h"
 
+#include <exception>
 #include <iostream>
 
-#include <Engine/Message/MessageHelper.h>
 #include <Engine/Message/MessageReceiverType.h>
 
 namespace Engine {
 
 WorldInstance::WorldInstance( Domain::World* world ) :
     _mutex(),
+    _commandMutex(),
     _world( world ),
+    _commands(),
     _characters(),
     _stages(),
     _characterToStage() {
 }
 
-bool WorldInstance::hasCharacter( int idCharacter ) {
-    std::lock_guard lock( _mutex );
-    for ( const auto& [ sid, characterInstance ] : _characters ) {
-        if ( characterInstance && characterInstance->character().idCharacter() == idCharacter ) {
-            return true;
-        }
+void WorldInstance::enqueueCommand( std::unique_ptr<WorldCommand> command ) {
+    if ( !command ) {
+        return;
     }
-    return false;
+
+    std::lock_guard<std::mutex> lock( _commandMutex );
+    _commands.push_back( std::move( command ) );
 }
 
 bool WorldInstance::addCharacter( const std::string& sessionId, std::unique_ptr<CharacterInstance> characterInstance ) {
@@ -48,6 +49,11 @@ bool WorldInstance::addCharacter( const std::string& sessionId, std::unique_ptr<
 
     std::lock_guard lock( _mutex );
 
+    if ( hasCharacterLocked( sessionId, character.idCharacter() ) ) {
+        std::cout << "WorldInstance::addCharacter [REJECTED] already in world [CHARACTER] " << character.idCharacter() << " [SESSION] " << sessionId << std::endl;
+        return false;
+    }
+
     auto& stageInstance = _stages[ stage->level() ];
     if ( !stageInstance ) {
         stageInstance = std::make_unique<StageInstance>( stage );
@@ -65,8 +71,14 @@ bool WorldInstance::addCharacter( const std::string& sessionId, std::unique_ptr<
     return false;
 }
 
-void WorldInstance::removeCharacter( const std::string& sessionId ) {
+void WorldInstance::removeCharacter( const std::string& sessionId, const int idCharacter ) {
     std::lock_guard lock( _mutex );
+
+    auto ownerIterator = _characters.find( sessionId );
+
+    if ( ownerIterator == _characters.end() || ownerIterator->second->character().idCharacter() != idCharacter ) {
+        return;
+    }
 
     auto stageIterator = _characterToStage.find( sessionId );
 
@@ -125,22 +137,15 @@ StageInstance* WorldInstance::characterStageInstance( const std::string& session
 }
 
 void WorldInstance::tick() {
+    processCommands();
+
     std::lock_guard lock( _mutex );
     for ( auto& [ _, stage ] : _stages ) {
         stage->tick();
     }
 }
 
-void WorldInstance::handleMessage( const std::string& sessionId, const Json::Value& messageJson ) {
-    const MessageReceiverType type = MessageHelper::stringToType( messageJson[ "type" ].asString() );
-
-    if ( type == MessageReceiverType::UNKNOWN ) {
-        std::cout << "Unknow message: received from: " << sessionId << " json: " << messageJson << std::endl;
-        return;
-    }
-
-    const Json::Value& payload = messageJson[ "payload" ];
-
+void WorldInstance::handleMessage( const std::string& sessionId, const MessageReceiverType type, const Json::Value& payload ) {
     CharacterInstance* characterInstance = nullptr;
     StageInstance* stageInstance = nullptr;
 
@@ -202,6 +207,38 @@ void WorldInstance::handleMessage( const std::string& sessionId, const Json::Val
     default:
         break;
     }
+}
+
+void WorldInstance::processCommands() {
+    std::vector<std::unique_ptr<WorldCommand>> commands;
+
+    {
+        std::lock_guard<std::mutex> lock( _commandMutex );
+        commands.swap( _commands );
+    }
+
+    for ( auto& command : commands ) {
+        try {
+            command->execute( *this );
+
+        } catch ( const std::exception& exception ) {
+            std::cerr << "WorldInstance::processCommands [FAILED] " << exception.what() << std::endl;
+        }
+    }
+}
+
+bool WorldInstance::hasCharacterLocked( const std::string& sessionId, const int idCharacter ) const {
+    if ( _characters.find( sessionId ) != _characters.end() ) {
+        return true;
+    }
+
+    for ( const auto& [ otherSessionId, characterInstance ] : _characters ) {
+        if ( characterInstance && characterInstance->character().idCharacter() == idCharacter ) {
+            return true;
+        }
+    }
+
+    return false;
 }
 
 } // namespace Engine

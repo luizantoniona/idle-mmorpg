@@ -3,11 +3,11 @@
 namespace Domain {
 
 ActionOption::ActionOption() :
-    _stage( 0 ),
-    _duration( 0 ),
-    _experience( 0 ),
     _itemId( "" ),
-    _description( "" ) {
+    _description( "" ),
+    _duration( 0.0 ),
+    _stage( 0 ),
+    _experience( 0 ) {
 }
 
 int ActionOption::stage() const {
@@ -18,11 +18,11 @@ void ActionOption::setStage( int stage ) {
     _stage = stage;
 }
 
-int ActionOption::duration() const {
+double ActionOption::duration() const {
     return _duration;
 }
 
-void ActionOption::setDuration( int duration ) {
+void ActionOption::setDuration( double duration ) {
     _duration = duration;
 }
 

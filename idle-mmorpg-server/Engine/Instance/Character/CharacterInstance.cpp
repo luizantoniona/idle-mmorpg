@@ -5,18 +5,16 @@
 #include <Engine/Manager/Server/ServerConfigurationManager.h>
 #include <Engine/Manager/Skill/SkillManager.h>
 #include <Engine/Manager/Spell/SpellManager.h>
-#include <Engine/Message/MessageHelper.h>
 #include <Engine/Message/MessageSenderType.h>
-#include <Infrastructure/Network/NetworkServer.h>
 #include <Repository/Character/CharacterRepository.h>
 #include <Shared/Commons/Singleton.h>
 
 namespace Engine {
 
-CharacterInstance::CharacterInstance( std::unique_ptr<Domain::Character> character, drogon::WebSocketConnectionPtr connection ) :
+CharacterInstance::CharacterInstance( std::unique_ptr<Domain::Character> character ) :
     _sessionId( "" ),
     _character( std::move( character ) ),
-    _messageSender( connection ),
+    _messageSender( _character->idCharacter() ),
     _controllers() {
 
     // --- Skills ---
@@ -28,7 +26,7 @@ CharacterInstance::CharacterInstance( std::unique_ptr<Domain::Character> charact
     _controllers.push_back( _progressionController.get() );
 
     // --- Actions ---
-    _actionsController = std::make_unique<CharacterActionsController>( _eventBus, _messageSender, *_character, Commons::Singleton<Manager::ActionManager>::instance() );
+    _actionsController = std::make_unique<CharacterActionsController>( _eventBus, _messageSender, *_character, Commons::Singleton<Manager::ActionManager>::instance(), Commons::Singleton<Manager::ServerConfigurationManager>::instance() );
     _controllers.push_back( _actionsController.get() );
 
     // --- Equipment --- Inventory --- Wallet ---

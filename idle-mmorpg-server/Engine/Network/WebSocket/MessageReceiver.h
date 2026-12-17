@@ -5,7 +5,7 @@
 
 #include <Engine/Manager/World/WorldManager.h>
 
-namespace Engine {
+namespace Network {
 
 class MessageReceiver {
 public:
@@ -17,6 +17,6 @@ private:
     Manager::WorldManager* _worldManager;
 };
 
-} // namespace Engine
+} // namespace Network
 
 #endif // MESSAGERECEIVER_H

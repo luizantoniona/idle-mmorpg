@@ -1,5 +1,7 @@
 #include "StageCombatController.h"
 
+#include <drogon/utils/Utilities.h>
+
 namespace Engine {
 
 StageCombatController::StageCombatController( Domain::Stage* stage ) :

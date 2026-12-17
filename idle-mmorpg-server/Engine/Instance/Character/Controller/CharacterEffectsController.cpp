@@ -1,5 +1,7 @@
 #include "CharacterEffectsController.h"
 
+#include <cmath>
+
 namespace Engine {
 
 CharacterEffectsController::CharacterEffectsController( CharacterEventBus& eventBus, CharacterMessageSender& messageSender,
@@ -42,19 +44,19 @@ void CharacterEffectsController::onTick() {
 
             if ( effect.health() > 0 ) {
                 Json::Value payload;
-                payload["value"] = effect.health();
+                payload[ "value" ] = effect.health();
                 _eventBus.publish( CharacterEvent( CharacterEventType::VITAL_HEALTH_CHANGED, payload ) );
             }
 
             if ( effect.mana() > 0 ) {
                 Json::Value payload;
-                payload["value"] = effect.mana();
+                payload[ "value" ] = effect.mana();
                 _eventBus.publish( CharacterEvent( CharacterEventType::VITAL_MANA_CHANGED, payload ) );
             }
 
             if ( effect.stamina() > 0 ) {
                 Json::Value payload;
-                payload["value"] = effect.stamina();
+                payload[ "value" ] = effect.stamina();
                 _eventBus.publish( CharacterEvent( CharacterEventType::VITAL_STAMINA_CHANGED, payload ) );
             }
         }
@@ -98,7 +100,7 @@ void CharacterEffectsController::onApplyEffect( const CharacterEvent& event ) {
     effect.setHealth( itemEffect.health() );
     effect.setMana( itemEffect.mana() );
     effect.setStamina( itemEffect.stamina() );
-    effect.setDuration( itemEffect.duration() );
+    effect.setDuration( static_cast<int>( std::lround( itemEffect.duration() * _tickRate ) ) );
     effect.setCounter( 0 );
 
     _characterEffects.addEffect( effect );

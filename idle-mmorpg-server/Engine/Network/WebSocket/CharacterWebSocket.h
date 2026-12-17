@@ -21,7 +21,7 @@ public:
     void handleConnectionClosed( const drogon::WebSocketConnectionPtr& connection ) override;
 
 private:
-    Engine::MessageReceiver _receiver;
+    MessageReceiver _receiver;
 };
 
 } // namespace Network

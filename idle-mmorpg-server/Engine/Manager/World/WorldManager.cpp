@@ -4,8 +4,10 @@
 
 #include <Domain/Character/Character.h>
 #include <Engine/Instance/Character/CharacterInstance.h>
+#include <Engine/Instance/World/Command/AddCharacterCommand.h>
+#include <Engine/Instance/World/Command/CharacterMessageCommand.h>
+#include <Engine/Instance/World/Command/RemoveCharacterCommand.h>
 #include <Engine/Manager/Server/ServerConfigurationManager.h>
-#include <Repository/Character/CharacterRepository.h>
 #include <Shared/Commons/Singleton.h>
 
 #include "WorldFactory.h"
@@ -16,9 +18,11 @@ WorldManager::WorldManager() :
     _running( false ),
     _thread(),
     _world( nullptr ),
-    _worldInstance( nullptr ) {}
+    _worldInstance( nullptr ) {
+}
 
-WorldManager::~WorldManager() {}
+WorldManager::~WorldManager() {
+}
 
 Engine::WorldInstance* WorldManager::worldInstance() {
     return _worldInstance.get();
@@ -63,28 +67,18 @@ void WorldManager::finalize() {
     }
 }
 
-bool WorldManager::addCharacter( const std::string& sessionId, int idUser, int idCharacter, drogon::WebSocketConnectionPtr connection ) {
-    auto character = Repository::CharacterRepository().findByIdUserAndIdCharacter( idUser, idCharacter );
+void WorldManager::addCharacter( const std::string& sessionId, std::unique_ptr<Domain::Character> character, std::function<void( bool )> onResult ) {
+    std::unique_ptr<Engine::CharacterInstance> characterInstance = std::make_unique<Engine::CharacterInstance>( std::move( character ) );
 
-    if ( !character ) {
-        return false;
-    }
-
-    if ( _worldInstance->hasCharacter( idCharacter ) ) {
-        return false;
-    }
-
-    std::unique_ptr<Engine::CharacterInstance> characterInstance = std::make_unique<Engine::CharacterInstance>( std::move( character ), connection );
-
-    return _worldInstance->addCharacter( sessionId, std::move( characterInstance ) );
+    _worldInstance->enqueueCommand( std::make_unique<Engine::AddCharacterCommand>( sessionId, std::move( characterInstance ), std::move( onResult ) ) );
 }
 
-void WorldManager::removeCharacter( const std::string& sessionId ) {
-    _worldInstance->removeCharacter( sessionId );
+void WorldManager::removeCharacter( const std::string& sessionId, const int idCharacter ) {
+    _worldInstance->enqueueCommand( std::make_unique<Engine::RemoveCharacterCommand>( sessionId, idCharacter ) );
 }
 
-void WorldManager::handleMessage( const std::string& sessionId, const Json::Value& messageJson ) {
-    _worldInstance->handleMessage( sessionId, messageJson );
+void WorldManager::handleMessage( const std::string& sessionId, const Engine::MessageReceiverType type, const Json::Value& payload ) {
+    _worldInstance->enqueueCommand( std::make_unique<Engine::CharacterMessageCommand>( sessionId, type, payload ) );
 }
 
 } // namespace Manager

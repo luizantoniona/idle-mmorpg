@@ -6,7 +6,8 @@ ItemEffect::ItemEffect() :
     _health( 0.0 ),
     _mana( 0.0 ),
     _stamina( 0.0 ),
-    _duration( 0 ) {}
+    _duration( 0.0 ) {
+}
 
 Json::Value ItemEffect::toJson() const {
     Json::Value root;
@@ -41,11 +42,11 @@ void ItemEffect::setStamina( double stamina ) {
     _stamina = stamina;
 }
 
-int ItemEffect::duration() const {
+double ItemEffect::duration() const {
     return _duration;
 }
 
-void ItemEffect::setDuration( int duration ) {
+void ItemEffect::setDuration( double duration ) {
     _duration = duration;
 }
 

@@ -21,7 +21,7 @@ namespace Engine {
 
 class CharacterInstance {
 public:
-    explicit CharacterInstance( std::unique_ptr<Domain::Character> character, drogon::WebSocketConnectionPtr connection );
+    explicit CharacterInstance( std::unique_ptr<Domain::Character> character );
 
     std::string sessionId() const;
     void setSessionId( const std::string& sessionId );

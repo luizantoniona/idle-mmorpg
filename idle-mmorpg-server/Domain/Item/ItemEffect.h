@@ -20,14 +20,14 @@ public:
     double stamina() const;
     void setStamina( double stamina );
 
-    int duration() const;
-    void setDuration( int duration );
+    double duration() const;
+    void setDuration( double duration );
 
 private:
     double _health;
     double _mana;
     double _stamina;
-    int _duration;
+    double _duration;
 };
 
 } // namespace Domain

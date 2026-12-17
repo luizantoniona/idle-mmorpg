@@ -1,10 +1,51 @@
 #include "MessageReceiver.h"
 
-#include <Engine/Manager/World/WorldManager.h>
+#include <iostream>
+
+#include <Engine/Message/MessageHelper.h>
+#include <Engine/Message/MessageReceiverType.h>
 #include <Shared/Commons/Singleton.h>
 #include <Shared/Helper/JsonHelper.h>
 
-namespace Engine {
+namespace {
+
+constexpr std::size_t MAX_MESSAGE_SIZE = 4096;
+
+bool hasInt( const Json::Value& payload, const char* key ) {
+    return payload.isMember( key ) && payload[ key ].isInt();
+}
+
+bool hasString( const Json::Value& payload, const char* key ) {
+    return payload.isMember( key ) && payload[ key ].isString();
+}
+
+bool isPayloadValid( const Engine::MessageReceiverType type, const Json::Value& payload ) {
+    switch ( type ) {
+    case Engine::MessageReceiverType::CHARACTER_ACTION_SET:
+        return hasInt( payload, "type" ) && hasInt( payload, "optionStage" );
+
+    case Engine::MessageReceiverType::CHARACTER_ITEM_EQUIP:
+        return hasString( payload, "item" ) && hasString( payload, "slot" );
+
+    case Engine::MessageReceiverType::CHARACTER_ITEM_USE:
+        return hasString( payload, "item" );
+
+    case Engine::MessageReceiverType::COMBAT_ROOM_ENTER:
+        return hasString( payload, "roomId" );
+
+    case Engine::MessageReceiverType::CHARACTER_STAGE_NEXT:
+    case Engine::MessageReceiverType::COMBAT_ROOM_CREATE:
+    case Engine::MessageReceiverType::COMBAT_ROOM_EXIT:
+        return true;
+
+    default:
+        return false;
+    }
+}
+
+} // namespace
+
+namespace Network {
 
 MessageReceiver::MessageReceiver() {
     _worldManager = &Commons::Singleton<Manager::WorldManager>::instance();
@@ -15,12 +56,42 @@ void MessageReceiver::receive( const std::string& sessionId, const std::string& 
         return;
     }
 
-    Json::Value messageJson = Helper::JsonHelper::parseJsonString( message );
-    if ( messageJson.isNull() || !messageJson.isObject() ) {
+    if ( message.size() > MAX_MESSAGE_SIZE ) {
+        std::cout << "MessageReceiver::receive [REJECTED] message too large from session " << sessionId << std::endl;
         return;
     }
 
-    _worldManager->handleMessage( sessionId, messageJson );
+    Json::Value messageJson = Helper::JsonHelper::parseJsonString( message );
+
+    if ( messageJson.isNull() || !messageJson.isObject() ) {
+        std::cout << "MessageReceiver::receive [REJECTED] malformed json from session " << sessionId << std::endl;
+        return;
+    }
+
+    if ( !messageJson[ "type" ].isString() ) {
+        std::cout << "MessageReceiver::receive [REJECTED] invalid type from session " << sessionId << std::endl;
+        return;
+    }
+
+    const Engine::MessageReceiverType type = Engine::MessageHelper::stringToType( messageJson[ "type" ].asString() );
+
+    if ( type == Engine::MessageReceiverType::UNKNOWN ) {
+        std::cout << "MessageReceiver::receive [REJECTED] unknown type from session " << sessionId << std::endl;
+        return;
+    }
+
+    Json::Value payload = messageJson.isMember( "payload" ) ? messageJson[ "payload" ] : Json::Value( Json::objectValue );
+
+    if ( payload.isNull() ) {
+        payload = Json::Value( Json::objectValue );
+    }
+
+    if ( !payload.isObject() || !isPayloadValid( type, payload ) ) {
+        std::cout << "MessageReceiver::receive [REJECTED] invalid payload from session " << sessionId << std::endl;
+        return;
+    }
+
+    _worldManager->handleMessage( sessionId, type, payload );
 }
 
-} // namespace Engine
+} // namespace Network

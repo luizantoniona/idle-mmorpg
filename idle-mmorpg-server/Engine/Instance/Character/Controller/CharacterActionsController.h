@@ -3,6 +3,7 @@
 
 #include <Domain/Character/Character.h>
 #include <Engine/Manager/Action/ActionManager.h>
+#include <Engine/Manager/Server/ServerConfigurationManager.h>
 
 #include "CharacterController.h"
 
@@ -12,7 +13,8 @@ class CharacterActionsController : public CharacterController {
 public:
     explicit CharacterActionsController( CharacterEventBus& eventBus, CharacterMessageSender& messageSender,
                                          Domain::Character& character,
-                                         Manager::ActionManager& actionManager );
+                                         Manager::ActionManager& actionManager,
+                                         Manager::ServerConfigurationManager& configurationManager );
 
     void onEnterWorld() override;
     void onLeaveWorld() override;
@@ -34,10 +36,13 @@ private:
 
     std::vector<Domain::SkillType> combatSkill( Domain::Character* character );
 
+    int durationInTicks( const Domain::CharacterActionOption& option ) const;
+
 private:
     Domain::Character& _character;
     Domain::CharacterActions& _characterActions;
     Manager::ActionManager& _actionManager;
+    Manager::ServerConfigurationManager& _configurationManager;
 };
 
 } // namespace Engine

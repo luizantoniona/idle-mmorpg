@@ -12,8 +12,8 @@ public:
     int stage() const;
     void setStage( int stage );
 
-    int duration() const;
-    void setDuration( int duration );
+    double duration() const;
+    void setDuration( double duration );
 
     int experience() const;
     void setExperience( int experience );
@@ -25,11 +25,11 @@ public:
     void setDescription( const std::string& description );
 
 private:
-    int _stage;
-    int _duration;
-    int _experience;
     std::string _itemId;
     std::string _description;
+    double _duration;
+    int _stage;
+    int _experience;
 };
 
 } // namespace Domain

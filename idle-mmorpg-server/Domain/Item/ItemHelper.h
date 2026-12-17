@@ -15,6 +15,8 @@ public:
 
     static ItemCategoryType stringToCategoryType( const std::string& type );
     static std::string categoryTypeToString( ItemCategoryType type );
+
+    static bool isCurrencyId( const std::string& id );
 };
 
 } // namespace Domain

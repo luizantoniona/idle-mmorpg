@@ -17,6 +17,9 @@ public:
     double defense() const;
     void setDefense( double defense );
 
+    double attackSpeed() const;
+    void setAttackSpeed( double attackSpeed );
+
     int attackCounter() const;
     void setAttackCounter( int attackCounter );
 
@@ -26,6 +29,7 @@ public:
 private:
     double _attack;
     double _defense;
+    double _attackSpeed;
 
     int _attackCounter;
     int _attackDuration;

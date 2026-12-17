@@ -4,17 +4,16 @@
 
 #include <Domain/Item/ItemHelper.h>
 #include <Domain/Skill/SkillHelper.h>
-#include <Engine/Manager/Server/ServerConfigurationManager.h>
 #include <Engine/Manager/Server/ServerImageManager.h>
 #include <Shared/Commons/Singleton.h>
 #include <Shared/Helper/JsonHelper.h>
 
 namespace Manager {
 
-std::unordered_map<std::string, std::unique_ptr<Domain::Item> > ItemFactory::createItems( const std::string& itemsPath ) {
+std::unordered_map<std::string, std::unique_ptr<Domain::Item>> ItemFactory::createItems( const std::string& itemsPath ) {
     std::cout << "ItemFactory::createItems" << std::endl;
 
-    std::unordered_map<std::string, std::unique_ptr<Domain::Item> > items;
+    std::unordered_map<std::string, std::unique_ptr<Domain::Item>> items;
 
     Json::Value itemsConfig = Helper::JsonHelper::loadJsonFile( itemsPath + "items.json" );
 
@@ -86,7 +85,7 @@ std::unique_ptr<Domain::Item> ItemFactory::createItem( const std::string& itemPa
         effect.setHealth( effectJson[ "health" ].asDouble() );
         effect.setMana( effectJson[ "mana" ].asDouble() );
         effect.setStamina( effectJson[ "stamina" ].asDouble() );
-        effect.setDuration( effectJson[ "duration" ].asInt() * Commons::Singleton<Manager::ServerConfigurationManager>::instance().tickRate() );
+        effect.setDuration( effectJson[ "duration" ].asDouble() );
 
         item->setEffect( effect );
     }

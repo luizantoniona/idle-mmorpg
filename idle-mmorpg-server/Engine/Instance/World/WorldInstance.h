@@ -5,10 +5,13 @@
 #include <mutex>
 #include <string>
 #include <unordered_map>
+#include <vector>
 
 #include <Domain/World/World.h>
 #include <Engine/Instance/Character/CharacterInstance.h>
 #include <Engine/Instance/Stage/StageInstance.h>
+#include <Engine/Instance/World/Command/WorldCommand.h>
+#include <Engine/Message/MessageReceiverType.h>
 
 namespace Engine {
 
@@ -16,20 +19,28 @@ class WorldInstance {
 public:
     explicit WorldInstance( Domain::World* world );
 
-    bool hasCharacter( const int idCharacter );
+    void enqueueCommand( std::unique_ptr<WorldCommand> command );
+
     bool addCharacter( const std::string& sessionId, std::unique_ptr<CharacterInstance> characterInstance );
-    void removeCharacter( const std::string& sessionId );
+    void removeCharacter( const std::string& sessionId, const int idCharacter );
     bool moveCharacter( const std::string& sessionId, CharacterInstance* characterInstance, StageInstance* currentStageInstance, Domain::Stage* nextStage );
 
     StageInstance* characterStageInstance( const std::string& sessionId );
 
     void tick();
 
-    void handleMessage( const std::string& sessionId, const Json::Value& messageJson );
+    void handleMessage( const std::string& sessionId, const MessageReceiverType type, const Json::Value& payload );
+
+private:
+    void processCommands();
+
+    bool hasCharacterLocked( const std::string& sessionId, const int idCharacter ) const;
 
 private:
     mutable std::mutex _mutex;
+    mutable std::mutex _commandMutex;
     Domain::World* _world;
+    std::vector<std::unique_ptr<WorldCommand>> _commands;
     std::unordered_map<std::string, std::unique_ptr<CharacterInstance>> _characters;
     std::unordered_map<int, std::unique_ptr<StageInstance>> _stages;
     std::unordered_map<std::string, StageInstance*> _characterToStage;

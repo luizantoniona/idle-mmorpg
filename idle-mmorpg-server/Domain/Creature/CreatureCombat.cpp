@@ -5,6 +5,7 @@ namespace Domain {
 CreatureCombat::CreatureCombat() :
     _attack( 0.0 ),
     _defense( 0.0 ),
+    _attackSpeed( 0.0 ),
     _attackCounter( 0 ),
     _attackDuration( 0 ) {
 }
@@ -30,6 +31,14 @@ double CreatureCombat::defense() const {
 
 void CreatureCombat::setDefense( double defense ) {
     _defense = defense;
+}
+
+double CreatureCombat::attackSpeed() const {
+    return _attackSpeed;
+}
+
+void CreatureCombat::setAttackSpeed( double attackSpeed ) {
+    _attackSpeed = attackSpeed;
 }
 
 int CreatureCombat::attackCounter() const {

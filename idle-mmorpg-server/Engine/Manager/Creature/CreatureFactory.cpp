@@ -2,17 +2,18 @@
 
 #include <iostream>
 
-#include <Engine/Manager/Server/ServerConfigurationManager.h>
+#include <Domain/Item/ItemHelper.h>
+#include <Engine/Manager/Item/ItemManager.h>
 #include <Engine/Manager/Server/ServerImageManager.h>
 #include <Shared/Commons/Singleton.h>
 #include <Shared/Helper/JsonHelper.h>
 
 namespace Manager {
 
-std::unordered_map<std::string, std::unique_ptr<Domain::Creature> > CreatureFactory::createCreatures( const std::string& creaturesPath ) {
+std::unordered_map<std::string, std::unique_ptr<Domain::Creature>> CreatureFactory::createCreatures( const std::string& creaturesPath ) {
     std::cout << "CreatureFactory::createCreatures" << std::endl;
 
-    std::unordered_map<std::string, std::unique_ptr<Domain::Creature> > creatures;
+    std::unordered_map<std::string, std::unique_ptr<Domain::Creature>> creatures;
 
     Json::Value creaturesConfig = Helper::JsonHelper::loadJsonFile( creaturesPath + "creatures.json" );
 
@@ -70,12 +71,17 @@ std::unique_ptr<Domain::Creature> CreatureFactory::createCreature( const std::st
     creature->combat().setAttack( combatJson[ "attack" ].asDouble() );
     creature->combat().setDefense( combatJson[ "defense" ].asDouble() );
     creature->combat().setAttackCounter( 0 );
-    creature->combat().setAttackDuration( static_cast<int>( combatJson[ "speed" ].asDouble() * Commons::Singleton<Manager::ServerConfigurationManager>::instance().tickRate() ) );
+    creature->combat().setAttackSpeed( combatJson[ "speed" ].asDouble() );
 
     // --- Creature Loot ---
     for ( const auto& lootJson : creatureJson[ "loot" ] ) {
         Domain::CreatureLoot loot;
         loot.setId( lootJson[ "id" ].asString() );
+
+        if ( !Domain::ItemHelper::isCurrencyId( loot.id() ) && !Commons::Singleton<Manager::ItemManager>::instance().itemById( loot.id() ) ) {
+            std::cerr << "CreatureFactory::createCreature [UNKNOWN LOOT ITEM] " << loot.id() << " in " << creaturePath << std::endl;
+        }
+
         loot.setChance( lootJson[ "chance" ].asDouble() );
         loot.setMinAmount( lootJson[ "minAmount" ].asInt() );
         loot.setMaxAmount( lootJson[ "maxAmount" ].asInt() );

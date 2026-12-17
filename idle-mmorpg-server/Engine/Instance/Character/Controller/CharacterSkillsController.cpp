@@ -1,5 +1,7 @@
 #include "CharacterSkillsController.h"
 
+#include <iostream>
+
 #include <Domain/Skill/SkillHelper.h>
 
 namespace Engine {
@@ -21,7 +23,7 @@ CharacterSkillsController::CharacterSkillsController( CharacterEventBus& eventBu
 }
 
 void CharacterSkillsController::onEnterWorld() {
-    for ( auto& [type, skill] : _characterSkills.skills() ) {
+    for ( auto& [ type, skill ] : _characterSkills.skills() ) {
         Domain::Skill* resolved = _skillManager.skill( type );
 
         if ( !resolved ) {
