@@ -15,6 +15,7 @@ Json::Value CharacterStageObjective::toJson() const {
     Json::Value values;
     values[ "type" ] = _type;
     values[ "target" ] = _target;
+    values[ "targetName" ] = _targetName;
     values[ "stageAmount" ] = _stageAmount;
     values[ "currentAmount" ] = _currentAmount;
     return values;
@@ -34,6 +35,14 @@ std::string CharacterStageObjective::target() const {
 
 void CharacterStageObjective::setTarget( const std::string& target ) {
     _target = target;
+}
+
+std::string CharacterStageObjective::targetName() const {
+    return _targetName;
+}
+
+void CharacterStageObjective::setTargetName( const std::string& targetName ) {
+    _targetName = targetName;
 }
 
 int CharacterStageObjective::stageAmount() const {

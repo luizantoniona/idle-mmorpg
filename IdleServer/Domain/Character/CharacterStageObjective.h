@@ -20,6 +20,9 @@ public:
     std::string target() const;
     void setTarget( const std::string& target );
 
+    std::string targetName() const;
+    void setTargetName( const std::string& targetName );
+
     int stageAmount() const;
     void setStageAmount( int stageAmount );
 
@@ -29,6 +32,7 @@ public:
 private:
     std::string _type;
     std::string _target;
+    std::string _targetName;
     int _stageAmount;
     int _currentAmount;
 };

@@ -47,7 +47,7 @@
         <ul class="objectives">
             @for(objective of objectives; track $index) {
             <li [class.done]="objective.currentAmount >= objective.stageAmount">
-                <span>{{ objectiveLabel(objective) }} {{ objective.target }}</span>
+                <span>{{ objectiveLabel(objective) }} {{ objective.targetName }}</span>
                 <strong>{{ objective.currentAmount }} / {{ objective.stageAmount }}</strong>
             </li>
             }

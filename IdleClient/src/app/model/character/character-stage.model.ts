@@ -1,6 +1,7 @@
 export type CharacterStageObjective = {
     type: string;
-    target: number;
+    target: string;
+    targetName: string;
     stageAmount: number;
     currentAmount: number;
 };

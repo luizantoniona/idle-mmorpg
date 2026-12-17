@@ -34,6 +34,14 @@ void StageObjective::setTarget( const std::string& target ) {
     _target = target;
 }
 
+std::string StageObjective::targetName() const {
+    return _targetName;
+}
+
+void StageObjective::setTargetName( const std::string& targetName ) {
+    _targetName = targetName;
+}
+
 int StageObjective::amount() const {
     return _amount;
 }

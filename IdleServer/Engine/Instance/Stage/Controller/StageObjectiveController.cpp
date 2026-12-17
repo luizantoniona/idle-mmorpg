@@ -29,6 +29,7 @@ void StageObjectiveController::onCharacterEnter( CharacterInstance* characterIns
 
         characterObjective.setType( stageObjective.type() );
         characterObjective.setTarget( stageObjective.target() );
+        characterObjective.setTargetName( stageObjective.targetName() );
         characterObjective.setStageAmount( stageObjective.amount() );
         characterObjective.setCurrentAmount( currentAmount );
 

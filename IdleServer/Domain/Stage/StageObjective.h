@@ -20,12 +20,16 @@ public:
     std::string target() const;
     void setTarget( const std::string& target );
 
+    std::string targetName() const;
+    void setTargetName( const std::string& targetName );
+
     int amount() const;
     void setAmount( int amount );
 
 private:
     std::string _type;
     std::string _target;
+    std::string _targetName;
     int _amount;
 };
 

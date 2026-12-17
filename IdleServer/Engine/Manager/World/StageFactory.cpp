@@ -43,6 +43,7 @@ std::unique_ptr<Domain::Stage> StageFactory::createStage( const std::string& sta
         Domain::StageObjective objective;
         objective.setType( objectiveJson[ "type" ].asString() );
         objective.setTarget( objectiveJson[ "target" ].asString() );
+        objective.setTargetName( objective.target() );
         objective.setAmount( objectiveJson[ "amount" ].asInt() );
 
         if ( objective.type() == "KILL" ) {
@@ -51,6 +52,7 @@ std::unique_ptr<Domain::Stage> StageFactory::createStage( const std::string& sta
             for ( const auto& stageCreature : stage->creatures() ) {
                 if ( stageCreature.id() == objective.target() ) {
                     targetInStage = true;
+                    objective.setTargetName( stageCreature.creature()->name() );
                     break;
                 }
             }
@@ -60,8 +62,14 @@ std::unique_ptr<Domain::Stage> StageFactory::createStage( const std::string& sta
             }
         }
 
-        if ( objective.type() == "COLLECT" && !Commons::Singleton<Manager::ItemManager>::instance().itemById( objective.target() ) ) {
-            std::cerr << "StageFactory::createStage [UNKNOWN COLLECT ITEM] " << objective.target() << " in " << stageFile << std::endl;
+        if ( objective.type() == "COLLECT" ) {
+            const Domain::Item* collectItem = Commons::Singleton<Manager::ItemManager>::instance().itemById( objective.target() );
+
+            if ( collectItem ) {
+                objective.setTargetName( collectItem->name() );
+            } else {
+                std::cerr << "StageFactory::createStage [UNKNOWN COLLECT ITEM] " << objective.target() << " in " << stageFile << std::endl;
+            }
         }
 
         if ( objective.type() != "KILL" && objective.type() != "COLLECT" ) {
