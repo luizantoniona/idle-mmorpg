@@ -1,13 +1,220 @@
-.stage-column {
+.expedition {
     display: flex;
     flex-direction: column;
-    flex: 1;
+    gap: 12px;
+    width: 100%;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+
+    h3 {
+        margin: 0;
+    }
+}
+
+.hub-name {
+    font-size: 12px;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+}
+
+.activity {
+    font-size: 12px;
+    padding: 4px 10px;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    background-color: var(--color-surface-raised);
+}
+
+.scene {
+    position: relative;
+    height: 160px;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    background: linear-gradient(to bottom, var(--color-surface-sunken), var(--color-surface-raised));
+}
+
+.scenery {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+
+    .hill-far {
+        fill: var(--color-surface);
+    }
+
+    .hill-near {
+        fill: var(--color-bg);
+    }
+}
+
+.beacon {
+    position: absolute;
+    right: 3%;
+    bottom: 44px;
+    width: 24px;
+    height: 48px;
+    overflow: visible;
+
+    svg {
+        overflow: visible;
+    }
+
+    .beacon-tower {
+        fill: var(--color-border);
+    }
+
+    .beacon-lamp {
+        fill: var(--color-text-muted);
+    }
+
+    .beacon-light {
+        fill: var(--color-accent);
+        opacity: 0;
+        transition: opacity 0.6s ease;
+    }
+}
+
+.scene.completed .beacon {
+    .beacon-lamp {
+        fill: var(--color-accent);
+        filter: drop-shadow(0 0 6px var(--color-accent));
+    }
+
+    .beacon-light {
+        opacity: 0.35;
+    }
+}
+
+.track {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 44px;
+    height: 0;
+}
+
+.track-line,
+.track-fill {
+    position: absolute;
+    left: 6%;
+    height: 4px;
+    border-radius: 2px;
+}
+
+.track-line {
+    width: 80%;
+    background-color: var(--color-border);
+    opacity: 0.6;
+}
+
+.track-fill {
+    background-color: var(--color-accent);
+    box-shadow: var(--glow);
+    transition: width 0.4s ease;
+}
+
+.node {
+    position: absolute;
+    top: -5px;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-direction: column-reverse;
+}
+
+.node-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background-color: var(--color-surface-sunken);
+    border: 2px solid var(--color-border);
+}
+
+.node-count {
+    font-size: 11px;
+    font-weight: bold;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background-color: var(--color-overlay);
+    white-space: nowrap;
+}
+
+.node.done .node-dot {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    box-shadow: var(--glow);
+}
+
+.walker {
+    position: absolute;
+    bottom: 48px;
+    width: 24px;
+    height: 40px;
+    transform: translateX(-50%);
+    transition: left 0.4s ease;
+    animation: bob 1.4s ease-in-out infinite;
+
+    .walker-head,
+    .walker-body {
+        fill: var(--color-text);
+    }
+
+    .walker-core {
+        fill: var(--color-accent);
+        filter: drop-shadow(0 0 4px var(--color-accent));
+    }
+}
+
+@keyframes bob {
+    0%,
+    100% {
+        margin-bottom: 0;
+    }
+
+    50% {
+        margin-bottom: 3px;
+    }
+}
+
+.objectives {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    li {
+        display: flex;
+        gap: 8px;
+        font-size: 12px;
+        padding: 4px 10px;
+        border: 1px solid var(--color-border);
+        border-radius: var(--border-radius);
+        background-color: var(--color-surface-raised);
+    }
+
+    li.done {
+        border-color: var(--color-positive);
+        color: var(--color-positive);
+    }
+}
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     gap: 12px;
 }
 
-.stage-row {
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    gap: 12px;
+.hint {
+    font-size: 12px;
+    color: var(--color-text-muted);
 }
