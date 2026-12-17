@@ -13,7 +13,10 @@
 
 .input-field input {
     padding: 12px;
-    border: 1px solid var(--color-text);
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface-sunken);
+    color: var(--color-text);
+    font-family: var(--font-body);
     border-radius: var(--border-radius);
     font-size: 20px;
     transition: border-color 0.2s ease;
@@ -23,5 +26,5 @@
 .input-field input:focus {
     outline: none;
     border-color: var(--color-accent);
-    border-width: 1px;
+    box-shadow: var(--glow);
 }

@@ -1,25 +1,28 @@
+// Sem cor, fonte ou raio fixos aqui: os tokens (--color-*, --font-*, ...) vêm
+// do tema ativo e são aplicados no :root pelo ThemeManager (src/app/theme/).
 :root {
-    font-family: system-ui;
-
-    --color-text: #f0f0f0;
-    --color-bg: #242424;
-    --color-panel: #2a2a2a;
-    --color-panel-shadow: rgba(0, 0, 0, 0.12);
-    --color-accent: #747bff;
-    --color-button: #8e51ff;
-    --color-positive-highlight: #4caf50;
-    --color-negative-highlight: #e53935;
-    --color-neutral-highlight: #fdd835;
-
-    --box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
-
-    --border-radius: 8px;
-
+    font-family: var(--font-body);
     color: var(--color-text);
     background-color: var(--color-bg);
+    color-scheme: dark;
 }
 
 * {
     scrollbar-width: thin;
-    scrollbar-color: var(--color-button) transparent;
+    scrollbar-color: var(--color-action) transparent;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-display);
+}
+
+// Escolha do jogador (ThemeManager) ou preferência do sistema.
+:root[data-reduce-motion="true"] *,
+:root[data-reduce-motion="true"] *::before,
+:root[data-reduce-motion="true"] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
 }

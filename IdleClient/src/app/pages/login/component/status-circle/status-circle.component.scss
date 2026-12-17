@@ -4,24 +4,24 @@
 }
 
 .status-circle.online {
-    background-color: #28a745;
+    background-color: var(--color-positive);
 }
 
 .status-circle.offline {
-    background-color: #6c757d;
+    background-color: var(--color-text-muted);
 }
 
 .status-circle.error {
-    background-color: #dc3545;
+    background-color: var(--color-negative);
 }
 
 .status-circle.loading {
-    background-color: #ffc107;
+    background-color: var(--color-warning);
     animation: pulse 1s infinite ease-in-out;
 }
 
 .status-circle.unknown {
-    background-color: #adb5bd;
+    background-color: var(--color-text-muted);
 }
 
 @keyframes pulse {

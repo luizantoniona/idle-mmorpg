@@ -1,6 +1,6 @@
 import { Component, Input } from "@angular/core";
 
-import { ButtonComponent, PanelComponent } from "../../../../component/ui";
+import { AppearancePopupComponent, ButtonComponent, PanelComponent } from "../../../../component/ui";
 
 import { ChatPopup } from "./popup-chat/chat.popup";
 
@@ -14,6 +14,7 @@ import { Character, Stage } from "../../../../model";
         ButtonComponent,
         PanelComponent,
         ChatPopup,
+        AppearancePopupComponent,
     ],
 })
 
@@ -22,9 +23,18 @@ export class OptionsPanel {
     @Input() stage!: Stage;
 
     showChat = false;
+    showAppearance = false;
 
     onChatClick() {
         this.showChat = true;
+    }
+
+    onAppearanceClick() {
+        this.showAppearance = true;
+    }
+
+    onAppearanceClose() {
+        this.showAppearance = false;
     }
 
     onClose() {

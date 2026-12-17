@@ -1,7 +1,7 @@
 .login-layout {
     display: flex;
     flex-direction: row;
-    background-color: var(--color-background);
+    background-color: var(--color-bg);
     color: var(--color-text);
     gap: 12px;
     padding: 12px;
@@ -14,4 +14,10 @@
     display: flex;
     justify-content: center;
     align-items: center;
+}
+
+.appearance-button {
+    position: fixed;
+    bottom: 12px;
+    right: 12px;
 }

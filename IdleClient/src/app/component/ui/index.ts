@@ -1,3 +1,4 @@
+export { AppearancePopupComponent } from "./appearance-popup/appearance-popup.component";
 export { BarComponent } from "./bar/bar.component";
 export { ButtonComponent } from "./button/button.component";
 export { CardComponent } from "./card/card.component";

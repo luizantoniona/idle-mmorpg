@@ -1,7 +1,7 @@
 .spell-box {
     width: 40px;
     height: 40px;
-    background: var(--color-bg);
+    background: var(--color-surface-raised);
     border-radius: var(--border-radius);
     display: flex;
     align-items: center;
@@ -21,12 +21,12 @@
 
 .spell-box.healing {
     border: 1px solid;
-    border-color: var(--color-positive-highlight);
+    border-color: var(--color-positive);
 }
 
 .spell-box.attack {
     border: 1px solid;
-    border-color: var(--color-negative-highlight);
+    border-color: var(--color-negative);
 }
 
 .cooldown-overlay {
@@ -39,6 +39,6 @@
     justify-content: center;
     align-items: center;
     font-weight: bold;
-    background-color: rgba(0, 0, 0, 0.5);
+    background-color: var(--color-overlay);
     border-radius: var(--border-radius);
 }

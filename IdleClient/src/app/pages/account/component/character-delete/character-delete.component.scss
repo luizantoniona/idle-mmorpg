@@ -8,9 +8,9 @@
 
 .selection {
     border-radius: var(--border-radius);
-    background-color: var(--color-button);
-    border: 2px solid var(--color-bg);
-    color: var(--text-color);
+    background-color: var(--color-action);
+    border: 2px solid var(--color-border);
+    color: var(--color-on-action);
     width: 100%;
     padding: 8px 8px;
 }

@@ -1,0 +1,47 @@
+<app-popup [visible]="visible" (closed)="closed.emit()">
+    @if (settings$ | async; as settings) {
+    <div class="appearance">
+        <h3>Appearance</h3>
+
+        <section>
+            <span class="section-title">Theme</span>
+            <div class="themes">
+                @for (theme of themes; track theme.id) {
+                <button type="button" class="theme-option" [class.selected]="theme.id === settings.themeId"
+                    (click)="onTheme(theme.id)">
+                    <span class="swatches">
+                        <span [style.background]="theme.tokens['color-bg']"></span>
+                        <span [style.background]="theme.tokens['color-surface']"></span>
+                        <span [style.background]="theme.tokens['color-action']"></span>
+                        <span [style.background]="theme.tokens['color-accent']"></span>
+                    </span>
+                    {{ theme.name }}
+                </button>
+                }
+            </div>
+        </section>
+
+        <section>
+            <span class="section-title">Accent color</span>
+            <div class="row">
+                <input type="color" aria-label="Accent color"
+                    [value]="settings.accent ?? currentTheme.tokens['color-action']" (input)="onAccent($event)" />
+                <app-button text="Theme default" [disabled]="settings.accent === null"
+                    (clickEvent)="onAccentReset()"></app-button>
+            </div>
+        </section>
+
+        <section>
+            <label class="row">
+                <input type="checkbox" [checked]="settings.reduceMotion" (change)="onReduceMotion($event)" />
+                Reduce motion
+            </label>
+        </section>
+
+        <div class="row footer">
+            <app-button text="Reset" (clickEvent)="onReset()"></app-button>
+            <app-button text="Close" (clickEvent)="closed.emit()"></app-button>
+        </div>
+    </div>
+    }
+</app-popup>

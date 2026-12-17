@@ -9,4 +9,11 @@
         </app-login-panel>
     </div>
 
+    <div class="appearance-button">
+        <app-button text="Appearance" (clickEvent)="showAppearance = true"></app-button>
+    </div>
+
 </div>
+
+<app-appearance-popup [visible]="showAppearance" (closed)="showAppearance = false">
+</app-appearance-popup>

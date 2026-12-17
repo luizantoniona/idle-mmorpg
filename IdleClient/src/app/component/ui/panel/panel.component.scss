@@ -1,5 +1,7 @@
+
 .panel {
-    background-color: var(--color-panel);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
     border-radius: var(--border-radius);
     box-shadow: var(--box-shadow);
     padding: 10px;

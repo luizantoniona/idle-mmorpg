@@ -1,7 +1,7 @@
 import { Component } from "@angular/core";
 import { CommonModule } from "@angular/common";
 
-import { ImageComponent } from "../../component/ui";
+import { AppearancePopupComponent, ButtonComponent, ImageComponent } from "../../component/ui";
 
 import { LoginPanel } from "./component/login-panel/login-panel.component";
 
@@ -11,9 +11,13 @@ import { LoginPanel } from "./component/login-panel/login-panel.component";
     styleUrls: ["./login.page.scss"],
     imports: [
         CommonModule,
+        AppearancePopupComponent,
+        ButtonComponent,
         ImageComponent,
         LoginPanel,
     ],
 })
 
-export class LoginPage { }
+export class LoginPage {
+    showAppearance = false;
+}

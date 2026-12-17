@@ -1,7 +1,7 @@
 .item-box {
     width: 40px;
     height: 40px;
-    background: var(--color-bg);
+    background: var(--color-surface-raised);
     border-radius: var(--border-radius);
     display: flex;
     align-items: center;
@@ -19,7 +19,7 @@
     position: absolute;
     bottom: 1px;
     left: 1px;
-    background: rgba(0, 0, 0, 0.7);
+    background: var(--color-overlay);
     font-weight: bold;
     font-size: 12px;
     padding: 1px 5px;
@@ -29,7 +29,7 @@
 .slot {
     width: 40px;
     height: 40px;
-    background: var(--color-bg);
+    background: var(--color-surface-raised);
     border-radius: var(--border-radius);
     display: flex;
     align-items: center;
@@ -60,7 +60,7 @@
     justify-content: space-between;
     align-items: center;
     padding: 3px 6px;
-    background: var(--color-bg);
+    background: var(--color-surface-raised);
     border-radius: var(--border-radius);
 }
 
@@ -71,11 +71,11 @@
 }
 
 .effect-value.positive {
-    color: var(--color-positive-highlight);
+    color: var(--color-positive);
 }
 
 .effect-value.negative {
-    color: var(--color-negative-highlight);
+    color: var(--color-negative);
 }
 
 .effect-duration {

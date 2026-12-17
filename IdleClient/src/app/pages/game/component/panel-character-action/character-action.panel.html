@@ -15,7 +15,7 @@
 
     @if(character.actions.currentAction){
     <app-bar [label]="character.actions.currentAction.description" [value]="character.actions.counter"
-        [max]="character.actions.duration" color="#2196f3"></app-bar>
+        [max]="character.actions.duration" color="var(--color-info)"></app-bar>
     }
     }
     @else {

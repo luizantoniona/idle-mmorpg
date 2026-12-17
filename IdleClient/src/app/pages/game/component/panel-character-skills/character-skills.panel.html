@@ -12,7 +12,7 @@
             <div tooltip-target>
                 <app-bar
                     [label]="characterSkill.skill.name + ' (LVL ' + characterSkill.level + ')' + (characterSkill.bonusLevel ? ' [+' + characterSkill.bonusLevel + ']' : '')"
-                    [value]="characterSkill.experience" [max]="characterSkill.experienceNextLevel" color="#8e51ff">
+                    [value]="characterSkill.experience" [max]="characterSkill.experienceNextLevel" color="var(--color-skill)">
                 </app-bar>
             </div>
 
