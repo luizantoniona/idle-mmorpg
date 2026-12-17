@@ -10,6 +10,7 @@ enum class MessageReceiverType {
     CHARACTER_ACTION_SET,
     CHARACTER_ITEM_EQUIP,
     CHARACTER_ITEM_USE,
+    CHARACTER_CAST_SPELL,
 
     CHARACTER_STAGE_NEXT,
 
@@ -23,9 +24,6 @@ enum class MessageReceiverType {
     COMBAT_ROOM_EXIT,
     COMBAT_ROOM_READY,
     COMBAT_ROOM_AUTO,
-
-    // --- OLD: Need Review
-    CHARACTER_CAST_SPELL,
 };
 
 } // namespace Engine

@@ -5,6 +5,8 @@ export type Spell = {
     description: string;
     icon: string;
     type: string;
+    skill: string;
+    minSkillLevel: number;
     manaCost: number;
     cooldown: number;
 };

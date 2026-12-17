@@ -8,9 +8,12 @@ Spell::Spell() :
     _description( "" ),
     _icon( "" ),
     _type( "" ),
+    _skill( SkillType::UNKNOWN ),
+    _minSkillLevel( 0 ),
     _manaCost( 0 ),
     _cooldown( 0 ),
-    _effect() {}
+    _effect() {
+}
 
 std::string Spell::id() const {
     return _id;
@@ -50,6 +53,22 @@ std::string Spell::type() const {
 
 void Spell::setType( const std::string& type ) {
     _type = type;
+}
+
+SkillType Spell::skill() const {
+    return _skill;
+}
+
+void Spell::setSkill( SkillType skill ) {
+    _skill = skill;
+}
+
+int Spell::minSkillLevel() const {
+    return _minSkillLevel;
+}
+
+void Spell::setMinSkillLevel( int minSkillLevel ) {
+    _minSkillLevel = minSkillLevel;
 }
 
 int Spell::manaCost() const {

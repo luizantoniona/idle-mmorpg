@@ -21,15 +21,19 @@ public:
     int count() const;
     void setCount( int count );
 
+    int cooldownTicks() const;
+    void setCooldownTicks( int cooldownTicks );
+
     Spell* spell() const;
     void setSpell( Spell* spell );
 
-    bool isReady();
+    bool isReady() const;
 
 private:
     std::string _id;
-    int _count;
     Spell* _spell;
+    int _count;
+    int _cooldownTicks;
 };
 
 } // namespace Domain

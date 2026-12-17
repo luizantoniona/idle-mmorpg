@@ -14,6 +14,7 @@ public:
     Json::Value toJson();
 
     std::vector<CharacterSpell>& spells();
+    CharacterSpell* spellById( const std::string& id );
     void setSpells( const std::vector<CharacterSpell>& spells );
     void addSpell( const CharacterSpell& spell );
 

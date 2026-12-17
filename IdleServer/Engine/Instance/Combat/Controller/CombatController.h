@@ -12,6 +12,8 @@ public:
     explicit CombatController( Manager::ServerConfigurationManager& serverManager );
     virtual ~CombatController();
 
+    bool resolveCharacterSpell( CharacterInstance& caster, Domain::CharacterSpell& characterSpell, Domain::Creature* target );
+
     void resolveCharacterAttack( CharacterInstance& attacker, Domain::Creature& target );
     void resolveCreatureAttack( Domain::Creature& attacker, CharacterInstance& target );
 

@@ -4,6 +4,8 @@
     "description": "Restores a small amount of health to the target.",
     "icon": "minor_healing.gif",
     "type": "healing",
+    "skill": "RESTORATION",
+    "minSkillLevel": 0,
     "manaCost": 10,
     "cooldown": 5,
     "effect": {

@@ -74,6 +74,7 @@ void StageInstance::handleMessage( CharacterInstance* character, MessageReceiver
     case MessageReceiverType::COMBAT_ROOM_EXIT:
     case MessageReceiverType::COMBAT_ROOM_READY:
     case MessageReceiverType::COMBAT_ROOM_AUTO:
+    case MessageReceiverType::CHARACTER_CAST_SPELL:
         _combatController->handleMessage( character, type, payload );
         break;
 

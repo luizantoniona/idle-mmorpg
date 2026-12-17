@@ -4,6 +4,8 @@
     "description": "Strikes the target with a bolt of lightning, dealing electrical damage.",
     "icon": "lightning_bolt.gif",
     "type": "attack",
+    "skill": "INVOCATION",
+    "minSkillLevel": 0,
     "manaCost": 10,
     "cooldown": 5,
     "effect": {

@@ -69,6 +69,8 @@ private:
 
     void spawnCreatures();
 
+    void castSpell( const std::string& sessionId, const std::string& idSpell );
+
     void processCharatersTurn();
     void processCreaturesTurn();
 

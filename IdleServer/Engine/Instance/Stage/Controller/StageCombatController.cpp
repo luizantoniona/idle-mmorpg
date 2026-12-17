@@ -76,6 +76,7 @@ void StageCombatController::handleMessage( CharacterInstance* characterInstance,
     case MessageReceiverType::COMBAT_ROOM_EXIT:
         exitCombat( characterInstance );
         break;
+    case MessageReceiverType::CHARACTER_CAST_SPELL:
     case MessageReceiverType::COMBAT_ROOM_READY: {
         auto it = _characterToCombatCache.find( characterInstance->sessionId() );
         if ( it != _characterToCombatCache.end() ) {

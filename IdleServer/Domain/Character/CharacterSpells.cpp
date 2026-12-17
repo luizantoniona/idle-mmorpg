@@ -2,7 +2,8 @@
 
 namespace Domain {
 
-CharacterSpells::CharacterSpells() {}
+CharacterSpells::CharacterSpells() {
+}
 
 Json::Value CharacterSpells::toJson() {
     Json::Value values( Json::arrayValue );
@@ -17,6 +18,16 @@ Json::Value CharacterSpells::toJson() {
 
 std::vector<CharacterSpell>& CharacterSpells::spells() {
     return _spells;
+}
+
+CharacterSpell* CharacterSpells::spellById( const std::string& id ) {
+    for ( auto& spell : _spells ) {
+        if ( spell.id() == id ) {
+            return &spell;
+        }
+    }
+
+    return nullptr;
 }
 
 void CharacterSpells::setSpells( const std::vector<CharacterSpell>& spells ) {

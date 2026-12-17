@@ -13,6 +13,59 @@ CombatController::CombatController( Manager::ServerConfigurationManager& serverM
 
 CombatController::~CombatController() = default;
 
+bool CombatController::resolveCharacterSpell( CharacterInstance& caster, Domain::CharacterSpell& characterSpell, Domain::Creature* target ) {
+    Domain::Spell* spell = characterSpell.spell();
+
+    if ( !spell || !characterSpell.isReady() ) {
+        return false;
+    }
+
+    auto& vitals = caster.character().vitals();
+
+    if ( vitals.health() <= 0 || vitals.mana() < spell->manaCost() ) {
+        return false;
+    }
+
+    if ( caster.character().skills().skillLevel( spell->skill() ) < spell->minSkillLevel() ) {
+        return false;
+    }
+
+    const std::string effectType = spell->effect().type();
+    double experience = 0.0;
+
+    if ( effectType == "damage" ) {
+        if ( !target || target->vitals().health() <= 0 ) {
+            return false;
+        }
+
+        experience = ( std::min )( spell->effect().value(), target->vitals().health() );
+        target->vitals().setHealth( ( std::max )( 0.0, target->vitals().health() - spell->effect().value() ) );
+
+    } else if ( effectType == "heal" ) {
+        experience = ( std::min )( spell->effect().value(), vitals.maxHealth() - vitals.health() );
+
+        Json::Value healPayload;
+        healPayload[ "value" ] = spell->effect().value();
+        caster.publishEvent( CharacterEventType::VITAL_HEALTH_CHANGED, healPayload );
+
+    } else {
+        return false;
+    }
+
+    Json::Value experiencePayload;
+    experiencePayload[ "skill" ] = static_cast<int>( spell->skill() );
+    experiencePayload[ "experience" ] = ( std::max )( 1.0, experience );
+    caster.publishEvent( CharacterEventType::SKILL_EXPERIENCE_GAINED, experiencePayload );
+
+    Json::Value manaPayload;
+    manaPayload[ "value" ] = -static_cast<double>( spell->manaCost() );
+    caster.publishEvent( CharacterEventType::VITAL_MANA_CHANGED, manaPayload );
+
+    characterSpell.setCount( 0 );
+
+    return true;
+}
+
 void CombatController::resolveCharacterAttack( CharacterInstance& attacker, Domain::Creature& target ) {
     auto& attackerCombat = attacker.character().combat();
 

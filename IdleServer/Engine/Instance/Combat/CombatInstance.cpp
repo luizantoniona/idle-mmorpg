@@ -176,6 +176,10 @@ void CombatInstance::handleMessage( const std::string& sessionId, MessageReceive
         _ready[ sessionId ] = payload[ "ready" ].asBool();
         break;
 
+    case MessageReceiverType::CHARACTER_CAST_SPELL:
+        castSpell( sessionId, payload[ "id" ].asString() );
+        break;
+
     default:
         break;
     }
@@ -338,6 +342,24 @@ void CombatInstance::spawnCreatures() {
     }
 
     std::cout << "CombatInstance::spawnCreatures [ID] " << _id << " Spawned creatures: " << _creatures.size() << std::endl;
+}
+
+void CombatInstance::castSpell( const std::string& sessionId, const std::string& idSpell ) {
+    if ( _state != CombatState::RUNNING ) {
+        return;
+    }
+
+    auto characterIterator = _characters.find( sessionId );
+    if ( characterIterator == _characters.end() ) {
+        return;
+    }
+
+    Domain::CharacterSpell* characterSpell = characterIterator->second->character().spells().spellById( idSpell );
+    if ( !characterSpell ) {
+        return;
+    }
+
+    _combatController->resolveCharacterSpell( *characterIterator->second, *characterSpell, firstAliveCreature() );
 }
 
 void CombatInstance::processCharatersTurn() {
