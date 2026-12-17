@@ -195,7 +195,7 @@ Every level of a skill gives one point to spend on the tree of **that** skill. `
       "tree": {
         "branches": [ { "id": "offense", "name": "Offense" } ],
         "nodes": [ { "id": "sharp_edge", "branch": "offense", "name": "Sharp Edge", "description": "...",
-                     "minSkillLevel": 1, "maxRank": 5, "cost": 1, "requires": [ { "node": "other", "rank": 2 } ],
+                     "effect": "ATTACK_BONUS", "minSkillLevel": 1, "maxRank": 5, "cost": 1, "requires": [ { "node": "other", "rank": 2 } ],
                      "valuePerRank": 0.2 } ]
       }
     }
@@ -203,7 +203,7 @@ Every level of a skill gives one point to spend on the tree of **that** skill. `
 }
 ```
 
-`points` is the skill level minus the points already spent. A spell node has `spell` (a spell id) instead of `valuePerRank`. `CHARACTER_SKILL_NODE_BUY` buys one rank and is ignored unless the node exists, is below its `maxRank`, the skill level reaches `minSkillLevel`, every `requires` entry is met and there are enough `points`. Buying a spell node teaches the spell (`CHARACTER_SPELLS`). Bonus nodes (`ATTACK_BONUS`, `DEFENSE_BONUS`) add `valuePerRank` times the rank to the character's attack or defense in combat, **only while an item of that skill is equipped** (the weapon of that skill, or an item of its line in the weapon or offhand slot). There is no refund.
+`points` is the skill level minus the points already spent. `effect` is `ATTACK_BONUS`, `DEFENSE_BONUS` or `SPELL`; a spell node has `spell` (a spell id) instead of `valuePerRank`. `CHARACTER_SKILL_NODE_BUY` buys one rank and is ignored unless the node exists, is below its `maxRank`, the skill level reaches `minSkillLevel`, every `requires` entry is met and there are enough `points`. Buying a spell node teaches the spell (`CHARACTER_SPELLS`). Bonus nodes (`ATTACK_BONUS`, `DEFENSE_BONUS`) add `valuePerRank` times the rank to the character's attack or defense in combat, **only while an item of that skill is equipped** (the weapon of that skill, or an item of its line in the weapon or offhand slot). There is no refund.
 
 ## Equipment
 
