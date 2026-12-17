@@ -41,6 +41,7 @@ The server sends events to the client to inform it of changes or updates:
 - CHARACTER_INVENTORY
 - CHARACTER_PROGRESSION
 - CHARACTER_SKILLS
+- CHARACTER_SKILL_TREES
 - CHARACTER_SPELLS
 - CHARACTER_STAGE
 - CHARACTER_VITALS
@@ -63,6 +64,8 @@ The client sends events to the server to perform actions or request changes:
 - CHARACTER_ACTION_SET
 - CHARACTER_ITEM_EQUIP
 - CHARACTER_ITEM_USE
+- CHARACTER_CAST_SPELL
+- CHARACTER_SKILL_NODE_BUY
 
 **Combat Room Management**: 
 - COMBAT_ROOM_CREATE
@@ -143,6 +146,14 @@ An empty `item` unequips the slot.
 }
 ```
 
+- **CHARACTER_SKILL_NODE_BUY** – spend skill points on one rank of a skill tree node (see [Skill trees](#skill-trees)):
+```json
+{
+  "type": "CHARACTER_SKILL_NODE_BUY",
+  "payload": { "skill": "SWORD_MASTERY", "node": "sharp_edge" }
+}
+```
+
 - **COMBAT_ROOM_CREATE** – payload is an empty object `{}`.
 
 - **COMBAT_ROOM_ENTER** – provide the target room id:
@@ -167,9 +178,32 @@ A combat room goes through three states, sent in `COMBAT` as `state`:
 
 ## Spells
 
-`CHARACTER_CAST_SPELL` only works while the character is in a `RUNNING` combat room, and is ignored when the spell is unknown to the character, still cooling down, costs more mana than the character has, needs a higher level of its skill than the character has, needs an equipped item of its skill line (any item in the weapon or offhand slot whose category has that skill, such as a spellbook or a staff) that the character does not wear, or has no valid target. Every spell belongs to a skill (`skill`, with the level it needs in `minSkillLevel`, both in `CHARACTER_SPELLS`) and a successful cast grants experience in that skill. A `damage` spell hits the first living creature and a `heal` spell restores the caster's health. The cost is paid and the cooldown starts only when the cast succeeds; the result shows up in the next `COMBAT`, `CHARACTER_VITALS` and `CHARACTER_SPELLS`.
+`CHARACTER_CAST_SPELL` only works while the character is in a `RUNNING` combat room, and is ignored when the spell is unknown to the character, still cooling down, costs more mana than the character has, has no bought node in its skill tree, needs an equipped item of its skill line (any item in the weapon or offhand slot whose category has that skill, such as a spellbook or a staff) that the character does not wear, or has no valid target. Every spell belongs to a skill (`skill` in `CHARACTER_SPELLS`), a character learns it by buying its node in that skill's tree, and a successful cast grants experience in that skill. A `damage` spell hits the first living creature and a `heal` spell restores the caster's health. The cost is paid and the cooldown starts only when the cast succeeds; the result shows up in the next `COMBAT`, `CHARACTER_VITALS` and `CHARACTER_SPELLS`.
 
 In `CHARACTER_SPELLS`, `cooldown` and `count` are in **ticks** (the server tick rate is 20 Hz): the spell is ready when `count >= cooldown`. While any spell is cooling down the server sends `CHARACTER_SPELLS` on every tick.
+
+## Skill trees
+
+Every level of a skill gives one point to spend on the tree of **that** skill. `CHARACTER_SKILL_TREES` carries one entry per skill that has a tree, sent when entering the world, after each purchase and whenever a skill levels up:
+
+```json
+{
+  "trees": [
+    {
+      "skill": "SWORD_MASTERY", "level": 6, "points": 2,
+      "ranks": { "sharp_edge": 3 },
+      "tree": {
+        "branches": [ { "id": "offense", "name": "Offense" } ],
+        "nodes": [ { "id": "sharp_edge", "branch": "offense", "name": "Sharp Edge", "description": "...",
+                     "minSkillLevel": 1, "maxRank": 5, "cost": 1, "requires": [ { "node": "other", "rank": 2 } ],
+                     "valuePerRank": 0.2 } ]
+      }
+    }
+  ]
+}
+```
+
+`points` is the skill level minus the points already spent. A spell node has `spell` (a spell id) instead of `valuePerRank`. `CHARACTER_SKILL_NODE_BUY` buys one rank and is ignored unless the node exists, is below its `maxRank`, the skill level reaches `minSkillLevel`, every `requires` entry is met and there are enough `points`. Buying a spell node teaches the spell (`CHARACTER_SPELLS`). Bonus nodes (`ATTACK_BONUS`, `DEFENSE_BONUS`) add `valuePerRank` times the rank to the character's attack or defense in combat, **only while an item of that skill is equipped** (the weapon of that skill, or an item of its line in the weapon or offhand slot). There is no refund.
 
 ## Equipment
 
@@ -225,7 +259,7 @@ Client messages are validated at the edge and silently dropped (and logged) when
 
 - The message must be at most 4096 bytes, a JSON object, with a string `type` that is a known client event.
 - `payload` must be an object (a missing or null payload is treated as `{}`).
-- Required fields per event: `CHARACTER_ACTION_SET` needs integer `type` and `minSkillLevel` (the option to run); `CHARACTER_ITEM_EQUIP` needs string `item` and `slot`; `CHARACTER_ITEM_USE` needs string `item`; `CHARACTER_CAST_SPELL` needs string `id`; `COMBAT_ROOM_ENTER` needs string `roomId`; `COMBAT_ROOM_READY` needs boolean `ready`; `COMBAT_ROOM_AUTO` needs boolean `enabled`; `CHARACTER_HUB_UNLOCK` and `CHARACTER_HUB_TRAVEL` need string `hub`.
+- Required fields per event: `CHARACTER_ACTION_SET` needs integer `type` and `minSkillLevel` (the option to run); `CHARACTER_ITEM_EQUIP` needs string `item` and `slot`; `CHARACTER_ITEM_USE` needs string `item`; `CHARACTER_CAST_SPELL` needs string `id`; `CHARACTER_SKILL_NODE_BUY` needs strings `skill` and `node`; `COMBAT_ROOM_ENTER` needs string `roomId`; `COMBAT_ROOM_READY` needs boolean `ready`; `COMBAT_ROOM_AUTO` needs boolean `enabled`; `CHARACTER_HUB_UNLOCK` and `CHARACTER_HUB_TRAVEL` need string `hub`.
 
 Accepted messages are not applied immediately: the server queues them and applies them at the start of its next tick, in arrival order.
 

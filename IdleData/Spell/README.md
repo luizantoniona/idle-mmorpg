@@ -19,7 +19,6 @@ skills, elements) is still being designed.
     "icon": "lightning_bolt.gif",
     "type": "attack",
     "skill": "INVOCATION",
-    "minSkillLevel": 0,
     "manaCost": 10,
     "cooldown": 5,
     "effect": { "type": "damage", "value": 10 }
@@ -32,8 +31,10 @@ skills, elements) is still being designed.
   the spell does.
 - `skill` – the skill line the spell belongs to (`INVOCATION`, `RESTORATION`,
   ...). Required: a spell with an unknown skill is not loaded.
-- `minSkillLevel` – level of that skill needed to cast it (0 or more).
-  Casting also grants experience in that skill, like a weapon hit does.
+  A character learns the spell by buying its node in that skill's tree (a node
+  with `effect.type` `SPELL`, see `Skill/README.md`); a spell that is in no
+  tree cannot be learned. Casting grants experience in that skill, like a
+  weapon hit does.
   Casting also needs an equipped item (weapon or offhand slot) whose category
   has the same `skill`. It can be any kind of item (spellbook, staff, wand...):
   what counts is the category's `skill`, not the item type.
