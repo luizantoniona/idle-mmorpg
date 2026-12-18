@@ -4,7 +4,8 @@ namespace Domain {
 
 World::World() :
     _hubs(),
-    _routes() {
+    _routes(),
+    _startingHub( "" ) {
 }
 
 std::vector<std::unique_ptr<Hub>>& World::hubs() {
@@ -29,7 +30,17 @@ Hub* World::hubById( const std::string& idHub ) {
 }
 
 Hub* World::startingHub() {
+    Hub* configured = hubById( _startingHub );
+
+    if ( configured ) {
+        return configured;
+    }
+
     return _hubs.empty() ? nullptr : _hubs.front().get();
+}
+
+void World::setStartingHub( const std::string& idHub ) {
+    _startingHub = idHub;
 }
 
 void World::addRoute( const std::string& idHubA, const std::string& idHubB ) {

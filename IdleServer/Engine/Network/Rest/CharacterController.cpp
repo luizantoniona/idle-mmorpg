@@ -3,6 +3,8 @@
 #include <iostream>
 
 #include <Domain/Character/Character.h>
+#include <Engine/Manager/Item/ItemManager.h>
+#include <Engine/Manager/Server/ServerConfigurationManager.h>
 #include <Engine/Manager/World/WorldManager.h>
 #include <Repository/Character/CharacterRepository.h>
 #include <Shared/Commons/Singleton.h>
@@ -23,6 +25,38 @@ Json::Value characterToJson( Domain::Character& character ) {
     mergeInto( characterJson, character.vitals().toJson() );
 
     return characterJson;
+}
+
+void buildStartingKit( Domain::CharacterEquipment& equipment, Domain::CharacterInventory& inventory ) {
+    auto& configuration = Commons::Singleton<Manager::ServerConfigurationManager>::instance();
+    auto& itemManager = Commons::Singleton<Manager::ItemManager>::instance();
+
+    for ( const std::string& idItem : configuration.newCharacterEquipment() ) {
+        const Domain::Item* item = itemManager.itemById( idItem );
+        const Domain::ItemCategory* category = item ? item->categoryDefinition() : nullptr;
+        Domain::CharacterEquipmentItem* slot = category ? equipment.slotById( category->slot() ) : nullptr;
+
+        if ( !slot ) {
+            std::cerr << "CharacterController::create [INVALID STARTING EQUIPMENT] '" << idItem << "' (unknown or not equippable)" << std::endl;
+            continue;
+        }
+
+        if ( !slot->id().empty() ) {
+            std::cerr << "CharacterController::create [STARTING EQUIPMENT SLOT TAKEN] '" << idItem << "' goes to the slot of '" << slot->id() << "'" << std::endl;
+            continue;
+        }
+
+        slot->setId( idItem );
+    }
+
+    for ( const auto& [ idItem, amount ] : configuration.newCharacterItems() ) {
+        if ( !itemManager.itemById( idItem ) ) {
+            std::cerr << "CharacterController::create [UNKNOWN STARTING ITEM] '" << idItem << "'" << std::endl;
+            continue;
+        }
+
+        inventory.addItem( idItem, amount );
+    }
 }
 
 } // namespace
@@ -54,7 +88,11 @@ void CharacterController::create( const drogon::HttpRequestPtr& request, std::fu
         return;
     }
 
-    int idCharacter = Repository::CharacterRepository().createCharacter( session.idUser(), name, idHub );
+    Domain::CharacterEquipment equipment;
+    Domain::CharacterInventory inventory;
+    buildStartingKit( equipment, inventory );
+
+    int idCharacter = Repository::CharacterRepository().createCharacter( session.idUser(), name, idHub, equipment, inventory );
 
     if ( idCharacter == 0 ) {
         auto response = drogon::HttpResponse::newHttpResponse();

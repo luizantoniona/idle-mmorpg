@@ -13,7 +13,7 @@ class CharacterRepository : public Repository {
 public:
     explicit CharacterRepository();
 
-    int createCharacter( const int idUser, const std::string& dsName, const std::string& idHub );
+    int createCharacter( const int idUser, const std::string& dsName, const std::string& idHub, Domain::CharacterEquipment& equipment, Domain::CharacterInventory& inventory );
     bool updateCharacter( Domain::Character character );
     bool deleteCharacter( int idCharacter );
 

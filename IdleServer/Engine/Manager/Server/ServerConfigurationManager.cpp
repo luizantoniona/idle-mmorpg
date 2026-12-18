@@ -11,6 +11,9 @@ namespace Manager {
 
 ServerConfigurationManager::ServerConfigurationManager() :
     _vitalsRate{ 10, 10, 10 },
+    _newCharacterHub( "" ),
+    _newCharacterEquipment(),
+    _newCharacterItems(),
     _tickRate( 20 ),
     _threadPool( 4 ),
     _baseExperience( 0.00 ),
@@ -35,6 +38,25 @@ void ServerConfigurationManager::initialize( const std::string& configurationPat
     auto& imageManager = Commons::Singleton<Manager::ServerImageManager>::instance();
     imageManager.loadImage( "logo", configurationPath + logoFile );
     imageManager.loadImage( "icon", configurationPath + iconFile );
+
+    // --- New Character ---
+    const Json::Value& newCharacterJson = configurationJson[ "newCharacter" ];
+    _newCharacterHub = newCharacterJson[ "hub" ].asString();
+
+    for ( const Json::Value& equipmentJson : newCharacterJson[ "equipment" ] ) {
+        _newCharacterEquipment.push_back( equipmentJson.asString() );
+    }
+
+    for ( const Json::Value& itemJson : newCharacterJson[ "items" ] ) {
+        const int amount = itemJson.get( "amount", 1 ).asInt();
+
+        if ( itemJson[ "id" ].asString().empty() || amount < 1 ) {
+            std::cerr << "ServerConfigurationManager::initialize [INVALID STARTING ITEM] '" << itemJson[ "id" ].asString() << "' (needs an id and an amount of at least 1)" << std::endl;
+            continue;
+        }
+
+        _newCharacterItems.push_back( std::make_pair( itemJson[ "id" ].asString(), amount ) );
+    }
 
     // TODO: Create separated structs for general configurations
     _tickRate = configurationJson[ "server" ].get( "tickRate", 20 ).asInt();
@@ -72,6 +94,18 @@ double ServerConfigurationManager::growthRate() const {
 
 double ServerConfigurationManager::combatRestSeconds() const {
     return _combatRestSeconds;
+}
+
+const std::string& ServerConfigurationManager::newCharacterHub() const {
+    return _newCharacterHub;
+}
+
+const std::vector<std::string>& ServerConfigurationManager::newCharacterEquipment() const {
+    return _newCharacterEquipment;
+}
+
+const std::vector<std::pair<std::string, int>>& ServerConfigurationManager::newCharacterItems() const {
+    return _newCharacterItems;
 }
 
 } // namespace Manager

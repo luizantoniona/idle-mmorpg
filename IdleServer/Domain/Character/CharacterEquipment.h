@@ -1,6 +1,8 @@
 #ifndef CHARACTEREQUIPMENT_H
 #define CHARACTEREQUIPMENT_H
 
+#include <string>
+
 #include <json/json.h>
 
 #include "CharacterEquipmentItem.h"
@@ -36,6 +38,8 @@ public:
 
     CharacterEquipmentItem& ring();
     void setRing( const CharacterEquipmentItem& ring );
+
+    CharacterEquipmentItem* slotById( const std::string& idSlot );
 
 private:
     CharacterEquipmentItem _helmet;

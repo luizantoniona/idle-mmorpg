@@ -21,6 +21,7 @@ public:
 
     Hub* hubById( const std::string& idHub );
     Hub* startingHub();
+    void setStartingHub( const std::string& idHub );
 
     void addRoute( const std::string& idHubA, const std::string& idHubB );
     bool connected( const std::string& idHubA, const std::string& idHubB ) const;
@@ -29,6 +30,7 @@ public:
 private:
     std::vector<std::unique_ptr<Hub>> _hubs;
     std::vector<std::pair<std::string, std::string>> _routes;
+    std::string _startingHub;
 };
 
 } // namespace Domain

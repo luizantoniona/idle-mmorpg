@@ -116,7 +116,7 @@ void CharacterItemController::handleEquip( const Json::Value& payload ) {
     std::string itemId = payload[ "item" ].asString();
     std::string slotId = payload[ "slot" ].asString();
 
-    auto* equipmentSlot = resolveSlot( slotId );
+    auto* equipmentSlot = _characterEquipment.slotById( slotId );
     if ( !equipmentSlot ) {
         return;
     }
@@ -319,35 +319,6 @@ void CharacterItemController::resolveItem( Domain::CharacterEquipmentItem& item 
     }
 
     item.setItem( itemPointer );
-}
-
-Domain::CharacterEquipmentItem* CharacterItemController::resolveSlot( const std::string& slot ) {
-    if ( slot == "HELMET" ) {
-        return &_characterEquipment.helmet();
-    }
-    if ( slot == "ARMOR" ) {
-        return &_characterEquipment.armor();
-    }
-    if ( slot == "LEG" ) {
-        return &_characterEquipment.leg();
-    }
-    if ( slot == "BOOT" ) {
-        return &_characterEquipment.boot();
-    }
-    if ( slot == "WEAPON" ) {
-        return &_characterEquipment.weapon();
-    }
-    if ( slot == "OFFHAND" ) {
-        return &_characterEquipment.offhand();
-    }
-    if ( slot == "AMULET" ) {
-        return &_characterEquipment.amulet();
-    }
-    if ( slot == "RING" ) {
-        return &_characterEquipment.ring();
-    }
-
-    return nullptr;
 }
 
 } // namespace Engine

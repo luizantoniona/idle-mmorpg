@@ -5,6 +5,8 @@
 #include <string>
 #include <vector>
 
+#include <Engine/Manager/Server/ServerConfigurationManager.h>
+#include <Shared/Commons/Singleton.h>
 #include <Shared/Helper/JsonHelper.h>
 
 #include "HubFactory.h"
@@ -44,6 +46,15 @@ std::unique_ptr<Domain::World> WorldFactory::createWorld( const std::string& map
     if ( world->hubs().empty() ) {
         std::cerr << "WorldFactory::createWorld no hub could be loaded" << std::endl;
         return nullptr;
+    }
+
+    const std::string& configuredHub = Commons::Singleton<Manager::ServerConfigurationManager>::instance().newCharacterHub();
+
+    if ( world->hubById( configuredHub ) ) {
+        world->setStartingHub( configuredHub );
+
+    } else {
+        std::cerr << "WorldFactory::createWorld [UNKNOWN STARTING HUB] '" << configuredHub << "' (newCharacter.hub in configuration.json); using '" << world->startingHub()->id() << "'" << std::endl;
     }
 
     for ( const auto& hub : world->hubs() ) {

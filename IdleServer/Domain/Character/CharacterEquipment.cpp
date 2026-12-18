@@ -93,4 +93,33 @@ void CharacterEquipment::setRing( const CharacterEquipmentItem& ring ) {
     _ring = ring;
 }
 
+CharacterEquipmentItem* CharacterEquipment::slotById( const std::string& idSlot ) {
+    if ( idSlot == "HELMET" ) {
+        return &_helmet;
+    }
+    if ( idSlot == "ARMOR" ) {
+        return &_armor;
+    }
+    if ( idSlot == "LEG" ) {
+        return &_leg;
+    }
+    if ( idSlot == "BOOT" ) {
+        return &_boot;
+    }
+    if ( idSlot == "WEAPON" ) {
+        return &_weapon;
+    }
+    if ( idSlot == "OFFHAND" ) {
+        return &_offhand;
+    }
+    if ( idSlot == "AMULET" ) {
+        return &_amulet;
+    }
+    if ( idSlot == "RING" ) {
+        return &_ring;
+    }
+
+    return nullptr;
+}
+
 } // namespace Domain

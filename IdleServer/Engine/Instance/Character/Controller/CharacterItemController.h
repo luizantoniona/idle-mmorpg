@@ -45,8 +45,6 @@ private:
     void resolveEquipment();
     void resolveItem( Domain::CharacterEquipmentItem& item );
 
-    Domain::CharacterEquipmentItem* resolveSlot( const std::string& slot );
-
 private:
     Domain::CharacterEquipment& _characterEquipment;
     Domain::CharacterInventory& _characterInventory;

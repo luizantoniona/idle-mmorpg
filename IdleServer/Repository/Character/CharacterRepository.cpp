@@ -21,7 +21,7 @@ CharacterRepository::CharacterRepository() :
     Repository() {
 }
 
-int CharacterRepository::createCharacter( const int idUser, const std::string& dsName, const std::string& idHub ) {
+int CharacterRepository::createCharacter( const int idUser, const std::string& dsName, const std::string& idHub, Domain::CharacterEquipment& equipment, Domain::CharacterInventory& inventory ) {
     Database::Transaction transaction( _db );
 
     if ( !transaction.valid() ) {
@@ -50,7 +50,9 @@ int CharacterRepository::createCharacter( const int idUser, const std::string& d
     bool success = true;
 
     success &= CharacterEquipmentRepository().createEquipment( idCharacter );
+    success &= CharacterEquipmentRepository().updateEquipment( idCharacter, equipment );
     success &= CharacterInventoryRepository().createInventory( idCharacter );
+    success &= CharacterInventoryRepository().updateInventory( idCharacter, inventory );
     success &= CharacterProgressionRepository().createProgression( idCharacter );
     success &= CharacterSkillsRepository().createSkills( idCharacter );
     success &= CharacterSpellsRepository().createSpells( idCharacter );

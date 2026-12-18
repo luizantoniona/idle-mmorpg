@@ -4,6 +4,13 @@
         "logo": "logo/logo.svg",
         "icon": "logo/icon.svg"
     },
+    "newCharacter": {
+        "hub": "dawnwick",
+        "equipment": [ "sword_rusty", "shield_wooden" ],
+        "items": [
+            { "id": "food_cheese", "amount": 3 }
+        ]
+    },
     "rates": {
         "progression": {
             "baseExperience": 100,

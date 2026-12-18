@@ -2,6 +2,8 @@
 #define SERVERCONFIGURATIONMANAGER_H
 
 #include <string>
+#include <utility>
+#include <vector>
 
 namespace Manager {
 
@@ -28,8 +30,16 @@ public:
 
     double combatRestSeconds() const;
 
+    const std::string& newCharacterHub() const;
+    const std::vector<std::string>& newCharacterEquipment() const;
+    const std::vector<std::pair<std::string, int>>& newCharacterItems() const;
+
 private:
     VitalRate _vitalsRate;
+
+    std::string _newCharacterHub;
+    std::vector<std::string> _newCharacterEquipment;
+    std::vector<std::pair<std::string, int>> _newCharacterItems;
 
     // TODO: Create separated structs for general configurations
     int _tickRate;
