@@ -7,9 +7,10 @@ hubs are linked by routes.
 
 ## Structure
 
-- `world.json` – `{ "hubs": [ "dawnwick", "hollow_wood", ... ] }`. The first
-  hub is the starting hub. Only the hubs listed here are loaded; a hub folder
-  that is not listed stays on disk unused.
+- `world.json` – `{ "hubs": [ "dawnwick", "hollow_wood", ... ] }`. Only the
+  hubs listed here are loaded; a hub folder that is not listed stays on disk
+  unused. The starting hub is `newCharacter.hub` in
+  `Configuration/configuration.json`.
 - `hubs/<id>/hub.json` – one folder per hub; the folder name must be the hub
   `id`.
 - `hubs/<id>/stages/<n>.json` – one file per stage of that hub.

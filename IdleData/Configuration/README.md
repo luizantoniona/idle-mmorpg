@@ -18,6 +18,13 @@ Global values read by the server at startup. Changing them requires a restart.
         "logo": "logo/logo.svg",
         "icon": "logo/icon.svg"
     },
+    "newCharacter": {
+        "hub": "dawnwick",
+        "equipment": [ "sword_rusty", "shield_wooden" ],
+        "items": [
+            { "id": "food_cheese", "amount": 3 }
+        ]
+    },
     "rates": {
         "progression": {
             "baseExperience": 100,
@@ -42,6 +49,16 @@ Global values read by the server at startup. Changing them requires a restart.
 - `server.logo` – logo path relative to this folder.
 - `server.icon` – square emblem used as the browser tab icon, path relative to
   this folder; optional, defaults to `server.logo`.
+- `newCharacter.hub` – id of the hub where new characters start (and where a
+  character whose saved hub no longer exists is placed). It must be a hub listed
+  in `World/world.json`; an unknown one is logged at boot and the first hub of
+  `world.json` is used instead.
+- `newCharacter.equipment` – item ids a new character starts **equipped** with.
+  Each goes to the slot of its item type, so two items for the same slot, an
+  unknown item or one that cannot be equipped are logged and skipped.
+- `newCharacter.items` – items a new character starts with in the bag, each with
+  an `amount` (at least 1). Currencies are not items; they cannot be listed here.
+  Only characters created after the change are affected.
 - `rates.progression.baseExperience` / `growthRate` – character level curve.
 - `rates.levelUp` – maximum health, mana and stamina gained per level.
 - `rates.combat.restSeconds` – seconds a combat room waits after a round
