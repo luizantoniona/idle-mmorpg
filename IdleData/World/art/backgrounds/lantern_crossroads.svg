@@ -31,7 +31,7 @@
     </g>
 
     <path class="beam" d="M1010 470 L988 0 H1056 L1034 470Z" fill="url(#light)" opacity="0.55" />
-    <path fill="#8c88b0" d="M0 480 Q200 430 420 470 T840 460 T1280 440 V620 H0Z" />
+    <path fill="#8c88b0" d="M0 480 Q200 430 420 470 T840 460 T1280 440 V660 H0Z" />
     <g fill="#6f6a94">
         <rect x="964" y="400" width="14" height="72" />
         <rect x="1010" y="372" width="30" height="100" />
@@ -41,7 +41,7 @@
     </g>
     <circle cx="1025" cy="348" r="8" fill="#fff3b0" />
 
-    <path fill="#7a9a62" d="M0 560 Q240 510 520 552 T1040 540 T1280 524 V640 H0Z" />
+    <path fill="#7a9a62" d="M0 560 Q240 510 520 552 T1040 540 T1280 524 V660 H0Z" />
     <g fill="#4d7a44">
         <circle cx="90" cy="560" r="34" />
         <circle cx="140" cy="568" r="26" />

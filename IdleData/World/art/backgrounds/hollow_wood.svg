@@ -14,7 +14,7 @@
             <stop offset="1" stop-color="#d8e0a0" />
         </linearGradient>
         <linearGradient id="ray" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#fff6b8" stop-opacity="0.7" />
+            <stop offset="0" stop-color="#fff6b8" stop-opacity="0.35" />
             <stop offset="1" stop-color="#fff6b8" stop-opacity="0" />
         </linearGradient>
         <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">

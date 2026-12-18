@@ -36,15 +36,15 @@
         </g>
     </g>
 
-    <path fill="#8fb0b8" d="M0 470 Q200 410 420 460 T820 450 T1280 430 V600 H0Z" />
-    <path fill="#6f9a74" d="M0 540 Q240 490 480 536 T960 524 T1280 510 V620 H0Z" />
+    <path fill="#8fb0b8" d="M0 470 Q200 410 420 460 T820 450 T1280 430 V660 H0Z" />
+    <path fill="#6f9a74" d="M0 540 Q240 490 480 536 T960 524 T1280 510 V660 H0Z" />
     <g fill="#4d7f58">
         <circle cx="120" cy="530" r="42" />
         <circle cx="180" cy="540" r="34" />
         <circle cx="1180" cy="520" r="46" />
     </g>
 
-    <path d="M60 620 Q240 560 640 572 T1240 610 L1280 656 H0Z" fill="url(#water)" />
+    <path d="M0 624 Q240 560 640 572 T1280 612 V660 H0Z" fill="url(#water)" />
     <g stroke="#e8f6f8" stroke-width="2" fill="none" opacity="0.7">
         <path class="ripple" d="M200 610 q30 -6 60 0 M420 596 q40 -6 80 0" />
         <path class="ripple-slow" d="M680 604 q36 -6 72 0 M900 614 q30 -6 60 0" />

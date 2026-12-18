@@ -100,7 +100,7 @@
     <path d="M0 656 Q640 632 1280 656 V900H0Z" fill="#6d9a4a" />
     <path d="M0 656 Q640 632 1280 656" fill="none" stroke="#a8c46a" stroke-width="3" />
     <path d="M0 702 Q640 678 1280 702 M0 752 Q640 728 1280 752 M0 810 Q640 786 1280 810" stroke="#5c8840" stroke-width="2" fill="none" />
-    <path d="M-20 900 Q400 760 640 700 T1300 680 V900Z" fill="#b89a6a" opacity="0.55" />
+    <path d="M500 900 Q580 780 690 700 L750 664 L800 664 Q740 770 800 900Z" fill="#b89a6a" opacity="0.6" />
     <g fill="#f4e08a">
         <circle cx="140" cy="760" r="3" />
         <circle cx="520" cy="820" r="3" />

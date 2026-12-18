@@ -32,8 +32,8 @@
         </g>
     </g>
 
-    <path fill="#a9b6dc" d="M0 480 Q220 420 460 470 T900 450 T1280 440 V620 H0Z" />
-    <path fill="#8fb48a" d="M0 540 Q260 490 520 534 T1040 526 T1280 510 V630 H0Z" />
+    <path fill="#a9b6dc" d="M0 480 Q220 420 460 470 T900 450 T1280 440 V660 H0Z" />
+    <path fill="#8fb48a" d="M0 540 Q260 490 520 534 T1040 526 T1280 510 V660 H0Z" />
 
     <g>
         <path d="M910 560 L920 480 H960 L970 560Z" fill="#e8dcc0" stroke="#8a7656" stroke-width="2" />
