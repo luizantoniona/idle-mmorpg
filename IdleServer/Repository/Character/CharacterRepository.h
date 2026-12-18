@@ -25,6 +25,7 @@ private:
     std::unique_ptr<Domain::Character> loadCharacter( const int idUser, const int idCharacter );
 
     bool updateCurrentHub( int idCharacter, const std::string& idHub );
+    bool updateAppearance( int idCharacter, const Domain::CharacterAppearance& appearance );
 };
 
 } // namespace Repository

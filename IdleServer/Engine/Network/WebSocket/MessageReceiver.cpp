@@ -23,6 +23,16 @@ bool hasString( const Json::Value& payload, const char* key ) {
     return payload.isMember( key ) && payload[ key ].isString();
 }
 
+bool hasAppearance( const Json::Value& payload ) {
+    if ( !payload.isMember( "appearance" ) || !payload[ "appearance" ].isObject() ) {
+        return false;
+    }
+
+    const Json::Value& appearance = payload[ "appearance" ];
+
+    return hasString( appearance, "body" ) && hasString( appearance, "skinTone" ) && hasString( appearance, "hair" ) && hasString( appearance, "hairColor" );
+}
+
 bool isPayloadValid( const Engine::MessageReceiverType type, const Json::Value& payload ) {
     switch ( type ) {
     case Engine::MessageReceiverType::CHARACTER_ACTION_SET:
@@ -39,6 +49,9 @@ bool isPayloadValid( const Engine::MessageReceiverType type, const Json::Value& 
 
     case Engine::MessageReceiverType::CHARACTER_SKILL_NODE_BUY:
         return hasString( payload, "skill" ) && hasString( payload, "node" );
+
+    case Engine::MessageReceiverType::CHARACTER_APPEARANCE_SET:
+        return hasAppearance( payload );
 
     case Engine::MessageReceiverType::COMBAT_ROOM_ENTER:
         return hasString( payload, "roomId" );

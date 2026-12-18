@@ -14,6 +14,7 @@ enum class HotspotType {
     MAP,
     HERO,
     BAG,
+    SALON,
 
     UNKNOWN,
 };

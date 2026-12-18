@@ -18,6 +18,7 @@ constexpr std::array<std::pair<std::string_view, HotspotType>, static_cast<int>(
     { "MAP", HotspotType::MAP },
     { "HERO", HotspotType::HERO },
     { "BAG", HotspotType::BAG },
+    { "SALON", HotspotType::SALON },
 } };
 }
 
@@ -64,13 +65,15 @@ std::string HotspotHelper::screen( HotspotType type ) {
         return "hero";
     case HotspotType::BAG:
         return "bag";
+    case HotspotType::SALON:
+        return "salon";
     default:
         return "";
     }
 }
 
 bool HotspotHelper::isActivity( HotspotType type ) {
-    return type != HotspotType::MAP && type != HotspotType::HERO && type != HotspotType::BAG && type != HotspotType::UNKNOWN;
+    return type != HotspotType::MAP && type != HotspotType::HERO && type != HotspotType::BAG && type != HotspotType::SALON && type != HotspotType::UNKNOWN;
 }
 
 } // namespace Domain

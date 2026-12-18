@@ -11,6 +11,7 @@ MessageReceiverType MessageHelper::stringToType( const std::string& type ) {
         { "CHARACTER_ITEM_USE", MessageReceiverType::CHARACTER_ITEM_USE },
         { "CHARACTER_CAST_SPELL", MessageReceiverType::CHARACTER_CAST_SPELL },
         { "CHARACTER_SKILL_NODE_BUY", MessageReceiverType::CHARACTER_SKILL_NODE_BUY },
+        { "CHARACTER_APPEARANCE_SET", MessageReceiverType::CHARACTER_APPEARANCE_SET },
 
         { "CHARACTER_STAGE_NEXT", MessageReceiverType::CHARACTER_STAGE_NEXT },
 
@@ -37,6 +38,8 @@ std::string MessageHelper::typeToString( const MessageSenderType type ) {
         return "CHARACTER";
     case MessageSenderType::CHARACTER_ACTIONS:
         return "CHARACTER_ACTIONS";
+    case MessageSenderType::CHARACTER_APPEARANCE:
+        return "CHARACTER_APPEARANCE";
     case MessageSenderType::CHARACTER_COMBAT:
         return "CHARACTER_COMBAT";
     case MessageSenderType::CHARACTER_EFFECTS:

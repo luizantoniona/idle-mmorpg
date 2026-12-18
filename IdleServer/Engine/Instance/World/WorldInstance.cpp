@@ -4,7 +4,24 @@
 #include <iostream>
 
 #include <Domain/World/HotspotHelper.h>
+#include <Engine/Manager/Appearance/AppearanceManager.h>
+#include <Engine/Manager/Server/ServerConfigurationManager.h>
 #include <Engine/Message/MessageReceiverType.h>
+#include <Shared/Commons/Singleton.h>
+
+namespace {
+
+bool hasHotspot( const Domain::Hub& hub, const Domain::HotspotType type ) {
+    for ( const auto& hotspot : hub.hotspots() ) {
+        if ( hotspot.type() == type ) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+} // namespace
 
 namespace Engine {
 
@@ -84,6 +101,7 @@ bool WorldInstance::addCharacter( const std::string& sessionId, std::unique_ptr<
         _characters[ sessionId ]->onEnterWorld();
 
         sendHubMessages( _characters[ sessionId ].get() );
+        sendAppearance( _characters[ sessionId ].get() );
 
         return true;
     }
@@ -222,6 +240,10 @@ void WorldInstance::handleMessage( const std::string& sessionId, const MessageRe
         break;
 
         // --- Hubs ---
+    case Engine::MessageReceiverType::CHARACTER_APPEARANCE_SET:
+        editAppearance( characterInstance, payload );
+        break;
+
     case Engine::MessageReceiverType::CHARACTER_HUB_UNLOCK:
         unlockHub( characterInstance, payload[ "hub" ].asString() );
         break;
@@ -341,6 +363,59 @@ void WorldInstance::travelToHub( const std::string& sessionId, CharacterInstance
     characterInstance->sendMessage( MessageSenderType::CHARACTER_STAGE, character.stage().toJson() );
 
     sendHubMessages( characterInstance );
+}
+
+void WorldInstance::editAppearance( CharacterInstance* characterInstance, const Json::Value& payload ) {
+    Domain::Character& character = characterInstance->character();
+
+    Domain::Hub* hub = _world->hubById( character.idHub() );
+
+    if ( !hub || !hasHotspot( *hub, Domain::HotspotType::SALON ) ) {
+        return;
+    }
+
+    const Json::Value& requested = payload[ "appearance" ];
+
+    Domain::CharacterAppearance appearance;
+    appearance.setBody( requested[ "body" ].asString() );
+    appearance.setSkinTone( requested[ "skinTone" ].asString() );
+    appearance.setHair( requested[ "hair" ].asString() );
+    appearance.setHairColor( requested[ "hairColor" ].asString() );
+
+    const auto& catalog = Commons::Singleton<Manager::AppearanceManager>::instance().catalog();
+
+    if ( !catalog.contains( Domain::AppearanceCatalog::FIELD_BODY, appearance.body() ) || !catalog.contains( Domain::AppearanceCatalog::FIELD_SKIN_TONE, appearance.skinTone() ) || !catalog.contains( Domain::AppearanceCatalog::FIELD_HAIR, appearance.hair() ) || !catalog.contains( Domain::AppearanceCatalog::FIELD_HAIR_COLOR, appearance.hairColor() ) ) {
+        return;
+    }
+
+    const Domain::CharacterAppearance& current = character.appearance();
+
+    if ( appearance.body() == current.body() && appearance.skinTone() == current.skinTone() && appearance.hair() == current.hair() && appearance.hairColor() == current.hairColor() ) {
+        return;
+    }
+
+    const std::vector<Domain::HubCost> costs = { Commons::Singleton<Manager::ServerConfigurationManager>::instance().appearanceEditCost() };
+
+    if ( !characterInstance->canPay( costs ) ) {
+        return;
+    }
+
+    characterInstance->pay( costs );
+
+    character.setAppearance( appearance );
+
+    sendAppearance( characterInstance );
+}
+
+void WorldInstance::sendAppearance( CharacterInstance* characterInstance ) {
+    const Domain::HubCost& editCost = Commons::Singleton<Manager::ServerConfigurationManager>::instance().appearanceEditCost();
+
+    Json::Value payload;
+    payload[ "appearance" ] = characterInstance->character().appearance().toJson();
+    payload[ "editCost" ][ "id" ] = editCost.id();
+    payload[ "editCost" ][ "amount" ] = editCost.amount();
+
+    characterInstance->sendMessage( MessageSenderType::CHARACTER_APPEARANCE, payload );
 }
 
 void WorldInstance::sendHubMessages( CharacterInstance* characterInstance ) {

@@ -23,6 +23,9 @@
         },
         "combat": {
             "restSeconds": 5
+        },
+        "appearance": {
+            "editCost": { "id": "coin_silver", "amount": 1 }
         }
     }
 }

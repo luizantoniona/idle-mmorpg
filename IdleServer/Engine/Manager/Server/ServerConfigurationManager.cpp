@@ -1,5 +1,6 @@
 #include "ServerConfigurationManager.h"
 
+#include <algorithm>
 #include <iostream>
 
 #include <Shared/Commons/Singleton.h>
@@ -11,6 +12,7 @@ namespace Manager {
 
 ServerConfigurationManager::ServerConfigurationManager() :
     _vitalsRate{ 10, 10, 10 },
+    _appearanceEditCost(),
     _newCharacterHub( "" ),
     _newCharacterEquipment(),
     _newCharacterItems(),
@@ -58,6 +60,15 @@ void ServerConfigurationManager::initialize( const std::string& configurationPat
         _newCharacterItems.push_back( std::make_pair( itemJson[ "id" ].asString(), amount ) );
     }
 
+    // --- Appearance Edit Cost ---
+    const Json::Value& editCostJson = configurationJson[ "rates" ][ "appearance" ][ "editCost" ];
+    _appearanceEditCost.setId( editCostJson.get( "id", "" ).asString() );
+    _appearanceEditCost.setAmount( ( std::max )( 0, editCostJson.get( "amount", 0 ).asInt() ) );
+
+    if ( _appearanceEditCost.id().empty() || _appearanceEditCost.amount() == 0 ) {
+        std::cerr << "ServerConfigurationManager::initialize [APPEARANCE EDIT IS FREE] rates.appearance.editCost needs an id and an amount above 0" << std::endl;
+    }
+
     // TODO: Create separated structs for general configurations
     _tickRate = configurationJson[ "server" ].get( "tickRate", 20 ).asInt();
     _baseExperience = configurationJson[ "rates" ][ "progression" ][ "baseExperience" ].asDouble();
@@ -94,6 +105,10 @@ double ServerConfigurationManager::growthRate() const {
 
 double ServerConfigurationManager::combatRestSeconds() const {
     return _combatRestSeconds;
+}
+
+const Domain::HubCost& ServerConfigurationManager::appearanceEditCost() const {
+    return _appearanceEditCost;
 }
 
 const std::string& ServerConfigurationManager::newCharacterHub() const {

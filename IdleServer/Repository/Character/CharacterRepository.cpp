@@ -104,6 +104,7 @@ bool CharacterRepository::updateCharacter( Domain::Character character ) {
         success &= CharacterSkillsRepository().updateSkills( idCharacter, character.skills() );
         success &= CharacterSpellsRepository().updateSpells( idCharacter, character.spells() );
         success &= updateCurrentHub( idCharacter, character.idHub() );
+        success &= updateAppearance( idCharacter, character.appearance() );
         success &= CharacterHubRepository().updateHubs( idCharacter, character.hubs() );
         success &= CharacterVitalsRepository().updateVitals( idCharacter, character.vitals() );
         success &= CharacterWalletRepository().updateWallet( idCharacter, character.wallet() );
@@ -268,6 +269,26 @@ bool CharacterRepository::updateCurrentHub( int idCharacter, const std::string& 
     Database::Query query( _db, sql );
     query.bindText( 1, idHub );
     query.bindInt( 2, idCharacter );
+
+    return query.exec();
+}
+
+bool CharacterRepository::updateAppearance( int idCharacter, const Domain::CharacterAppearance& appearance ) {
+    const std::string sql = R"SQL(
+        UPDATE character SET
+            id_body = ?,
+            id_skin_tone = ?,
+            id_hair = ?,
+            id_hair_color = ?
+        WHERE id_character = ?
+    )SQL";
+
+    Database::Query query( _db, sql );
+    query.bindText( 1, appearance.body() );
+    query.bindText( 2, appearance.skinTone() );
+    query.bindText( 3, appearance.hair() );
+    query.bindText( 4, appearance.hairColor() );
+    query.bindInt( 5, idCharacter );
 
     return query.exec();
 }

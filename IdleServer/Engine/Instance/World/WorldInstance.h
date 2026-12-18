@@ -40,6 +40,8 @@ private:
     void unlockHub( CharacterInstance* characterInstance, const std::string& idHub );
     void travelToHub( const std::string& sessionId, CharacterInstance* characterInstance, StageInstance* currentStageInstance, const std::string& idHub );
     void sendHubMessages( CharacterInstance* characterInstance );
+    void editAppearance( CharacterInstance* characterInstance, const Json::Value& payload );
+    void sendAppearance( CharacterInstance* characterInstance );
     void sendWorldMap( CharacterInstance* characterInstance );
     Json::Value activitiesJson( const Domain::Hub& hub ) const;
     Json::Value unlockJson( Domain::Character& character, const Domain::Hub& hub ) const;
