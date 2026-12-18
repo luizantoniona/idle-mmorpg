@@ -3,10 +3,14 @@ import { CommonModule } from "@angular/common";
 
 import { ButtonComponent, LoadingComponent } from "../../../../component/ui";
 
+import { StorageManager } from "../../../../manager";
+
 import { Character, Hub, Stage } from "../../../../model";
 import { CharacterStageObjective } from "../../../../model/character/character-stage.model";
 
 import { WebsocketService } from "../../../../service";
+
+const COLLAPSED_STORAGE_KEY = "stagePanelCollapsed";
 
 type TrailNode = {
     objective: CharacterStageObjective;
@@ -20,7 +24,11 @@ const OBJECTIVE_LABELS: Record<string, string> = {
     COLLECT: "Deliver",
 };
 
-/** Cartão do hub atual: nome, descrição, trilha do stage, objetivos e avanço de stage. */
+/**
+ * Cartão do hub atual: nome, descrição, trilha do stage, objetivos e avanço de stage.
+ * Pode ser recolhido: some só a descrição, e o botão de avanço fica visível apenas com o stage completo;
+ * a escolha fica salva no navegador.
+ */
 @Component({
     selector: "app-stage-panel",
     templateUrl: "./stage.panel.html",
@@ -36,6 +44,8 @@ export class StagePanel {
     @Input() character!: Character;
     @Input() stage!: Stage;
     @Input() hub: Hub | null = null;
+
+    collapsed = StorageManager.get<boolean>(COLLAPSED_STORAGE_KEY) ?? false;
 
     private websocketService = inject(WebsocketService);
 
@@ -79,6 +89,11 @@ export class StagePanel {
 
     objectiveLabel(objective: CharacterStageObjective): string {
         return OBJECTIVE_LABELS[objective.type] ?? objective.type;
+    }
+
+    onToggle() {
+        this.collapsed = !this.collapsed;
+        StorageManager.set(COLLAPSED_STORAGE_KEY, this.collapsed);
     }
 
     onNextStage() {

@@ -1,8 +1,22 @@
-<section class="hub-card">
+<section class="hub-card" [class.collapsed]="collapsed">
     @if (character && character.stage) {
-    <span class="caption">Beacon network</span>
-    <h1 class="hub-name">{{ hub?.name }}</h1>
+    <div class="header">
+        <div class="titles">
+            <span class="caption">Beacon network</span>
+            <h1 class="hub-name">{{ hub?.name }}</h1>
+        </div>
+
+        <button type="button" class="toggle" [class.collapsed]="collapsed" [attr.aria-expanded]="!collapsed"
+            [attr.aria-label]="collapsed ? 'Expand hub card' : 'Collapse hub card'" (click)="onToggle()">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 15l6-6 6 6" />
+            </svg>
+        </button>
+    </div>
+
+    @if (!collapsed) {
     <p class="description">{{ hub?.description }}</p>
+    }
 
     <div class="stage">
         <span class="stage-label">Stage {{ stageLevel }}</span>
@@ -23,7 +37,9 @@
         }
     </ul>
 
+    @if (!collapsed || completed) {
     <app-button text="Next stage" type="button" (clickEvent)="onNextStage()" [disabled]="!completed"></app-button>
+    }
 
     } @else {
     <app-loading></app-loading>
