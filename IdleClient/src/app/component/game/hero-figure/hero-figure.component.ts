@@ -4,7 +4,7 @@ import { CharacterAppearance } from "../../../model";
 
 import { AppearanceService } from "../../../service";
 
-/** Cores da figura, uma por parte. `skin` e `hair` vêm das paletas escolhidas na criação; o resto é fixo até o equipamento ficar visível. */
+/** Colors of the figure, one per part. `skin` and `hair` come from the palettes chosen at creation; the rest is fixed until equipment becomes visible. */
 export type HeroAppearance = {
     legs: string;
     body: string;
@@ -59,10 +59,10 @@ const HAIR_SHAPES: Record<string, HairShape> = {
 const DEFAULT_HAIR_SHAPE = HAIR_SHAPES["short"];
 
 /**
- * Figura do herói em SVG, desenhada com os pés na origem. Use como `<g app-hero-figure>` dentro
- * de um `<svg>` e posicione/escale pelo `transform` do próprio `<g>`; não conhece hub nem combate.
- * Desenha por camadas (cabelo de trás, corpo, cabeça, cabelo da frente, escudo e lâmina) a partir da
- * aparência do personagem; sem ela, ou com ids que não conhece, usa o padrão.
+ * Hero figure in SVG, drawn with the feet at the origin. Use it as `<g app-hero-figure>` inside
+ * an `<svg>` and position/scale it through the `transform` of the `<g>` itself; it knows nothing about hubs or combat.
+ * It draws in layers (back hair, body, head, front hair, shield and blade) from the character's
+ * appearance; without one, or with ids it does not know, it falls back to the default.
  */
 @Component({
     selector: "g[app-hero-figure]",
@@ -71,7 +71,7 @@ const DEFAULT_HAIR_SHAPE = HAIR_SHAPES["short"];
 })
 
 export class HeroFigureComponent {
-    /** Aparência do personagem (ids do catálogo); as cores vêm do catálogo do servidor. */
+    /** Character appearance (catalog ids); the colors come from the server catalog. */
     @Input() appearance: CharacterAppearance | null = null;
     @Input() pose: HeroPose = "idle";
 

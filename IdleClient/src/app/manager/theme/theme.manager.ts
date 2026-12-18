@@ -25,7 +25,7 @@ export class ThemeManager {
         return this.find( this.settings.themeId );
     }
 
-    /** Aplica o tema salvo; chamado uma vez no boot, antes da primeira renderização. */
+    /** Applies the saved theme; called once at boot, before the first render. */
     init(): void {
         this.apply( this.settings );
     }
@@ -34,7 +34,7 @@ export class ThemeManager {
         this.update( { ...this.settings, themeId: this.find( themeId ).id } );
     }
 
-    /** `null` volta para a cor de destaque do tema. Cor fora de `#rrggbb` é ignorada. */
+    /** `null` goes back to the theme's accent color. A color not in `#rrggbb` is ignored. */
     setAccent( accent: string | null ): void {
         if ( accent !== null && !HEX_COLOR.test( accent ) ) {
             return;

@@ -7,7 +7,7 @@ import { Character, CharacterAppearance, CharacterWallet, HubCost } from "../../
 
 const COIN_PREFIX = "coin_";
 
-/** Cabeleireiro: edita a aparência do personagem por um custo em moeda; quem cobra e valida é o servidor. */
+/** Barber: edits the character's appearance for a coin fee; the server charges and validates. */
 @Component({
     selector: "app-salon-panel",
     templateUrl: "./salon.panel.html",
@@ -21,9 +21,9 @@ const COIN_PREFIX = "coin_";
 
 export class SalonPanel {
     @Input() character!: Character;
-    /** Preço da edição enviado pelo servidor; enquanto não chega, o botão fica desligado. */
+    /** Edit price sent by the server; until it arrives, the button stays disabled. */
     @Input() editCost: HubCost | null = null;
-    /** Emite a aparência escolhida quando o jogador confirma. */
+    /** Emits the chosen appearance when the player confirms. */
     @Output() confirmed = new EventEmitter<CharacterAppearance>();
 
     chosen: CharacterAppearance | null = null;

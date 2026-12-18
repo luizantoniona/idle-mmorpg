@@ -13,7 +13,7 @@ export class BarComponent {
     @Input() max: number = 100;
     @Input() color: string = "var(--color-positive)";
 
-    /** Mostra o tooltip nativo do navegador com `rótulo: valor / máximo`; desligue quando a barra já tem um `app-tooltip`. */
+    /** Shows the browser's native tooltip with `label: value / max`; turn it off when the bar already has an `app-tooltip`. */
     @Input() titled: boolean = true;
 
     get percentage(): number {

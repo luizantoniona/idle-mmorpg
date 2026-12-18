@@ -1,7 +1,7 @@
 /**
- * Tokens de design. Cada nome vira uma variável CSS (`--<nome>`) no `:root`.
- * O SCSS dos componentes só usa estes tokens, nunca cor, fonte ou raio fixos;
- * um tema novo é só um objeto que preenche todos eles (o compilador cobra).
+ * Design tokens. Each name becomes a CSS variable (`--<name>`) on `:root`.
+ * Component SCSS only uses these tokens, never fixed colors, fonts or radii;
+ * a new theme is just an object that fills all of them (the compiler enforces it).
  */
 export const THEME_TOKENS = [
     "color-bg",
@@ -45,10 +45,10 @@ export type Theme = {
     tokens: Record<ThemeTokenName, string>;
 };
 
-/** Escolhas do jogador, persistidas no `localStorage`. */
+/** Player choices, persisted in `localStorage`. */
 export type ThemeSettings = {
     themeId: string;
-    /** Cor `#rrggbb` que substitui `color-action` e `color-accent`; `null` usa a do tema. */
+    /** `#rrggbb` color that replaces `color-action` and `color-accent`; `null` uses the theme's. */
     accent: string | null;
     reduceMotion: boolean;
 };

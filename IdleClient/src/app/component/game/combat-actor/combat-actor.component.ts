@@ -2,7 +2,7 @@ import { Component, HostBinding, Input } from "@angular/core";
 
 export type CombatFacing = "right" | "left";
 
-/** Anima um combatente dentro do SVG da batalha: avanço ao atacar, tremida e flash ao ser atingido e queda ao morrer. O conteúdo é projetado e o pivô é a origem local, ou seja, os pés. */
+/** Animates a fighter inside the battle SVG: a lunge when attacking, a shake and flash when hit, and a fall when dying. The content is projected and the pivot is the local origin, that is, the feet. */
 @Component({
     selector: "g[app-combat-actor]",
     template: "<ng-content />",
@@ -10,13 +10,13 @@ export type CombatFacing = "right" | "left";
 })
 
 export class CombatActorComponent {
-    /** Lado para onde o combatente ataca; define o sentido do avanço e da queda. */
+    /** Side the fighter attacks toward; sets the direction of the lunge and of the fall. */
     @Input() facing: CombatFacing = "right";
-    /** Dispara o avanço enquanto verdadeiro. */
+    /** Plays the lunge while true. */
     @Input() @HostBinding("class.attacking") attacking = false;
-    /** Dispara a tremida e o flash enquanto verdadeiro. */
+    /** Plays the shake and the flash while true. */
     @Input() @HostBinding("class.hurt") hurt = false;
-    /** Mantém o combatente caído enquanto verdadeiro. */
+    /** Keeps the fighter down while true. */
     @Input() @HostBinding("class.dead") dead = false;
 
     @HostBinding("style.--direction")

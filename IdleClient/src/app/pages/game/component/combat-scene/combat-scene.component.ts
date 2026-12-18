@@ -64,7 +64,7 @@ const RUNNING = 'RUNNING';
 const PARTY_FORMATION: Formation = { originX: 250, step: 170, perRow: 3, tagOffset: 281 };
 const CREATURE_FORMATION: Formation = { originX: 840, step: 150, perRow: 3, tagOffset: 211 };
 
-/** Batalha desenhada sobre a cena do hub: grupo à esquerda, criaturas à direita e a barra de ações embaixo. */
+/** Battle drawn over the hub scene: party on the left, creatures on the right and the action bar below. */
 @Component({
     selector: "app-combat-scene",
     templateUrl: "./combat-scene.component.html",
@@ -166,7 +166,7 @@ export class CombatSceneComponent implements OnChanges, OnDestroy {
         return 'FIGHTING';
     }
 
-    /** Mana atual do jogador na sala; fora dela vale a mana do personagem. */
+    /** The player's current mana in the room; outside it, the character's mana applies. */
     get ownMana(): number {
         const own = this.party.find(member => member.own);
         return own ? own.mana : this.character.vitals.mana;
@@ -218,7 +218,7 @@ export class CombatSceneComponent implements OnChanges, OnDestroy {
         this.lastState = this.state;
     }
 
-    /** O contador de ataque volta a zero quando o golpe sai; só vale com a rodada rodando nos dois quadros, senão o reinício da rodada pareceria um ataque. */
+    /** The attack counter goes back to zero when the blow lands; it only counts with the round running in both frames, otherwise a round restart would look like an attack. */
     private detectAttack(fighter: Fighter): void {
         const previous = this.lastAttackCounter.get(fighter.key);
         this.lastAttackCounter.set(fighter.key, fighter.attackCounter);

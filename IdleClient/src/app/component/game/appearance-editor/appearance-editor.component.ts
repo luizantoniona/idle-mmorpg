@@ -19,7 +19,7 @@ const APPEARANCE_FIELDS: AppearanceField[] = [
     { key: "hairColor", label: "Hair color", swatch: true },
 ];
 
-/** Escolha da aparência com pré-visualização. Parte de `appearance` (ou da primeira opção de cada campo) e emite a aparência completa a cada escolha. */
+/** Appearance picker with a live preview. Starts from `appearance` (or the first option of each field) and emits the full appearance on every choice. */
 @Component({
     selector: "app-appearance-editor",
     templateUrl: "./appearance-editor.component.html",
@@ -28,7 +28,7 @@ const APPEARANCE_FIELDS: AppearanceField[] = [
 })
 
 export class AppearanceEditorComponent implements OnInit {
-    /** Aparência inicial; sem ela, vale a primeira opção do catálogo em cada campo. */
+    /** Initial appearance; without it, the first catalog option of each field is used. */
     @Input() appearance: CharacterAppearance | null = null;
     @Output() appearanceChange = new EventEmitter<CharacterAppearance>();
 

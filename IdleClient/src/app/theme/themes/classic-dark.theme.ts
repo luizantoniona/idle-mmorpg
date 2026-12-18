@@ -1,6 +1,6 @@
 import { Theme } from "../theme.model";
 
-/** Visual original do client, preservado como alternativa neutra. */
+/** Original look of the client, kept as a neutral alternative. */
 export const CLASSIC_DARK_THEME: Theme = {
     id: "classic-dark",
     name: "Classic Dark",

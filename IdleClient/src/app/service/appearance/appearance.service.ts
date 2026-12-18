@@ -4,7 +4,7 @@ import { AppearanceCatalog, AppearanceOption, CharacterAppearance } from "../../
 
 import { APIService } from "../api/api.service";
 
-/** Guarda o catálogo de aparência do servidor, buscado uma única vez, para quem desenha o herói. */
+/** Holds the server's appearance catalog, fetched only once, for whoever draws the hero. */
 @Injectable({
     providedIn: "root",
 })
@@ -15,13 +15,13 @@ export class AppearanceService {
     private apiService = inject(APIService);
     private loading: Promise<void> | null = null;
 
-    /** Busca o catálogo se ainda não foi buscado; chamadas repetidas dividem a mesma requisição e uma falha permite tentar de novo. */
+    /** Fetches the catalog if it has not been fetched yet; repeated calls share the same request and a failure allows trying again. */
     load(): Promise<void> {
         this.loading ??= this.fetchCatalog();
         return this.loading;
     }
 
-    /** Opção do catálogo com o id dado, ou `undefined` se o catálogo não carregou ou não conhece o id. */
+    /** Catalog option with the given id, or `undefined` if the catalog did not load or does not know the id. */
     option(field: keyof CharacterAppearance, id: string | undefined): AppearanceOption | undefined {
         return this.catalog?.[field].find(option => option.id === id);
     }

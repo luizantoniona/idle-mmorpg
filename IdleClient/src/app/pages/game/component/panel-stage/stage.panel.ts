@@ -14,7 +14,7 @@ const COLLAPSED_STORAGE_KEY = "stagePanelCollapsed";
 
 type TrailNode = {
     objective: CharacterStageObjective;
-    /** Posição no trilho, de 0 a 1, pela soma acumulada das quantidades. */
+    /** Position on the trail, from 0 to 1, by the cumulative sum of the amounts. */
     position: number;
     done: boolean;
 };
@@ -25,9 +25,9 @@ const OBJECTIVE_LABELS: Record<string, string> = {
 };
 
 /**
- * Cartão do hub atual: nome, descrição, trilha do stage, objetivos e avanço de stage.
- * Pode ser recolhido: some só a descrição, e o botão de avanço fica visível apenas com o stage completo;
- * a escolha fica salva no navegador.
+ * Card of the current hub: name, description, stage trail, objectives and stage advance.
+ * It can be collapsed: only the description is hidden, and the advance button stays visible only when the stage is complete;
+ * the choice is saved in the browser.
  */
 @Component({
     selector: "app-stage-panel",
@@ -61,7 +61,7 @@ export class StagePanel {
         return this.character?.stage?.objectives ?? [];
     }
 
-    /** Fração total concluída (0 a 1): soma do que foi feito sobre a soma do que se pede. */
+    /** Overall fraction completed (0 to 1): the sum of what was done over the sum of what is required. */
     get progress(): number {
         const total = this.objectives.reduce((sum, o) => sum + o.stageAmount, 0);
         if (total === 0) {

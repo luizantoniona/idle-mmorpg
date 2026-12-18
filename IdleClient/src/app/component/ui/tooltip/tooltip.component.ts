@@ -4,10 +4,10 @@ import { CommonModule } from "@angular/common";
 const VIEWPORT_MARGIN = 8;
 
 /**
- * Balão que aparece ao passar o mouse sobre `[tooltip-target]`, com o conteúdo de `[tooltip-content]`.
- * O balão é um popover do navegador: vai para a camada superior, acima de qualquer `z-index` (a doca,
- * por exemplo) e fora do `overflow` dos painéis, e é posicionado a cada hover: abre abaixo do alvo ou,
- * se não couber, acima, sempre dentro da janela. Sem suporte a popover, cai num `fixed` comum.
+ * Bubble that appears when hovering `[tooltip-target]`, with the content of `[tooltip-content]`.
+ * The bubble is a browser popover: it goes to the top layer, above any `z-index` (the dock,
+ * for example) and outside the panels' `overflow`, and it is positioned on every hover: it opens below the target or,
+ * if it does not fit, above, always inside the window. Without popover support, it falls back to a plain `fixed`.
  */
 @Component({
     selector: "app-tooltip",

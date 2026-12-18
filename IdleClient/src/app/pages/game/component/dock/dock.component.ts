@@ -19,7 +19,7 @@ export class DockComponent {
     @Input() character!: Character;
     @Input() activeScreen: GameScreen | null = null;
 
-    /** Pontos de skill ainda não gastos, somando todas as árvores; aparecem como selo no botão Hero. */
+    /** Skill points not yet spent, summed over all trees; shown as a badge on the Hero button. */
     @Input() heroPoints = 0;
 
     @Output() screenSelected = new EventEmitter<GameScreen>();

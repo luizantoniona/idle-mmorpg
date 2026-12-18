@@ -8,7 +8,7 @@ import { ImageCacheService, SizedImage } from "../../../../service";
 
 export type HotspotTone = "action" | "danger";
 
-/** Ponto clicável sobre a cena; `x` e `y` estão nas coordenadas do desenho (1280 x 900). */
+/** Clickable point over the scene; `x` and `y` are in drawing coordinates (1280 x 900). */
 export type SceneHotspot = {
     id: string;
     label: string;
@@ -22,13 +22,13 @@ export type SceneHotspot = {
     scale: number;
 };
 
-/** Ação em andamento, mostrada como barra de progresso sobre o personagem. */
+/** Action in progress, shown as a progress bar over the character. */
 export type SceneActivity = {
     label: string;
     percent: number;
 };
 
-/** Posição dos pés do herói nas coordenadas do desenho. */
+/** Position of the hero's feet in drawing coordinates. */
 export type ScenePoint = {
     x: number;
     y: number;
@@ -62,9 +62,9 @@ const MARKER_GAP = 12;
 const DEFAULT_HERO: ScenePoint = { x: 400, y: 698 };
 
 /**
- * Cena do hub desenhada em um SVG 1280 x 900: fundo, construções e herói
- * ordenados pela base, marcadores e barra da ação atual. A arte vem do servidor
- * pelos ids de imagem (`background` e `art` dos pontos).
+ * Hub scene drawn in a 1280 x 900 SVG: background, buildings and hero
+ * ordered by their base, markers and the current action bar. The art comes from the server
+ * through image ids (`background` and the points' `art`).
  */
 @Component({
     selector: "app-hub-scene",

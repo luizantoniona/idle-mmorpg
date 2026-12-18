@@ -42,7 +42,7 @@ bool Database::migrate() {
         return false;
     }
 
-    // TODO: FUTURAMENTE Execute os SQL's migrations caso não tenha rodado
+    // TODO: Run the SQL migrations in the future if they have not been run yet
 
     return true;
 }

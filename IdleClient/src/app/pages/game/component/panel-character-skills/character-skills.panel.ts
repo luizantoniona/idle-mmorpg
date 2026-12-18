@@ -10,7 +10,7 @@ import { WebsocketService } from "../../../../service";
 
 const UNCATEGORIZED = "Uncategorized";
 
-/** Lista as skills do personagem e mostra, ao lado, a árvore da skill escolhida, onde se gastam os pontos. */
+/** Lists the character's skills and shows, beside them, the tree of the chosen skill, where the points are spent. */
 @Component({
     selector: "app-character-skills-panel",
     templateUrl: "./character-skills.panel.html",
@@ -27,7 +27,7 @@ const UNCATEGORIZED = "Uncategorized";
 export class CharacterSkillsPanel implements OnChanges {
     @Input() character!: Character;
 
-    /** Árvores recebidas do servidor (`CHARACTER_SKILL_TREES`), uma por skill que tem árvore. */
+    /** Trees received from the server (`CHARACTER_SKILL_TREES`), one per skill that has a tree. */
     @Input() trees: CharacterSkillTree[] = [];
 
     selectedType: string | null = null;

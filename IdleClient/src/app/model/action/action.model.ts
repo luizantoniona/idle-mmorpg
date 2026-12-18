@@ -1,4 +1,4 @@
-/** Espelha `Domain::ActionType` do servidor, na mesma ordem. */
+/** Mirrors the server's `Domain::ActionType`, in the same order. */
 export const ActionType = {
     IDLE: 0,
     COMBAT: 1,

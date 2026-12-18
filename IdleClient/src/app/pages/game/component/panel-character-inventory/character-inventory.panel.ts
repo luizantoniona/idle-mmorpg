@@ -11,9 +11,9 @@ import { Item } from "../../../../model";
 import { WebsocketService } from "../../../../service";
 
 /**
- * Mochila em dois painéis: o equipamento (itens cuja categoria algum slot aceita) e todo o resto
- * (consumíveis, minérios, materiais). As listas são calculadas quando o personagem muda, não em
- * getters, para não devolver um array novo a cada verificação de mudanças.
+ * Bag in two panels: equipment (items whose category some slot accepts) and everything else
+ * (consumables, ores, materials). The lists are computed when the character changes, not in
+ * getters, so a new array is not returned on every change-detection pass.
  */
 @Component({
     selector: "app-character-inventory-panel",

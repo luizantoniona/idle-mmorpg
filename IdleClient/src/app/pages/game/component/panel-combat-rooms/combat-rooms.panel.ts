@@ -6,7 +6,7 @@ import { Character, CombatInstance } from "../../../../model";
 
 import { WebsocketService } from "../../../../service";
 
-/** Lista as salas de combate abertas do stage e deixa criar uma nova ou entrar numa. */
+/** Lists the stage's open combat rooms and lets the player create a new one or join one. */
 @Component({
     selector: "app-combat-rooms-panel",
     templateUrl: "./combat-rooms.panel.html",

@@ -2,7 +2,7 @@ import { Component, EventEmitter, Input, Output } from "@angular/core";
 
 import { ButtonComponent } from "../button/button.component";
 
-/** Painel grande que abre sobre a cena do jogo, deixando a doca visível embaixo. */
+/** Large panel that opens over the game scene, leaving the dock visible below. */
 @Component({
     selector: "app-screen",
     templateUrl: "./screen.component.html",

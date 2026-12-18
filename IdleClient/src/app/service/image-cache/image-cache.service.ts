@@ -23,7 +23,7 @@ type CacheIndexEntry = {
 
 type CacheIndex = Record<string, CacheIndexEntry>;
 
-/** Imagem carregada junto das dimensões naturais, em unidades do desenho. */
+/** Loaded image together with its natural dimensions, in drawing units. */
 export type SizedImage = {
     src: string;
     width: number;
@@ -143,10 +143,10 @@ export class ImageCacheService {
     }
 
     /**
-     * Carrega a imagem do servidor atual, usando o cache local enquanto ele for
-     * recente. O cache é separado por servidor, expira em 24 horas e guarda no
-     * máximo 3 MB: passando disso, remove as imagens menos usadas.
-     * @throws se não houver servidor configurado ou a requisição falhar.
+     * Loads the image from the current server, using the local cache while it is
+     * fresh. The cache is separate per server, expires in 24 hours and holds at
+     * most 3 MB: beyond that, it removes the least used images.
+     * @throws if there is no configured server or the request fails.
      */
     async loadImage(path: string): Promise<string> {
         const baseUrl = this.getBaseUrl();
@@ -175,9 +175,9 @@ export class ImageCacheService {
     }
 
     /**
-     * Igual a `loadImage`, mas devolve também a largura e a altura naturais
-     * (para SVG, os atributos `width` e `height` da raiz).
-     * @throws se a imagem não carregar ou não puder ser decodificada.
+     * Same as `loadImage`, but it also returns the natural width and height
+     * (for SVG, the `width` and `height` attributes of the root).
+     * @throws if the image fails to load or cannot be decoded.
      */
     async loadSizedImage(path: string): Promise<SizedImage> {
         const src = await this.loadImage(path);
@@ -195,8 +195,8 @@ export class ImageCacheService {
     }
 
     /**
-     * Baixa a imagem do servidor atual sem passar pelo cache.
-     * @throws se não houver servidor configurado ou a requisição falhar.
+     * Downloads the image from the current server without going through the cache.
+     * @throws if there is no configured server or the request fails.
      */
     async loadImageBlob(path: string): Promise<Blob> {
         const url = this.imageUrl(this.getBaseUrl(), path);

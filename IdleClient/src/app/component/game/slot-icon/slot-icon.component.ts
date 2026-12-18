@@ -13,7 +13,7 @@ const SLOT_ICONS: Record<string, string> = {
     RING: "M12 15m-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0M12 3l3 3-3 3-3-3z",
 };
 
-/** Silhueta de um slot de equipamento; herda a cor do texto, então acompanha o tema. */
+/** Silhouette of an equipment slot; it inherits the text color, so it follows the theme. */
 @Component({
     selector: "app-slot-icon",
     templateUrl: "./slot-icon.component.html",

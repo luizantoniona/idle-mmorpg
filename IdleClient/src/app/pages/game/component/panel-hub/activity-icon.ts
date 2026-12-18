@@ -5,7 +5,7 @@ export type ActivityIcon = {
     path: string;
 };
 
-/** Ícone (traço em caixa 24x24) e rótulo de cada tipo de hotspot que o mapa mostra sobre um local. */
+/** Icon (stroke in a 24x24 box) and label of each hotspot type that the map shows over a location. */
 export const ACTIVITY_ICONS: Partial<Record<HotspotType, ActivityIcon>> = {
     [HotspotType.TRAIN]: { label: "Training", path: "M5 19 L17 7 M14 4 L20 4 L20 10 M4 16 L8 20" },
     [HotspotType.MINING]: { label: "Mining", path: "M5 19 L15 9 M8 6 Q14 3 20 9 M8 6 L11 9" },

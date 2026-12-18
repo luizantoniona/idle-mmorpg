@@ -1,4 +1,4 @@
-/** Espelha `Domain::HotspotType` do servidor: o que o hotspot faz ou qual janela abre. */
+/** Mirrors the server's `Domain::HotspotType`: what the hotspot does or which window it opens. */
 export const HotspotType = {
     TRAIN: "TRAIN",
     MINING: "MINING",

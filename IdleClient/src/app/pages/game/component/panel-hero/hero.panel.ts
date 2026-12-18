@@ -7,7 +7,7 @@ import { Character } from "../../../../model";
 
 import { CharacterDataPanel } from "../panel-character-data/character-data.panel";
 
-/** Ficha do herói: figura, nome, nível e as barras de vida, mana, estamina e experiência. */
+/** Hero sheet: figure, name, level and the health, mana, stamina and experience bars. */
 @Component({
     selector: "app-hero-panel",
     templateUrl: "./hero.panel.html",

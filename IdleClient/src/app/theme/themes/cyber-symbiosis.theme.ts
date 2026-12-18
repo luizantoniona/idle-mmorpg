@@ -1,6 +1,6 @@
 import { Theme } from "../theme.model";
 
-/** Cyberpunk + solarpunk: ardósia esverdeada, âmbar, ciano-neon e verde bioluminescente. */
+/** Cyberpunk + solarpunk: greenish slate, amber, neon cyan and bioluminescent green. */
 export const CYBER_SYMBIOSIS_THEME: Theme = {
     id: "cyber-symbiosis",
     name: "Cyber-Symbiosis",

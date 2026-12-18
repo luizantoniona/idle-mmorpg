@@ -3,13 +3,13 @@ import { Directive, ElementRef, HostBinding, NgZone, OnDestroy, OnInit, inject }
 export const SCENE_WIDTH = 1280;
 export const SCENE_HEIGHT = 900;
 
-/** Quanto da largura da cena cabe na tela em relação ao encaixe por largura: abaixo de 1 a câmera se afasta e mostra mais cenário nas laterais e no alto. */
+/** How much of the scene width fits on screen relative to a fit-by-width: below 1 the camera zooms out and shows more scenery on the sides and at the top. */
 export const SCENE_ZOOM = 0.75;
 
 /**
- * Calcula o `viewBox` de um `svg` de cena (1280 x 900) a partir do tamanho dele. A câmera é afastada por `SCENE_ZOOM`,
- * mas nunca a ponto de mostrar mais que a altura da cena; as laterais que sobram ficam fora de 0..1280 e o fundo as
- * preenche espelhado. O chão da cena fica sempre alinhado à base, então as coordenadas dos pontos não mudam.
+ * Computes the `viewBox` of a scene `svg` (1280 x 900) from its size. The camera is pulled back by `SCENE_ZOOM`,
+ * but never so far that it shows more than the scene height; the leftover sides fall outside 0..1280 and the
+ * background fills them mirrored. The scene floor always stays aligned to the bottom, so point coordinates do not change.
  */
 @Directive({
     selector: "svg[appSceneViewport]",

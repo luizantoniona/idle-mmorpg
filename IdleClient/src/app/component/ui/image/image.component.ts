@@ -9,7 +9,7 @@ import { ImageCacheService, ServerService } from "../../../service";
     styleUrls: ["./image.component.scss"]
 })
 
-/** Carrega a imagem do servidor pelo id em `src` e a recarrega quando o `src` muda com o elemento reaproveitado. */
+/** Loads the server image by the id in `src` and reloads it when `src` changes on a reused element. */
 export class ImageComponent implements OnInit, OnChanges, OnDestroy {
 
     @Input() src!: string;

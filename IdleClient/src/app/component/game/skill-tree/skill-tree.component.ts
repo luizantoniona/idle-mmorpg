@@ -7,9 +7,9 @@ import { CharacterSkillTree, SkillBranch, SkillNode } from "../../../model";
 export type SkillNodeState = "maxed" | "available" | "locked";
 
 /**
- * Árvore de uma skill: um bloco por ramo, um cartão por nó. Só desenha e emite o nó escolhido;
- * quem compra de verdade é o servidor, e as regras daqui servem apenas para explicar ao jogador
- * por que um nó ainda está travado.
+ * Tree of one skill: one block per branch, one card per node. It only draws and emits the chosen node;
+ * the server does the actual purchase, and the rules here only explain to the player
+ * why a node is still locked.
  */
 @Component({
     selector: "app-skill-tree",
@@ -21,10 +21,10 @@ export type SkillNodeState = "maxed" | "available" | "locked";
 })
 
 export class SkillTreeComponent {
-    /** Árvore, ranks e pontos da skill mostrada; sem ela o componente não desenha nada. */
+    /** Tree, ranks and points of the displayed skill; without it the component draws nothing. */
     @Input() entry: CharacterSkillTree | null = null;
 
-    /** Id do nó que o jogador pediu para comprar (mais um rank). */
+    /** Id of the node the player asked to buy (one more rank). */
     @Output() nodeBuy = new EventEmitter<string>();
 
     nodesOf(branch: SkillBranch): SkillNode[] {
