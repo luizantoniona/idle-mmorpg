@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cmath>
 
+#include <Domain/Currency/CurrencyHelper.h>
 #include <Engine/Instance/Character/Helper/CombatHelper.h>
 
 namespace Engine {
@@ -192,12 +193,17 @@ void CombatController::computeCharactersLoot( std::unordered_map<std::string, Ch
                     continue;
                 }
 
-                const std::string& itemId = lootEntry.id();
-
                 Json::Value payload;
-                payload[ "item" ] = itemId;
                 payload[ "amount" ] = amount;
-                receiverInstance->publishEvent( CharacterEventType::ITEM_GAINED, payload );
+
+                if ( lootEntry.isCurrency() ) {
+                    payload[ "type" ] = Domain::CurrencyHelper::typeToString( lootEntry.currency() );
+                    receiverInstance->publishEvent( CharacterEventType::CURRENCY_GAINED, payload );
+
+                } else {
+                    payload[ "item" ] = lootEntry.id();
+                    receiverInstance->publishEvent( CharacterEventType::ITEM_GAINED, payload );
+                }
             }
 
             Json::Value payload;

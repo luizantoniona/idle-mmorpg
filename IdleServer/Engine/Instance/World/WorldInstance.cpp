@@ -394,7 +394,13 @@ void WorldInstance::editAppearance( CharacterInstance* characterInstance, const 
         return;
     }
 
-    const std::vector<Domain::HubCost> costs = { Commons::Singleton<Manager::ServerConfigurationManager>::instance().appearanceEditCost() };
+    const Domain::HubCost& editCost = Commons::Singleton<Manager::ServerConfigurationManager>::instance().appearanceEditCost();
+
+    std::vector<Domain::HubCost> costs;
+
+    if ( editCost.isValid() ) {
+        costs.push_back( editCost );
+    }
 
     if ( !characterInstance->canPay( costs ) ) {
         return;
@@ -408,12 +414,9 @@ void WorldInstance::editAppearance( CharacterInstance* characterInstance, const 
 }
 
 void WorldInstance::sendAppearance( CharacterInstance* characterInstance ) {
-    const Domain::HubCost& editCost = Commons::Singleton<Manager::ServerConfigurationManager>::instance().appearanceEditCost();
-
     Json::Value payload;
     payload[ "appearance" ] = characterInstance->character().appearance().toJson();
-    payload[ "editCost" ][ "id" ] = editCost.id();
-    payload[ "editCost" ][ "amount" ] = editCost.amount();
+    payload[ "editCost" ] = Commons::Singleton<Manager::ServerConfigurationManager>::instance().appearanceEditCost().toJson();
 
     characterInstance->sendMessage( MessageSenderType::CHARACTER_APPEARANCE, payload );
 }
@@ -536,10 +539,7 @@ Json::Value WorldInstance::unlockJson( Domain::Character& character, const Domai
     Json::Value costsJson( Json::arrayValue );
 
     for ( const auto& cost : hub.unlockCosts() ) {
-        Json::Value costJson;
-        costJson[ "id" ] = cost.id();
-        costJson[ "amount" ] = cost.amount();
-        costsJson.append( costJson );
+        costsJson.append( cost.toJson() );
     }
 
     Json::Value requiresJson( Json::arrayValue );

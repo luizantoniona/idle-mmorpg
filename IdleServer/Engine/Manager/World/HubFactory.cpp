@@ -6,10 +6,10 @@
 #include <iostream>
 
 #include <Domain/Action/ActionHelper.h>
-#include <Domain/Item/ItemHelper.h>
 #include <Domain/World/HotspotHelper.h>
 #include <Engine/Manager/Action/ActionFactory.h>
 #include <Engine/Manager/Item/ItemManager.h>
+#include <Engine/Manager/Server/ServerConfigurationManager.h>
 #include <Engine/Manager/Server/ServerImageManager.h>
 #include <Shared/Commons/Singleton.h>
 #include <Shared/Helper/JsonHelper.h>
@@ -85,16 +85,17 @@ std::unique_ptr<Domain::Hub> HubFactory::createHub( const std::string& worldPath
         }
 
         for ( const Json::Value& costJson : unlockJson[ "cost" ] ) {
-            Domain::HubCost cost;
-            cost.setId( costJson[ "id" ].asString() );
-            cost.setAmount( costJson[ "amount" ].asInt() );
+            const Domain::HubCost cost = Domain::HubCost::fromJson( costJson );
 
-            if ( costJson[ "type" ].asString() != "ITEM" || cost.amount() <= 0 ) {
-                std::cerr << "HubFactory::createHub [INVALID UNLOCK COST] " << cost.id() << " in hub " << idHub << std::endl;
+            if ( !cost.isValid() ) {
+                std::cerr << "HubFactory::createHub [INVALID UNLOCK COST] " << costJson.toStyledString() << " in hub " << idHub << " (type is ITEM with an id, or a currency type, plus an amount above 0)" << std::endl;
                 return nullptr;
             }
 
-            if ( !Domain::ItemHelper::isCurrencyId( cost.id() ) && !Commons::Singleton<Manager::ItemManager>::instance().itemById( cost.id() ) ) {
+            if ( cost.isCurrency() && !Commons::Singleton<Manager::ServerConfigurationManager>::instance().currencyByType( cost.currency() ) ) {
+                std::cerr << "HubFactory::createHub [UNKNOWN UNLOCK COST CURRENCY] " << costJson[ "type" ].asString() << " in hub " << idHub << std::endl;
+
+            } else if ( !cost.isCurrency() && !Commons::Singleton<Manager::ItemManager>::instance().itemById( cost.id() ) ) {
                 std::cerr << "HubFactory::createHub [UNKNOWN UNLOCK COST ITEM] " << cost.id() << " in hub " << idHub << std::endl;
             }
 

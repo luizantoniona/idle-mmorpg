@@ -33,6 +33,7 @@ private:
     void handleUseItem( const Json::Value& payload );
 
     // --- EventBus methods ---
+    void onCurrencyGained( const CharacterEvent& event );
     void onItemGained( const CharacterEvent& event );
     void onItemConsumed( const CharacterEvent& event );
 

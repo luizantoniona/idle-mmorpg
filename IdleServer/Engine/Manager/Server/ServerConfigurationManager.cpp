@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <iostream>
 
+#include <Domain/Currency/CurrencyHelper.h>
 #include <Shared/Commons/Singleton.h>
 #include <Shared/Helper/JsonHelper.h>
 
@@ -12,6 +13,7 @@ namespace Manager {
 
 ServerConfigurationManager::ServerConfigurationManager() :
     _vitalsRate{ 10, 10, 10 },
+    _currencies(),
     _appearanceEditCost(),
     _newCharacterHub( "" ),
     _newCharacterEquipment(),
@@ -60,13 +62,44 @@ void ServerConfigurationManager::initialize( const std::string& configurationPat
         _newCharacterItems.push_back( std::make_pair( itemJson[ "id" ].asString(), amount ) );
     }
 
+    // --- Currencies ---
+    for ( const Json::Value& currencyJson : configurationJson[ "currencies" ] ) {
+        Domain::Currency currency;
+        currency.setType( Domain::CurrencyHelper::stringToType( currencyJson.get( "type", "" ).asString() ) );
+        currency.setName( currencyJson.get( "name", Domain::CurrencyHelper::typeToString( currency.type() ) ).asString() );
+        currency.setSymbol( currencyJson.get( "symbol", "" ).asString() );
+        currency.setIcon( currencyJson.get( "icon", "" ).asString() );
+
+        if ( currency.type() == Domain::CurrencyTypeEnum::UNKNOWN ) {
+            std::cerr << "ServerConfigurationManager::initialize [INVALID CURRENCY TYPE] '" << currency.name() << "' (type must be CURRENCY_BASE or CURRENCY_PREMIUM)" << std::endl;
+            continue;
+        }
+
+        if ( currencyByType( currency.type() ) ) {
+            std::cerr << "ServerConfigurationManager::initialize [DUPLICATE CURRENCY TYPE] '" << currency.name() << "' ignored (only one currency per type, '" << currencyByType( currency.type() )->name() << "' is already " << Domain::CurrencyHelper::typeToString( currency.type() ) << ")" << std::endl;
+            continue;
+        }
+
+        _currencies.push_back( currency );
+    }
+
+    if ( !currencyByType( Domain::CurrencyTypeEnum::BASE ) ) {
+        std::cerr << "ServerConfigurationManager::initialize [NO BASE CURRENCY] 'currencies' needs one entry with type CURRENCY_BASE; using a default" << std::endl;
+
+        Domain::Currency fallback;
+        fallback.setName( "Coin" );
+        fallback.setIcon( "icon" );
+        fallback.setType( Domain::CurrencyTypeEnum::BASE );
+        _currencies.insert( _currencies.begin(), fallback );
+    }
+
     // --- Appearance Edit Cost ---
     const Json::Value& editCostJson = configurationJson[ "rates" ][ "appearance" ][ "editCost" ];
-    _appearanceEditCost.setId( editCostJson.get( "id", "" ).asString() );
-    _appearanceEditCost.setAmount( ( std::max )( 0, editCostJson.get( "amount", 0 ).asInt() ) );
+    _appearanceEditCost = Domain::HubCost::fromJson( editCostJson );
 
-    if ( _appearanceEditCost.id().empty() || _appearanceEditCost.amount() == 0 ) {
-        std::cerr << "ServerConfigurationManager::initialize [APPEARANCE EDIT IS FREE] rates.appearance.editCost needs an id and an amount above 0" << std::endl;
+    if ( !_appearanceEditCost.isValid() || ( _appearanceEditCost.isCurrency() && !currencyByType( _appearanceEditCost.currency() ) ) ) {
+        std::cerr << "ServerConfigurationManager::initialize [APPEARANCE EDIT IS FREE] rates.appearance.editCost needs a type (ITEM with an id, or a configured currency type) and an amount above 0" << std::endl;
+        _appearanceEditCost = Domain::HubCost();
     }
 
     // TODO: Create separated structs for general configurations
@@ -105,6 +138,22 @@ double ServerConfigurationManager::growthRate() const {
 
 double ServerConfigurationManager::combatRestSeconds() const {
     return _combatRestSeconds;
+}
+
+const std::vector<Domain::Currency>& ServerConfigurationManager::currencies() const {
+    return _currencies;
+}
+
+const Domain::Currency* ServerConfigurationManager::currencyByType( Domain::CurrencyTypeEnum type ) const {
+    auto it = std::find_if( _currencies.begin(), _currencies.end(), [ & ]( const Domain::Currency& currency ) {
+        return currency.type() == type;
+    } );
+
+    return it != _currencies.end() ? &( *it ) : nullptr;
+}
+
+const Domain::Currency& ServerConfigurationManager::baseCurrency() const {
+    return *currencyByType( Domain::CurrencyTypeEnum::BASE );
 }
 
 const Domain::HubCost& ServerConfigurationManager::appearanceEditCost() const {

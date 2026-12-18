@@ -77,7 +77,6 @@ int CharacterRepository::createCharacter( const int idUser, const std::string& d
     success &= CharacterSpellsRepository().createSpells( idCharacter );
     success &= CharacterHubRepository().createHub( idCharacter, idHub, true );
     success &= CharacterVitalsRepository().createVitals( idCharacter );
-    success &= CharacterWalletRepository().createWallet( idCharacter );
 
     if ( !success ) {
         return 0;

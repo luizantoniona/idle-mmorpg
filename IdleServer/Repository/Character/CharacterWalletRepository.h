@@ -12,7 +12,6 @@ class CharacterWalletRepository : public Repository {
 public:
     explicit CharacterWalletRepository();
 
-    bool createWallet( int idCharacter );
     bool updateWallet( int idCharacter, const Domain::CharacterWallet& wallet );
 
     std::unique_ptr<Domain::CharacterWallet> findByCharacterId( int idCharacter );

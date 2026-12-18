@@ -2,7 +2,6 @@
 
 #include <iostream>
 
-#include <Domain/Item/ItemHelper.h>
 #include <Domain/Skill/SkillHelper.h>
 #include <Engine/Manager/Server/ServerImageManager.h>
 #include <Engine/Manager/Skill/SkillFactory.h>

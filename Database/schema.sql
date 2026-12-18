@@ -109,11 +109,11 @@ CREATE TABLE character_vitals (
     FOREIGN KEY (id_character) REFERENCES 'character'(id_character) ON DELETE CASCADE
 );
 
-CREATE TABLE character_wallet (
-    id_character INTEGER PRIMARY KEY,
-    copper INTEGER DEFAULT 0,
-    silver INTEGER DEFAULT 0,
-    gold INTEGER DEFAULT 0,
+CREATE TABLE character_currency (
+    id_character INTEGER NOT NULL,
+    id_currency TEXT NOT NULL,
+    amount INTEGER NOT NULL DEFAULT 0,
 
+    PRIMARY KEY (id_character, id_currency),
     FOREIGN KEY (id_character) REFERENCES 'character'(id_character) ON DELETE CASCADE
 );

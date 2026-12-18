@@ -2,9 +2,10 @@
 
 #include <iostream>
 
-#include <Domain/Item/ItemHelper.h>
+#include <Domain/Currency/CurrencyHelper.h>
 #include <Engine/Manager/Creature/CreatureManager.h>
 #include <Engine/Manager/Item/ItemManager.h>
+#include <Engine/Manager/Server/ServerConfigurationManager.h>
 #include <Shared/Commons/Singleton.h>
 #include <Shared/Helper/JsonHelper.h>
 
@@ -86,8 +87,13 @@ std::unique_ptr<Domain::Stage> StageFactory::createStage( const std::string& sta
         reward.setId( rewardJson[ "id" ].asString() );
         reward.setAmount( rewardJson[ "amount" ].asInt() );
 
-        if ( reward.type() == "ITEM" && !Domain::ItemHelper::isCurrencyId( reward.id() ) && !Commons::Singleton<Manager::ItemManager>::instance().itemById( reward.id() ) ) {
-            std::cerr << "StageFactory::createStage [UNKNOWN REWARD ITEM] " << reward.id() << " in " << stageFile << std::endl;
+        if ( reward.type() == "ITEM" ) {
+            if ( !Commons::Singleton<Manager::ItemManager>::instance().itemById( reward.id() ) ) {
+                std::cerr << "StageFactory::createStage [UNKNOWN REWARD ITEM] " << reward.id() << " in " << stageFile << std::endl;
+            }
+
+        } else if ( !Commons::Singleton<Manager::ServerConfigurationManager>::instance().currencyByType( Domain::CurrencyHelper::stringToType( reward.type() ) ) ) {
+            std::cerr << "StageFactory::createStage [UNKNOWN REWARD TYPE] " << reward.type() << " in " << stageFile << " (use ITEM or a currency type)" << std::endl;
         }
 
         stage->addReward( reward );

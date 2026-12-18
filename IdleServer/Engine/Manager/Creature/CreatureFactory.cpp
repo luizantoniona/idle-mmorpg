@@ -2,8 +2,9 @@
 
 #include <iostream>
 
-#include <Domain/Item/ItemHelper.h>
+#include <Domain/Currency/CurrencyHelper.h>
 #include <Engine/Manager/Item/ItemManager.h>
+#include <Engine/Manager/Server/ServerConfigurationManager.h>
 #include <Engine/Manager/Server/ServerImageManager.h>
 #include <Shared/Commons/Singleton.h>
 #include <Shared/Helper/JsonHelper.h>
@@ -76,10 +77,20 @@ std::unique_ptr<Domain::Creature> CreatureFactory::createCreature( const std::st
     // --- Creature Loot ---
     for ( const auto& lootJson : creatureJson[ "loot" ] ) {
         Domain::CreatureLoot loot;
-        loot.setId( lootJson[ "id" ].asString() );
 
-        if ( !Domain::ItemHelper::isCurrencyId( loot.id() ) && !Commons::Singleton<Manager::ItemManager>::instance().itemById( loot.id() ) ) {
-            std::cerr << "CreatureFactory::createCreature [UNKNOWN LOOT ITEM] " << loot.id() << " in " << creaturePath << std::endl;
+        if ( lootJson.isMember( "type" ) ) {
+            loot.setCurrency( Domain::CurrencyHelper::stringToType( lootJson[ "type" ].asString() ) );
+
+            if ( !Commons::Singleton<Manager::ServerConfigurationManager>::instance().currencyByType( loot.currency() ) ) {
+                std::cerr << "CreatureFactory::createCreature [UNKNOWN LOOT CURRENCY] " << lootJson[ "type" ].asString() << " in " << creaturePath << std::endl;
+            }
+
+        } else {
+            loot.setId( lootJson[ "id" ].asString() );
+
+            if ( !Commons::Singleton<Manager::ItemManager>::instance().itemById( loot.id() ) ) {
+                std::cerr << "CreatureFactory::createCreature [UNKNOWN LOOT ITEM] " << loot.id() << " in " << creaturePath << std::endl;
+            }
         }
 
         loot.setChance( lootJson[ "chance" ].asDouble() );

@@ -1,6 +1,9 @@
 #ifndef CHARACTERWALLET_H
 #define CHARACTERWALLET_H
 
+#include <map>
+#include <string>
+
 #include <json/json.h>
 
 namespace Domain {
@@ -11,19 +14,17 @@ public:
 
     Json::Value toJson();
 
-    int copper() const;
-    void setCopper( int copper );
+    const std::map<std::string, int>& balances() const;
 
-    int silver() const;
-    void setSilver( int silver );
+    int balance( const std::string& idCurrency ) const;
+    void setBalance( const std::string& idCurrency, int amount );
 
-    int gold() const;
-    void setGold( int gold );
+    bool canAfford( const std::string& idCurrency, int amount ) const;
+    void deposit( const std::string& idCurrency, int amount );
+    bool withdraw( const std::string& idCurrency, int amount );
 
 private:
-    int _copper;
-    int _silver;
-    int _gold;
+    std::map<std::string, int> _balances;
 };
 
 } // namespace Domain

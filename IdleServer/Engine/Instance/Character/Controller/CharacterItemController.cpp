@@ -1,5 +1,9 @@
 #include "CharacterItemController.h"
 
+#include <map>
+
+#include <Domain/Currency/CurrencyHelper.h>
+
 namespace Engine {
 
 CharacterItemController::CharacterItemController( CharacterEventBus& eventBus, CharacterMessageSender& messageSender,
@@ -10,6 +14,10 @@ CharacterItemController::CharacterItemController( CharacterEventBus& eventBus, C
     _characterInventory( character.inventory() ),
     _characterWallet( character.wallet() ),
     _itemManager( itemManager ) {
+
+    _eventBus.subscribe( CharacterEventType::CURRENCY_GAINED, [ this ]( const CharacterEvent& event ) {
+        onCurrencyGained( event );
+    } );
 
     _eventBus.subscribe( CharacterEventType::ITEM_GAINED, [ this ]( const CharacterEvent& event ) {
         onItemGained( event );
@@ -56,23 +64,19 @@ void CharacterItemController::handleMessage( MessageReceiverType type, const Jso
 }
 
 bool CharacterItemController::canPay( const std::vector<Domain::HubCost>& costs ) {
+    std::map<std::string, int> currencyCosts;
+
     for ( const auto& cost : costs ) {
-        if ( cost.id() == "coin_copper" ) {
-            if ( _characterWallet.copper() < cost.amount() ) {
-                return false;
-            }
-
-        } else if ( cost.id() == "coin_silver" ) {
-            if ( _characterWallet.silver() < cost.amount() ) {
-                return false;
-            }
-
-        } else if ( cost.id() == "coin_gold" ) {
-            if ( _characterWallet.gold() < cost.amount() ) {
-                return false;
-            }
+        if ( cost.isCurrency() ) {
+            currencyCosts[ Domain::CurrencyHelper::typeToString( cost.currency() ) ] += cost.amount();
 
         } else if ( !_characterInventory.hasItem( cost.id(), cost.amount() ) ) {
+            return false;
+        }
+    }
+
+    for ( const auto& [ currencyType, amount ] : currencyCosts ) {
+        if ( !_characterWallet.canAfford( currencyType, amount ) ) {
             return false;
         }
     }
@@ -85,17 +89,8 @@ void CharacterItemController::pay( const std::vector<Domain::HubCost>& costs ) {
     bool inventoryChanged = false;
 
     for ( const auto& cost : costs ) {
-        if ( cost.id() == "coin_copper" ) {
-            _characterWallet.setCopper( _characterWallet.copper() - cost.amount() );
-            walletChanged = true;
-
-        } else if ( cost.id() == "coin_silver" ) {
-            _characterWallet.setSilver( _characterWallet.silver() - cost.amount() );
-            walletChanged = true;
-
-        } else if ( cost.id() == "coin_gold" ) {
-            _characterWallet.setGold( _characterWallet.gold() - cost.amount() );
-            walletChanged = true;
+        if ( cost.isCurrency() ) {
+            walletChanged |= cost.amount() > 0 && _characterWallet.withdraw( Domain::CurrencyHelper::typeToString( cost.currency() ), cost.amount() );
 
         } else {
             _characterInventory.removeItem( cost.id(), cost.amount() );
@@ -207,6 +202,23 @@ void CharacterItemController::handleUseItem( const Json::Value& payload ) {
     sendInventory();
 }
 
+void CharacterItemController::onCurrencyGained( const CharacterEvent& event ) {
+    const Json::Value& payload = event.payload();
+    if ( !payload.isMember( "type" ) || !payload.isMember( "amount" ) ) {
+        return;
+    }
+
+    const std::string currencyType = payload[ "type" ].asString();
+    const int amount = payload[ "amount" ].asInt();
+
+    if ( Domain::CurrencyHelper::stringToType( currencyType ) == Domain::CurrencyTypeEnum::UNKNOWN || amount <= 0 ) {
+        return;
+    }
+
+    _characterWallet.deposit( currencyType, amount );
+    _messageSender.sendMessage( MessageSenderType::CHARACTER_WALLET, _characterWallet.toJson() );
+}
+
 void CharacterItemController::onItemGained( const CharacterEvent& event ) {
     const Json::Value& payload = event.payload();
     if ( !payload.isMember( "item" ) || !payload.isMember( "amount" ) ) {
@@ -215,22 +227,6 @@ void CharacterItemController::onItemGained( const CharacterEvent& event ) {
 
     const std::string itemId = payload[ "item" ].asString();
     const int amount = payload[ "amount" ].asInt();
-
-    if ( itemId == "coin_copper" ) {
-        _characterWallet.setCopper( _characterWallet.copper() + amount );
-        _messageSender.sendMessage( MessageSenderType::CHARACTER_WALLET, _characterWallet.toJson() );
-        return;
-
-    } else if ( itemId == "coin_silver" ) {
-        _characterWallet.setSilver( _characterWallet.silver() + amount );
-        _messageSender.sendMessage( MessageSenderType::CHARACTER_WALLET, _characterWallet.toJson() );
-        return;
-
-    } else if ( itemId == "coin_gold" ) {
-        _characterWallet.setGold( _characterWallet.gold() + amount );
-        _messageSender.sendMessage( MessageSenderType::CHARACTER_WALLET, _characterWallet.toJson() );
-        return;
-    }
 
     const Domain::Item* item = _itemManager.itemById( itemId );
     if ( !item ) {

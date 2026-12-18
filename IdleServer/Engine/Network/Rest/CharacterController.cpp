@@ -223,4 +223,19 @@ void CharacterController::appearance( const drogon::HttpRequestPtr& request, std
     callback( response );
 }
 
+void CharacterController::currencies( const drogon::HttpRequestPtr& request, std::function<void( const drogon::HttpResponsePtr& )>&& callback ) const {
+    Json::Value currenciesJson( Json::arrayValue );
+
+    for ( const auto& currency : Commons::Singleton<Manager::ServerConfigurationManager>::instance().currencies() ) {
+        currenciesJson.append( currency.toJson() );
+    }
+
+    Json::Value responseJson;
+    responseJson[ "currencies" ] = currenciesJson;
+
+    auto response = drogon::HttpResponse::newHttpJsonResponse( responseJson );
+    response->setStatusCode( drogon::k200OK );
+    callback( response );
+}
+
 } // namespace Network

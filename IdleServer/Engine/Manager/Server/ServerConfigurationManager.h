@@ -5,6 +5,7 @@
 #include <utility>
 #include <vector>
 
+#include <Domain/Currency/Currency.h>
 #include <Domain/World/HubCost.h>
 
 namespace Manager {
@@ -32,6 +33,10 @@ public:
 
     double combatRestSeconds() const;
 
+    const std::vector<Domain::Currency>& currencies() const;
+    const Domain::Currency* currencyByType( Domain::CurrencyTypeEnum type ) const;
+    const Domain::Currency& baseCurrency() const;
+
     const Domain::HubCost& appearanceEditCost() const;
 
     const std::string& newCharacterHub() const;
@@ -40,6 +45,8 @@ public:
 
 private:
     VitalRate _vitalsRate;
+
+    std::vector<Domain::Currency> _currencies;
 
     Domain::HubCost _appearanceEditCost;
 

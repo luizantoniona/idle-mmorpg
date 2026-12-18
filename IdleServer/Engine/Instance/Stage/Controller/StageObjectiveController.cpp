@@ -4,6 +4,8 @@
 #include <cstddef>
 #include <vector>
 
+#include <Domain/Currency/CurrencyHelper.h>
+
 namespace Engine {
 
 StageObjectiveController::StageObjectiveController( Domain::Stage* stage ) :
@@ -65,12 +67,18 @@ void StageObjectiveController::handleReward( CharacterInstance* characterInstanc
         }
 
         Json::Value payload;
+        payload[ "amount" ] = amount;
+
         // TODO: Change std::string to enum
         if ( reward.type() == "ITEM" ) {
             payload[ "item" ] = reward.id();
-            payload[ "amount" ] = amount;
 
             characterInstance->publishEvent( CharacterEventType::ITEM_GAINED, payload );
+
+        } else if ( Domain::CurrencyHelper::stringToType( reward.type() ) != Domain::CurrencyTypeEnum::UNKNOWN ) {
+            payload[ "type" ] = reward.type();
+
+            characterInstance->publishEvent( CharacterEventType::CURRENCY_GAINED, payload );
         }
     }
 }

@@ -1,45 +1,58 @@
 #include "CharacterWallet.h"
 
+#include <algorithm>
+#include <limits>
+
 namespace Domain {
 
 CharacterWallet::CharacterWallet() :
-    _copper( 0 ),
-    _silver( 0 ),
-    _gold( 0 ) {}
+    _balances() {
+}
 
 Json::Value CharacterWallet::toJson() {
-    Json::Value values;
-    values[ "copper" ] = copper();
-    values[ "silver" ] = silver();
-    values[ "gold" ] = gold();
+    Json::Value values( Json::objectValue );
+
+    for ( const auto& [ idCurrency, amount ] : _balances ) {
+        values[ idCurrency ] = amount;
+    }
 
     Json::Value wallet;
     wallet[ "wallet" ] = values;
     return wallet;
 }
 
-int CharacterWallet::copper() const {
-    return _copper;
+const std::map<std::string, int>& CharacterWallet::balances() const {
+    return _balances;
 }
 
-void CharacterWallet::setCopper( int copper ) {
-    _copper = copper;
+int CharacterWallet::balance( const std::string& idCurrency ) const {
+    auto iterator = _balances.find( idCurrency );
+
+    return iterator != _balances.end() ? iterator->second : 0;
 }
 
-int CharacterWallet::silver() const {
-    return _silver;
+void CharacterWallet::setBalance( const std::string& idCurrency, int amount ) {
+    _balances[ idCurrency ] = ( std::max )( 0, amount );
 }
 
-void CharacterWallet::setSilver( int silver ) {
-    _silver = silver;
+bool CharacterWallet::canAfford( const std::string& idCurrency, int amount ) const {
+    return balance( idCurrency ) >= amount;
 }
 
-int CharacterWallet::gold() const {
-    return _gold;
+void CharacterWallet::deposit( const std::string& idCurrency, int amount ) {
+    const long long total = static_cast<long long>( balance( idCurrency ) ) + amount;
+
+    setBalance( idCurrency, static_cast<int>( ( std::min )( total, static_cast<long long>( ( std::numeric_limits<int>::max )() ) ) ) );
 }
 
-void CharacterWallet::setGold( int gold ) {
-    _gold = gold;
+bool CharacterWallet::withdraw( const std::string& idCurrency, int amount ) {
+    if ( !canAfford( idCurrency, amount ) ) {
+        return false;
+    }
+
+    setBalance( idCurrency, balance( idCurrency ) - amount );
+
+    return true;
 }
 
 } // namespace Domain
