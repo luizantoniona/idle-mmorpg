@@ -3,9 +3,9 @@
 #------------Folders-------------#
 .vscode/
 #-------------Files--------------#
-database/server_data
-database/server_data-shm
-database/server_data-wal
+Database/server_data
+Database/server_data-shm
+Database/server_data-wal
 #--------------------------------#
 
 

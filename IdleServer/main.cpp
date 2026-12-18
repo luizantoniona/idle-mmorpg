@@ -20,7 +20,7 @@
 
 namespace {
 // TODO See how to deploy
-constexpr const char* DATABASE_PATH = "../../../database/server_data";
+constexpr const char* DATABASE_PATH = "../../../Database/server_data";
 
 constexpr const char* DEFAULT_WORLD_PATH = "../../../IdleData/";
 constexpr const char* WORLD_ARGUMENT = "--world";
