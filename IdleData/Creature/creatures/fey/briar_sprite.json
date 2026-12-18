@@ -15,7 +15,6 @@
         "speed": 1.4
     },
     "loot": [
-        { "id": "herb_bellflower", "chance": 0.3, "minAmount": 1, "maxAmount": 1 },
-        { "id": "coin_copper", "chance": 0.35, "minAmount": 1, "maxAmount": 1 }
+        { "id": "herb_bellflower", "chance": 0.3, "minAmount": 1, "maxAmount": 1 }
     ]
 }

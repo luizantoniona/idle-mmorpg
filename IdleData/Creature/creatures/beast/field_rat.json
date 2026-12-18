@@ -15,7 +15,6 @@
         "speed": 1.2
     },
     "loot": [
-        { "id": "food_cheese", "chance": 0.1, "minAmount": 1, "maxAmount": 1 },
-        { "id": "coin_copper", "chance": 0.35, "minAmount": 1, "maxAmount": 1 }
+        { "id": "food_cheese", "chance": 0.1, "minAmount": 1, "maxAmount": 1 }
     ]
 }
