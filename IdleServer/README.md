@@ -8,6 +8,6 @@
 Base URL: http://localhost:8080 (default; change it with `--port <number>` or the `IDLE_PORT` environment variable)
 
 ### 📖 **Documentation**:  
-[`API`](https://github.com/luizantoniona/idle-mmorpg/tree/main/documentation/API.md) – API requests documentation.  
-[`WebSocket`](https://github.com/luizantoniona/idle-mmorpg/tree/main/documentation/WebSocket.md) – WebSocket messages documentation.  
-[`Character Event Bus`](https://github.com/luizantoniona/idle-mmorpg/tree/main/documentation/CharacterEventBus.md) – internal event payload definitions used by the character instance.  
+[`API`](https://github.com/luizantoniona/idle-mmorpg/tree/main/Documentation/API.md) – API requests documentation.  
+[`WebSocket`](https://github.com/luizantoniona/idle-mmorpg/tree/main/Documentation/WebSocket.MD) – WebSocket messages documentation.  
+[`Character Event Bus`](https://github.com/luizantoniona/idle-mmorpg/tree/main/Documentation/CharacterEventBus.md) – internal event payload definitions used by the character instance.  

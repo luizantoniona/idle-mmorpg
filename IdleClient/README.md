@@ -4,9 +4,9 @@
   - Built with **Angular** and **Typescript**.
 
 ### 📖 **Documentation**:  
-Refer to the root `documentation/` folder for the HTTP API and WebSocket protocol:
-- [`API.md`](../documentation/API.md)
-- [`WebSocket.md`](../documentation/WebSocket.md)
+Refer to the root `Documentation/` folder for the HTTP API and WebSocket protocol:
+- [`API.md`](../Documentation/API.md)
+- [`WebSocket.MD`](../Documentation/WebSocket.MD)
 
 ### **GithubPages Deploy**
 Use the scripts in package.json with npm
