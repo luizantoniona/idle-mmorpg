@@ -1,0 +1,21 @@
+{
+    "id": "wild_boar",
+    "name": "Wild Boar",
+    "description": "A tusked boar that has grown bolder since the lantern dimmed.",
+    "icon": "wild_boar.svg",
+    "experience": 6,
+    "vitals": {
+        "health": 14,
+        "mana": 3,
+        "stamina": 6
+    },
+    "combat": {
+        "attack": 3.0,
+        "defense": 3.0,
+        "speed": 2.0
+    },
+    "loot": [
+        { "id": "food_meat", "chance": 0.3, "minAmount": 1, "maxAmount": 1 },
+        { "id": "coin_copper", "chance": 0.5, "minAmount": 1, "maxAmount": 2 }
+    ]
+}

@@ -2,6 +2,9 @@
     "items": [
         "consumable/food_cheese",
         "consumable/food_meat",
+        "diverse/fish_saltfin",
+        "diverse/fish_trout",
+        "diverse/herb_bellflower",
         "diverse/ore_copper",
         "diverse/ore_iron",
         "diverse/wood",

@@ -1,0 +1,21 @@
+{
+    "id": "field_rat",
+    "name": "Field Rat",
+    "description": "A bold rat that raids the granaries of Dawnwick.",
+    "icon": "field_rat.svg",
+    "experience": 2,
+    "vitals": {
+        "health": 4,
+        "mana": 3,
+        "stamina": 3
+    },
+    "combat": {
+        "attack": 1.0,
+        "defense": 1.0,
+        "speed": 1.2
+    },
+    "loot": [
+        { "id": "food_cheese", "chance": 0.1, "minAmount": 1, "maxAmount": 1 },
+        { "id": "coin_copper", "chance": 0.35, "minAmount": 1, "maxAmount": 1 }
+    ]
+}

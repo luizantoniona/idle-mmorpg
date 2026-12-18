@@ -4,6 +4,8 @@
         { "id": "POTION", "usable": true },
         { "id": "MATERIAL" },
         { "id": "ORE" },
+        { "id": "FISH" },
+        { "id": "HERB" },
         { "id": "HELMET" },
         { "id": "ARMOR" },
         { "id": "LEG" },

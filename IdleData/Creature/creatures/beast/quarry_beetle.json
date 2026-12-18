@@ -1,0 +1,21 @@
+{
+    "id": "quarry_beetle",
+    "name": "Quarry Beetle",
+    "description": "A beetle with a shell as hard as the stone it nests in.",
+    "icon": "quarry_beetle.svg",
+    "experience": 7,
+    "vitals": {
+        "health": 16,
+        "mana": 3,
+        "stamina": 6
+    },
+    "combat": {
+        "attack": 3.0,
+        "defense": 5.0,
+        "speed": 2.0
+    },
+    "loot": [
+        { "id": "ore_copper", "chance": 0.2, "minAmount": 1, "maxAmount": 1 },
+        { "id": "coin_copper", "chance": 0.5, "minAmount": 1, "maxAmount": 1 }
+    ]
+}
