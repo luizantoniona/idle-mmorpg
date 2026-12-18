@@ -20,6 +20,8 @@ export type SpellType = "healing" | "attack";
 
 export class SpellComponent {
     @Input() spell!: Spell;
+    /** Marca a magia como sem mana suficiente; o clique continua emitido e o servidor decide. */
+    @Input() unaffordable = false;
     @Output() spellClick = new EventEmitter<Spell>();
 
     Math = Math;

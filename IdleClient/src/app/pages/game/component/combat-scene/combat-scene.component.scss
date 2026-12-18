@@ -61,33 +61,42 @@ $edge: 24px;
 }
 
 .track {
-    height: 6px;
+    height: 5px;
     overflow: hidden;
     background-color: var(--color-surface-sunken);
     border-radius: 4px;
-
-    &.attack {
-        height: 3px;
-    }
 }
 
 .fill {
     height: 100%;
-    transition: width 0.15s linear;
+    transition: width .15s linear;
 }
 
-.health .fill {
-    background-color: var(--color-health);
+.health {
+    --bar: var(--color-health);
 }
 
-.attack .fill {
-    background-color: var(--color-experience);
+.mana {
+    --bar: var(--color-mana);
+}
+
+.stamina {
+    --bar: var(--color-stamina);
+}
+
+.attack {
+    --bar: var(--color-experience);
+    height: 3px;
+}
+
+.fill {
+    background-color: var(--bar);
 }
 
 .popup {
     fill: var(--color-warning);
     stroke: var(--color-surface-sunken);
-    stroke-width: 4px;
+    stroke-width: 4;
     paint-order: stroke;
     font-family: var(--font-display);
     font-size: 34px;
@@ -123,7 +132,7 @@ $edge: 24px;
 
 .caption {
     font-size: 11px;
-    letter-spacing: 0.16em;
+    letter-spacing: .16em;
     text-transform: uppercase;
     color: var(--color-action);
 }
@@ -141,7 +150,7 @@ $edge: 24px;
     border-radius: 999px;
     font-size: 12px;
     font-weight: 800;
-    letter-spacing: 0.08em;
+    letter-spacing: .08em;
 
     &.running,
     &.defeat {
@@ -200,7 +209,7 @@ $edge: 24px;
     padding: 3px;
     background-color: var(--color-action-disabled);
     border-radius: 999px;
-    transition: background-color 0.2s ease;
+    transition: background-color .2s;
 
     &.on {
         justify-content: flex-end;

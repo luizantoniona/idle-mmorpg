@@ -1,6 +1,10 @@
 <app-tooltip>
-    <div tooltip-target class="spell-box" [ngClass]="type" (click)="onClick()">
+    <div tooltip-target class="spell-box" [ngClass]="type" [class.unaffordable]="unaffordable" (click)="onClick()">
         <app-image [src]="spell.icon" alt="{{ spell.name }}"></app-image>
+
+        @if (spell.manaCost > 0) {
+        <span class="mana-cost">{{ spell.manaCost }}</span>
+        }
 
         @if (spell.count < spell.cooldown) { <span class="cooldown-overlay">
             {{ Math.ceil((spell.cooldown - spell.count) / 20) }}
@@ -10,6 +14,7 @@
 
     <div tooltip-content>
         <strong>{{ spell.name }}</strong><br />
-        {{ spell.description }}
+        {{ spell.description }}<br />
+        Mana: {{ spell.manaCost }}
     </div>
 </app-tooltip>

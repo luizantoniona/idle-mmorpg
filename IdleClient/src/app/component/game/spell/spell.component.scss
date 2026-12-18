@@ -1,4 +1,5 @@
 .spell-box {
+    position: relative;
     width: 40px;
     height: 40px;
     background: var(--color-surface-raised);
@@ -27,6 +28,31 @@
 .spell-box.attack {
     border: 1px solid;
     border-color: var(--color-negative);
+}
+
+.spell-box.unaffordable img {
+    filter: grayscale(1);
+    opacity: 0.5;
+}
+
+.mana-cost {
+    position: absolute;
+    right: 1px;
+    bottom: 1px;
+    min-width: 14px;
+    padding: 0 3px;
+    box-sizing: border-box;
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 14px;
+    text-align: center;
+    color: var(--color-text);
+    background-color: var(--color-mana);
+    border-radius: 7px;
+}
+
+.spell-box.unaffordable .mana-cost {
+    background-color: var(--color-negative);
 }
 
 .cooldown-overlay {

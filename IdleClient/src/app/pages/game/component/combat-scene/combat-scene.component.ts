@@ -15,9 +15,22 @@ type Fighter = {
     tagY: number;
     health: number;
     maxHealth: number;
+    mana: number;
+    maxMana: number;
+    stamina: number;
+    maxStamina: number;
     attackPercent: number;
     own: boolean;
     icon?: string;
+};
+
+type FighterVitals = {
+    health: number;
+    maxHealth: number;
+    mana: number;
+    maxMana: number;
+    stamina: number;
+    maxStamina: number;
 };
 
 type Popup = {
@@ -43,8 +56,8 @@ const MIN_VISIBLE_DAMAGE = 0.05;
 const MIN_VISIBLE_HEAL = 1;
 const FRACTION_DIGITS = 1;
 
-const PARTY_FORMATION: Formation = { originX: 250, step: 170, perRow: 3, tagOffset: 265 };
-const CREATURE_FORMATION: Formation = { originX: 840, step: 150, perRow: 3, tagOffset: 195 };
+const PARTY_FORMATION: Formation = { originX: 250, step: 170, perRow: 3, tagOffset: 281 };
+const CREATURE_FORMATION: Formation = { originX: 840, step: 150, perRow: 3, tagOffset: 211 };
 
 /** Batalha desenhada sobre a cena do hub: grupo à esquerda, criaturas à direita e a barra de ações embaixo. */
 @Component({
@@ -132,6 +145,16 @@ export class CombatSceneComponent implements OnChanges, OnDestroy {
         return 'FIGHTING';
     }
 
+    /** Mana atual do jogador na sala; fora dela vale a mana do personagem. */
+    get ownMana(): number {
+        const own = this.party.find(member => member.own);
+        return own ? own.mana : this.character.vitals.mana;
+    }
+
+    canCast(spell: Spell): boolean {
+        return this.ownMana >= spell.manaCost;
+    }
+
     onReady(): void {
         this.websocketService.send({ type: 'COMBAT_ROOM_READY', payload: { ready: !this.ready } });
     }
@@ -170,7 +193,7 @@ export class CombatSceneComponent implements OnChanges, OnDestroy {
     private fighter(
         key: string,
         name: string,
-        vitals: { health: number; maxHealth: number },
+        vitals: FighterVitals,
         combat: { attackCounter: number; attackDuration: number },
         index: number,
         formation: Formation,
@@ -186,6 +209,10 @@ export class CombatSceneComponent implements OnChanges, OnDestroy {
             tagY: y - formation.tagOffset,
             health: vitals.health,
             maxHealth: vitals.maxHealth,
+            mana: vitals.mana,
+            maxMana: vitals.maxMana,
+            stamina: vitals.stamina,
+            maxStamina: vitals.maxStamina,
             attackPercent: combat.attackDuration > 0 ? Math.min(100, Math.round(combat.attackCounter / combat.attackDuration * 100)) : 0,
             own,
         };
