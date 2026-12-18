@@ -1,5 +1,8 @@
 #include "CharacterRepository.h"
 
+#include <exception>
+#include <iostream>
+
 #include <Infrastructure/Database/Query.h>
 #include <Infrastructure/Database/Transaction.h>
 
@@ -73,15 +76,21 @@ bool CharacterRepository::updateCharacter( Domain::Character character ) {
 
     bool success = true;
 
-    success &= CharacterEquipmentRepository().updateEquipment( idCharacter, character.equipment() );
-    success &= CharacterInventoryRepository().updateInventory( idCharacter, character.inventory() );
-    success &= CharacterProgressionRepository().updateProgression( idCharacter, character.progression() );
-    success &= CharacterSkillsRepository().updateSkills( idCharacter, character.skills() );
-    success &= CharacterSpellsRepository().updateSpells( idCharacter, character.spells() );
-    success &= updateCurrentHub( idCharacter, character.idHub() );
-    success &= CharacterHubRepository().updateHubs( idCharacter, character.hubs() );
-    success &= CharacterVitalsRepository().updateVitals( idCharacter, character.vitals() );
-    success &= CharacterWalletRepository().updateWallet( idCharacter, character.wallet() );
+    try {
+        success &= CharacterEquipmentRepository().updateEquipment( idCharacter, character.equipment() );
+        success &= CharacterInventoryRepository().updateInventory( idCharacter, character.inventory() );
+        success &= CharacterProgressionRepository().updateProgression( idCharacter, character.progression() );
+        success &= CharacterSkillsRepository().updateSkills( idCharacter, character.skills() );
+        success &= CharacterSpellsRepository().updateSpells( idCharacter, character.spells() );
+        success &= updateCurrentHub( idCharacter, character.idHub() );
+        success &= CharacterHubRepository().updateHubs( idCharacter, character.hubs() );
+        success &= CharacterVitalsRepository().updateVitals( idCharacter, character.vitals() );
+        success &= CharacterWalletRepository().updateWallet( idCharacter, character.wallet() );
+
+    } catch ( const std::exception& exception ) {
+        std::cerr << "CharacterRepository::updateCharacter [SQL ERROR] character " << idCharacter << " was NOT saved: " << exception.what() << std::endl;
+        return false;
+    }
 
     if ( !success ) {
         return false;
@@ -144,6 +153,16 @@ std::vector<std::unique_ptr<Domain::Character>> CharacterRepository::findAllById
 }
 
 std::unique_ptr<Domain::Character> CharacterRepository::findByIdUserAndIdCharacter( const int idUser, const int idCharacter ) {
+    try {
+        return loadCharacter( idUser, idCharacter );
+
+    } catch ( const std::exception& exception ) {
+        std::cerr << "CharacterRepository::findByIdUserAndIdCharacter [SQL ERROR] character " << idCharacter << " could not be loaded: " << exception.what() << std::endl;
+        return nullptr;
+    }
+}
+
+std::unique_ptr<Domain::Character> CharacterRepository::loadCharacter( const int idUser, const int idCharacter ) {
     const std::string sql = R"SQL(
         SELECT
             id_character,
