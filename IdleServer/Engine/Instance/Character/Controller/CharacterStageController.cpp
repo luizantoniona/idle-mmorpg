@@ -157,11 +157,10 @@ bool CharacterStageController::allObjectivesMet() const {
 void CharacterStageController::updateStageCompletion() {
     Domain::CharacterStage& characterStage = _character.stage();
 
-    if ( !allObjectivesMet() ) {
-        return;
+    if ( allObjectivesMet() ) {
+        characterStage.setCompleted( true );
     }
 
-    characterStage.setCompleted( true );
     _messageSender.sendMessage( MessageSenderType::CHARACTER_STAGE, characterStage.toJson() );
 }
 
