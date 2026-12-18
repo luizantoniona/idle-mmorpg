@@ -1,0 +1,12 @@
+{
+    "id": "MATERIAL",
+    "items": [
+        {
+            "id": "wood",
+            "name": "Wood",
+            "description": "Simple log of wood. Used in crafting.",
+            "icon": "wood.gif",
+            "price": 2
+        }
+    ]
+}

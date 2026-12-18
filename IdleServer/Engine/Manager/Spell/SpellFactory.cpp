@@ -2,59 +2,28 @@
 
 #include <iostream>
 
-#include <Domain/Skill/SkillHelper.h>
 #include <Engine/Manager/Server/ServerImageManager.h>
 #include <Shared/Commons/Singleton.h>
-#include <Shared/Helper/JsonHelper.h>
 
 namespace Manager {
 
-std::unordered_map<std::string, std::unique_ptr<Domain::Spell>> SpellFactory::createSpells( const std::string& spellsPath ) {
-    std::cout << "SpellFactory::createSpells" << std::endl;
+std::unique_ptr<Domain::Spell> SpellFactory::createSpell( const Json::Value& spellJson, Domain::SkillType mastery, const std::string& baseDir ) {
+    std::cout << "SpellFactory::createSpell Spell: " << spellJson[ "id" ].asString() << std::endl;
 
-    std::unordered_map<std::string, std::unique_ptr<Domain::Spell>> spells;
-
-    Json::Value spellsConfig = Helper::JsonHelper::loadJsonFile( spellsPath + "spells.json" );
-
-    for ( const auto& spellEntry : spellsConfig[ "spells" ] ) {
-        std::string spellFilePath = spellsPath + spellEntry.asString() + ".json";
-
-        auto spell = createSpell( spellFilePath );
-        if ( spell ) {
-            spells[ spell->id() ] = std::move( spell );
-
-        } else {
-            std::cerr << "Failed to load spell: " << spellFilePath << std::endl;
-        }
-    }
-
-    std::cout << "SpellFactory::createSpells Number of spells loaded: " << spells.size() << std::endl;
-
-    return spells;
-}
-
-std::unique_ptr<Domain::Spell> SpellFactory::createSpell( const std::string& spellPath ) {
-    std::cout << "SpellFactory::createSpell Spell: " << spellPath << std::endl;
-
-    Json::Value spellJson = Helper::JsonHelper::loadJsonFile( spellPath );
-
-    const Domain::SkillType skill = Domain::SkillHelper::stringToType( spellJson[ "skill" ].asString() );
-
-    if ( skill == Domain::SkillType::UNKNOWN ) {
-        std::cerr << "SpellFactory::createSpell [INVALID SKILL LINK] " << spellPath << " (needs a known skill)" << std::endl;
+    if ( spellJson[ "id" ].asString().empty() ) {
+        std::cerr << "SpellFactory::createSpell [INVALID SPELL] a spell without id in " << baseDir << std::endl;
         return nullptr;
     }
 
     auto spell = std::make_unique<Domain::Spell>();
 
-    spell->setSkill( skill );
+    spell->setSkill( mastery );
     spell->setId( spellJson[ "id" ].asString() );
     spell->setName( spellJson[ "name" ].asString() );
     spell->setDescription( spellJson[ "description" ].asString() );
     spell->setType( spellJson[ "type" ].asString() );
 
     spell->setIcon( spellJson[ "icon" ].asString() );
-    std::string baseDir = spellPath.substr( 0, spellPath.find_last_of( '/' ) + 1 );
     Commons::Singleton<Manager::ServerImageManager>::instance().loadImage( spell->icon(), baseDir + spell->icon() );
 
     spell->setManaCost( spellJson[ "manaCost" ].asInt() );

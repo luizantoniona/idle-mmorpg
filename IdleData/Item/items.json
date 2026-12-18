@@ -1,19 +1,22 @@
 {
-    "items": [
-        "consumable/food_cheese",
-        "consumable/food_meat",
-        "diverse/fish_saltfin",
-        "diverse/fish_trout",
-        "diverse/herb_bellflower",
-        "diverse/ore_copper",
-        "diverse/ore_iron",
-        "diverse/wood",
-        "equipment/armor_iron",
-        "offhand/shield_small",
-        "offhand/tome_invocation",
-        "offhand/tome_restoration",
-        "weapon/axe_iron",
-        "weapon/dagger_iron",
-        "weapon/sword_iron"
+    "types": [
+        "food/food",
+        "ore/ore",
+        "fish/fish",
+        "herb/herb",
+        "material/material",
+        "helmet/helmet",
+        "armor/armor",
+        "leg/leg",
+        "boot/boot",
+        "amulet/amulet",
+        "ring/ring",
+        "fist/fist",
+        "sword/sword",
+        "axe/axe",
+        "dagger/dagger",
+        "shield/shield",
+        "tome_invocation/tome_invocation",
+        "tome_restoration/tome_restoration"
     ]
 }

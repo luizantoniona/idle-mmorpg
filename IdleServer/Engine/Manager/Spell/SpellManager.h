@@ -13,7 +13,7 @@ class SpellManager {
 public:
     SpellManager();
 
-    void initialize( const std::string& spellsPath );
+    void initialize( std::unordered_map<std::string, std::unique_ptr<Domain::Spell>> spells );
 
     Domain::Spell* spellById( const std::string& spellId );
 

@@ -1,15 +1,13 @@
 #include "SpellManager.h"
 
-#include "SpellFactory.h"
-
 namespace Manager {
 
 SpellManager::SpellManager() :
     _spells() {
 }
 
-void SpellManager::initialize( const std::string& spellsPath ) {
-    _spells = SpellFactory::createSpells( spellsPath );
+void SpellManager::initialize( std::unordered_map<std::string, std::unique_ptr<Domain::Spell>> spells ) {
+    _spells = std::move( spells );
 }
 
 Domain::Spell* SpellManager::spellById( const std::string& spellId ) {

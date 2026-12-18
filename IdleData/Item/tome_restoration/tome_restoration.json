@@ -1,0 +1,47 @@
+{
+    "id": "TOME_RESTORATION",
+    "slot": "OFFHAND",
+    "mastery": {
+        "id": "RESTORATION",
+        "name": "Restoration",
+        "description": "Your ability to channel restorative magic and mend wounds effectively.",
+        "category": "magic",
+        "experience": { "base": 100, "growth": 1.05 },
+        "milestone": {},
+        "tree": {
+            "branches": [
+                { "id": "mending", "name": "Mending" }
+            ],
+            "nodes": [
+                {
+                    "id": "minor_healing", "branch": "mending", "name": "Minor Healing",
+                    "description": "Restores a small amount of health.",
+                    "minSkillLevel": 0, "maxRank": 1, "cost": 1,
+                    "effect": { "type": "SPELL", "spell": "minor_healing" }
+                }
+            ]
+        }
+    },
+    "spells": [
+        {
+            "id": "minor_healing",
+            "name": "Minor Healing",
+            "description": "Restores a small amount of health to the target.",
+            "icon": "minor_healing.gif",
+            "type": "healing",
+            "manaCost": 10,
+            "cooldown": 5,
+            "effect": { "type": "heal", "value": 10 }
+        }
+    ],
+    "items": [
+        {
+            "id": "tome_restoration_apprentice",
+            "name": "Apprentice Tome of Restoration",
+            "description": "A worn spellbook of healing magic. Needed to cast Restoration spells.",
+            "icon": "tome_restoration_apprentice.svg",
+            "price": 10,
+            "combat": { "attack": 0.0, "defense": 0.0 }
+        }
+    ]
+}

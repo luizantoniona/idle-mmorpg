@@ -9,6 +9,8 @@
 #include <Domain/Item/EquipmentSlot.h>
 #include <Domain/Item/Item.h>
 #include <Domain/Item/ItemCategory.h>
+#include <Domain/Skill/Skill.h>
+#include <Domain/Spell/Spell.h>
 
 namespace Manager {
 
@@ -25,10 +27,15 @@ public:
     const std::vector<Domain::EquipmentSlot>& slots() const;
     const Domain::EquipmentSlot* slotById( const std::string& idSlot ) const;
 
+    std::unordered_map<Domain::SkillType, std::unique_ptr<Domain::Skill>> takeMasteries();
+    std::unordered_map<std::string, std::unique_ptr<Domain::Spell>> takeSpells();
+
 private:
     std::unordered_map<std::string, std::unique_ptr<Domain::ItemCategory>> _categories;
     std::vector<Domain::EquipmentSlot> _slots;
     std::unordered_map<std::string, std::unique_ptr<Domain::Item>> _items;
+    std::unordered_map<Domain::SkillType, std::unique_ptr<Domain::Skill>> _masteries;
+    std::unordered_map<std::string, std::unique_ptr<Domain::Spell>> _spells;
 };
 
 } // namespace Manager

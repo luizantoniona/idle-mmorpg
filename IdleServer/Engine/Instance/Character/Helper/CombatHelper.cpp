@@ -7,6 +7,10 @@ double CombatHelper::attackSpeedByItem( const Domain::Item* item ) {
         return 1.0;
     }
 
+    if ( item->attackSpeed() > 0.0 ) {
+        return item->attackSpeed();
+    }
+
     const Domain::ItemCategory* category = item->categoryDefinition();
 
     return category ? category->attackSpeed() : 0.0;

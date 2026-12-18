@@ -14,7 +14,7 @@ class SkillManager {
 public:
     SkillManager();
 
-    void initialize( const std::string& skillsPath );
+    void initialize( const std::string& skillsPath, std::unordered_map<Domain::SkillType, std::unique_ptr<Domain::Skill>> masteries );
     void validateTrees( const SpellManager& spellManager ) const;
 
     Domain::Skill* skill( Domain::SkillType skillType ) const;

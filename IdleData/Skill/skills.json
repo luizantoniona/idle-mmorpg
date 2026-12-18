@@ -4,15 +4,8 @@
         "gathering/herbalism",
         "gathering/mining",
         "gathering/woodcutting",
-        "magic/invocation",
-        "magic/restoration",
         "vitals/endurance",
         "vitals/meditation",
-        "vitals/vitality",
-        "weapon/axe_mastery",
-        "weapon/dagger_mastery",
-        "weapon/fist_mastery",
-        "weapon/shield_mastery",
-        "weapon/sword_mastery"
+        "vitals/vitality"
     ]
 }

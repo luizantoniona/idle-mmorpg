@@ -35,7 +35,6 @@ constexpr const char* ITEM_FOLDER = "Item/";
 constexpr const char* ACTION_FOLDER = "Action/";
 constexpr const char* CREATURE_FOLDER = "Creature/";
 constexpr const char* SKILL_FOLDER = "Skill/";
-constexpr const char* SPELL_FOLDER = "Spell/";
 constexpr const char* WORLD_FOLDER = "World/";
 
 std::string valueFromArguments( int argc, char* argv[], const char* name ) {
@@ -130,11 +129,11 @@ int main( int argc, char* argv[] ) {
     // --- Creatures ---
     Commons::Singleton<Manager::CreatureManager>::instance().initialize( worldPath + CREATURE_FOLDER );
 
-    // --- Skills ---
-    Commons::Singleton<Manager::SkillManager>::instance().initialize( worldPath + SKILL_FOLDER );
+    // --- Skills (gathering and vitals from the skills folder, masteries from the item types) ---
+    Commons::Singleton<Manager::SkillManager>::instance().initialize( worldPath + SKILL_FOLDER, Commons::Singleton<Manager::ItemManager>::instance().takeMasteries() );
 
-    // --- Spells ---
-    Commons::Singleton<Manager::SpellManager>::instance().initialize( worldPath + SPELL_FOLDER );
+    // --- Spells (declared by the item types) ---
+    Commons::Singleton<Manager::SpellManager>::instance().initialize( Commons::Singleton<Manager::ItemManager>::instance().takeSpells() );
     Commons::Singleton<Manager::SkillManager>::instance().validateTrees( Commons::Singleton<Manager::SpellManager>::instance() );
 
     // --- Actions ---

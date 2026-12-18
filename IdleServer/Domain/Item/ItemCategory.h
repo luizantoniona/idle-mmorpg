@@ -14,6 +14,9 @@ public:
     std::string id() const;
     void setId( const std::string& id );
 
+    std::string slot() const;
+    void setSlot( const std::string& slot );
+
     SkillType skill() const;
     void setSkill( SkillType skill );
 
@@ -28,6 +31,7 @@ public:
 
 private:
     std::string _id;
+    std::string _slot;
     double _attackSpeed;
     SkillType _skill;
     bool _blocks;

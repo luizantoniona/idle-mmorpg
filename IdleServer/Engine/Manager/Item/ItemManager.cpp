@@ -7,13 +7,22 @@ namespace Manager {
 ItemManager::ItemManager() :
     _categories(),
     _slots(),
-    _items() {
+    _items(),
+    _masteries(),
+    _spells() {
 }
 
 void ItemManager::initialize( const std::string& itemPath ) {
-    _categories = Manager::ItemFactory::createCategories( itemPath );
+    Manager::ItemFactory::createTypes( itemPath, _categories, _items, _masteries, _spells );
     _slots = Manager::ItemFactory::createSlots( itemPath, _categories );
-    _items = Manager::ItemFactory::createItems( itemPath, _categories );
+}
+
+std::unordered_map<Domain::SkillType, std::unique_ptr<Domain::Skill>> ItemManager::takeMasteries() {
+    return std::move( _masteries );
+}
+
+std::unordered_map<std::string, std::unique_ptr<Domain::Spell>> ItemManager::takeSpells() {
+    return std::move( _spells );
 }
 
 const Domain::Item* ItemManager::itemById( const std::string& idItem ) const {

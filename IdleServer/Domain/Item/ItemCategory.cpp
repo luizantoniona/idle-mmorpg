@@ -4,6 +4,7 @@ namespace Domain {
 
 ItemCategory::ItemCategory() :
     _id( "" ),
+    _slot( "" ),
     _attackSpeed( 0.0 ),
     _skill( SkillType::UNKNOWN ),
     _blocks( false ),
@@ -16,6 +17,14 @@ std::string ItemCategory::id() const {
 
 void ItemCategory::setId( const std::string& id ) {
     _id = id;
+}
+
+std::string ItemCategory::slot() const {
+    return _slot;
+}
+
+void ItemCategory::setSlot( const std::string& slot ) {
+    _slot = slot;
 }
 
 SkillType ItemCategory::skill() const {

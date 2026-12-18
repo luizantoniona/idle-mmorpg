@@ -1,12 +1,12 @@
 {
     "slots": [
-        { "id": "HELMET", "name": "Helmet", "categories": [ "HELMET" ] },
-        { "id": "ARMOR", "name": "Armor", "categories": [ "ARMOR" ] },
-        { "id": "LEG", "name": "Leg", "categories": [ "LEG" ] },
-        { "id": "BOOT", "name": "Boot", "categories": [ "BOOT" ] },
-        { "id": "WEAPON", "name": "Weapon", "categories": [ "AXE", "DAGGER", "SWORD" ] },
-        { "id": "OFFHAND", "name": "Offhand", "categories": [ "SHIELD", "TOME_INVOCATION", "TOME_RESTORATION" ] },
-        { "id": "AMULET", "name": "Amulet", "categories": [ "AMULET" ] },
-        { "id": "RING", "name": "Ring", "categories": [ "RING" ] }
+        { "id": "HELMET", "name": "Helmet" },
+        { "id": "ARMOR", "name": "Armor" },
+        { "id": "LEG", "name": "Leg" },
+        { "id": "BOOT", "name": "Boot" },
+        { "id": "WEAPON", "name": "Weapon" },
+        { "id": "OFFHAND", "name": "Offhand" },
+        { "id": "AMULET", "name": "Amulet" },
+        { "id": "RING", "name": "Ring" }
     ]
 }

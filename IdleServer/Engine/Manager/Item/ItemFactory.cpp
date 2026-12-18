@@ -5,52 +5,103 @@
 #include <Domain/Item/ItemHelper.h>
 #include <Domain/Skill/SkillHelper.h>
 #include <Engine/Manager/Server/ServerImageManager.h>
+#include <Engine/Manager/Skill/SkillFactory.h>
+#include <Engine/Manager/Spell/SpellFactory.h>
 #include <Shared/Commons/Singleton.h>
 #include <Shared/Helper/JsonHelper.h>
 
 namespace Manager {
 
-std::unordered_map<std::string, std::unique_ptr<Domain::ItemCategory>> ItemFactory::createCategories( const std::string& itemsPath ) {
-    std::cout << "ItemFactory::createCategories" << std::endl;
+void ItemFactory::createTypes( const std::string& itemsPath, CategoryMap& categories, ItemMap& items, MasteryMap& masteries, SpellMap& spells ) {
+    std::cout << "ItemFactory::createTypes" << std::endl;
 
-    std::unordered_map<std::string, std::unique_ptr<Domain::ItemCategory>> categories;
+    Json::Value indexJson = Helper::JsonHelper::loadJsonFile( itemsPath + "items.json" );
 
-    Json::Value categoriesJson = Helper::JsonHelper::loadJsonFile( itemsPath + "categories.json" );
+    for ( const auto& typeEntry : indexJson[ "types" ] ) {
+        createType( itemsPath + typeEntry.asString() + ".json", categories, items, masteries, spells );
+    }
 
-    for ( const auto& categoryJson : categoriesJson[ "categories" ] ) {
-        auto category = std::make_unique<Domain::ItemCategory>();
-        category->setId( categoryJson[ "id" ].asString() );
+    std::cout << "ItemFactory::createTypes Number of types: " << categories.size() << " [ITEMS] " << items.size() << " [MASTERIES] " << masteries.size() << " [SPELLS] " << spells.size() << std::endl;
+}
 
-        if ( category->id().empty() || categories.find( category->id() ) != categories.end() ) {
-            std::cerr << "ItemFactory::createCategories [INVALID OR DUPLICATED CATEGORY] '" << category->id() << "'" << std::endl;
+void ItemFactory::createType( const std::string& typePath, CategoryMap& categories, ItemMap& items, MasteryMap& masteries, SpellMap& spells ) {
+    std::cout << "ItemFactory::createType: " << typePath << std::endl;
+
+    Json::Value typeJson = Helper::JsonHelper::loadJsonFile( typePath );
+
+    const std::string idType = typeJson[ "id" ].asString();
+
+    if ( idType.empty() || categories.find( idType ) != categories.end() ) {
+        std::cerr << "ItemFactory::createType [INVALID OR DUPLICATED TYPE] '" << idType << "' in " << typePath << std::endl;
+        return;
+    }
+
+    auto category = std::make_unique<Domain::ItemCategory>();
+    category->setId( idType );
+    category->setSlot( typeJson.get( "slot", "" ).asString() );
+    category->setAttackSpeed( typeJson.get( "attackSpeed", 0.0 ).asDouble() );
+    category->setBlocks( typeJson.get( "blocks", false ).asBool() );
+    category->setUsable( typeJson.get( "usable", false ).asBool() );
+
+    if ( typeJson.isMember( "mastery" ) ) {
+        auto mastery = SkillFactory::createSkill( typeJson[ "mastery" ], typePath );
+
+        if ( !mastery ) {
+            std::cerr << "ItemFactory::createType [INVALID MASTERY] in type " << idType << std::endl;
+
+        } else if ( masteries.find( mastery->type() ) != masteries.end() ) {
+            std::cerr << "ItemFactory::createType [DUPLICATED MASTERY] " << Domain::SkillHelper::typeToString( mastery->type() ) << " in type " << idType << std::endl;
+
+        } else {
+            category->setSkill( mastery->type() );
+            masteries[ mastery->type() ] = std::move( mastery );
+        }
+    }
+
+    const Domain::ItemCategory& categoryRef = *category;
+    categories[ idType ] = std::move( category );
+
+    const std::string baseDir = typePath.substr( 0, typePath.find_last_of( '/' ) + 1 );
+
+    for ( const Json::Value& spellJson : typeJson[ "spells" ] ) {
+        if ( categoryRef.skill() == Domain::SkillType::UNKNOWN ) {
+            std::cerr << "ItemFactory::createType [SPELL WITHOUT MASTERY] type " << idType << " declares spells but has no valid mastery" << std::endl;
+            break;
+        }
+
+        auto spell = SpellFactory::createSpell( spellJson, categoryRef.skill(), baseDir );
+
+        if ( !spell ) {
             continue;
         }
 
-        if ( categoryJson.isMember( "skill" ) ) {
-            const Domain::SkillType skill = Domain::SkillHelper::stringToType( categoryJson[ "skill" ].asString() );
-
-            if ( skill == Domain::SkillType::UNKNOWN ) {
-                std::cerr << "ItemFactory::createCategories [UNKNOWN SKILL] " << categoryJson[ "skill" ].asString() << " in category " << category->id() << std::endl;
-
-            } else {
-                category->setSkill( skill );
-            }
+        if ( spells.find( spell->id() ) != spells.end() ) {
+            std::cerr << "ItemFactory::createType [DUPLICATED SPELL] " << spell->id() << " in type " << idType << std::endl;
+            continue;
         }
 
-        category->setAttackSpeed( categoryJson.get( "attackSpeed", 0.0 ).asDouble() );
-        category->setBlocks( categoryJson.get( "blocks", false ).asBool() );
-        category->setUsable( categoryJson.get( "usable", false ).asBool() );
-
-        const std::string idCategory = category->id();
-        categories[ idCategory ] = std::move( category );
+        const std::string idSpell = spell->id();
+        spells[ idSpell ] = std::move( spell );
     }
 
-    std::cout << "ItemFactory::createCategories Number of categories loaded: " << categories.size() << std::endl;
+    for ( const Json::Value& itemJson : typeJson[ "items" ] ) {
+        auto item = createItem( itemJson, categoryRef, baseDir, typePath );
 
-    return categories;
+        if ( !item ) {
+            continue;
+        }
+
+        if ( items.find( item->id() ) != items.end() ) {
+            std::cerr << "ItemFactory::createType [DUPLICATED ITEM] " << item->id() << " in type " << idType << std::endl;
+            continue;
+        }
+
+        const std::string idItem = item->id();
+        items[ idItem ] = std::move( item );
+    }
 }
 
-std::vector<Domain::EquipmentSlot> ItemFactory::createSlots( const std::string& itemsPath, const std::unordered_map<std::string, std::unique_ptr<Domain::ItemCategory>>& categories ) {
+std::vector<Domain::EquipmentSlot> ItemFactory::createSlots( const std::string& itemsPath, const CategoryMap& categories ) {
     std::cout << "ItemFactory::createSlots" << std::endl;
 
     std::vector<Domain::EquipmentSlot> slots;
@@ -62,18 +113,26 @@ std::vector<Domain::EquipmentSlot> ItemFactory::createSlots( const std::string& 
         slot.setId( slotJson[ "id" ].asString() );
         slot.setName( slotJson[ "name" ].asString() );
 
-        for ( const auto& categoryJson : slotJson[ "categories" ] ) {
-            const std::string idCategory = categoryJson.asString();
+        slots.push_back( slot );
+    }
 
-            if ( categories.find( idCategory ) == categories.end() ) {
-                std::cerr << "ItemFactory::createSlots [UNKNOWN CATEGORY] " << idCategory << " in slot " << slot.id() << std::endl;
-                continue;
-            }
-
-            slot.addCategory( idCategory );
+    for ( const auto& [ idCategory, category ] : categories ) {
+        if ( category->slot().empty() ) {
+            continue;
         }
 
-        slots.push_back( slot );
+        bool found = false;
+
+        for ( auto& slot : slots ) {
+            if ( slot.id() == category->slot() ) {
+                slot.addCategory( idCategory );
+                found = true;
+            }
+        }
+
+        if ( !found ) {
+            std::cerr << "ItemFactory::createSlots [UNKNOWN SLOT] '" << category->slot() << "' in type " << idCategory << std::endl;
+        }
     }
 
     std::cout << "ItemFactory::createSlots Number of slots loaded: " << slots.size() << std::endl;
@@ -81,56 +140,23 @@ std::vector<Domain::EquipmentSlot> ItemFactory::createSlots( const std::string& 
     return slots;
 }
 
-std::unordered_map<std::string, std::unique_ptr<Domain::Item>> ItemFactory::createItems( const std::string& itemsPath, const std::unordered_map<std::string, std::unique_ptr<Domain::ItemCategory>>& categories ) {
-    std::cout << "ItemFactory::createItems" << std::endl;
-
-    std::unordered_map<std::string, std::unique_ptr<Domain::Item>> items;
-
-    Json::Value itemsConfig = Helper::JsonHelper::loadJsonFile( itemsPath + "items.json" );
-
-    for ( const auto& itemEntry : itemsConfig[ "items" ] ) {
-        std::string itemFilePath = itemsPath + itemEntry.asString() + ".json";
-
-        auto item = createItem( itemFilePath, categories );
-        if ( item ) {
-            items[ item->id() ] = std::move( item );
-
-        } else {
-            std::cerr << "Failed to load item: " << itemFilePath << std::endl;
-        }
-    }
-
-    std::cout << "ItemFactory::createItems Number of items loaded: " << items.size() << std::endl;
-
-    return items;
-}
-
-std::unique_ptr<Domain::Item> ItemFactory::createItem( const std::string& itemPath, const std::unordered_map<std::string, std::unique_ptr<Domain::ItemCategory>>& categories ) {
-    std::cout << "ItemFactory::createItem: " << itemPath << std::endl;
-
-    Json::Value itemJson = Helper::JsonHelper::loadJsonFile( itemPath );
-
-    const std::string itemType = itemJson[ "type" ].asString();
-    const std::string itemCategory = itemJson[ "category" ].asString();
-
-    auto categoryIterator = categories.find( itemCategory );
-
-    if ( itemType.empty() || categoryIterator == categories.end() ) {
-        std::cerr << "ItemFactory::createItem [UNKNOWN CATEGORY OR EMPTY TYPE] type '" << itemType << "' category '" << itemCategory << "' in " << itemPath << std::endl;
+std::unique_ptr<Domain::Item> ItemFactory::createItem( const Json::Value& itemJson, const Domain::ItemCategory& category, const std::string& baseDir, const std::string& typePath ) {
+    if ( itemJson[ "id" ].asString().empty() ) {
+        std::cerr << "ItemFactory::createItem [ITEM WITHOUT ID] in " << typePath << std::endl;
         return nullptr;
     }
 
     auto item = std::make_unique<Domain::Item>();
     item->setId( itemJson[ "id" ].asString() );
-    item->setType( itemType );
-    item->setCategory( itemCategory );
-    item->setCategoryDefinition( categoryIterator->second.get() );
+    item->setType( category.id() );
+    item->setCategory( category.id() );
+    item->setCategoryDefinition( &category );
     item->setName( itemJson[ "name" ].asString() );
     item->setDescription( itemJson[ "description" ].asString() );
     item->setPrice( itemJson[ "price" ].asInt() );
+    item->setAttackSpeed( itemJson.get( "attackSpeed", 0.0 ).asDouble() );
 
     item->setIcon( itemJson[ "icon" ].asString() );
-    std::string baseDir = itemPath.substr( 0, itemPath.find_last_of( '/' ) + 1 );
     Commons::Singleton<Manager::ServerImageManager>::instance().loadImage( item->icon(), baseDir + item->icon() );
 
     // --- ItemBonus ---

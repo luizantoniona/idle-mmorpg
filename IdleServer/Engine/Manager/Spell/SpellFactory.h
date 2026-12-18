@@ -3,18 +3,17 @@
 
 #include <memory>
 #include <string>
-#include <unordered_map>
 
+#include <json/json.h>
+
+#include <Domain/Skill/SkillType.h>
 #include <Domain/Spell/Spell.h>
 
 namespace Manager {
 
 class SpellFactory {
 public:
-    static std::unordered_map<std::string, std::unique_ptr<Domain::Spell>> createSpells( const std::string& spellsPath );
-
-private:
-    static std::unique_ptr<Domain::Spell> createSpell( const std::string& spellPath );
+    static std::unique_ptr<Domain::Spell> createSpell( const Json::Value& spellJson, Domain::SkillType mastery, const std::string& baseDir );
 };
 
 } // namespace Manager

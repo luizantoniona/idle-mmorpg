@@ -1,0 +1,23 @@
+{
+    "id": "AXE",
+    "slot": "WEAPON",
+    "attackSpeed": 4.0,
+    "mastery": {
+        "id": "AXE_MASTERY",
+        "name": "Axe Mastery",
+        "description": "Improve your skill with axes, increasing attack power.",
+        "category": "weapon",
+        "experience": { "base": 100, "growth": 1.05 },
+        "milestone": {}
+    },
+    "items": [
+        {
+            "id": "axe_rusty",
+            "name": "Rusty Axe",
+            "description": "A woodcutter's axe with a chipped edge. Slow and heavy.",
+            "icon": "axe_rusty.svg",
+            "price": 5,
+            "combat": { "attack": 3.0, "defense": 0.0 }
+        }
+    ]
+}

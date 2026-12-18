@@ -17,7 +17,7 @@ std::unordered_map<Domain::SkillType, std::unique_ptr<Domain::Skill>> SkillFacto
     for ( const auto& skillEntry : skillsConfig[ "skills" ] ) {
         std::string skillPath = skillsPath + skillEntry.asString() + ".json";
 
-        auto skill = createSkill( skillPath );
+        auto skill = createSkill( Helper::JsonHelper::loadJsonFile( skillPath ), skillPath );
         if ( skill ) {
             skills[ skill->type() ] = std::move( skill );
 
@@ -31,17 +31,15 @@ std::unordered_map<Domain::SkillType, std::unique_ptr<Domain::Skill>> SkillFacto
     return skills;
 }
 
-std::unique_ptr<Domain::Skill> SkillFactory::createSkill( const std::string& skillPath ) {
-    std::cout << "SkillFactory::createSkill Skill: " << skillPath << std::endl;
-
-    Json::Value skillJson = Helper::JsonHelper::loadJsonFile( skillPath );
+std::unique_ptr<Domain::Skill> SkillFactory::createSkill( const Json::Value& skillJson, const std::string& source ) {
+    std::cout << "SkillFactory::createSkill Skill: " << source << std::endl;
 
     const std::string skillId = skillJson[ "id" ].asString();
 
     Domain::SkillType skillType = Domain::SkillHelper::stringToType( skillId );
 
     if ( skillType == Domain::SkillType::UNKNOWN ) {
-        std::cerr << "Unmapped skill: " << skillId << std::endl;
+        std::cerr << "Unmapped skill: '" << skillId << "' in " << source << std::endl;
         return nullptr;
     }
 

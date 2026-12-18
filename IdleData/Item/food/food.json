@@ -1,0 +1,22 @@
+{
+    "id": "FOOD",
+    "usable": true,
+    "items": [
+        {
+            "id": "food_cheese",
+            "name": "Cheese",
+            "description": "A simple chunk of cheese. Smells... questionable.",
+            "icon": "food_cheese.gif",
+            "price": 5,
+            "effects": { "duration": 10, "health": 1, "mana": 1, "stamina": 1 }
+        },
+        {
+            "id": "food_meat",
+            "name": "Meat",
+            "description": "A simple meat.",
+            "icon": "food_meat.gif",
+            "price": 5,
+            "effects": { "duration": 20, "health": 2, "mana": 2, "stamina": 2 }
+        }
+    ]
+}

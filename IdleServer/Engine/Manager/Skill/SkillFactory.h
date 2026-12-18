@@ -13,9 +13,9 @@ class SkillFactory {
 public:
     static std::unordered_map<Domain::SkillType, std::unique_ptr<Domain::Skill>> createSkills( const std::string& skillsPath );
 
-private:
-    static std::unique_ptr<Domain::Skill> createSkill( const std::string& skillPath );
+    static std::unique_ptr<Domain::Skill> createSkill( const Json::Value& skillJson, const std::string& source );
 
+private:
     static Domain::SkillTree createTree( const Json::Value& treeJson, const std::string& skillId );
     static bool createNode( const Json::Value& nodeJson, const Domain::SkillTree& tree, const std::string& skillId, Domain::SkillNode& node );
 };

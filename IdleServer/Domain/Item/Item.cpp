@@ -10,6 +10,7 @@ Item::Item() :
     _name( "" ),
     _description( "" ),
     _icon( "" ),
+    _attackSpeed( 0.0 ),
     _price( 0 ),
     _bonus(),
     _combat(),
@@ -96,6 +97,14 @@ int Item::price() const {
 
 void Item::setPrice( int price ) {
     _price = price;
+}
+
+double Item::attackSpeed() const {
+    return _attackSpeed;
+}
+
+void Item::setAttackSpeed( double attackSpeed ) {
+    _attackSpeed = attackSpeed;
 }
 
 ItemBonus Item::bonus() const {

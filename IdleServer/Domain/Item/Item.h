@@ -44,6 +44,9 @@ public:
     int price() const;
     void setPrice( int price );
 
+    double attackSpeed() const;
+    void setAttackSpeed( double attackSpeed );
+
     SkillType skill() const;
     void setSkill( SkillType skill );
 
@@ -64,6 +67,7 @@ private:
     std::string _name;
     std::string _description;
     std::string _icon;
+    double _attackSpeed;
     int _price;
 
     SkillType _skill;

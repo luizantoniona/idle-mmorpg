@@ -13,8 +13,19 @@ SkillManager::SkillManager() :
     _skills() {
 }
 
-void SkillManager::initialize( const std::string& skillsPath ) {
+void SkillManager::initialize( const std::string& skillsPath, std::unordered_map<Domain::SkillType, std::unique_ptr<Domain::Skill>> masteries ) {
     _skills = Manager::SkillFactory::createSkills( skillsPath );
+
+    for ( auto& [ skillType, mastery ] : masteries ) {
+        if ( _skills.find( skillType ) != _skills.end() ) {
+            std::cerr << "SkillManager::initialize [DUPLICATED SKILL] " << Domain::SkillHelper::typeToString( skillType ) << " is declared by an item type and in the skills folder" << std::endl;
+            continue;
+        }
+
+        _skills[ skillType ] = std::move( mastery );
+    }
+
+    std::cout << "SkillManager::initialize Number of skills and masteries: " << _skills.size() << std::endl;
 }
 
 void SkillManager::validateTrees( const SpellManager& spellManager ) const {

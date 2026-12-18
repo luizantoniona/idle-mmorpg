@@ -1,0 +1,57 @@
+{
+    "id": "SWORD",
+    "slot": "WEAPON",
+    "attackSpeed": 3.0,
+    "mastery": {
+        "id": "SWORD_MASTERY",
+        "name": "Sword Mastery",
+        "description": "Increase your accuracy with swords.",
+        "category": "weapon",
+        "experience": { "base": 100, "growth": 1.05 },
+        "milestone": {},
+        "tree": {
+            "branches": [
+                { "id": "offense", "name": "Offense" },
+                { "id": "defense", "name": "Defense" }
+            ],
+            "nodes": [
+                {
+                    "id": "sharp_edge", "branch": "offense", "name": "Sharp Edge",
+                    "description": "Your sword bites deeper.",
+                    "minSkillLevel": 1, "maxRank": 5, "cost": 1,
+                    "effect": { "type": "ATTACK_BONUS", "perRank": 0.2 }
+                },
+                {
+                    "id": "brutal_strikes", "branch": "offense", "name": "Brutal Strikes",
+                    "description": "Heavy blows that hit harder still.",
+                    "minSkillLevel": 5, "maxRank": 3, "cost": 1,
+                    "requires": [ { "node": "sharp_edge", "rank": 3 } ],
+                    "effect": { "type": "ATTACK_BONUS", "perRank": 0.4 }
+                },
+                {
+                    "id": "guard_stance", "branch": "defense", "name": "Guard Stance",
+                    "description": "Keep the blade between you and the blow.",
+                    "minSkillLevel": 1, "maxRank": 5, "cost": 1,
+                    "effect": { "type": "DEFENSE_BONUS", "perRank": 0.2 }
+                },
+                {
+                    "id": "iron_resolve", "branch": "defense", "name": "Iron Resolve",
+                    "description": "Shrug off what would break others.",
+                    "minSkillLevel": 5, "maxRank": 3, "cost": 1,
+                    "requires": [ { "node": "guard_stance", "rank": 3 } ],
+                    "effect": { "type": "DEFENSE_BONUS", "perRank": 0.4 }
+                }
+            ]
+        }
+    },
+    "items": [
+        {
+            "id": "sword_rusty",
+            "name": "Rusty Sword",
+            "description": "A pitted blade left in a Dawnwick barn. It still cuts.",
+            "icon": "sword_rusty.svg",
+            "price": 5,
+            "combat": { "attack": 2.0, "defense": 0.0 }
+        }
+    ]
+}
