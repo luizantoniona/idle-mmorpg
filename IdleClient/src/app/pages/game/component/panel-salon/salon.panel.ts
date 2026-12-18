@@ -1,13 +1,13 @@
-import { Component, EventEmitter, Input, Output } from "@angular/core";
+import { Component, EventEmitter, Input, Output, inject } from "@angular/core";
 
-import { ButtonComponent, PanelComponent } from "../../../../component/ui";
+import { ButtonComponent, ImageComponent, PanelComponent } from "../../../../component/ui";
 import { AppearanceEditorComponent } from "../../../../component/game";
 
-import { Character, CharacterAppearance, CharacterWallet, HubCost } from "../../../../model";
+import { Character, CharacterAppearance, Currency, HubCost } from "../../../../model";
 
-const COIN_PREFIX = "coin_";
+import { CurrencyService } from "../../../../service";
 
-/** Barber: edits the character's appearance for a coin fee; the server charges and validates. */
+/** Barber: edits the character's appearance for a fee; the server charges and validates. */
 @Component({
     selector: "app-salon-panel",
     templateUrl: "./salon.panel.html",
@@ -15,6 +15,7 @@ const COIN_PREFIX = "coin_";
     imports: [
         AppearanceEditorComponent,
         ButtonComponent,
+        ImageComponent,
         PanelComponent,
     ],
 })
@@ -28,8 +29,14 @@ export class SalonPanel {
 
     chosen: CharacterAppearance | null = null;
 
-    get coin(): string {
-        return this.editCost?.id.startsWith(COIN_PREFIX) ? this.editCost.id.slice(COIN_PREFIX.length) : "";
+    private currencyService = inject(CurrencyService);
+
+    constructor() {
+        this.currencyService.load();
+    }
+
+    get currency(): Currency | undefined {
+        return this.editCost ? this.currencyService.find(this.editCost.type) : undefined;
     }
 
     get changed(): boolean {
@@ -49,9 +56,9 @@ export class SalonPanel {
             return false;
         }
 
-        const owned = this.character.wallet[this.coin as keyof CharacterWallet];
+        const currency = this.currency;
 
-        return owned === undefined || owned >= this.editCost.amount;
+        return !currency || (this.character.wallet[currency.type] ?? 0) >= this.editCost.amount;
     }
 
     get canConfirm(): boolean {

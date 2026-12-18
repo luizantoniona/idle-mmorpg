@@ -1,7 +1,9 @@
 @if (wallet) {
 <div class="wallet" role="group" aria-label="Wallet">
-    <span class="coin"><img src="assets/coins/gold.svg" alt="Gold" />{{ wallet.gold }}</span>
-    <span class="coin"><img src="assets/coins/silver.svg" alt="Silver" />{{ wallet.silver }}</span>
-    <span class="coin"><img src="assets/coins/copper.svg" alt="Copper" />{{ wallet.copper }}</span>
+    @for (currency of currencyService.currencies; track currency.type) {
+    <span class="coin" [title]="currency.name + ' (' + currency.symbol + ')'">
+        <app-image [src]="currency.icon" [alt]="currency.name" width="14px" height="14px"></app-image>{{ wallet[currency.type] ?? 0 }}
+    </span>
+    }
 </div>
 }

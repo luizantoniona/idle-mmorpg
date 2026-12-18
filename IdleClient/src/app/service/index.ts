@@ -1,6 +1,7 @@
 export { APIService } from "./api/api.service"
 export { AppearanceService } from "./appearance/appearance.service"
 export { AuthService } from "./auth/auth.service"
+export { CurrencyService } from "./currency/currency.service"
 export { ImageCacheService } from "./image-cache/image-cache.service"
 export type { SizedImage } from "./image-cache/image-cache.service"
 export { ServerService } from "./server/server.service"

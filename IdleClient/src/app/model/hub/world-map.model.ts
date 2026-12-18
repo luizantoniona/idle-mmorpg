@@ -1,7 +1,9 @@
 import { HotspotType } from "./hub.model";
 
+/** A price: `type` is `ITEM` (with the item `id`) or a currency type (`BASE`, `PREMIUM`), which has no `id`. */
 export type HubCost = {
-    id: string;
+    type: string;
+    id?: string;
     amount: number;
 };
 

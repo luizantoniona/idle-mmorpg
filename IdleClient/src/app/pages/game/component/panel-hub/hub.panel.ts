@@ -4,7 +4,7 @@ import { ButtonComponent, LoadingComponent, PanelComponent } from "../../../../c
 
 import { Character, HotspotType, HubCost, WorldMap, WorldMapHub } from "../../../../model";
 
-import { WebsocketService } from "../../../../service";
+import { CurrencyService, WebsocketService } from "../../../../service";
 
 import { ACTIVITY_ICONS, ActivityIcon, LOCK_ICON_PATH } from "./activity-icon";
 
@@ -36,6 +36,11 @@ export class HubPanel {
     selectedId: string | null = null;
 
     private websocketService = inject(WebsocketService);
+    private currencyService = inject(CurrencyService);
+
+    constructor() {
+        this.currencyService.load();
+    }
 
     get current(): WorldMapHub | null {
         return this.worldMap?.hubs.find(hub => hub.current) ?? null;
@@ -76,7 +81,7 @@ export class HubPanel {
     }
 
     costText(costs: HubCost[]): string {
-        return costs.map(cost => `${cost.amount} ${cost.id}`).join(", ");
+        return costs.map(cost => `${cost.amount} ${this.currencyService.find(cost.type)?.symbol ?? cost.id ?? cost.type}`).join(", ");
     }
 
     meetsRequirements(hub: WorldMapHub): boolean {

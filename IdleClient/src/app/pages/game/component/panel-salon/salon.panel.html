@@ -5,8 +5,10 @@
     @if (editCost) {
     <p class="cost" [class.short]="!affordable">
         Cost: {{ editCost.amount }}
-        @if (coin) {
-        <img class="coin" [src]="'assets/coins/' + coin + '.svg'" [alt]="coin" />
+        @if (currency; as coin) {
+        <span class="coin" [title]="coin.name + ' (' + coin.symbol + ')'">
+            <app-image [src]="coin.icon" [alt]="coin.name" width="18px" height="18px"></app-image>
+        </span>
         }
     </p>
     }

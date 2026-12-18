@@ -20,6 +20,9 @@ export type { CharacterWallet } from "./character/character-wallet.model";
 export type { CombatInstance } from "./combat/combat-instance.model";
 export type { Combat } from "./combat/combat.model";
 
+export { CurrencyType } from "./currency/currency.model";
+export type { Currency } from "./currency/currency.model";
+
 export type { Creature } from "./creature/creature.model";
 export type { CreatureCombat } from "./creature/creature-combat.model";
 export type { CreatureVitals } from "./creature/creature-vitals.model";
