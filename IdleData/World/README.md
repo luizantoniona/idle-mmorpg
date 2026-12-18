@@ -2,13 +2,14 @@
 
 The world is a set of **hubs** (cities). Each hub has its own ordered list of
 stages. A character completes the objectives of a stage and moves to the next
-one. Today there is a single hub; routes between hubs are still being
-designed.
+one. A hub can be a whole town or a single place (a wood, a pond, a quarry);
+hubs are linked by routes.
 
 ## Structure
 
-- `world.json` – `{ "hubs": [ "main_city" ] }`. The first hub is the starting
-  hub.
+- `world.json` – `{ "hubs": [ "dawnwick", "hollow_wood", ... ] }`. The first
+  hub is the starting hub. Only the hubs listed here are loaded; a hub folder
+  that is not listed stays on disk unused.
 - `hubs/<id>/hub.json` – one folder per hub; the folder name must be the hub
   `id`.
 - `hubs/<id>/stages/<n>.json` – one file per stage of that hub.
@@ -17,22 +18,23 @@ designed.
 
 ```json
 {
-    "id": "main_city",
-    "name": "Main City",
-    "description": "The largest city left, kept alive by its beacon.",
+    "id": "dawnwick",
+    "name": "Dawnwick",
+    "description": "A quiet village at the edge of the Great Beacon's light.",
+    "map": { "x": 300, "y": 320 },
     "scene": {
-        "background": "backgrounds/main_city.svg",
+        "background": "backgrounds/dawnwick.svg",
         "hero": { "x": 400, "y": 698 },
         "hotspots": [
-            { "id": "mine", "label": "Copper Mine", "caption": "Mine", "x": 1165, "y": 656, "tone": "action", "action": "MINING", "art": "buildings/copper_mine.svg", "scale": 1 },
-            { "id": "arena", "label": "Arena Gate", "caption": "Combat", "x": 650, "y": 656, "tone": "danger", "screen": "combat", "art": "buildings/arena_gate.svg" }
+            { "id": "training", "type": "TRAIN", "label": "Training Yard", "caption": "Train", "x": 213, "y": 656, "tone": "action", "art": "buildings/training_yard.svg", "scale": 1 },
+            { "id": "barn", "type": "COMBAT", "label": "Barn Pit", "caption": "Combat", "x": 650, "y": 656, "tone": "danger", "art": "buildings/arena_gate.svg" }
         ]
     },
     "actions": [
         {
-            "id": "MINING",
+            "id": "TRAIN",
             "options": [
-                { "minSkillLevel": 0, "duration": 5, "experience": 1, "item": "ore_copper", "description": "Mine copper ore" }
+                { "minSkillLevel": 1, "duration": 2, "experience": 1, "description": "Village training" }
             ]
         }
     ],
@@ -42,14 +44,37 @@ designed.
 
 - `id` – stable identifier (it will be stored in player saves).
 - `name`, `description` – presentation.
+- `map` – the position of the hub on the world map, integers `x` in `0..1000`
+  and `y` in `0..600`. Without it the hub is drawn in the center and the server
+  logs it at boot.
 - `scene.hotspots` – the clickable points drawn over the hub scene. Each has an
-  `id` (unique in the hub), `label`, `caption`, a position `x`/`y` in the
-  scene's 1280 x 900 drawing, an optional `tone` (`action` by default, or
-  `danger`) and **exactly one** of `action` (an action `id`, such as `MINING`;
-  the point only appears while the character has that action) or `screen`
-  (`hero`, `bag`, `map` or `combat`). A hub should have one `screen: "combat"`
-  hotspot, since it is the only way to open the combat screen. A hub without
-  `scene` has no hotspots.
+  `id` (unique in the hub), a `type` (see below), `label`, `caption`, a position
+  `x`/`y` in the scene's 1280 x 900 drawing and an optional `tone` (`action` by
+  default, or `danger`). A hub should have one `COMBAT` hotspot, since it is
+  the only way to open the combat screen. A hub without `scene` has no
+  hotspots.
+
+### Hotspot types
+
+The `type` says **what the hotspot does**; the art is free (a `MINING` hotspot
+can be a copper mine in a village and a rock face at an outpost). Activity types
+also show up as icons over the hub on the world map.
+
+| Type | Kind | What it does |
+| ---- | ---- | ------------ |
+| `TRAIN` | activity | Starts the hub's `TRAIN` action. |
+| `MINING` | activity | Starts the hub's `MINING` action. |
+| `WOODCUTTING` | activity | Starts the hub's `WOODCUTTING` action. |
+| `FISHING` | activity | Starts the hub's `FISHING` action. |
+| `HERBALISM` | activity | Starts the hub's `HERBALISM` action. |
+| `COMBAT` | screen | Opens the combat rooms screen. |
+| `MAP` | screen | Opens the world map (travel). |
+| `HERO` | screen | Opens the hero screen. |
+| `BAG` | screen | Opens the bag screen. |
+
+An activity hotspot only appears while the character has that action, so the
+hub must list the matching action in `actions`. A new type needs server code
+(`HotspotType`, `HotspotHelper`).
 - `scene.background` – optional SVG under `art/backgrounds/<name>.svg`.
 - `scene.hero` – optional `x`/`y` where the hero's feet stand (default
   `400, 698`).
@@ -77,19 +102,28 @@ the budget (background 60 KB, building 8 KB, whole hub 120 KB).
 ### Unlock (optional)
 
 A hub with an `unlock` must be unlocked once per character before it can be
-visited. The first hub of `world.json` has none and is always available.
+visited. A hub without one is always available.
 
 ```json
 "unlock": {
-    "minLevel": 2,
-    "cost": [ { "type": "ITEM", "id": "coin_copper", "amount": 20 } ]
+    "minLevel": 5,
+    "requires": [ { "hub": "lantern_crossroads", "stage": 2 } ],
+    "cost": [ { "type": "ITEM", "id": "coin_copper", "amount": 30 } ]
 }
 ```
 
-- `minLevel` – character level required, at least 1.
+All three fields are optional and add up:
+
+- `minLevel` – character level required, at least 1 (default 1).
+- `requires` – stages the character must have **completed** in other hubs. A
+  stage counts as completed when the character is past it or is on it with all
+  objectives met. The hub and the stage must exist (checked at boot).
 - `cost` – `type` must be `ITEM`; `id` is an item id or a currency; the
   character pays it **once**, when unlocking. After that, travelling to the
   hub is free.
+
+The world map shows a hub that is unlocked, or linked to an unlocked hub
+(discovered). Hubs further away stay hidden until a neighbour is unlocked.
 
 ## Routes
 
@@ -97,13 +131,15 @@ visited. The first hub of `world.json` has none and is always available.
 read when there is more than one hub:
 
 ```json
-{ "routes": [ { "from": "main_city", "to": "outpost" } ] }
+{ "routes": [ { "from": "dawnwick", "to": "lantern_crossroads" } ] }
 ```
 
 To unlock or travel to a hub, the character must be in a hub linked to it.
-A hub with no route path from the starting hub is reported at boot. The
-`outpost` hub in this repository is a **placeholder** used to exercise
-routes and unlocks.
+A hub with no route path from the starting hub is reported at boot. In this
+repository the starting village `dawnwick` is linked to its gathering areas
+and to `lantern_crossroads` (unlocked by finishing the village's stage 6),
+which leads to `saltmere`. The `main_city` and `outpost` folders are shelved: they are not in
+`world.json`, so they are not loaded.
 
 ## Stage schema
 

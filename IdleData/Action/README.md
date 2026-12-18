@@ -18,7 +18,8 @@ Activities a character can perform while idle.
 
 ### Fields
 
-- `id` – one of `IDLE`, `TRAIN`, `MINING`. A new action needs server code.
+- `id` – one of `IDLE`, `TRAIN`, `MINING`, `WOODCUTTING`, `FISHING`,
+  `HERBALISM`. A new action needs server code.
 - `description` – shown in the client.
 
 ## Options live in the hub
@@ -37,9 +38,10 @@ An action only exists in a hub that lists it in its `hub.json` (see
 ]
 ```
 
-- `minSkillLevel` – level the character needs to run the option. `MINING`
-  uses the `MINING` skill; actions with no skill of their own (`TRAIN`) use
-  the character level. It is also the option's identifier inside the
+- `minSkillLevel` – level the character needs to run the option. Gathering
+  actions use the skill of the same name (`MINING`, `WOODCUTTING`, `FISHING`,
+  `HERBALISM`); actions with no skill of their own (`TRAIN`) use the
+  character level. It is also the option's identifier inside the
   action, so it must be unique per action.
 - `duration` – **seconds** one cycle takes (decimals allowed).
 - `experience` – experience granted per completed cycle.
@@ -53,8 +55,8 @@ the action stops.
 
 - `TRAIN`: each cycle grants `experience` to the skills of the equipped
   weapon and off-hand.
-- `MINING`: each cycle gives one `item` and grants `experience` to the
-  `MINING` skill.
+- `MINING`, `WOODCUTTING`, `FISHING`, `HERBALISM`: each cycle gives one `item`
+  and grants `experience` to the skill of the same name.
 
 ## Editing tips
 

@@ -9,23 +9,23 @@ Creature definitions used by stages and combat.
 ```json
 {
     "types": [
-        { "type": "animal", "creatures": [ "rat", "cave_rat" ] },
-        { "type": "undead", "creatures": [ "skeleton" ] }
+        { "type": "beast", "creatures": [ "field_rat", "wild_boar" ] },
+        { "type": "fey", "creatures": [ "briar_sprite" ] }
     ]
 }
 ```
 
-- `creatures/<type>/<id>.json` – one file per creature, next to its icon. The
-  file name must be the creature `id`.
+- `creatures/<type>/<id>.json` – one file per creature, next to its icon
+  (`.gif` or `.svg`). The file name must be the creature `id`.
 
 ## Creature schema
 
 ```json
 {
-    "id": "rat",
-    "name": "Rat",
-    "description": "Rat.",
-    "icon": "rat.gif",
+    "id": "field_rat",
+    "name": "Field Rat",
+    "description": "A bold rat that raids the granaries of Dawnwick.",
+    "icon": "field_rat.svg",
     "experience": 3,
     "vitals": { "health": 3, "mana": 3, "stamina": 3 },
     "combat": { "attack": 1.0, "defense": 2.0, "speed": 1.0 },

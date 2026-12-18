@@ -215,30 +215,42 @@ Each character is in one hub (a city) and has its own stage progress per hub. Hu
 
 Server → Client:
 
-- **HUB** – the current hub: `{ "hub": { "id", "name", "description", "scene", "hotspots" } }`. Sent on entering the world and after travelling. `scene` is optional and may hold `background` (an image id such as `bg-main_city`) and `hero` (`{ "x", "y" }`, where the hero's feet stand). Each hotspot is a clickable point of the hub scene: `{ "id", "label", "caption", "x", "y", "tone" }` plus either `actionType` (an action type; show it only while the character has that action) or `screen` (`hero`, `bag`, `map` or `combat`). A hotspot may also carry `art` (an image id such as `bld-copper_mine`) and `scale`; then `x`/`y` is the bottom-center of that building in the 1280 x 900 scene, otherwise it is the center of the marker. Image ids are fetched with `GET /image/{id}` and are SVG files.
-- **HUB_ROUTES** – hubs linked to the current one:
+- **HUB** – the current hub: `{ "hub": { "id", "name", "description", "scene", "hotspots" } }`. Sent on entering the world and after travelling. `scene` is optional and may hold `background` (an image id such as `bg-main_city`) and `hero` (`{ "x", "y" }`, where the hero's feet stand). Each hotspot is a clickable point of the hub scene: `{ "id", "type", "label", "caption", "x", "y", "tone" }`. `type` is one of `TRAIN`, `MINING`, `WOODCUTTING`, `FISHING`, `HERBALISM` (activities), `COMBAT`, `MAP`, `HERO` or `BAG` (screens). The server also derives from it either `actionType` (an action type; show the hotspot only while the character has that action) or `screen` (`combat`, `map`, `hero` or `bag`). A hotspot may also carry `art` (an image id such as `bld-copper_mine`) and `scale`; then `x`/`y` is the bottom-center of that building in the 1280 x 900 scene, otherwise it is the center of the marker. Image ids are fetched with `GET /image/{id}` and are SVG files.
+- **WORLD_MAP** – the hubs the character has discovered (unlocked, or linked to an unlocked hub) and the links between them. Sent on entering the world, after travelling or unlocking, and as the answer to `WORLD_MAP_GET`:
 ```json
 {
-  "type": "HUB_ROUTES",
+  "type": "WORLD_MAP",
   "payload": {
-    "routes": [
+    "hubs": [
       {
-        "id": "outpost",
-        "name": "Beacon Outpost",
+        "id": "lantern_crossroads",
+        "name": "Lantern Crossroads",
         "description": "...",
+        "x": 520,
+        "y": 310,
+        "current": false,
+        "adjacent": true,
         "unlocked": false,
-        "minLevel": 2,
-        "cost": [ { "id": "coin_copper", "amount": 20 } ]
+        "activities": [ "COMBAT" ],
+        "unlock": {
+          "minLevel": 1,
+          "cost": [],
+          "requires": [ { "hub": "dawnwick", "hubName": "Dawnwick", "stage": 6, "met": false } ]
+        }
       }
-    ]
+    ],
+    "links": [ { "from": "dawnwick", "to": "lantern_crossroads" } ]
   }
 }
 ```
 
-Client → Server (both need a string `hub`, the id of a hub linked to the current one):
+`x`/`y` are positions in a 1000 x 600 plane. `current` marks the character's hub; `adjacent` tells whether the hub is linked to it (only linked hubs can be unlocked or travelled to). `activities` lists the activity hotspot types of the hub, to draw icons. `unlock` is present only while the hub is locked; `requires[].met` tells whether that stage is already completed.
 
-- **CHARACTER_HUB_UNLOCK** – pays the cost and unlocks the hub. Ignored if the level is too low, the cost cannot be paid or the hub is already unlocked.
-- **CHARACTER_HUB_TRAVEL** – moves the character to an unlocked hub, resuming the stage it had there.
+Client → Server:
+
+- **WORLD_MAP_GET** – asks for a fresh `WORLD_MAP` (no payload). Send it when the map is opened, since completing a stage can unlock a requirement without any other message.
+- **CHARACTER_HUB_UNLOCK** – needs a string `hub`, a hub linked to the current one. Pays the cost and unlocks it. Ignored if the level is too low, a required stage is not completed, the cost cannot be paid or the hub is already unlocked.
+- **CHARACTER_HUB_TRAVEL** – needs a string `hub`, a hub linked to the current one. Moves the character to an unlocked hub, resuming the stage it had there.
 
 ## Connection
 
@@ -259,7 +271,7 @@ Client messages are validated at the edge and silently dropped (and logged) when
 
 - The message must be at most 4096 bytes, a JSON object, with a string `type` that is a known client event.
 - `payload` must be an object (a missing or null payload is treated as `{}`).
-- Required fields per event: `CHARACTER_ACTION_SET` needs integer `type` and `minSkillLevel` (the option to run); `CHARACTER_ITEM_EQUIP` needs string `item` and `slot`; `CHARACTER_ITEM_USE` needs string `item`; `CHARACTER_CAST_SPELL` needs string `id`; `CHARACTER_SKILL_NODE_BUY` needs strings `skill` and `node`; `COMBAT_ROOM_ENTER` needs string `roomId`; `COMBAT_ROOM_READY` needs boolean `ready`; `COMBAT_ROOM_AUTO` needs boolean `enabled`; `CHARACTER_HUB_UNLOCK` and `CHARACTER_HUB_TRAVEL` need string `hub`.
+- Required fields per event: `CHARACTER_ACTION_SET` needs integer `type` and `minSkillLevel` (the option to run); `CHARACTER_ITEM_EQUIP` needs string `item` and `slot`; `CHARACTER_ITEM_USE` needs string `item`; `CHARACTER_CAST_SPELL` needs string `id`; `CHARACTER_SKILL_NODE_BUY` needs strings `skill` and `node`; `COMBAT_ROOM_ENTER` needs string `roomId`; `COMBAT_ROOM_READY` needs boolean `ready`; `COMBAT_ROOM_AUTO` needs boolean `enabled`; `CHARACTER_HUB_UNLOCK` and `CHARACTER_HUB_TRAVEL` need string `hub`; `WORLD_MAP_GET` needs nothing.
 
 Accepted messages are not applied immediately: the server queues them and applies them at the start of its next tick, in arrival order.
 
