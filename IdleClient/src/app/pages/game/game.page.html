@@ -36,7 +36,7 @@
         <app-character-inventory-panel class="fill" [character]="character!"></app-character-inventory-panel>
         }
         @case ('map') {
-        <app-hub-panel class="fill" [character]="character!" [hub]="hub!" [routes]="hubRoutes"></app-hub-panel>
+        <app-hub-panel class="fill" [character]="character!" [worldMap]="worldMap"></app-hub-panel>
         }
         @case ('combat') {
         <app-combat-rooms-panel class="fill" [character]="character!" [rooms]="combatRooms"></app-combat-rooms-panel>

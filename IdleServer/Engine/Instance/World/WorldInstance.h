@@ -4,6 +4,7 @@
 #include <map>
 #include <memory>
 #include <mutex>
+#include <set>
 #include <string>
 #include <unordered_map>
 #include <utility>
@@ -39,7 +40,13 @@ private:
     void unlockHub( CharacterInstance* characterInstance, const std::string& idHub );
     void travelToHub( const std::string& sessionId, CharacterInstance* characterInstance, StageInstance* currentStageInstance, const std::string& idHub );
     void sendHubMessages( CharacterInstance* characterInstance );
+    void sendWorldMap( CharacterInstance* characterInstance );
+    Json::Value activitiesJson( const Domain::Hub& hub ) const;
+    Json::Value unlockJson( Domain::Character& character, const Domain::Hub& hub ) const;
     bool isHubUnlocked( Domain::Character& character, const Domain::Hub& hub ) const;
+    bool isHubDiscovered( Domain::Character& character, const Domain::Hub& hub ) const;
+    bool isRequirementMet( Domain::Character& character, const Domain::HubRequirement& requirement ) const;
+    bool areRequirementsMet( Domain::Character& character, const Domain::Hub& hub ) const;
 
     void processCommands();
 

@@ -54,6 +54,7 @@ bool isPayloadValid( const Engine::MessageReceiverType type, const Json::Value& 
         return hasString( payload, "hub" );
 
     case Engine::MessageReceiverType::CHARACTER_STAGE_NEXT:
+    case Engine::MessageReceiverType::WORLD_MAP_GET:
     case Engine::MessageReceiverType::COMBAT_ROOM_CREATE:
     case Engine::MessageReceiverType::COMBAT_ROOM_EXIT:
         return true;

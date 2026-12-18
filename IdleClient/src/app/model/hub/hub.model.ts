@@ -1,5 +1,21 @@
+/** Espelha `Domain::HotspotType` do servidor: o que o hotspot faz ou qual janela abre. */
+export const HotspotType = {
+    TRAIN: "TRAIN",
+    MINING: "MINING",
+    WOODCUTTING: "WOODCUTTING",
+    FISHING: "FISHING",
+    HERBALISM: "HERBALISM",
+    COMBAT: "COMBAT",
+    MAP: "MAP",
+    HERO: "HERO",
+    BAG: "BAG",
+} as const;
+
+export type HotspotType = typeof HotspotType[keyof typeof HotspotType];
+
 export type HubHotspot = {
     id: string;
+    type: HotspotType;
     label: string;
     caption: string;
     x: number;

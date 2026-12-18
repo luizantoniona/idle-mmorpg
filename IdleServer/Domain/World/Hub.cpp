@@ -7,13 +7,16 @@ Hub::Hub() :
     _actions(),
     _hotspots(),
     _unlockCosts(),
+    _unlockRequirements(),
     _id( "" ),
     _name( "" ),
     _description( "" ),
     _background( "" ),
-    _unlockMinLevel( 0 ),
+    _unlockMinLevel( 1 ),
     _heroX( 0 ),
     _heroY( 0 ),
+    _mapX( 500 ),
+    _mapY( 300 ),
     _hasUnlock( false ),
     _hasHero( false ) {
 }
@@ -94,6 +97,27 @@ const std::vector<HubCost>& Hub::unlockCosts() const {
 
 void Hub::addUnlockCost( const HubCost& cost ) {
     _unlockCosts.push_back( cost );
+}
+
+const std::vector<HubRequirement>& Hub::unlockRequirements() const {
+    return _unlockRequirements;
+}
+
+void Hub::addUnlockRequirement( const HubRequirement& requirement ) {
+    _unlockRequirements.push_back( requirement );
+}
+
+int Hub::mapX() const {
+    return _mapX;
+}
+
+int Hub::mapY() const {
+    return _mapY;
+}
+
+void Hub::setMapPosition( int x, int y ) {
+    _mapX = x;
+    _mapY = y;
 }
 
 const std::vector<Action>& Hub::actions() const {

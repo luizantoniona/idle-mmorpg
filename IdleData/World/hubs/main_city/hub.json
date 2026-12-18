@@ -2,14 +2,15 @@
     "id": "main_city",
     "name": "Main City",
     "description": "The largest city left, kept alive by its beacon.",
+    "map": { "x": 900, "y": 300 },
     "scene": {
         "background": "backgrounds/main_city.svg",
         "hero": { "x": 400, "y": 698 },
         "hotspots": [
-            { "id": "training", "label": "Training Yard", "caption": "Train", "x": 213, "y": 656, "tone": "action", "action": "TRAIN", "art": "buildings/training_yard.svg" },
-            { "id": "mine", "label": "Copper Mine", "caption": "Mine", "x": 1165, "y": 656, "tone": "action", "action": "MINING", "art": "buildings/copper_mine.svg" },
-            { "id": "arena", "label": "Arena Gate", "caption": "Combat", "x": 650, "y": 656, "tone": "danger", "screen": "combat", "art": "buildings/arena_gate.svg" },
-            { "id": "beacon", "label": "Beacon Tower", "caption": "Travel", "x": 930, "y": 620, "tone": "action", "screen": "map", "art": "buildings/beacon_tower.svg" }
+            { "id": "training", "type": "TRAIN", "label": "Training Yard", "caption": "Train", "x": 213, "y": 656, "tone": "action", "art": "buildings/training_yard.svg" },
+            { "id": "mine", "type": "MINING", "label": "Copper Mine", "caption": "Mine", "x": 1165, "y": 656, "tone": "action", "art": "buildings/copper_mine.svg" },
+            { "id": "arena", "type": "COMBAT", "label": "Arena Gate", "caption": "Combat", "x": 650, "y": 656, "tone": "danger", "art": "buildings/arena_gate.svg" },
+            { "id": "beacon", "type": "MAP", "label": "Beacon Tower", "caption": "Travel", "x": 930, "y": 620, "tone": "action", "art": "buildings/beacon_tower.svg" }
         ]
     },
     "actions": [

@@ -24,7 +24,7 @@ enum class MessageSenderType {
 
     // --- Hub Updates ---
     HUB,
-    HUB_ROUTES,
+    WORLD_MAP,
 
     // --- Combat Rooms Updates ---
     COMBAT_ROOMS,

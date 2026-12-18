@@ -16,6 +16,7 @@ public:
     static std::unique_ptr<Domain::Hub> createHub( const std::string& worldPath, const std::string& idHub );
 
 private:
+    static void createMapPosition( const Json::Value& mapJson, Domain::Hub& hub );
     static void createScene( const std::string& worldPath, const Json::Value& sceneJson, Domain::Hub& hub );
     static std::vector<Domain::HubHotspot> createHotspots( const std::string& worldPath, const Json::Value& sceneJson, const Domain::Hub& hub, std::size_t& hubArtBytes );
 

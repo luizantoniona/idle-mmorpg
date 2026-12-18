@@ -2,20 +2,17 @@ import { Component, Input, inject } from "@angular/core";
 
 import { ButtonComponent, LoadingComponent, PanelComponent } from "../../../../component/ui";
 
-import { Character, Hub, HubRoute } from "../../../../model";
+import { Character, HotspotType, HubCost, WorldMap, WorldMapHub } from "../../../../model";
 
 import { WebsocketService } from "../../../../service";
 
-type MapNode = {
-    route: HubRoute;
-    x: number;
-    y: number;
-};
+import { ACTIVITY_ICONS, ActivityIcon, LOCK_ICON_PATH } from "./activity-icon";
 
-const CENTER_X = 200;
-const CENTER_Y = 120;
-const RADIUS_X = 140;
-const RADIUS_Y = 78;
+const ICON_SIZE = 24;
+const ICON_SCALE = 0.85;
+const ICON_STEP = 24;
+const ICON_OFFSET_Y = 54;
+const LABEL_OFFSET_Y = 44;
 
 @Component({
     selector: "app-hub-panel",
@@ -30,63 +27,86 @@ const RADIUS_Y = 78;
 
 export class HubPanel {
     @Input() character!: Character;
-    @Input() hub!: Hub;
-    @Input() routes: HubRoute[] = [];
+    @Input() worldMap: WorldMap | null = null;
 
-    readonly centerX = CENTER_X;
-    readonly centerY = CENTER_Y;
+    readonly lockIconPath = LOCK_ICON_PATH;
+    readonly labelOffsetY = LABEL_OFFSET_Y;
+    readonly iconScale = ICON_SCALE;
 
     selectedId: string | null = null;
 
     private websocketService = inject(WebsocketService);
 
-    /** O servidor só manda os hubs ligados ao atual, então o mapa é uma estrela em volta dele. */
-    get nodes(): MapNode[] {
-        const count = this.routes.length;
-
-        return this.routes.map((route, index) => {
-            const angle = -Math.PI / 2 + (index * 2 * Math.PI) / count;
-
-            return {
-                route,
-                x: CENTER_X + RADIUS_X * Math.cos(angle),
-                y: CENTER_Y + RADIUS_Y * Math.sin(angle),
-            };
-        });
+    get current(): WorldMapHub | null {
+        return this.worldMap?.hubs.find(hub => hub.current) ?? null;
     }
 
-    get selected(): HubRoute | null {
-        return this.routes.find(route => route.id === this.selectedId) ?? null;
+    get selected(): WorldMapHub | null {
+        return this.worldMap?.hubs.find(hub => hub.id === this.selectedId) ?? null;
     }
 
-    sendMessage(data: any): void {
-        this.websocketService.send(data);
+    linkPosition(hubId: string): WorldMapHub | undefined {
+        return this.worldMap?.hubs.find(hub => hub.id === hubId);
     }
 
-    select(route: HubRoute) {
-        this.selectedId = this.selectedId === route.id ? null : route.id;
+    isLinkLit(from: string, to: string): boolean {
+        return !!this.linkPosition(from)?.unlocked && !!this.linkPosition(to)?.unlocked;
     }
 
-    costText(route: HubRoute): string {
-        return route.cost.map((cost) => `${cost.amount} ${cost.id}`).join(", ");
+    icons(hub: WorldMapHub): ActivityIcon[] {
+        return hub.activities
+            .map(activity => ACTIVITY_ICONS[activity as HotspotType])
+            .filter((icon): icon is ActivityIcon => !!icon);
     }
 
-    canUnlock(route: HubRoute): boolean {
-        return !!this.character?.progression && this.character.progression.level >= route.minLevel;
+    iconTransform(hub: WorldMapHub, index: number): string {
+        const count = this.icons(hub).length;
+        const x = hub.x + (index - (count - 1) / 2) * ICON_STEP - (ICON_SIZE * ICON_SCALE) / 2;
+        const y = hub.y - ICON_OFFSET_Y;
+
+        return `translate(${x} ${y}) scale(${ICON_SCALE})`;
     }
 
-    onTravel(route: HubRoute) {
+    lockTransform(hub: WorldMapHub): string {
+        return `translate(${hub.x - ICON_SIZE / 4} ${hub.y - ICON_SIZE / 4}) scale(0.5)`;
+    }
+
+    select(hub: WorldMapHub): void {
+        this.selectedId = this.selectedId === hub.id ? null : hub.id;
+    }
+
+    costText(costs: HubCost[]): string {
+        return costs.map(cost => `${cost.amount} ${cost.id}`).join(", ");
+    }
+
+    meetsRequirements(hub: WorldMapHub): boolean {
+        return !!hub.unlock && hub.unlock.requires.every(requirement => requirement.met);
+    }
+
+    canUnlock(hub: WorldMapHub): boolean {
+        return !!hub.unlock && hub.adjacent && this.character.progression.level >= hub.unlock.minLevel && this.meetsRequirements(hub);
+    }
+
+    canTravel(hub: WorldMapHub): boolean {
+        return hub.unlocked && hub.adjacent && !hub.current;
+    }
+
+    onTravel(hub: WorldMapHub): void {
         this.selectedId = null;
         this.sendMessage({
             type: 'CHARACTER_HUB_TRAVEL',
-            payload: { hub: route.id },
+            payload: { hub: hub.id },
         });
     }
 
-    onUnlock(route: HubRoute) {
+    onUnlock(hub: WorldMapHub): void {
         this.sendMessage({
             type: 'CHARACTER_HUB_UNLOCK',
-            payload: { hub: route.id },
+            payload: { hub: hub.id },
         });
+    }
+
+    private sendMessage(data: any): void {
+        this.websocketService.send(data);
     }
 }

@@ -10,6 +10,7 @@
 
 #include "HubCost.h"
 #include "HubHotspot.h"
+#include "HubRequirement.h"
 
 namespace Domain {
 
@@ -43,6 +44,13 @@ public:
     const std::vector<HubCost>& unlockCosts() const;
     void addUnlockCost( const HubCost& cost );
 
+    const std::vector<HubRequirement>& unlockRequirements() const;
+    void addUnlockRequirement( const HubRequirement& requirement );
+
+    int mapX() const;
+    int mapY() const;
+    void setMapPosition( int x, int y );
+
     const std::vector<Action>& actions() const;
     void setActions( const std::vector<Action>& actions );
 
@@ -62,6 +70,7 @@ private:
     std::vector<Action> _actions;
     std::vector<HubHotspot> _hotspots;
     std::vector<HubCost> _unlockCosts;
+    std::vector<HubRequirement> _unlockRequirements;
     std::string _id;
     std::string _name;
     std::string _description;
@@ -69,6 +78,8 @@ private:
     int _unlockMinLevel;
     int _heroX;
     int _heroY;
+    int _mapX;
+    int _mapY;
     bool _hasUnlock;
     bool _hasHero;
 };

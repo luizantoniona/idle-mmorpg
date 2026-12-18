@@ -7,6 +7,8 @@
 
 #include <Domain/Action/ActionType.h>
 
+#include "HotspotType.h"
+
 namespace Domain {
 
 class HubHotspot {
@@ -27,14 +29,14 @@ public:
     std::string tone() const;
     void setTone( const std::string& tone );
 
-    std::string screen() const;
-    void setScreen( const std::string& screen );
-
     std::string art() const;
     void setArt( const std::string& art );
 
+    HotspotType type() const;
+    void setType( HotspotType type );
+
     ActionType actionType() const;
-    void setActionType( ActionType actionType );
+    std::string screen() const;
 
     double scale() const;
     void setScale( double scale );
@@ -50,9 +52,8 @@ private:
     std::string _label;
     std::string _caption;
     std::string _tone;
-    std::string _screen;
     std::string _art;
-    ActionType _actionType;
+    HotspotType _type;
     double _scale;
     int _x;
     int _y;

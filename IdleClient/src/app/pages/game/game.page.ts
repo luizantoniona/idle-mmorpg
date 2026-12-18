@@ -12,8 +12,8 @@ import type { SceneActivity, SceneHotspot } from "./component";
 import { ScreenComponent } from "../../component/ui";
 
 import {
-    Action, ActionOption, ActionType, Character, CharacterSkillTree, Combat, CombatInstance, Hub, HubHotspot, HubRoute,
-    Spell, Stage
+    Action, ActionOption, ActionType, Character, CharacterSkillTree, Combat, CombatInstance, Hub, HubHotspot,
+    Spell, Stage, WorldMap
 } from "../../model";
 
 import { WebsocketService } from "../../service";
@@ -51,7 +51,7 @@ export class GamePage implements OnInit, OnDestroy {
     hotspots: SceneHotspot[] = [];
     activity: SceneActivity | null = null;
     stage: Stage | null = null;
-    hubRoutes: HubRoute[] = [];
+    worldMap: WorldMap | null = null;
     skillTrees: CharacterSkillTree[] = [];
     combat: Combat | null = null;
     combatRooms: CombatInstance[] = [];
@@ -260,9 +260,9 @@ export class GamePage implements OnInit, OnDestroy {
                 }
                 break;
 
-            case 'HUB_ROUTES':
-                if (Array.isArray(data.payload?.routes)) {
-                    this.hubRoutes = data.payload.routes;
+            case 'WORLD_MAP':
+                if (Array.isArray(data.payload?.hubs) && Array.isArray(data.payload?.links)) {
+                    this.worldMap = data.payload;
                 }
                 break;
 
@@ -330,7 +330,12 @@ export class GamePage implements OnInit, OnDestroy {
     }
 
     toggleScreen(screen: GameScreen): void {
-        this.screen = this.screen === screen ? null : screen;
+        if (this.screen === screen) {
+            this.screen = null;
+            return;
+        }
+
+        this.openScreen(screen);
     }
 
     closeScreen(): void {
@@ -348,7 +353,7 @@ export class GamePage implements OnInit, OnDestroy {
         }
 
         if (definition.screen) {
-            this.screen = definition.screen as GameScreen;
+            this.openScreen(definition.screen as GameScreen);
             return;
         }
 
@@ -387,6 +392,14 @@ export class GamePage implements OnInit, OnDestroy {
             type: 'CHARACTER_CAST_SPELL',
             payload: { id: spell.id },
         });
+    }
+
+    private openScreen(screen: GameScreen): void {
+        this.screen = screen;
+
+        if (screen === 'map') {
+            this.sendMessage({ type: 'WORLD_MAP_GET', payload: {} });
+        }
     }
 
     private availableAction(type: number): Action | undefined {

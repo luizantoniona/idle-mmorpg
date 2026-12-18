@@ -1,70 +1,93 @@
 <app-panel>
-    @if(hub) {
+    @if(worldMap) {
     <div class="hub-layout">
         <div class="map-area">
-            <svg class="map" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid meet" role="img"
-                aria-label="Map of connected hubs">
-                <g class="wild" aria-hidden="true">
-                    <path class="monster" d="M10 232 q10 -26 22 0 t22 0 t22 0 q4 -16 16 -14 l8 3 -8 7" />
-                    <path class="monster" d="M300 40 q8 -20 18 0 t18 0 q4 -12 14 -10 l6 2 -6 6" />
-                    <text class="coords" x="10" y="18">N ??.?? / W ??.??</text>
-                    <text class="coords" x="390" y="250" text-anchor="end">SIGNAL LOST</text>
-                </g>
-
-                @for(node of nodes; track node.route.id) {
-                <line class="link" [class.lit]="node.route.unlocked" [attr.x1]="centerX" [attr.y1]="centerY"
-                    [attr.x2]="node.x" [attr.y2]="node.y" />
+            <svg class="map" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet" role="img"
+                aria-label="Map of known locations">
+                @for(link of worldMap.links; track link.from + link.to) {
+                @if(linkPosition(link.from); as from) {
+                @if(linkPosition(link.to); as to) {
+                <line class="link" [class.lit]="isLinkLit(link.from, link.to)" [attr.x1]="from.x" [attr.y1]="from.y"
+                    [attr.x2]="to.x" [attr.y2]="to.y" />
+                }
+                }
                 }
 
-                @for(node of nodes; track node.route.id) {
-                <g class="node" tabindex="0" role="button" [class.unlocked]="node.route.unlocked"
-                    [class.selected]="node.route.id === selectedId" [attr.aria-label]="node.route.name"
-                    (click)="select(node.route)" (keydown.enter)="select(node.route)">
-                    <circle class="node-ring" [attr.cx]="node.x" [attr.cy]="node.y" r="14" />
-                    <circle class="node-core" [attr.cx]="node.x" [attr.cy]="node.y" r="6" />
-                    <text class="node-name" [attr.x]="node.x" [attr.y]="node.y + 28" text-anchor="middle">{{
-                        node.route.name }}</text>
-                    @if(!node.route.unlocked) {
-                    <text class="node-level" [attr.x]="node.x" [attr.y]="node.y + 40" text-anchor="middle">Lv {{
-                        node.route.minLevel }}</text>
+                @for(hub of worldMap.hubs; track hub.id) {
+                <g class="node" tabindex="0" role="button" [class.unlocked]="hub.unlocked" [class.current]="hub.current"
+                    [class.selected]="hub.id === selectedId" [attr.aria-label]="hub.name" (click)="select(hub)"
+                    (keydown.enter)="select(hub)">
+                    @if(hub.current) {
+                    <circle class="here-pulse" [attr.cx]="hub.x" [attr.cy]="hub.y" r="26" />
+                    }
+                    <circle class="node-ring" [attr.cx]="hub.x" [attr.cy]="hub.y" r="24" />
+                    @if(hub.unlocked) {
+                    <circle class="node-core" [attr.cx]="hub.x" [attr.cy]="hub.y" r="10" />
+                    } @else {
+                    <path class="lock" [attr.d]="lockIconPath" [attr.transform]="lockTransform(hub)" />
+                    }
+
+                    @for(icon of icons(hub); track icon.label; let index = $index) {
+                    <path class="activity" [attr.d]="icon.path" [attr.transform]="iconTransform(hub, index)">
+                        <title>{{ icon.label }}</title>
+                    </path>
+                    }
+
+                    <text class="node-name" [attr.x]="hub.x" [attr.y]="hub.y + labelOffsetY" text-anchor="middle">{{
+                        hub.name }}</text>
+                    @if(hub.current) {
+                    <text class="here-label" [attr.x]="hub.x" [attr.y]="hub.y + labelOffsetY + 18"
+                        text-anchor="middle">You are here</text>
                     }
                 </g>
                 }
-
-                <g class="here">
-                    <circle class="here-pulse" [attr.cx]="centerX" [attr.cy]="centerY" r="20" />
-                    <circle class="here-ring" [attr.cx]="centerX" [attr.cy]="centerY" r="18" />
-                    <circle class="here-core" [attr.cx]="centerX" [attr.cy]="centerY" r="8" />
-                    <text class="here-label" [attr.x]="centerX" [attr.y]="centerY + 36" text-anchor="middle">You are
-                        here</text>
-                </g>
             </svg>
         </div>
 
         <aside class="side">
+            @if(current; as here) {
             <header class="header">
                 <span class="caption">You are in</span>
-                <h3>{{ hub.name }}</h3>
-                <p class="description">{{ hub.description }}</p>
+                <h3>{{ here.name }}</h3>
+                <p class="description">{{ here.description }}</p>
             </header>
+            }
 
-            @if(selected; as route) {
+            @if(selected; as hub) {
             <div class="detail">
-                <strong>{{ route.name }}</strong>
-                <span>{{ route.description }}</span>
-                @if(!route.unlocked) {
-                <span class="requirement">Level {{ route.minLevel }} · {{ costText(route) }}</span>
+                <strong>{{ hub.name }}</strong>
+                <span>{{ hub.description }}</span>
+
+                @if(hub.unlock; as unlock) {
+                <ul class="requirements">
+                    <li [class.met]="character.progression.level >= unlock.minLevel">Level {{ unlock.minLevel }}</li>
+                    @for(requirement of unlock.requires; track requirement.hub + requirement.stage) {
+                    <li [class.met]="requirement.met">Complete stage {{ requirement.stage }} of {{ requirement.hubName
+                        }}</li>
+                    }
+                    @if(unlock.cost.length) {
+                    <li>Cost: {{ costText(unlock.cost) }}</li>
+                    }
+                </ul>
                 }
 
-                @if(route.unlocked) {
-                <app-button text="Travel" type="button" (clickEvent)="onTravel(route)"></app-button>
+                @if(hub.current) {
+                <span class="hint">You are here.</span>
+
+                } @else if(!hub.adjacent) {
+                <span class="hint">Not connected to your location. Travel through the places in between.</span>
+
+                } @else if(hub.unlocked) {
+                <app-button text="Travel" type="button" [disabled]="!canTravel(hub)"
+                    (clickEvent)="onTravel(hub)"></app-button>
+
                 } @else {
-                <app-button text="Unlock" type="button" [disabled]="!canUnlock(route)"
-                    (clickEvent)="onUnlock(route)"></app-button>
+                <app-button text="Unlock" type="button" [disabled]="!canUnlock(hub)"
+                    (clickEvent)="onUnlock(hub)"></app-button>
                 }
             </div>
             } @else {
-            <span class="hint">{{ routes.length ? "Select a connected hub on the map." : "No routes from here." }}</span>
+            <span class="hint">Select a location on the map.</span>
             }
         </aside>
     </div>

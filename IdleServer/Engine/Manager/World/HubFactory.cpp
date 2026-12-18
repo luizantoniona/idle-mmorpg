@@ -7,6 +7,7 @@
 
 #include <Domain/Action/ActionHelper.h>
 #include <Domain/Item/ItemHelper.h>
+#include <Domain/World/HotspotHelper.h>
 #include <Engine/Manager/Action/ActionFactory.h>
 #include <Engine/Manager/Item/ItemManager.h>
 #include <Engine/Manager/Server/ServerImageManager.h>
@@ -21,6 +22,8 @@ namespace {
 
 constexpr int SCENE_WIDTH = 1280;
 constexpr int SCENE_HEIGHT = 900;
+constexpr int MAP_WIDTH = 1000;
+constexpr int MAP_HEIGHT = 600;
 constexpr double MIN_ART_SCALE = 0.25;
 constexpr double MAX_ART_SCALE = 4.0;
 constexpr std::size_t BACKGROUND_BUDGET_BYTES = 60 * 1024;
@@ -74,7 +77,7 @@ std::unique_ptr<Domain::Hub> HubFactory::createHub( const std::string& worldPath
 
     if ( unlockJson.isObject() ) {
         hub->setHasUnlock( true );
-        hub->setUnlockMinLevel( unlockJson[ "minLevel" ].asInt() );
+        hub->setUnlockMinLevel( unlockJson.get( "minLevel", 1 ).asInt() );
 
         if ( hub->unlockMinLevel() < 1 ) {
             std::cerr << "HubFactory::createHub [INVALID UNLOCK LEVEL] " << idHub << std::endl;
@@ -97,7 +100,22 @@ std::unique_ptr<Domain::Hub> HubFactory::createHub( const std::string& worldPath
 
             hub->addUnlockCost( cost );
         }
+
+        for ( const Json::Value& requirementJson : unlockJson[ "requires" ] ) {
+            Domain::HubRequirement requirement;
+            requirement.setIdHub( requirementJson[ "hub" ].asString() );
+            requirement.setStage( requirementJson[ "stage" ].asInt() );
+
+            if ( requirement.idHub().empty() || requirement.idHub() == idHub || requirement.stage() < 1 ) {
+                std::cerr << "HubFactory::createHub [INVALID UNLOCK REQUIREMENT] hub '" << requirement.idHub() << "' stage " << requirement.stage() << " in hub " << idHub << std::endl;
+                return nullptr;
+            }
+
+            hub->addUnlockRequirement( requirement );
+        }
     }
+
+    createMapPosition( hubJson[ "map" ], *hub );
 
     hub->setActions( ActionFactory::createHubActions( hubJson[ "actions" ], hubPath + "hub.json" ) );
 
@@ -125,6 +143,17 @@ std::unique_ptr<Domain::Hub> HubFactory::createHub( const std::string& worldPath
     std::cout << "HubFactory::createHub Number of stages loaded: " << hub->stages().size() << std::endl;
 
     return hub;
+}
+
+void HubFactory::createMapPosition( const Json::Value& mapJson, Domain::Hub& hub ) {
+    const bool valid = mapJson.isObject() && mapJson[ "x" ].isInt() && mapJson[ "y" ].isInt() && mapJson[ "x" ].asInt() >= 0 && mapJson[ "x" ].asInt() <= MAP_WIDTH && mapJson[ "y" ].asInt() >= 0 && mapJson[ "y" ].asInt() <= MAP_HEIGHT;
+
+    if ( !valid ) {
+        std::cerr << "HubFactory::createMapPosition [INVALID OR MISSING MAP POSITION] hub " << hub.id() << " (needs integer x in 0.." << MAP_WIDTH << " and y in 0.." << MAP_HEIGHT << "); using the center" << std::endl;
+        return;
+    }
+
+    hub.setMapPosition( mapJson[ "x" ].asInt(), mapJson[ "y" ].asInt() );
 }
 
 void HubFactory::createScene( const std::string& worldPath, const Json::Value& sceneJson, Domain::Hub& hub ) {
@@ -237,13 +266,14 @@ std::vector<Domain::HubHotspot> HubFactory::createHotspots( const std::string& w
         hotspot.setX( hotspotJson[ "x" ].asInt() );
         hotspot.setY( hotspotJson[ "y" ].asInt() );
 
-        const bool hasAction = hotspotJson.isMember( "action" );
-        const bool hasScreen = hotspotJson.isMember( "screen" );
+        const Domain::HotspotType hotspotType = Domain::HotspotHelper::stringToType( hotspotJson[ "type" ].asString() );
 
-        if ( hotspot.id().empty() || hasAction == hasScreen ) {
-            std::cerr << "HubFactory::createHotspots [INVALID HOTSPOT] '" << hotspot.id() << "' in hub " << hub.id() << " (needs an id and exactly one of action or screen)" << std::endl;
+        if ( hotspot.id().empty() || hotspotType == Domain::HotspotType::UNKNOWN ) {
+            std::cerr << "HubFactory::createHotspots [INVALID HOTSPOT] '" << hotspot.id() << "' in hub " << hub.id() << " (needs an id and a known type, got '" << hotspotJson[ "type" ].asString() << "')" << std::endl;
             continue;
         }
+
+        hotspot.setType( hotspotType );
 
         if ( hotspot.tone() != "action" && hotspot.tone() != "danger" ) {
             std::cerr << "HubFactory::createHotspots [UNKNOWN TONE] " << hotspot.tone() << " in hotspot " << hotspot.id() << " of hub " << hub.id() << std::endl;
@@ -261,36 +291,18 @@ std::vector<Domain::HubHotspot> HubFactory::createHotspots( const std::string& w
             continue;
         }
 
-        if ( hasScreen ) {
-            const std::string screen = hotspotJson[ "screen" ].asString();
+        hasCombatHotspot = hasCombatHotspot || hotspotType == Domain::HotspotType::COMBAT;
 
-            if ( screen != "hero" && screen != "bag" && screen != "map" && screen != "combat" ) {
-                std::cerr << "HubFactory::createHotspots [UNKNOWN SCREEN] " << screen << " in hotspot " << hotspot.id() << " of hub " << hub.id() << std::endl;
-                continue;
-            }
-
-            hotspot.setScreen( screen );
-            hasCombatHotspot = hasCombatHotspot || screen == "combat";
-
-        } else {
-            const Domain::ActionType actionType = Domain::ActionHelper::stringToType( hotspotJson[ "action" ].asString() );
-
-            if ( actionType == Domain::ActionType::UNKNOWN ) {
-                std::cerr << "HubFactory::createHotspots [UNKNOWN ACTION] " << hotspotJson[ "action" ].asString() << " in hotspot " << hotspot.id() << " of hub " << hub.id() << std::endl;
-                continue;
-            }
-
+        if ( hotspot.actionType() != Domain::ActionType::UNKNOWN ) {
             bool inHub = false;
 
             for ( const auto& action : hub.actions() ) {
-                inHub = inHub || action.type() == actionType;
+                inHub = inHub || action.type() == hotspot.actionType();
             }
 
             if ( !inHub ) {
-                std::cerr << "HubFactory::createHotspots [ACTION NOT IN HUB] " << hotspotJson[ "action" ].asString() << " in hotspot " << hotspot.id() << " of hub " << hub.id() << std::endl;
+                std::cerr << "HubFactory::createHotspots [ACTION NOT IN HUB] " << hotspotJson[ "type" ].asString() << " in hotspot " << hotspot.id() << " of hub " << hub.id() << std::endl;
             }
-
-            hotspot.setActionType( actionType );
         }
 
         if ( hotspotJson.isMember( "art" ) ) {

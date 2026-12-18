@@ -3,6 +3,7 @@
 #include <exception>
 #include <iostream>
 
+#include <Domain/World/HotspotHelper.h>
 #include <Engine/Message/MessageReceiverType.h>
 
 namespace Engine {
@@ -229,6 +230,10 @@ void WorldInstance::handleMessage( const std::string& sessionId, const MessageRe
         travelToHub( sessionId, characterInstance, stageInstance, payload[ "hub" ].asString() );
         break;
 
+    case Engine::MessageReceiverType::WORLD_MAP_GET:
+        sendWorldMap( characterInstance );
+        break;
+
         // --- Character and Stage ---
     case Engine::MessageReceiverType::CHARACTER_STAGE_NEXT: {
         if ( !characterInstance->character().stage().completed() ) {
@@ -271,7 +276,7 @@ void WorldInstance::unlockHub( CharacterInstance* characterInstance, const std::
         return;
     }
 
-    if ( character.progression().level() < hub->unlockMinLevel() ) {
+    if ( character.progression().level() < hub->unlockMinLevel() || !areRequirementsMet( character, *hub ) ) {
         return;
     }
 
@@ -377,38 +382,148 @@ void WorldInstance::sendHubMessages( CharacterInstance* characterInstance ) {
     hubPayload[ "hub" ] = hubJson;
     characterInstance->sendMessage( MessageSenderType::HUB, hubPayload );
 
-    Json::Value routesJson( Json::arrayValue );
+    sendWorldMap( characterInstance );
+}
 
-    for ( const std::string& neighborId : _world->neighbors( currentHub->id() ) ) {
-        Domain::Hub* neighbor = _world->hubById( neighborId );
+void WorldInstance::sendWorldMap( CharacterInstance* characterInstance ) {
+    Domain::Character& character = characterInstance->character();
 
-        if ( !neighbor ) {
+    Json::Value hubsJson( Json::arrayValue );
+    Json::Value linksJson( Json::arrayValue );
+    std::set<std::string> discovered;
+
+    for ( const auto& hub : _world->hubs() ) {
+        if ( isHubDiscovered( character, *hub ) ) {
+            discovered.insert( hub->id() );
+        }
+    }
+
+    for ( const auto& hub : _world->hubs() ) {
+        if ( discovered.find( hub->id() ) == discovered.end() ) {
             continue;
         }
 
-        Json::Value costsJson( Json::arrayValue );
+        const bool unlocked = isHubUnlocked( character, *hub );
 
-        for ( const auto& cost : neighbor->unlockCosts() ) {
-            Json::Value costJson;
-            costJson[ "id" ] = cost.id();
-            costJson[ "amount" ] = cost.amount();
-            costsJson.append( costJson );
+        Json::Value hubJson;
+        hubJson[ "id" ] = hub->id();
+        hubJson[ "name" ] = hub->name();
+        hubJson[ "description" ] = hub->description();
+        hubJson[ "x" ] = hub->mapX();
+        hubJson[ "y" ] = hub->mapY();
+        hubJson[ "current" ] = hub->id() == character.idHub();
+        hubJson[ "adjacent" ] = _world->connected( character.idHub(), hub->id() );
+        hubJson[ "unlocked" ] = unlocked;
+        hubJson[ "activities" ] = activitiesJson( *hub );
+
+        if ( !unlocked ) {
+            hubJson[ "unlock" ] = unlockJson( character, *hub );
         }
 
-        Json::Value routeJson;
-        routeJson[ "id" ] = neighbor->id();
-        routeJson[ "name" ] = neighbor->name();
-        routeJson[ "description" ] = neighbor->description();
-        routeJson[ "unlocked" ] = isHubUnlocked( character, *neighbor );
-        routeJson[ "minLevel" ] = neighbor->unlockMinLevel();
-        routeJson[ "cost" ] = costsJson;
+        hubsJson.append( hubJson );
 
-        routesJson.append( routeJson );
+        for ( const std::string& neighborId : _world->neighbors( hub->id() ) ) {
+            if ( hub->id() < neighborId && discovered.find( neighborId ) != discovered.end() ) {
+                Json::Value linkJson;
+                linkJson[ "from" ] = hub->id();
+                linkJson[ "to" ] = neighborId;
+                linksJson.append( linkJson );
+            }
+        }
     }
 
-    Json::Value routesPayload;
-    routesPayload[ "routes" ] = routesJson;
-    characterInstance->sendMessage( MessageSenderType::HUB_ROUTES, routesPayload );
+    Json::Value payload;
+    payload[ "hubs" ] = hubsJson;
+    payload[ "links" ] = linksJson;
+    characterInstance->sendMessage( MessageSenderType::WORLD_MAP, payload );
+}
+
+Json::Value WorldInstance::activitiesJson( const Domain::Hub& hub ) const {
+    Json::Value activities( Json::arrayValue );
+    std::set<std::string> seen;
+
+    for ( const auto& hotspot : hub.hotspots() ) {
+        if ( !Domain::HotspotHelper::isActivity( hotspot.type() ) ) {
+            continue;
+        }
+
+        const std::string type = Domain::HotspotHelper::typeToString( hotspot.type() );
+
+        if ( seen.insert( type ).second ) {
+            activities.append( type );
+        }
+    }
+
+    return activities;
+}
+
+Json::Value WorldInstance::unlockJson( Domain::Character& character, const Domain::Hub& hub ) const {
+    Json::Value costsJson( Json::arrayValue );
+
+    for ( const auto& cost : hub.unlockCosts() ) {
+        Json::Value costJson;
+        costJson[ "id" ] = cost.id();
+        costJson[ "amount" ] = cost.amount();
+        costsJson.append( costJson );
+    }
+
+    Json::Value requiresJson( Json::arrayValue );
+
+    for ( const auto& requirement : hub.unlockRequirements() ) {
+        const Domain::Hub* required = _world->hubById( requirement.idHub() );
+
+        Json::Value requirementJson;
+        requirementJson[ "hub" ] = requirement.idHub();
+        requirementJson[ "hubName" ] = required ? required->name() : requirement.idHub();
+        requirementJson[ "stage" ] = requirement.stage();
+        requirementJson[ "met" ] = isRequirementMet( character, requirement );
+        requiresJson.append( requirementJson );
+    }
+
+    Json::Value json;
+    json[ "minLevel" ] = hub.unlockMinLevel();
+    json[ "cost" ] = costsJson;
+    json[ "requires" ] = requiresJson;
+
+    return json;
+}
+
+bool WorldInstance::isRequirementMet( Domain::Character& character, const Domain::HubRequirement& requirement ) const {
+    auto iterator = character.hubs().find( requirement.idHub() );
+
+    if ( iterator == character.hubs().end() ) {
+        return false;
+    }
+
+    const Domain::CharacterStage& progress = iterator->second;
+
+    return progress.stageLevel() > requirement.stage() || ( progress.stageLevel() == requirement.stage() && progress.completed() );
+}
+
+bool WorldInstance::areRequirementsMet( Domain::Character& character, const Domain::Hub& hub ) const {
+    for ( const auto& requirement : hub.unlockRequirements() ) {
+        if ( !isRequirementMet( character, requirement ) ) {
+            return false;
+        }
+    }
+
+    return true;
+}
+
+bool WorldInstance::isHubDiscovered( Domain::Character& character, const Domain::Hub& hub ) const {
+    if ( isHubUnlocked( character, hub ) ) {
+        return true;
+    }
+
+    for ( const std::string& neighborId : _world->neighbors( hub.id() ) ) {
+        const Domain::Hub* neighbor = _world->hubById( neighborId );
+
+        if ( neighbor && isHubUnlocked( character, *neighbor ) ) {
+            return true;
+        }
+    }
+
+    return false;
 }
 
 bool WorldInstance::isHubUnlocked( Domain::Character& character, const Domain::Hub& hub ) const {

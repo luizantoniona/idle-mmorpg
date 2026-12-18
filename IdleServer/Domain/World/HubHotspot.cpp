@@ -1,5 +1,7 @@
 #include "HubHotspot.h"
 
+#include "HotspotHelper.h"
+
 namespace Domain {
 
 HubHotspot::HubHotspot() :
@@ -7,9 +9,8 @@ HubHotspot::HubHotspot() :
     _label( "" ),
     _caption( "" ),
     _tone( "action" ),
-    _screen( "" ),
     _art( "" ),
-    _actionType( ActionType::UNKNOWN ),
+    _type( HotspotType::UNKNOWN ),
     _scale( 1.0 ),
     _x( 0 ),
     _y( 0 ) {
@@ -18,18 +19,19 @@ HubHotspot::HubHotspot() :
 Json::Value HubHotspot::toJson() const {
     Json::Value values;
     values[ "id" ] = _id;
+    values[ "type" ] = HotspotHelper::typeToString( _type );
     values[ "label" ] = _label;
     values[ "caption" ] = _caption;
     values[ "tone" ] = _tone;
     values[ "x" ] = _x;
     values[ "y" ] = _y;
 
-    if ( _actionType != ActionType::UNKNOWN ) {
-        values[ "actionType" ] = static_cast<int>( _actionType );
+    if ( actionType() != ActionType::UNKNOWN ) {
+        values[ "actionType" ] = static_cast<int>( actionType() );
     }
 
-    if ( !_screen.empty() ) {
-        values[ "screen" ] = _screen;
+    if ( !screen().empty() ) {
+        values[ "screen" ] = screen();
     }
 
     if ( !_art.empty() ) {
@@ -72,14 +74,6 @@ void HubHotspot::setTone( const std::string& tone ) {
     _tone = tone;
 }
 
-std::string HubHotspot::screen() const {
-    return _screen;
-}
-
-void HubHotspot::setScreen( const std::string& screen ) {
-    _screen = screen;
-}
-
 std::string HubHotspot::art() const {
     return _art;
 }
@@ -88,20 +82,28 @@ void HubHotspot::setArt( const std::string& art ) {
     _art = art;
 }
 
+HotspotType HubHotspot::type() const {
+    return _type;
+}
+
+void HubHotspot::setType( HotspotType type ) {
+    _type = type;
+}
+
+ActionType HubHotspot::actionType() const {
+    return HotspotHelper::actionType( _type );
+}
+
+std::string HubHotspot::screen() const {
+    return HotspotHelper::screen( _type );
+}
+
 double HubHotspot::scale() const {
     return _scale;
 }
 
 void HubHotspot::setScale( double scale ) {
     _scale = scale;
-}
-
-ActionType HubHotspot::actionType() const {
-    return _actionType;
-}
-
-void HubHotspot::setActionType( ActionType actionType ) {
-    _actionType = actionType;
 }
 
 int HubHotspot::x() const {

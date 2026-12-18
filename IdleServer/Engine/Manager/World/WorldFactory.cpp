@@ -46,6 +46,16 @@ std::unique_ptr<Domain::World> WorldFactory::createWorld( const std::string& map
         return nullptr;
     }
 
+    for ( const auto& hub : world->hubs() ) {
+        for ( const auto& requirement : hub->unlockRequirements() ) {
+            Domain::Hub* required = world->hubById( requirement.idHub() );
+
+            if ( !required || !required->hasStageByLevel( requirement.stage() ) ) {
+                std::cerr << "WorldFactory::createWorld [UNKNOWN UNLOCK REQUIREMENT] hub " << hub->id() << " requires stage " << requirement.stage() << " of '" << requirement.idHub() << "', which does not exist" << std::endl;
+            }
+        }
+    }
+
     if ( world->hubs().size() > 1 ) {
         Json::Value routesJson = Helper::JsonHelper::loadJsonFile( mapPath + "routes.json" );
 

@@ -8,14 +8,15 @@
             { "type": "ITEM", "id": "coin_copper", "amount": 20 }
         ]
     },
+    "map": { "x": 760, "y": 420 },
     "scene": {
         "background": "backgrounds/outpost.svg",
         "hero": { "x": 400, "y": 698 },
         "hotspots": [
-            { "id": "training", "label": "Outpost Yard", "caption": "Train", "x": 213, "y": 656, "tone": "action", "action": "TRAIN", "art": "buildings/training_yard.svg", "scale": 0.8 },
-            { "id": "mine", "label": "Outpost Quarry", "caption": "Mine", "x": 1165, "y": 656, "tone": "action", "action": "MINING", "art": "buildings/copper_mine.svg" },
-            { "id": "arena", "label": "Outpost Pit", "caption": "Combat", "x": 650, "y": 656, "tone": "danger", "screen": "combat", "art": "buildings/arena_gate.svg", "scale": 0.8 },
-            { "id": "beacon", "label": "Beacon", "caption": "Travel", "x": 930, "y": 656, "tone": "action", "screen": "map", "art": "buildings/beacon_tower.svg", "scale": 0.6 }
+            { "id": "training", "type": "TRAIN", "label": "Outpost Yard", "caption": "Train", "x": 213, "y": 656, "tone": "action", "art": "buildings/training_yard.svg", "scale": 0.8 },
+            { "id": "mine", "type": "MINING", "label": "Outpost Quarry", "caption": "Mine", "x": 1165, "y": 656, "tone": "action", "art": "buildings/copper_mine.svg" },
+            { "id": "arena", "type": "COMBAT", "label": "Outpost Pit", "caption": "Combat", "x": 650, "y": 656, "tone": "danger", "art": "buildings/arena_gate.svg", "scale": 0.8 },
+            { "id": "beacon", "type": "MAP", "label": "Beacon", "caption": "Travel", "x": 930, "y": 656, "tone": "action", "art": "buildings/beacon_tower.svg", "scale": 0.6 }
         ]
     },
     "actions": [

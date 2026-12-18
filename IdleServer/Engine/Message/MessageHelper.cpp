@@ -16,6 +16,7 @@ MessageReceiverType MessageHelper::stringToType( const std::string& type ) {
 
         { "CHARACTER_HUB_UNLOCK", MessageReceiverType::CHARACTER_HUB_UNLOCK },
         { "CHARACTER_HUB_TRAVEL", MessageReceiverType::CHARACTER_HUB_TRAVEL },
+        { "WORLD_MAP_GET", MessageReceiverType::WORLD_MAP_GET },
 
         { "COMBAT_ROOM_CREATE", MessageReceiverType::COMBAT_ROOM_CREATE },
         { "COMBAT_ROOM_ENTER", MessageReceiverType::COMBAT_ROOM_ENTER },
@@ -66,8 +67,8 @@ std::string MessageHelper::typeToString( const MessageSenderType type ) {
     // --- Hub Updates ---
     case MessageSenderType::HUB:
         return "HUB";
-    case MessageSenderType::HUB_ROUTES:
-        return "HUB_ROUTES";
+    case MessageSenderType::WORLD_MAP:
+        return "WORLD_MAP";
 
     // --- Combat Rooms Updates ---
     case MessageSenderType::COMBAT_ROOMS:

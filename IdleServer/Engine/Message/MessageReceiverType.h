@@ -18,6 +18,7 @@ enum class MessageReceiverType {
     // --- Hubs ---
     CHARACTER_HUB_UNLOCK,
     CHARACTER_HUB_TRAVEL,
+    WORLD_MAP_GET,
 
     // --- Combat Rooms Updates ---
     COMBAT_ROOM_CREATE,
