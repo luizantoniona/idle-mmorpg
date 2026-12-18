@@ -40,27 +40,6 @@ This project was envisioned, created, and is maintained by:
   - Responsible for rendering the game UI, receiving real-time updates via WebSocket, and sending player actions to the server.
   - Built with **Angular** and **Typescript**.
 
-### 🖼️ **Images**:  
-**Login Page:**
-<div align="center">
-  <img src="documentation/images/01_login.png" alt="Login" height="400"/>
-</div>
-
-**Account Page:**
-<p align="center">
-  <img src="documentation/images/02_account.png" alt="Account" height="400"/>
-</p>
-
-**Game Page:**
-<p align="center">
-  <img src="documentation/images/03_game.png" alt="Game" height="400"/>
-</p>
-
-**Combat:**
-<p align="center">
-  <img src="documentation/images/04_combat.png" alt="Game" height="400"/>
-</p>
-
 ## 🧩 [`IdleData`](https://github.com/luizantoniona/idle-mmorpg/tree/main/IdleData)
 - **Data Project** – static JSON definitions consumed by the server at
   deployment.
