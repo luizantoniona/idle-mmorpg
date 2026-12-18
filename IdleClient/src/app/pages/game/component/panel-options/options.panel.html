@@ -1,10 +1,6 @@
 <div class="options">
     <app-button text="Chat" type="button" [compact]="true" (clickEvent)="onChatClick()"></app-button>
-    <app-button text="Appearance" type="button" [compact]="true" (clickEvent)="onAppearanceClick()"></app-button>
 </div>
 
 <app-chat-popup [visible]="showChat" (closed)="onClose()">
 </app-chat-popup>
-
-<app-appearance-popup [visible]="showAppearance" (closed)="onAppearanceClose()">
-</app-appearance-popup>

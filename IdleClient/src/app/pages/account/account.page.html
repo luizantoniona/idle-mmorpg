@@ -4,7 +4,6 @@
 
         <div class="account">
             <span class="account-name" [title]="'Session: ' + getSessionId()">{{ getUsername() }}</span>
-            <app-button text="Appearance" type="button" (clickEvent)="showAppearance = true"></app-button>
             <app-button text="Logout" type="button" (clickEvent)="logout()"></app-button>
         </div>
     </header>
@@ -30,6 +29,3 @@
         </aside>
     </div>
 </div>
-
-<app-appearance-popup [visible]="showAppearance" (closed)="showAppearance = false">
-</app-appearance-popup>
