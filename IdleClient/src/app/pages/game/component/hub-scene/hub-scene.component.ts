@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, inject } from "@angular/core";
 
-import { HeroFigureComponent } from "../../../../component/game";
+import { HeroFigureComponent, SCENE_HEIGHT, SCENE_WIDTH, SceneViewportDirective } from "../../../../component/game";
 
 import { CharacterAppearance } from "../../../../model";
 
@@ -56,8 +56,6 @@ type SceneMarker = {
     anchored: boolean;
 };
 
-const SCENE_WIDTH = 1280;
-const SCENE_HEIGHT = 900;
 const HOTSPOT_WIDTH = 280;
 const HOTSPOT_HEIGHT = 90;
 const MARKER_GAP = 12;
@@ -74,6 +72,7 @@ const DEFAULT_HERO: ScenePoint = { x: 400, y: 698 };
     styleUrls: ["./hub-scene.component.scss"],
     imports: [
         HeroFigureComponent,
+        SceneViewportDirective,
     ],
 })
 

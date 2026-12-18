@@ -4,6 +4,7 @@ export type { CombatFacing } from "./combat-actor/combat-actor.component";
 export { HeroFigureComponent } from "./hero-figure/hero-figure.component";
 export type { HeroPose } from "./hero-figure/hero-figure.component";
 export { ItemComponent } from "./item/item.component";
+export { SceneViewportDirective, SCENE_HEIGHT, SCENE_WIDTH } from "./scene-viewport/scene-viewport.directive";
 export { SkillTreeComponent } from "./skill-tree/skill-tree.component";
 export { SlotIconComponent } from "./slot-icon/slot-icon.component";
 export { SpellComponent } from "./spell/spell.component";

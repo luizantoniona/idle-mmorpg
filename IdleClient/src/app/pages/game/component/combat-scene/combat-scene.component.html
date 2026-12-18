@@ -1,5 +1,5 @@
 <div class="battle">
-    <svg class="field" viewBox="0 0 1280 900" preserveAspectRatio="xMidYMax slice" role="img"
+    <svg class="field" appSceneViewport preserveAspectRatio="xMidYMax slice" role="img"
         aria-label="Battle between the party and the creatures">
         @for (creature of creatures; track creature.key) {
         <ellipse [attr.cx]="creature.x" [attr.cy]="creature.y + 2" rx="52" ry="9" fill="#000000" opacity="0.4" />

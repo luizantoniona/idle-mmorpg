@@ -1,9 +1,15 @@
-<svg class="scene" viewBox="0 0 1280 900" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Hub scene">
-    <rect class="ground" [attr.width]="sceneWidth" [attr.height]="sceneHeight" />
+<svg class="scene" appSceneViewport preserveAspectRatio="xMidYMax slice" role="img" aria-label="Hub scene">
+    <rect class="ground" [attr.x]="-sceneWidth" [attr.width]="sceneWidth * 3" [attr.height]="sceneHeight" />
 
     @if (backgroundSrc) {
-    <image class="background" x="0" y="0" preserveAspectRatio="none" [attr.href]="backgroundSrc"
-        [attr.width]="sceneWidth" [attr.height]="sceneHeight" />
+    <g class="background">
+        <image x="0" y="0" preserveAspectRatio="none" [attr.href]="backgroundSrc"
+            [attr.width]="sceneWidth" [attr.height]="sceneHeight" />
+        <image preserveAspectRatio="none" [attr.href]="backgroundSrc" [attr.width]="sceneWidth"
+            [attr.height]="sceneHeight" [attr.transform]="'scale(-1 1)'" />
+        <image preserveAspectRatio="none" [attr.href]="backgroundSrc" [attr.width]="sceneWidth"
+            [attr.height]="sceneHeight" [attr.transform]="'translate(' + sceneWidth * 2 + ' 0) scale(-1 1)'" />
+    </g>
     }
 
     @for (layer of layers; track layer.key) {
