@@ -1,96 +1,137 @@
 # 🗡️ Item
 
-Defines every item that may exist in the world.
+Defines every item that may exist in the world, grouped by **item type**. A type
+is one file that holds what its items share: the equipment slot, the attack
+speed, the mastery (skill line), the spells of that line and the items
+themselves.
 
 ## Structure
 
-- `items.json` – `{ "items": [ "weapon/sword_iron", ... ] }`, paths relative to
-  this folder without `.json`.
-- `categories.json` – the item categories of the world (see below).
-- `slots.json` – the equipment slots and which categories each accepts.
-- Items are grouped in folders by whatever makes sense for the world (here:
-  `consumable/`, `diverse/`, `equipment/`, `offhand/`, `weapon/`). Each item
-  is a JSON file plus its icon next to it. There are no tool items or tool
-  slots: gathering depends only on skills.
+- `items.json` – `{ "types": [ "sword/sword", ... ] }`, paths relative to this
+  folder without `.json`.
+- `<type>/<type>.json` – one folder per type, with the type file and the icons
+  of its items and spells next to it.
+- `slots.json` – the equipment slots with their display `name`.
 
-## Categories
+There are no tool items or tool slots: gathering depends only on skills.
 
-Categories are **data**, not code: a world defines its own. A category can
-have behaviour flags:
+## Type schema
 
 ```json
 {
-    "categories": [
-        { "id": "FOOD", "usable": true },
-        { "id": "SWORD", "skill": "SWORD_MASTERY", "attackSpeed": 3.0 },
-        { "id": "SHIELD", "skill": "SHIELD_MASTERY", "blocks": true }
+    "id": "SWORD",
+    "slot": "WEAPON",
+    "attackSpeed": 3.0,
+    "mastery": {
+        "id": "SWORD_MASTERY",
+        "name": "Sword Mastery",
+        "description": "Increase your accuracy with swords.",
+        "category": "weapon",
+        "experience": { "base": 100, "growth": 1.05 },
+        "milestone": {},
+        "tree": { "branches": [], "nodes": [] }
+    },
+    "spells": [],
+    "items": [
+        {
+            "id": "sword_rusty",
+            "name": "Rusty Sword",
+            "description": "A pitted blade left in a Dawnwick barn.",
+            "icon": "sword_rusty.svg",
+            "price": 5,
+            "combat": { "attack": 2.0, "defense": 0.0 }
+        }
     ]
 }
 ```
 
-- `id` – unique category name, referenced by items and slots.
-- `skill` *(optional)* – skill trained by using an item of this category in
-  combat. It must be a skill id known to the server. It is also the skill line
-  whose spells an equipped item of this category allows the character to cast,
-  whatever the item is (a spellbook such as `TOME_INVOCATION`, a staff, a
-  wand...).
-- `attackSpeed` *(optional)* – seconds between attacks; set it on weapon
-  categories. Without it the category is not a weapon.
-- `blocks` *(optional)* – items of this category can block hits when they are
-  equipped in the offhand slot (uses `skill` for the block chance).
+### Type fields
+
+- `id` – unique, stable. It is also the `category` every item of the type
+  carries in the network messages.
+- `slot` *(optional)* – the equipment slot an item of this type fits (an `id`
+  from `slots.json`). Without it the type cannot be equipped (food, ores, fish).
+  The server refuses to equip an item in a slot other than its type's.
+- `attackSpeed` *(optional)* – seconds between attacks; set it on weapon types.
+  An item may override it with its own `attackSpeed`.
+- `blocks` *(optional)* – items of this type can block hits when equipped in the
+  offhand slot (uses the mastery for the block chance).
 - `usable` *(optional)* – items can be consumed from the inventory.
+- `mastery` *(optional)* – the skill line of the type, see below.
+- `spells` *(optional)* – spells of that line, see below. Needs a `mastery`.
+- `items` – the items of the type (can be empty).
+
+### Item fields
+
+- `id` – unique across **all** types, stable.
+- `name`, `description`, `icon`, `price`.
+- `attackSpeed` *(optional)* – replaces the type's.
+- `bonus` – `{ "skill": "MINING", "value": 1 }`; leave out when there is none.
+- `combat` – `{ "attack": 2.0, "defense": 0.0 }`; used by equipment, weapons and
+  off-hands.
+- `effects` – used by consumables: `health`, `mana` and `stamina` are applied
+  **every second** for `duration` **seconds**.
+
+## Mastery
+
+A **mastery** is the skill a character trains by using items of the type (Sword
+Mastery, Shield Mastery, Invocation...). It is a skill like any other, with the
+same fields as in `Skill/README.md` (`id`, `name`, `description`, `category`,
+`experience`, `milestone`, optional `tree`), but it lives inside the type.
+
+- The mastery `id` must be a skill known to the server; a new one needs server
+  code. Skills with no item (gathering, vitals) stay in `Skill/`.
+- It is also the **skill line the type enables**: an equipped item of the type
+  (weapon or offhand) lets the character cast the line's spells, and the
+  mastery's tree bonuses only count while such an item is equipped. Any item
+  works (spellbook, staff, wand...); nothing is specific to spellbooks.
+- A type without `mastery` trains no skill (food, ore, rings...).
+- `FIST_MASTERY` is the mastery used when no weapon is equipped; its type has no
+  `slot` and no items.
+
+## Spells
+
+A type with a mastery may declare the spells of that line:
+
+```json
+"spells": [
+    {
+        "id": "lightning_bolt",
+        "name": "Lightning Bolt",
+        "description": "Strikes the target with a bolt of lightning.",
+        "icon": "lightning_bolt.gif",
+        "type": "attack",
+        "manaCost": 10,
+        "cooldown": 5,
+        "effect": { "type": "damage", "value": 10 }
+    }
+]
+```
+
+- The spell belongs to the type's mastery; there is no `skill` field. A
+  character learns it by buying a `SPELL` node of the mastery tree whose
+  `effect.spell` is the spell id. A spell that is in no tree cannot be learned,
+  and a `SPELL` node of another type's spell is reported at boot.
+- `type` – free text (`attack`, `healing`); only the `effect` decides what the
+  spell does.
+- `manaCost` – mana paid when the cast succeeds.
+- `cooldown` – seconds.
+- `effect.type` – `damage` (hits the first living creature) or `heal` (restores
+  the caster's health); any other value makes the spell uncastable. `value` is
+  the amount.
+- Casting grants experience in the mastery, like a weapon hit does.
 
 ## Slots
 
 The equipment slots themselves (`HELMET`, `ARMOR`, `LEG`, `BOOT`, `WEAPON`,
-`OFFHAND`, `AMULET`, `RING`) are fixed by the server. `slots.json` gives each
-one a display `name` and the categories it accepts; the server refuses to
-equip an item whose category is not accepted by the slot.
-
-```json
-{ "slots": [ { "id": "WEAPON", "name": "Weapon", "categories": [ "AXE", "DAGGER", "SWORD" ] } ] }
-```
-
-## Item schema
-
-```json
-{
-    "id": "food_cheese",
-    "type": "CONSUMABLE",
-    "category": "FOOD",
-    "name": "Cheese",
-    "description": "A simple chunk of cheese.",
-    "icon": "food_cheese.gif",
-    "price": 5,
-    "bonus": {},
-    "combat": {},
-    "effects": {
-        "duration": 10,
-        "health": 1,
-        "mana": 1,
-        "stamina": 1
-    }
-}
-```
-
-### Fields
-
-- `id` – unique, stable identifier.
-- `type` – free text used only to group items (it has no behaviour). Must
-  not be empty.
-- `category` – an `id` from `categories.json`. It decides the slot the item
-  fits, the trained skill and the attack speed.
-- `name`, `description`, `icon`, `price`.
-- `bonus` – `{ "skill": "MINING", "value": 1 }`; empty when there is none.
-- `combat` – `{ "attack": 2.0, "defense": 0.0 }`; used by equipment, weapons
-  and off-hands.
-- `effects` – used by consumables: `health`, `mana` and `stamina` are applied
-  **every second** for `duration` **seconds**.
+`OFFHAND`, `AMULET`, `RING`) are fixed by the server. `slots.json` only gives
+each one a display `name`; which types fit a slot comes from the types'
+`slot`.
 
 ## Editing tips
 
-- Add the item path to `items.json`.
-- An item with an empty `type` or a `category` that is not in
-  `categories.json` is skipped (logged at boot). A slot that lists an unknown
-  category logs a warning.
+- Add a type to `items.json`; add an item to the `items` of its type.
+- A type with an empty or duplicated `id`, an item without `id` or with an id
+  that already exists, a `mastery` with an unknown id and a `slot` that is not
+  in `slots.json` are logged at boot (the offending entry is skipped).
 - The icon file name must be unique across all modules.

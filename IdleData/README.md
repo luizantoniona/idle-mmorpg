@@ -6,14 +6,12 @@ schema the server reads.
 
 ### ✅ Modules
 
-- [🗡️ `Item`](./Item/README.md) – consumables,
-  equipment, weapons, tools and materials.
+- [🗡️ `Item`](./Item/README.md) – item types: each holds its items, and, for
+  weapons, shields and tomes, the mastery (skill line, tree) and the spells.
 - [🐾 `Creature`](./Creature/README.md) – creatures,
   their stats and loot.
-- [🤺 `Skill`](./Skill/README.md) – skills and their
-  experience curves.
-- [🔮 `Spell`](./Spell/README.md) – spells (not wired
-  into gameplay yet).
+- [🤺 `Skill`](./Skill/README.md) – gathering and vitals skills, their
+  experience curves and the skill tree format.
 - [⚡ `Action`](./Action/README.md) – idle activities
   and their options.
 - [🗺️ `World`](./World/README.md) – stages, creatures,
@@ -24,8 +22,8 @@ schema the server reads.
 ### 📏 Conventions
 
 - **Index files.** Every module has an index (`items.json`, `creatures.json`,
-  `skills.json`, `spells.json`, `actions.json`, `world.json`). A file that is
-  not listed in its index is not loaded.
+  `skills.json`, `actions.json`, `world.json`). A file that is not listed in
+  its index is not loaded.
 - **Ids are stable.** `id` values are stored in player saves; renaming one
   breaks existing characters.
 - **Time is in seconds.** `duration`, `cooldown` and `speed` are written in
@@ -33,13 +31,13 @@ schema the server reads.
 - **Icons live next to their JSON** and are referenced by file name. The file
   name is the image key served at `/image/{name}`, so it must be unique across
   all modules.
-- **Enum-backed fields** (item `type`/`category`, skill and action `id`,
+- **Enum-backed fields** (skill and mastery `id`, action `id`, hotspot `type`,
   milestone `type`) must match a value known to the server. A new value needs
-  server code before it can be used in data.
+  server code before it can be used in data. Item types are data.
 - **Currencies** (`coin_copper`, `coin_silver`, `coin_gold`) are handled by the
   server and have no item file; they can be used in loot and rewards.
-- **Load order matters for references**: items, creatures, skills, spells,
-  actions, then the world.
+- **Load order matters for references**: items (which also declare masteries
+  and spells), creatures, skills, actions, then the world.
 
 ### 🔎 Startup validation
 

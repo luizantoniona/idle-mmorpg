@@ -5,8 +5,10 @@ Skills a character levels up by using them.
 ## Structure
 
 - `skills.json` – `{ "skills": [ "gathering/mining", ... ] }`.
-- Folders group skills by category: `gathering/`, `magic/`, `vitals/`,
-  `weapon/`.
+- Folders group skills by category: `gathering/` and `vitals/`.
+- Skills tied to an item type (weapon, shield and magic **masteries**) are not
+  here: they are declared by their item type, see `Item/README.md`. The schema
+  below applies to both.
 
 ## Skill schema
 
@@ -23,8 +25,9 @@ Skills a character levels up by using them.
 
 ### Fields
 
-- `id` – must match a skill known to the server (`MINING`, `SWORD_MASTERY`,
-  `VITALITY`, ...). A new skill needs server code.
+- `id` – must match a skill known to the server (`MINING`, `VITALITY`,
+  `SWORD_MASTERY`, ...). A new skill needs server code: skills are fixed, only
+  their numbers and trees are data.
 - `category`, `name`, `description`.
 - `experience.base` / `experience.growth` – experience curve per level.
 - `milestone` – optional reward every `interval` levels: `type` is one of
@@ -61,12 +64,13 @@ no respec yet. A node can be bought several times (ranks).
   only require nodes **declared before it**, which rules out cycles.
 - `effect.type` – `ATTACK_BONUS` or `DEFENSE_BONUS` (adds `perRank` times the
   bought rank) or `SPELL` (`spell` is a spell id, `maxRank` must be 1; the
-  spell must belong to this skill, see `Spell/README.md`).
+  spell must be declared by the same item type, see `Item/README.md`). Only
+  masteries have spells.
 
-Bonus effects count only while an item of the skill is equipped: the weapon
-of that skill (or no weapon for `FIST_MASTERY`), or an item of that skill's line
-in the weapon or offhand slot (see `Item/README.md`). Buying a `SPELL` node
-teaches the spell, and the spell can only be cast with that node bought.
+Bonus effects count only while an item of the mastery is equipped: the weapon
+of that mastery (or no weapon for `FIST_MASTERY`), or an item of its type in the
+weapon or offhand slot (see `Item/README.md`). Buying a `SPELL` node teaches the
+spell, and the spell can only be cast with that node bought.
 
 An invalid node is skipped and logged at boot. A spell that is in no skill tree
 is reported too.
@@ -75,5 +79,5 @@ is reported too.
 
 Weapon skills grow with combat and training, vitals skills grow when the
 vital is spent or lost, and magic skills grow when a spell of that skill is
-cast (`skill` in the spell data, see `Spell/README.md`). Gathering skills exist
-as data but nothing grants them experience yet.
+cast (see `Item/README.md`). Gathering skills grow with their action
+(`MINING`, `WOODCUTTING`, `FISHING`, `HERBALISM`).

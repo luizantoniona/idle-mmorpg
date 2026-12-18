@@ -74,7 +74,6 @@ This project was envisioned, created, and is maintained by:
     - [🐾 `Creature`](IdleData/Creature/README.md)
     - [🗡️ `Item`](IdleData/Item/README.md)
     - [🤺 `Skill`](IdleData/Skill/README.md)
-    - [🔮 `Spell`](IdleData/Spell/README.md)
     - [🗺️ `World`](IdleData/World/README.md)
     - [⚙️ `Configuration`](IdleData/Configuration/README.md)
 
