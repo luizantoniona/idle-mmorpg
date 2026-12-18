@@ -138,21 +138,19 @@ To unlock or travel to a hub, the character must be in a hub linked to it.
 A hub with no route path from the starting hub is reported at boot. In this
 repository the starting village `dawnwick` is linked to its gathering areas
 and to `lantern_crossroads` (unlocked by finishing the village's stage 6),
-which leads to `saltmere`. The `main_city` and `outpost` folders are shelved: they are not in
-`world.json`, so they are not loaded.
-
+which leads to `saltmere`.
 ## Stage schema
 
 ```json
 {
     "level": 5,
     "creatures": [
-        { "id": "rat", "amount": 3 },
-        { "id": "cave_rat", "amount": 1 }
+        { "id": "field_rat", "amount": 3 },
+        { "id": "carrion_crow", "amount": 1 }
     ],
     "objectives": [
-        { "type": "KILL", "target": "rat", "amount": 20 },
-        { "type": "KILL", "target": "cave_rat", "amount": 5 }
+        { "type": "KILL", "target": "field_rat", "amount": 20 },
+        { "type": "KILL", "target": "carrion_crow", "amount": 5 }
     ],
     "rewards": [
         { "type": "ITEM", "id": "coin_copper", "amount": 30 }
