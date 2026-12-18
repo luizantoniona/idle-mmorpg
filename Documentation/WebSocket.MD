@@ -83,6 +83,7 @@ The client sends events to the server to perform actions or request changes:
   "payload": {
     "id": 1,
     "name": "Zeldar",
+    "appearance": { "body": "slim", "skinTone": "fair", "hair": "short", "hairColor": "black" },
     "equipment": { /* ... */ },
     "inventory": [ /* ... */ ],
     "vitals": { "health": 100, "mana": 50, "stamina": 80 },

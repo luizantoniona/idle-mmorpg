@@ -110,9 +110,19 @@ Response:
 **Request body** *(application/json)*:
 ```json
 {
-  "name": "Character Name"
+  "name": "Character Name",
+  "appearance": {
+    "body": "slim",
+    "skinTone": "fair",
+    "hair": "short",
+    "hairColor": "black"
+  }
 }
 ```
+
+`appearance` is optional, and so is each of its fields: a missing field gets the
+first option of the catalog (see `GET /appearance`). Values are catalog ids, never
+free colors.
 
 **Success Response** *(201 Created)*:
 ```json
@@ -123,9 +133,38 @@ Response:
 ```
 
 Errors:
-- *400 Bad Request* if the payload is malformed or missing `name`.
+- *400 Bad Request* if the payload is malformed, missing `name`, or has an
+  `appearance` that is not an object or uses an id outside the catalog.
 - *401 Unauthorized* when the session is invalid.
 - *500 Internal Server Error* on unexpected failures.
+
+---
+
+## 🎨 GET /appearance
+
+**Description:** Returns the catalog of appearance options a character can be
+created with. The first option of each field is the default.
+
+**Request headers:**
+```json
+{
+  "Authorization": "X-Session 5f5c...7a"
+}
+```
+
+**Success Response** *(200 OK)*:
+```json
+{
+  "body": [ { "id": "slim", "name": "Slim" } ],
+  "skinTone": [ { "id": "fair", "name": "Fair", "color": "#f3d9c2" } ],
+  "hair": [ { "id": "short", "name": "Short" } ],
+  "hairColor": [ { "id": "black", "name": "Black", "color": "#1f1b1c" } ]
+}
+```
+
+`color` (`#rrggbb`) is present only on the palette fields (`skinTone`, `hairColor`).
+
+Errors: *401 Unauthorized* when the session is invalid.
 
 ---
 
@@ -181,6 +220,7 @@ Response:
   {
     "id": 1,
     "name": "Zeldar",
+    "appearance": { "body": "slim", "skinTone": "fair", "hair": "short", "hairColor": "black" },
     ...
   }
 ]

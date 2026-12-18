@@ -6,6 +6,8 @@ schema the server reads.
 
 ### ✅ Modules
 
+- [🎨 `Appearance`](./Appearance/README.md) – what a player can pick for the
+  character's look (body, skin tone, hair, hair color).
 - [🗡️ `Item`](./Item/README.md) – item types: each holds its items, and, for
   weapons, shields and tomes, the mastery (skill line, tree) and the spells.
 - [🐾 `Creature`](./Creature/README.md) – creatures,
@@ -21,7 +23,8 @@ schema the server reads.
 
 ### 📏 Conventions
 
-- **Index files.** Every module has an index (`items.json`, `creatures.json`,
+- **Index files.** Every module has an index (`appearance.json` is the catalog
+  itself, `items.json`, `creatures.json`,
   `skills.json`, `actions.json`, `world.json`). A file that is not listed in
   its index is not loaded.
 - **Ids are stable.** `id` values are stored in player saves; renaming one
