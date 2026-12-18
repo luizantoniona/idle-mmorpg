@@ -39,6 +39,10 @@
         @case ('map') {
         <app-hub-panel class="fill" [character]="character!" [worldMap]="worldMap"></app-hub-panel>
         }
+        @case ('salon') {
+        <app-salon-panel class="salon" [character]="character!" [editCost]="appearanceEditCost"
+            (confirmed)="onAppearanceConfirmed($event)"></app-salon-panel>
+        }
         @case ('combat') {
         <app-combat-rooms-panel class="fill" [character]="character!" [rooms]="combatRooms"></app-combat-rooms-panel>
         }

@@ -5,15 +5,15 @@ import { Subscription } from "rxjs";
 import {
     ActionChoicePopup, CharacterDataPanel, CharacterEquipmentPanel, CharacterInventoryPanel,
     CharacterSkillsPanel, CharacterSpellsPanel, CombatRoomsPanel, CombatSceneComponent, DockComponent, HeroPanel,
-    HubPanel, HubSceneComponent, OptionsPanel, StagePanel, WalletComponent
+    HubPanel, HubSceneComponent, OptionsPanel, SalonPanel, StagePanel, WalletComponent
 } from "./component";
 import type { SceneActivity, SceneHotspot } from "./component";
 
 import { ScreenComponent } from "../../component/ui";
 
 import {
-    Action, ActionOption, ActionType, Character, CharacterSkillTree, Combat, CombatInstance, Hub, HubHotspot,
-    Spell, Stage, WorldMap
+    Action, ActionOption, ActionType, AppearanceEdit, Character, CharacterAppearance, CharacterSkillTree, Combat,
+    CombatInstance, Hub, HubCost, HubHotspot, Spell, Stage, WorldMap
 } from "../../model";
 
 import { WebsocketService } from "../../service";
@@ -38,6 +38,7 @@ import { GameScreen, SCREEN_TITLES } from "./game-screen";
         HubPanel,
         HubSceneComponent,
         OptionsPanel,
+        SalonPanel,
         ScreenComponent,
         StagePanel,
         WalletComponent
@@ -57,6 +58,7 @@ export class GamePage implements OnInit, OnDestroy {
     combatRooms: CombatInstance[] = [];
     screen: GameScreen | null = null;
     choosingAction: Action | null = null;
+    appearanceEditCost: HubCost | null = null;
 
     connectionStatus = 'Desconectado';
 
@@ -141,6 +143,17 @@ export class GamePage implements OnInit, OnDestroy {
                     this.character = {
                         ...this.character!,
                         actions: data.payload.actions,
+                    };
+                }
+                break;
+
+            case 'CHARACTER_APPEARANCE':
+                if (data.payload?.appearance && data.payload?.editCost) {
+                    const edit = data.payload as AppearanceEdit;
+                    this.appearanceEditCost = edit.editCost;
+                    this.character = {
+                        ...this.character!,
+                        appearance: edit.appearance,
                     };
                 }
                 break;
@@ -385,6 +398,13 @@ export class GamePage implements OnInit, OnDestroy {
         if (this.choosingAction) {
             this.startAction(this.choosingAction, option);
         }
+    }
+
+    onAppearanceConfirmed(appearance: CharacterAppearance): void {
+        this.sendMessage({
+            type: 'CHARACTER_APPEARANCE_SET',
+            payload: { appearance },
+        });
     }
 
     onSpellCast(spell: Spell): void {

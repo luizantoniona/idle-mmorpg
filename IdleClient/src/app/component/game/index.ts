@@ -1,3 +1,4 @@
+export { AppearanceEditorComponent } from "./appearance-editor/appearance-editor.component";
 export { CombatActorComponent } from "./combat-actor/combat-actor.component";
 export type { CombatFacing } from "./combat-actor/combat-actor.component";
 export { HeroFigureComponent } from "./hero-figure/hero-figure.component";

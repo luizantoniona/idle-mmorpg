@@ -1,0 +1,17 @@
+.cost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin: 4px 0 12px;
+    color: var(--color-text-muted);
+
+    &.short {
+        color: var(--color-negative);
+    }
+}
+
+.coin {
+    width: 18px;
+    height: 18px;
+}

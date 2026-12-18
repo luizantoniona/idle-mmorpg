@@ -9,6 +9,7 @@ export const HotspotType = {
     MAP: "MAP",
     HERO: "HERO",
     BAG: "BAG",
+    SALON: "SALON",
 } as const;
 
 export type HotspotType = typeof HotspotType[keyof typeof HotspotType];

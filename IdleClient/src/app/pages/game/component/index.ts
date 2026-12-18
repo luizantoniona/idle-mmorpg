@@ -13,5 +13,6 @@ export { HubPanel } from './panel-hub/hub.panel';
 export { HubSceneComponent } from "./hub-scene/hub-scene.component";
 export type { SceneActivity, SceneHotspot } from "./hub-scene/hub-scene.component";
 export { OptionsPanel } from "./panel-options/options.panel";
+export { SalonPanel } from "./panel-salon/salon.panel";
 export { StagePanel } from './panel-stage/stage.panel';
 export { WalletComponent } from "./wallet/wallet.component";

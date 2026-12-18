@@ -1,0 +1,25 @@
+@if (failed) {
+<p class="error">Could not load the appearance options.</p>
+}
+
+<svg class="preview" viewBox="-60 -170 120 190" role="img" aria-label="Character preview">
+    <g app-hero-figure [appearance]="current"></g>
+</svg>
+
+@for (field of fields; track field.key) {
+<div class="field">
+    <span class="field-label">{{ field.label }}</span>
+    <div class="options">
+        @for (option of options(field); track option.id) {
+        @if (field.swatch) {
+        <button type="button" class="swatch" [class.selected]="isSelected(field, option)"
+            [style.background]="option.color" [attr.aria-label]="option.name" [attr.aria-pressed]="isSelected(field, option)"
+            [title]="option.name" (click)="select(field, option)"></button>
+        } @else {
+        <button type="button" class="choice" [class.selected]="isSelected(field, option)"
+            [attr.aria-pressed]="isSelected(field, option)" (click)="select(field, option)">{{ option.name }}</button>
+        }
+        }
+    </div>
+</div>
+}

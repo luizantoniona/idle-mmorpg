@@ -2,6 +2,7 @@ export { ActionType } from "./action/action.model";
 export type { Action, ActionOption } from "./action/action.model";
 
 export type { AppearanceCatalog, AppearanceOption } from "./appearance/appearance-catalog.model";
+export type { AppearanceEdit } from "./appearance/appearance-edit.model";
 
 export type { Character } from "./character/character.model";
 export type { CharacterActions } from "./character/character-action.model";

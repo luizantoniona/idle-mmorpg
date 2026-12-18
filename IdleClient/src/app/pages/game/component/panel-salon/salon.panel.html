@@ -1,0 +1,16 @@
+<app-panel title="Barber's Corner">
+
+    <app-appearance-editor [appearance]="character.appearance" (appearanceChange)="chosen = $event"></app-appearance-editor>
+
+    @if (editCost) {
+    <p class="cost" [class.short]="!affordable">
+        Cost: {{ editCost.amount }}
+        @if (coin) {
+        <img class="coin" [src]="'assets/coins/' + coin + '.svg'" [alt]="coin" />
+        }
+    </p>
+    }
+
+    <app-button text="Restyle" type="button" [disabled]="!canConfirm" (clickEvent)="confirm()" />
+
+</app-panel>
