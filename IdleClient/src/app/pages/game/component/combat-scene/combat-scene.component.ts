@@ -1,9 +1,9 @@
 import { Component, EventEmitter, Input, OnChanges, OnDestroy, Output, SimpleChanges, inject } from "@angular/core";
 
 import { ImageComponent } from "../../../../component/ui";
-import { HeroFigureComponent, SpellComponent } from "../../../../component/game";
+import { CombatActorComponent, HeroFigureComponent, SpellComponent } from "../../../../component/game";
 
-import { Character, Combat, Spell } from "../../../../model";
+import { Character, CharacterAppearance, Combat, Spell } from "../../../../model";
 
 import { WebsocketService } from "../../../../service";
 
@@ -20,8 +20,10 @@ type Fighter = {
     stamina: number;
     maxStamina: number;
     attackPercent: number;
+    attackCounter: number;
     own: boolean;
     icon?: string;
+    appearance?: CharacterAppearance;
 };
 
 type FighterVitals = {
@@ -55,6 +57,9 @@ const POPUP_LIFETIME_MS = 1500;
 const MIN_VISIBLE_DAMAGE = 0.05;
 const MIN_VISIBLE_HEAL = 1;
 const FRACTION_DIGITS = 1;
+const ATTACK_ANIMATION_MS = 280;
+const HURT_ANIMATION_MS = 300;
+const RUNNING = 'RUNNING';
 
 const PARTY_FORMATION: Formation = { originX: 250, step: 170, perRow: 3, tagOffset: 281 };
 const CREATURE_FORMATION: Formation = { originX: 840, step: 150, perRow: 3, tagOffset: 211 };
@@ -65,6 +70,7 @@ const CREATURE_FORMATION: Formation = { originX: 840, step: 150, perRow: 3, tagO
     templateUrl: "./combat-scene.component.html",
     styleUrls: ["./combat-scene.component.scss"],
     imports: [
+        CombatActorComponent,
         HeroFigureComponent,
         ImageComponent,
         SpellComponent,
@@ -83,6 +89,10 @@ export class CombatSceneComponent implements OnChanges, OnDestroy {
 
     private websocketService = inject(WebsocketService);
     private lastHealth = new Map<string, number>();
+    private lastAttackCounter = new Map<string, number>();
+    private lastState = '';
+    private attacking = new Map<string, ReturnType<typeof setTimeout>>();
+    private hurt = new Map<string, ReturnType<typeof setTimeout>>();
     private timers = new Set<ReturnType<typeof setTimeout>>();
     private nextPopupId = 0;
 
@@ -94,6 +104,16 @@ export class CombatSceneComponent implements OnChanges, OnDestroy {
 
     ngOnDestroy(): void {
         this.timers.forEach(timer => clearTimeout(timer));
+        this.attacking.forEach(timer => clearTimeout(timer));
+        this.hurt.forEach(timer => clearTimeout(timer));
+    }
+
+    isAttacking(fighter: Fighter): boolean {
+        return this.attacking.has(fighter.key);
+    }
+
+    isHurt(fighter: Fighter): boolean {
+        return this.hurt.has(fighter.key);
     }
 
     get state(): string {
@@ -173,13 +193,18 @@ export class CombatSceneComponent implements OnChanges, OnDestroy {
             this.creatures = [];
             this.fighters = [];
             this.lastHealth.clear();
+            this.lastAttackCounter.clear();
+            this.lastState = '';
             return;
         }
 
-        this.party = this.combat.characters.map((member, index) => this.fighter(
-            `character-${member.idCharacter}`, member.name, member.vitals, member.combat, index, PARTY_FORMATION,
-            member.idCharacter === this.character.idCharacter
-        ));
+        this.party = this.combat.characters.map((member, index) => ({
+            ...this.fighter(
+                `character-${member.idCharacter}`, member.name, member.vitals, member.combat, index, PARTY_FORMATION,
+                member.idCharacter === this.character.idCharacter
+            ),
+            appearance: member.appearance,
+        }));
 
         this.creatures = this.combat.creatures.map((creature, index) => ({
             ...this.fighter(`creature-${creature.id}`, creature.name, creature.vitals, creature.combat, index, CREATURE_FORMATION, false),
@@ -188,6 +213,24 @@ export class CombatSceneComponent implements OnChanges, OnDestroy {
 
         this.fighters = [...this.party, ...this.creatures];
         this.fighters.forEach(fighter => this.showHealthChange(fighter));
+        this.fighters.forEach(fighter => this.detectAttack(fighter));
+        this.lastState = this.state;
+    }
+
+    /** O contador de ataque volta a zero quando o golpe sai; só vale com a rodada rodando nos dois quadros, senão o reinício da rodada pareceria um ataque. */
+    private detectAttack(fighter: Fighter): void {
+        const previous = this.lastAttackCounter.get(fighter.key);
+        this.lastAttackCounter.set(fighter.key, fighter.attackCounter);
+
+        const running = this.state === RUNNING && this.lastState === RUNNING;
+        if (running && previous !== undefined && fighter.attackCounter < previous) {
+            this.trigger(this.attacking, fighter.key, ATTACK_ANIMATION_MS);
+        }
+    }
+
+    private trigger(effects: Map<string, ReturnType<typeof setTimeout>>, key: string, duration: number): void {
+        clearTimeout(effects.get(key));
+        effects.set(key, setTimeout(() => effects.delete(key), duration));
     }
 
     private fighter(
@@ -214,6 +257,7 @@ export class CombatSceneComponent implements OnChanges, OnDestroy {
             stamina: vitals.stamina,
             maxStamina: vitals.maxStamina,
             attackPercent: combat.attackDuration > 0 ? Math.min(100, Math.round(combat.attackCounter / combat.attackDuration * 100)) : 0,
+            attackCounter: combat.attackCounter,
             own,
         };
     }
@@ -231,6 +275,10 @@ export class CombatSceneComponent implements OnChanges, OnDestroy {
         const amount = Math.abs(change);
         if (amount < (heal ? MIN_VISIBLE_HEAL : MIN_VISIBLE_DAMAGE)) {
             return;
+        }
+
+        if (!heal) {
+            this.trigger(this.hurt, fighter.key, HURT_ANIMATION_MS);
         }
 
         const popup: Popup = {

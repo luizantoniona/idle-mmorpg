@@ -3,15 +3,23 @@
         aria-label="Battle between the party and the creatures">
         @for (creature of creatures; track creature.key) {
         <ellipse [attr.cx]="creature.x" [attr.cy]="creature.y + 2" rx="52" ry="9" fill="#000000" opacity="0.4" />
-        <foreignObject [attr.x]="creature.x - 70" [attr.y]="creature.y - 130" width="140" height="130">
-            <div class="creature-art">
-                <app-image [src]="creature.icon!" [alt]="creature.name"></app-image>
-            </div>
-        </foreignObject>
+        <g [attr.transform]="'translate(' + creature.x + ' ' + creature.y + ')'">
+            <g app-combat-actor facing="left" [attacking]="isAttacking(creature)" [hurt]="isHurt(creature)" [dead]="creature.health <= 0">
+                <foreignObject x="-70" y="-130" width="140" height="130">
+                    <div class="creature-art">
+                        <app-image [src]="creature.icon!" [alt]="creature.name"></app-image>
+                    </div>
+                </foreignObject>
+            </g>
+        </g>
         }
 
         @for (member of party; track member.key) {
-        <g app-hero-figure pose="battle" [attr.transform]="'translate(' + member.x + ' ' + member.y + ') scale(1.5)'"></g>
+        <g [attr.transform]="'translate(' + member.x + ' ' + member.y + ')'">
+            <g app-combat-actor facing="right" [attacking]="isAttacking(member)" [hurt]="isHurt(member)" [dead]="member.health <= 0">
+                <g app-hero-figure pose="battle" [appearance]="member.appearance ?? null" transform="scale(1.5)"></g>
+            </g>
+        </g>
         }
 
         @for (fighter of fighters; track fighter.key) {
