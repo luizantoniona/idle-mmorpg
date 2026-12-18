@@ -16,7 +16,7 @@
         {
             "id": "TRAIN",
             "options": [
-                { "minSkillLevel": 1, "duration": 2, "experience": 1, "description": "Village training" },
+                { "minSkillLevel": 0, "duration": 2, "experience": 1, "description": "Village training" },
                 { "minSkillLevel": 5, "duration": 2, "experience": 2, "description": "Advanced training" }
             ]
         }

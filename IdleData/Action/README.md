@@ -42,7 +42,10 @@ An action only exists in a hub that lists it in its `hub.json` (see
   actions use the skill of the same name (`MINING`, `WOODCUTTING`, `FISHING`,
   `HERBALISM`); actions with no skill of their own (`TRAIN`) use the
   character level. It is also the option's identifier inside the
-  action, so it must be unique per action.
+  action, so it must be unique per action. New characters start at level 0
+  (skills too), so a hub where they can arrive from the start needs an option
+  with `minSkillLevel` `0`; otherwise the action is hidden and its hotspot
+  cannot be clicked.
 - `duration` – **seconds** one cycle takes (decimals allowed).
 - `experience` – experience granted per completed cycle.
 - `item` *(optional)* – item id the action produces.
