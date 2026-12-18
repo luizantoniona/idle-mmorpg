@@ -248,6 +248,18 @@ void CharacterActionsController::executeCurrentAction() {
         executeGathering( option, Domain::SkillType::MINING );
         break;
 
+    case Domain::ActionType::WOODCUTTING:
+        executeGathering( option, Domain::SkillType::WOODCUTTING );
+        break;
+
+    case Domain::ActionType::FISHING:
+        executeGathering( option, Domain::SkillType::FISHING );
+        break;
+
+    case Domain::ActionType::HERBALISM:
+        executeGathering( option, Domain::SkillType::HERBALISM );
+        break;
+
     default:
         break;
     }

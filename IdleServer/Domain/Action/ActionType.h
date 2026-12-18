@@ -12,6 +12,12 @@ enum class ActionType {
 
     MINING,
 
+    WOODCUTTING,
+
+    FISHING,
+
+    HERBALISM,
+
     UNKNOWN,
 };
 

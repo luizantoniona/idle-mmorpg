@@ -4,7 +4,10 @@ export const ActionType = {
     COMBAT: 1,
     TRAIN: 2,
     MINING: 3,
-    UNKNOWN: 4,
+    WOODCUTTING: 4,
+    FISHING: 5,
+    HERBALISM: 6,
+    UNKNOWN: 7,
 } as const;
 
 export type ActionOption = {

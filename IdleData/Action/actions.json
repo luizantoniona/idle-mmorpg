@@ -2,6 +2,9 @@
     "actions": [
         "actions/idle",
         "actions/train",
-        "actions/mining"
+        "actions/mining",
+        "actions/woodcutting",
+        "actions/fishing",
+        "actions/herbalism"
     ]
 }
