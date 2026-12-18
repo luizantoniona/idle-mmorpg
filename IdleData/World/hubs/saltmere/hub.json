@@ -1,0 +1,43 @@
+{
+    "id": "saltmere",
+    "name": "Saltmere",
+    "description": "A harbour town on the western coast and the first large settlement beyond Dawnwick. Its relay beacon is dark, and the fishing fleet stays in port.",
+    "unlock": {
+        "minLevel": 5,
+        "requires": [
+            { "hub": "lantern_crossroads", "stage": 2 }
+        ],
+        "cost": [
+            { "type": "ITEM", "id": "coin_copper", "amount": 30 }
+        ]
+    },
+    "map": { "x": 720, "y": 250 },
+    "scene": {
+        "background": "backgrounds/saltmere.svg",
+        "hero": { "x": 400, "y": 698 },
+        "hotspots": [
+            { "id": "docks", "type": "FISHING", "label": "Saltmere Docks", "caption": "Fish", "x": 330, "y": 656, "tone": "action", "art": "buildings/fishing_dock.svg", "scale": 1.2 },
+            { "id": "training", "type": "TRAIN", "label": "Harbour Guard Yard", "caption": "Train", "x": 650, "y": 656, "tone": "action", "art": "buildings/training_yard.svg", "scale": 0.8 },
+            { "id": "breakwater", "type": "COMBAT", "label": "Breakwater", "caption": "Combat", "x": 900, "y": 656, "tone": "danger", "art": "buildings/arena_gate.svg", "scale": 0.9 },
+            { "id": "beacon", "type": "MAP", "label": "Saltmere Beacon", "caption": "Travel", "x": 1120, "y": 656, "tone": "action", "art": "buildings/beacon_tower.svg", "scale": 0.6 }
+        ]
+    },
+    "actions": [
+        {
+            "id": "TRAIN",
+            "options": [
+                { "minSkillLevel": 1, "duration": 2, "experience": 2, "description": "Harbour guard drills" }
+            ]
+        },
+        {
+            "id": "FISHING",
+            "options": [
+                { "minSkillLevel": 0, "duration": 6, "experience": 2, "item": "fish_saltfin", "description": "Fish off the docks" }
+            ]
+        }
+    ],
+    "stages": [
+        "stages/1",
+        "stages/2"
+    ]
+}

@@ -1,0 +1,13 @@
+{
+    "level": 2,
+    "creatures": [
+        { "id": "salt_crab", "amount": 2 }
+    ],
+    "objectives": [
+        { "type": "KILL", "target": "salt_crab", "amount": 8 },
+        { "type": "COLLECT", "target": "fish_saltfin", "amount": 5 }
+    ],
+    "rewards": [
+        { "type": "ITEM", "id": "coin_copper", "amount": 25 }
+    ]
+}

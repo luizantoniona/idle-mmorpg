@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="900" viewBox="0 0 1280 900">
+    <style>
+        .cloud { animation: cloud 64s ease-in-out infinite alternate; }
+        .beam { animation: beam 6s ease-in-out infinite alternate; }
+        .flame { animation: flame 2.4s ease-in-out infinite alternate; }
+        @keyframes cloud { to { transform: translateX(150px); } }
+        @keyframes beam { to { opacity: 0.3; } }
+        @keyframes flame { to { opacity: 0.55; } }
+        @media (prefers-reduced-motion: reduce) { * { animation: none; } }
+    </style>
+    <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#3d5a96" />
+            <stop offset="0.55" stop-color="#d98f7a" />
+            <stop offset="0.85" stop-color="#ffd59a" />
+        </linearGradient>
+        <linearGradient id="light" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0" stop-color="#fff3b0" stop-opacity="0.9" />
+            <stop offset="1" stop-color="#fff3b0" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffd9b0" stop-opacity="0" />
+            <stop offset="1" stop-color="#ffd9b0" stop-opacity="0.45" />
+        </linearGradient>
+    </defs>
+
+    <rect width="1280" height="900" fill="url(#sky)" />
+    <g fill="#ffe8d0" opacity="0.4" class="cloud">
+        <ellipse cx="260" cy="170" rx="120" ry="20" />
+        <ellipse cx="880" cy="130" rx="130" ry="22" />
+    </g>
+
+    <path class="beam" d="M1010 470 L988 0 H1056 L1034 470Z" fill="url(#light)" opacity="0.55" />
+    <path fill="#8c88b0" d="M0 480 Q200 430 420 470 T840 460 T1280 440 V620 H0Z" />
+    <g fill="#6f6a94">
+        <rect x="964" y="400" width="14" height="72" />
+        <rect x="1010" y="372" width="30" height="100" />
+        <path d="M1006 372 L1025 336 L1044 372Z" />
+        <rect x="1044" y="414" width="24" height="58" />
+        <rect x="1072" y="430" width="30" height="42" />
+    </g>
+    <circle cx="1025" cy="348" r="8" fill="#fff3b0" />
+
+    <path fill="#7a9a62" d="M0 560 Q240 510 520 552 T1040 540 T1280 524 V640 H0Z" />
+    <g fill="#4d7a44">
+        <circle cx="90" cy="560" r="34" />
+        <circle cx="140" cy="568" r="26" />
+        <circle cx="1180" cy="548" r="36" />
+    </g>
+
+    <path d="M560 656 L630 590 H650 L720 656Z" fill="#c8a66e" opacity="0.8" />
+    <path d="M260 656 L560 590 H620 L520 656Z" fill="#c8a66e" opacity="0.6" />
+
+    <rect y="540" width="1280" height="116" fill="url(#mist)" />
+
+    <path d="M0 656 Q640 632 1280 656 V900H0Z" fill="#6f9650" />
+    <path d="M0 656 Q640 632 1280 656" fill="none" stroke="#a8c46a" stroke-width="3" />
+    <path d="M520 656 Q440 760 220 900 H760 Q760 760 800 656Z" fill="#c4a06a" />
+    <path d="M800 656 Q860 740 1060 900 H820Z" fill="#c4a06a" />
+    <path d="M0 702 Q640 678 1280 702 M0 752 Q640 728 1280 752 M0 810 Q640 786 1280 810" stroke="#5c8840" stroke-width="2" fill="none" opacity="0.6" />
+
+    <g>
+        <rect x="150" y="560" width="8" height="96" fill="#3a2e24" />
+        <rect x="140" y="544" width="28" height="20" rx="3" fill="#3a2e24" />
+        <rect class="flame" x="146" y="548" width="16" height="12" fill="#ffd36a" />
+        <rect x="1110" y="560" width="8" height="96" fill="#3a2e24" />
+        <rect x="1100" y="544" width="28" height="20" rx="3" fill="#3a2e24" />
+        <rect class="flame" x="1106" y="548" width="16" height="12" fill="#ffd36a" />
+    </g>
+</svg>

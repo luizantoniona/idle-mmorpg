@@ -1,0 +1,13 @@
+{
+    "level": 2,
+    "creatures": [
+        { "id": "mire_toad", "amount": 2 }
+    ],
+    "objectives": [
+        { "type": "KILL", "target": "mire_toad", "amount": 8 },
+        { "type": "COLLECT", "target": "fish_trout", "amount": 8 }
+    ],
+    "rewards": [
+        { "type": "ITEM", "id": "coin_copper", "amount": 10 }
+    ]
+}

@@ -1,0 +1,14 @@
+{
+    "level": 5,
+    "creatures": [
+        { "id": "wild_boar", "amount": 1 },
+        { "id": "carrion_crow", "amount": 1 }
+    ],
+    "objectives": [
+        { "type": "KILL", "target": "wild_boar", "amount": 3 },
+        { "type": "COLLECT", "target": "ore_copper", "amount": 5 }
+    ],
+    "rewards": [
+        { "type": "ITEM", "id": "coin_copper", "amount": 20 }
+    ]
+}

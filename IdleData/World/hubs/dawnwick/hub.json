@@ -1,0 +1,32 @@
+{
+    "id": "dawnwick",
+    "name": "Dawnwick",
+    "description": "A quiet village at the edge of the Great Beacon's light. Its own little lantern has gone dim, and the beasts are getting bold.",
+    "map": { "x": 300, "y": 320 },
+    "scene": {
+        "background": "backgrounds/dawnwick.svg",
+        "hero": { "x": 400, "y": 698 },
+        "hotspots": [
+            { "id": "training", "type": "TRAIN", "label": "Training Yard", "caption": "Train", "x": 213, "y": 656, "tone": "action", "art": "buildings/training_yard.svg" },
+            { "id": "barn", "type": "COMBAT", "label": "Barn Pit", "caption": "Combat", "x": 650, "y": 656, "tone": "danger", "art": "buildings/arena_gate.svg", "scale": 0.9 },
+            { "id": "signpost", "type": "MAP", "label": "Village Signpost", "caption": "Travel", "x": 960, "y": 656, "tone": "action", "art": "buildings/signpost.svg" }
+        ]
+    },
+    "actions": [
+        {
+            "id": "TRAIN",
+            "options": [
+                { "minSkillLevel": 1, "duration": 2, "experience": 1, "description": "Village training" },
+                { "minSkillLevel": 5, "duration": 2, "experience": 2, "description": "Advanced training" }
+            ]
+        }
+    ],
+    "stages": [
+        "stages/1",
+        "stages/2",
+        "stages/3",
+        "stages/4",
+        "stages/5",
+        "stages/6"
+    ]
+}

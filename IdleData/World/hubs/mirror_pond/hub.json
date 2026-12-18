@@ -1,0 +1,28 @@
+{
+    "id": "mirror_pond",
+    "name": "Mirror Pond",
+    "description": "A still pond that reflects the Great Beacon's glow on clear mornings. Trout rise in the shallows.",
+    "map": { "x": 130, "y": 430 },
+    "scene": {
+        "background": "backgrounds/mirror_pond.svg",
+        "hero": { "x": 400, "y": 698 },
+        "hotspots": [
+            { "id": "dock", "type": "FISHING", "label": "Fishing Dock", "caption": "Fish", "x": 380, "y": 656, "tone": "action", "art": "buildings/fishing_dock.svg", "scale": 1.1 },
+            { "id": "reeds", "type": "COMBAT", "label": "Toad Reeds", "caption": "Combat", "x": 760, "y": 656, "tone": "danger", "art": "buildings/arena_gate.svg", "scale": 0.8 },
+            { "id": "signpost", "type": "MAP", "label": "Pond Path", "caption": "Travel", "x": 1020, "y": 656, "tone": "action", "art": "buildings/signpost.svg", "scale": 0.9 }
+        ]
+    },
+    "actions": [
+        {
+            "id": "FISHING",
+            "options": [
+                { "minSkillLevel": 0, "duration": 5, "experience": 1, "item": "fish_trout", "description": "Fish for trout in the shallows" },
+                { "minSkillLevel": 5, "duration": 4, "experience": 2, "item": "fish_trout", "description": "Fish the deep pool" }
+            ]
+        }
+    ],
+    "stages": [
+        "stages/1",
+        "stages/2"
+    ]
+}

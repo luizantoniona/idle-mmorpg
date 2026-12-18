@@ -1,0 +1,28 @@
+{
+    "id": "bellflower_meadow",
+    "name": "Bellflower Meadow",
+    "description": "A sunny meadow of pale blue bellflowers, tended by the village healers and guarded by thorny sprites.",
+    "map": { "x": 320, "y": 160 },
+    "scene": {
+        "background": "backgrounds/bellflower_meadow.svg",
+        "hero": { "x": 400, "y": 698 },
+        "hotspots": [
+            { "id": "patch", "type": "HERBALISM", "label": "Herb Patch", "caption": "Pick", "x": 360, "y": 656, "tone": "action", "art": "buildings/herb_patch.svg", "scale": 1.3 },
+            { "id": "thicket", "type": "COMBAT", "label": "Briar Thicket", "caption": "Combat", "x": 720, "y": 656, "tone": "danger", "art": "buildings/arena_gate.svg", "scale": 0.8 },
+            { "id": "signpost", "type": "MAP", "label": "Meadow Path", "caption": "Travel", "x": 1020, "y": 656, "tone": "action", "art": "buildings/signpost.svg", "scale": 0.9 }
+        ]
+    },
+    "actions": [
+        {
+            "id": "HERBALISM",
+            "options": [
+                { "minSkillLevel": 0, "duration": 4, "experience": 1, "item": "herb_bellflower", "description": "Pick bellflowers" },
+                { "minSkillLevel": 5, "duration": 3, "experience": 2, "item": "herb_bellflower", "description": "Harvest the full blooms" }
+            ]
+        }
+    ],
+    "stages": [
+        "stages/1",
+        "stages/2"
+    ]
+}

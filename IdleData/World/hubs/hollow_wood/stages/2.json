@@ -1,0 +1,13 @@
+{
+    "level": 2,
+    "creatures": [
+        { "id": "wolf_pup", "amount": 2 }
+    ],
+    "objectives": [
+        { "type": "KILL", "target": "wolf_pup", "amount": 8 },
+        { "type": "COLLECT", "target": "wood", "amount": 10 }
+    ],
+    "rewards": [
+        { "type": "ITEM", "id": "coin_copper", "amount": 12 }
+    ]
+}
