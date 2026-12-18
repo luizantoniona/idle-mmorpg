@@ -37,6 +37,9 @@ Global values read by the server at startup. Changing them requires a restart.
         },
         "combat": {
             "restSeconds": 5
+        },
+        "appearance": {
+            "editCost": { "id": "coin_silver", "amount": 1 }
         }
     }
 }
@@ -64,6 +67,9 @@ Global values read by the server at startup. Changing them requires a restart.
 - `rates.combat.restSeconds` – seconds a combat room waits after a round
   ends (vitals regenerate meanwhile) before it repeats or closes; optional,
   default `5`.
+- `rates.appearance.editCost` – price of changing the appearance at a `SALON`
+  hotspot: a currency (`coin_copper`, `coin_silver`, `coin_gold`) or an item id,
+  and an `amount`. A missing or zero cost makes the edit free (logged at boot).
 
 Balancing numbers that are still hardcoded in the server (such as vitals
 regeneration) are meant to move here.

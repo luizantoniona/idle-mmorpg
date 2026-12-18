@@ -36,6 +36,7 @@ The server sends events to the client to inform it of changes or updates:
 **Character Updates**:  
 - CHARACTER
 - CHARACTER_ACTIONS
+- CHARACTER_APPEARANCE
 - CHARACTER_EFFECTS
 - CHARACTER_EQUIPMENT
 - CHARACTER_INVENTORY
@@ -66,6 +67,7 @@ The client sends events to the server to perform actions or request changes:
 - CHARACTER_ITEM_USE
 - CHARACTER_CAST_SPELL
 - CHARACTER_SKILL_NODE_BUY
+- CHARACTER_APPEARANCE_SET
 
 **Combat Room Management**: 
 - COMBAT_ROOM_CREATE
@@ -88,6 +90,17 @@ The client sends events to the server to perform actions or request changes:
     "inventory": [ /* ... */ ],
     "vitals": { "health": 100, "mana": 50, "stamina": 80 },
     /* more fields */
+  }
+}
+```
+
+- **CHARACTER_APPEARANCE** – the character's current appearance and the price of changing it. Sent on login and after every accepted `CHARACTER_APPEARANCE_SET`. `editCost.id` is a currency (`coin_copper`, `coin_silver` or `coin_gold`) or an item id:
+```json
+{
+  "type": "CHARACTER_APPEARANCE",
+  "payload": {
+    "appearance": { "body": "slim", "skinTone": "fair", "hair": "short", "hairColor": "black" },
+    "editCost": { "id": "coin_silver", "amount": 1 }
   }
 }
 ```
@@ -154,6 +167,17 @@ An empty `item` unequips the slot.
   "payload": { "skill": "SWORD_MASTERY", "node": "sharp_edge" }
 }
 ```
+
+- **CHARACTER_APPEARANCE_SET** – change the appearance for the price in `CHARACTER_APPEARANCE`. All four ids are required and must exist in the `GET /appearance` catalog:
+```json
+{
+  "type": "CHARACTER_APPEARANCE_SET",
+  "payload": {
+    "appearance": { "body": "sturdy", "skinTone": "tan", "hair": "long", "hairColor": "red" }
+  }
+}
+```
+The server ignores the message (no error message is sent) unless the character is in a hub with a `SALON` hotspot, the ids are valid, the appearance differs from the current one and the character can pay. On success it charges the price, sends `CHARACTER_WALLET` and `CHARACTER_APPEARANCE`, and the new look shows up in `COMBAT` from the next tick.
 
 - **COMBAT_ROOM_CREATE** – payload is an empty object `{}`.
 

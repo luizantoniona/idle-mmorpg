@@ -72,6 +72,7 @@ also show up as icons over the hub on the world map.
 | `MAP` | screen | Opens the world map (travel). |
 | `HERO` | screen | Opens the hero screen. |
 | `BAG` | screen | Opens the bag screen. |
+| `SALON` | screen | Opens the appearance editor (paid, see `rates.appearance.editCost`). |
 
 An activity hotspot only appears while the character has that action, so the
 hub must list the matching action in `actions`. A new type needs server code
