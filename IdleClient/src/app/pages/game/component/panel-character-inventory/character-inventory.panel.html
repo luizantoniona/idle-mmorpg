@@ -1,14 +1,29 @@
-<app-panel title="Inventory">
+<app-panel title="Gear">
 
-    @if(character && character.inventory && character.inventory.items.length){
+    @if (gear.length) {
     <div class="inventory-grid">
-        @for(item of character.inventory.items; track item.id){
-        <app-item [item]="item!" (use)="useItem($event)"></app-item>
+        @for (item of gear; track item.id) {
+        <app-item [item]="item" (use)="useItem($event)"></app-item>
         }
     </div>
 
     } @else {
-    <p>No items in inventory.</p>
+    <p class="empty">No gear in the bag.</p>
+    }
+
+</app-panel>
+
+<app-panel title="Items">
+
+    @if (supplies.length) {
+    <div class="inventory-grid">
+        @for (item of supplies; track item.id) {
+        <app-item [item]="item" (use)="useItem($event)"></app-item>
+        }
+    </div>
+
+    } @else {
+    <p class="empty">Nothing else in the bag.</p>
     }
 
 </app-panel>
