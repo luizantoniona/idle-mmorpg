@@ -1,8 +1,11 @@
 export { ActionType } from "./action/action.model";
 export type { Action, ActionOption } from "./action/action.model";
 
+export type { AppearanceCatalog, AppearanceOption } from "./appearance/appearance-catalog.model";
+
 export type { Character } from "./character/character.model";
 export type { CharacterActions } from "./character/character-action.model";
+export type { CharacterAppearance } from "./character/character-appearance.model";
 export type { CharacterCombat } from "./character/character-combat.model";
 export type { CharacterEffect } from "./character/character-effect.model";
 export type { CharacterEquipment, EquipmentSlot } from "./character/character-equipment.model";

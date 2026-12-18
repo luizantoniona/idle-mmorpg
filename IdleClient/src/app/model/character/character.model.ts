@@ -1,4 +1,5 @@
 import { CharacterActions } from "./character-action.model";
+import { CharacterAppearance } from "./character-appearance.model";
 import { CharacterCombat } from "./character-combat.model";
 import { CharacterEffect } from "./character-effect.model";
 import { CharacterEquipment } from "./character-equipment.model";
@@ -15,6 +16,7 @@ export type Character = {
     idCharacter: number;
     idUser: number;
     name: string;
+    appearance: CharacterAppearance;
 
     actions: CharacterActions;
     combat: CharacterCombat;

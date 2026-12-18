@@ -1,6 +1,8 @@
 import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, inject } from "@angular/core";
 
-import { HeroAppearance, HeroFigureComponent } from "../../../../component/game";
+import { HeroFigureComponent } from "../../../../component/game";
+
+import { CharacterAppearance } from "../../../../model";
 
 import { ImageCacheService, SizedImage } from "../../../../service";
 
@@ -79,7 +81,7 @@ export class HubSceneComponent implements OnChanges {
     @Input() hotspots: SceneHotspot[] = [];
     @Input() activity: SceneActivity | null = null;
     @Input() battle = false;
-    @Input() appearance: Partial<HeroAppearance> | null = null;
+    @Input() appearance: CharacterAppearance | null = null;
     @Input() background: string | null = null;
     @Input() hero: ScenePoint | null = null;
     @Output() hotspotSelected = new EventEmitter<string>();

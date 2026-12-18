@@ -1,4 +1,8 @@
 <app-card [onClick]="onClick">
+    <svg class="portrait" viewBox="-60 -170 120 190" role="img" [attr.aria-label]="character.name">
+        <g app-hero-figure [appearance]="character.appearance"></g>
+    </svg>
+
     <div class="character-header">
         <h3 class="name">{{ character.name }}</h3>
         <span class="meta">Level {{ character.progression.level }} · Stage {{ character.stage.stageLevel }}</span>

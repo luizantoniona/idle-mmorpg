@@ -2,6 +2,13 @@
     display: block;
 }
 
+.portrait {
+    display: block;
+    width: 72px;
+    height: 114px;
+    margin: 0 auto 8px;
+}
+
 .character-header {
     display: flex;
     flex-direction: column;

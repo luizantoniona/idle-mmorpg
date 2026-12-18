@@ -1,10 +1,17 @@
 <svg:ellipse cy="2" rx="30" ry="6" fill="#000000" opacity="0.4" />
 <svg:g class="figure">
-    <svg:path d="M-17 -40 H17 L13 0 H3 L0 -22 L-3 0 H-13Z" [attr.fill]="look.legs" />
-    <svg:path d="M-22 -104 H22 L26 -40 H-26Z" [attr.fill]="look.body" [attr.stroke]="look.trim" stroke-width="2" />
-    <svg:circle cy="-70" r="7" [attr.fill]="look.glow" />
-    <svg:circle cy="-120" r="16" [attr.fill]="look.body" [attr.stroke]="look.trim" stroke-width="2" />
-    <svg:rect x="-10" y="-124" width="20" height="7" [attr.fill]="look.glow" />
+    @if (hairShape.back) {
+    <svg:path [attr.d]="hairShape.back" [attr.fill]="look.hair" />
+    }
+    <svg:g [attr.transform]="'scale(' + bodyWidth + ' 1)'">
+        <svg:path d="M-17 -40 H17 L13 0 H3 L0 -22 L-3 0 H-13Z" [attr.fill]="look.legs" />
+        <svg:path d="M-22 -104 H22 L26 -40 H-26Z" [attr.fill]="look.body" [attr.stroke]="look.trim" stroke-width="2" />
+        <svg:circle cy="-70" r="7" [attr.fill]="look.glow" />
+    </svg:g>
+    <svg:circle cy="-120" r="16" [attr.fill]="look.skin" [attr.stroke]="look.trim" stroke-width="2" />
+    @if (hairShape.front) {
+    <svg:path [attr.d]="hairShape.front" [attr.fill]="look.hair" />
+    }
     <svg:ellipse cx="-36" cy="-68" rx="12" ry="22" [attr.fill]="look.shield" [attr.stroke]="look.trim" stroke-width="2" />
     <svg:path [attr.d]="blade" [attr.stroke]="look.blade" stroke-width="5" stroke-linecap="round" />
 </svg:g>
