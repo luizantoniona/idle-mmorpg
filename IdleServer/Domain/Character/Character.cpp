@@ -9,6 +9,7 @@ Character::Character() :
     _idHub( "" ),
     _hubs(),
     _actions(),
+    _appearance(),
     _combat(),
     _effects(),
     _equipment(),
@@ -25,6 +26,7 @@ Json::Value Character::toJson() {
     values[ "idUser" ] = idUser();
     values[ "idCharacter" ] = idCharacter();
     values[ "name" ] = name();
+    values[ "appearance" ] = _appearance.toJson();
     return values;
 }
 
@@ -58,6 +60,14 @@ CharacterActions& Character::actions() {
 
 void Character::setActions( const CharacterActions& actions ) {
     _actions = actions;
+}
+
+CharacterAppearance& Character::appearance() {
+    return _appearance;
+}
+
+void Character::setAppearance( const CharacterAppearance& appearance ) {
+    _appearance = appearance;
 }
 
 CharacterCombat& Character::combat() {

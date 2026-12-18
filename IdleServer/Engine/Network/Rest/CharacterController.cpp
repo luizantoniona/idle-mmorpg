@@ -3,6 +3,7 @@
 #include <iostream>
 
 #include <Domain/Character/Character.h>
+#include <Engine/Manager/Appearance/AppearanceManager.h>
 #include <Engine/Manager/Item/ItemManager.h>
 #include <Engine/Manager/Server/ServerConfigurationManager.h>
 #include <Engine/Manager/World/WorldManager.h>
@@ -25,6 +26,46 @@ Json::Value characterToJson( Domain::Character& character ) {
     mergeInto( characterJson, character.vitals().toJson() );
 
     return characterJson;
+}
+
+bool chooseAppearanceId( const Json::Value& requested, const std::string& field, std::string& chosen ) {
+    const Domain::AppearanceCatalog& catalog = Commons::Singleton<Manager::AppearanceManager>::instance().catalog();
+
+    chosen = catalog.defaultId( field );
+
+    if ( !requested.isMember( field ) ) {
+        return true;
+    }
+
+    if ( !requested[ field ].isString() || !catalog.contains( field, requested[ field ].asString() ) ) {
+        return false;
+    }
+
+    chosen = requested[ field ].asString();
+    return true;
+}
+
+bool readAppearance( const Json::Value& body, Domain::CharacterAppearance& appearance ) {
+    const Json::Value requested = body.isMember( "appearance" ) ? body[ "appearance" ] : Json::Value( Json::objectValue );
+
+    if ( !requested.isObject() ) {
+        return false;
+    }
+
+    std::string bodyId;
+    std::string skinTone;
+    std::string hair;
+    std::string hairColor;
+
+    if ( !chooseAppearanceId( requested, Domain::AppearanceCatalog::FIELD_BODY, bodyId ) || !chooseAppearanceId( requested, Domain::AppearanceCatalog::FIELD_SKIN_TONE, skinTone ) || !chooseAppearanceId( requested, Domain::AppearanceCatalog::FIELD_HAIR, hair ) || !chooseAppearanceId( requested, Domain::AppearanceCatalog::FIELD_HAIR_COLOR, hairColor ) ) {
+        return false;
+    }
+
+    appearance.setBody( bodyId );
+    appearance.setSkinTone( skinTone );
+    appearance.setHair( hair );
+    appearance.setHairColor( hairColor );
+    return true;
 }
 
 void buildStartingKit( Domain::CharacterEquipment& equipment, Domain::CharacterInventory& inventory ) {
@@ -77,6 +118,15 @@ void CharacterController::create( const drogon::HttpRequestPtr& request, std::fu
 
     const std::string name = body[ "name" ].asString();
 
+    Domain::CharacterAppearance appearance;
+
+    if ( !readAppearance( body, appearance ) ) {
+        auto response = drogon::HttpResponse::newHttpJsonResponse( Json::Value() );
+        response->setStatusCode( drogon::k400BadRequest );
+        callback( response );
+        return;
+    }
+
     std::cout << "CharacterController::create [USER] " << session.idUser() << " [NAME] " << name << std::endl;
 
     const std::string idHub = Commons::Singleton<Manager::WorldManager>::instance().startingHubId();
@@ -92,7 +142,7 @@ void CharacterController::create( const drogon::HttpRequestPtr& request, std::fu
     Domain::CharacterInventory inventory;
     buildStartingKit( equipment, inventory );
 
-    int idCharacter = Repository::CharacterRepository().createCharacter( session.idUser(), name, idHub, equipment, inventory );
+    int idCharacter = Repository::CharacterRepository().createCharacter( session.idUser(), name, idHub, appearance, equipment, inventory );
 
     if ( idCharacter == 0 ) {
         auto response = drogon::HttpResponse::newHttpResponse();
@@ -163,6 +213,12 @@ void CharacterController::list( const drogon::HttpRequestPtr& request, std::func
     responseJson[ "characters" ] = charactersJson;
 
     auto response = drogon::HttpResponse::newHttpJsonResponse( responseJson );
+    response->setStatusCode( drogon::k200OK );
+    callback( response );
+}
+
+void CharacterController::appearance( const drogon::HttpRequestPtr& request, std::function<void( const drogon::HttpResponsePtr& )>&& callback ) const {
+    auto response = drogon::HttpResponse::newHttpJsonResponse( Commons::Singleton<Manager::AppearanceManager>::instance().catalog().toJson() );
     response->setStatusCode( drogon::k200OK );
     callback( response );
 }

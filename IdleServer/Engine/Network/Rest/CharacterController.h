@@ -13,6 +13,7 @@ public:
     ADD_METHOD_TO( CharacterController::create, "/create", drogon::Post, drogon::Options, "Network::AuthFilter" );
     ADD_METHOD_TO( CharacterController::remove, "/remove", drogon::Post, drogon::Options, "Network::AuthFilter" );
     ADD_METHOD_TO( CharacterController::list, "/characters", drogon::Get, drogon::Options, "Network::AuthFilter" );
+    ADD_METHOD_TO( CharacterController::appearance, "/appearance", drogon::Get, drogon::Options, "Network::AuthFilter" );
     METHOD_LIST_END
 
     void create( const drogon::HttpRequestPtr& request, std::function<void( const drogon::HttpResponsePtr& )>&& callback ) const;
@@ -20,6 +21,8 @@ public:
     void remove( const drogon::HttpRequestPtr& request, std::function<void( const drogon::HttpResponsePtr& )>&& callback ) const;
 
     void list( const drogon::HttpRequestPtr& request, std::function<void( const drogon::HttpResponsePtr& )>&& callback ) const;
+
+    void appearance( const drogon::HttpRequestPtr& request, std::function<void( const drogon::HttpResponsePtr& )>&& callback ) const;
 };
 
 } // namespace Network

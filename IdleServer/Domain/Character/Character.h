@@ -7,6 +7,7 @@
 #include <json/json.h>
 
 #include "CharacterActions.h"
+#include "CharacterAppearance.h"
 #include "CharacterCombat.h"
 #include "CharacterEffects.h"
 #include "CharacterEquipment.h"
@@ -37,6 +38,9 @@ public:
 
     CharacterActions& actions();
     void setActions( const CharacterActions& actions );
+
+    CharacterAppearance& appearance();
+    void setAppearance( const CharacterAppearance& appearance );
 
     CharacterCombat& combat();
     void setCombat( const CharacterCombat& combat );
@@ -81,6 +85,7 @@ private:
     std::map<std::string, CharacterStage> _hubs;
 
     CharacterActions _actions;
+    CharacterAppearance _appearance;
     CharacterCombat _combat;
     CharacterEffects _effects;
     CharacterEquipment _equipment;

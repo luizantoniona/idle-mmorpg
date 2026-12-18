@@ -17,11 +17,22 @@
 
 namespace Repository {
 
+namespace {
+Domain::CharacterAppearance appearanceFromRow( Database::Query& query, int firstColumn ) {
+    Domain::CharacterAppearance appearance;
+    appearance.setBody( query.getColumnText( firstColumn ) );
+    appearance.setSkinTone( query.getColumnText( firstColumn + 1 ) );
+    appearance.setHair( query.getColumnText( firstColumn + 2 ) );
+    appearance.setHairColor( query.getColumnText( firstColumn + 3 ) );
+    return appearance;
+}
+} // namespace
+
 CharacterRepository::CharacterRepository() :
     Repository() {
 }
 
-int CharacterRepository::createCharacter( const int idUser, const std::string& dsName, const std::string& idHub, Domain::CharacterEquipment& equipment, Domain::CharacterInventory& inventory ) {
+int CharacterRepository::createCharacter( const int idUser, const std::string& dsName, const std::string& idHub, const Domain::CharacterAppearance& appearance, Domain::CharacterEquipment& equipment, Domain::CharacterInventory& inventory ) {
     Database::Transaction transaction( _db );
 
     if ( !transaction.valid() ) {
@@ -32,14 +43,22 @@ int CharacterRepository::createCharacter( const int idUser, const std::string& d
         INSERT INTO character (
             id_user,
             ds_name,
-            id_hub
-        ) VALUES (?, ?, ?)
+            id_hub,
+            id_body,
+            id_skin_tone,
+            id_hair,
+            id_hair_color
+        ) VALUES (?, ?, ?, ?, ?, ?, ?)
     )SQL";
     Database::Query query( _db, sql );
 
     query.bindInt( 1, idUser );
     query.bindText( 2, dsName );
     query.bindText( 3, idHub );
+    query.bindText( 4, appearance.body() );
+    query.bindText( 5, appearance.skinTone() );
+    query.bindText( 6, appearance.hair() );
+    query.bindText( 7, appearance.hairColor() );
 
     if ( !query.exec() ) {
         return 0;
@@ -119,7 +138,11 @@ std::vector<std::unique_ptr<Domain::Character>> CharacterRepository::findAllById
             id_character,
             id_user,
             ds_name,
-            id_hub
+            id_hub,
+            id_body,
+            id_skin_tone,
+            id_hair,
+            id_hair_color
         FROM character
         WHERE id_user = ?
     )SQL";
@@ -135,6 +158,7 @@ std::vector<std::unique_ptr<Domain::Character>> CharacterRepository::findAllById
         character->setIdUser( query.getColumnInt( 1 ) );
         character->setName( query.getColumnText( 2 ) );
         character->setIdHub( query.getColumnText( 3 ) );
+        character->setAppearance( appearanceFromRow( query, 4 ) );
 
         auto progression = CharacterProgressionRepository().findByCharacterId( character->idCharacter() );
         if ( progression ) {
@@ -170,7 +194,11 @@ std::unique_ptr<Domain::Character> CharacterRepository::loadCharacter( const int
             id_character,
             id_user,
             ds_name,
-            id_hub
+            id_hub,
+            id_body,
+            id_skin_tone,
+            id_hair,
+            id_hair_color
         FROM character
         WHERE id_user = ? AND id_character = ?
     )SQL";
@@ -185,6 +213,7 @@ std::unique_ptr<Domain::Character> CharacterRepository::loadCharacter( const int
         character->setIdUser( query.getColumnInt( 1 ) );
         character->setName( query.getColumnText( 2 ) );
         character->setIdHub( query.getColumnText( 3 ) );
+        character->setAppearance( appearanceFromRow( query, 4 ) );
 
         auto equipment = CharacterEquipmentRepository().findByCharacterId( character->idCharacter() );
         if ( equipment ) {

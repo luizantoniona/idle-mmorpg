@@ -9,6 +9,7 @@
 #include <drogon/drogon.h>
 
 #include <Engine/Manager/Action/ActionManager.h>
+#include <Engine/Manager/Appearance/AppearanceManager.h>
 #include <Engine/Manager/Creature/CreatureManager.h>
 #include <Engine/Manager/Item/ItemManager.h>
 #include <Engine/Manager/Server/ServerConfigurationManager.h>
@@ -33,6 +34,7 @@ constexpr const char* PORT_ENVIRONMENT_VARIABLE = "IDLE_PORT";
 constexpr const char* CONFIGURATION_FOLDER = "Configuration/";
 constexpr const char* ITEM_FOLDER = "Item/";
 constexpr const char* ACTION_FOLDER = "Action/";
+constexpr const char* APPEARANCE_FOLDER = "Appearance/";
 constexpr const char* CREATURE_FOLDER = "Creature/";
 constexpr const char* SKILL_FOLDER = "Skill/";
 constexpr const char* WORLD_FOLDER = "World/";
@@ -122,6 +124,9 @@ int main( int argc, char* argv[] ) {
 
     // --- Server Configuration ---
     Commons::Singleton<Manager::ServerConfigurationManager>::instance().initialize( worldPath + CONFIGURATION_FOLDER );
+
+    // --- Appearance ---
+    Commons::Singleton<Manager::AppearanceManager>::instance().initialize( worldPath + APPEARANCE_FOLDER );
 
     // --- Items ---
     Commons::Singleton<Manager::ItemManager>::instance().initialize( worldPath + ITEM_FOLDER );

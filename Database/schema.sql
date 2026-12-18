@@ -9,6 +9,10 @@ CREATE TABLE 'character' (
     id_user INTEGER NOT NULL,
     ds_name VARCHAR(20) NOT NULL,
     id_hub TEXT NOT NULL DEFAULT '',
+    id_body TEXT NOT NULL DEFAULT '',
+    id_skin_tone TEXT NOT NULL DEFAULT '',
+    id_hair TEXT NOT NULL DEFAULT '',
+    id_hair_color TEXT NOT NULL DEFAULT '',
 
     FOREIGN KEY (id_user) REFERENCES user(id_user) ON DELETE CASCADE
 );

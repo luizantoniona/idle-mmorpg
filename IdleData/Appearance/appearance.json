@@ -1,0 +1,30 @@
+{
+    "body": [
+        { "id": "slim", "name": "Slim" },
+        { "id": "sturdy", "name": "Sturdy" }
+    ],
+    "skinTone": [
+        { "id": "fair", "name": "Fair", "color": "#f3d9c2" },
+        { "id": "light", "name": "Light", "color": "#e8bf9b" },
+        { "id": "tan", "name": "Tan", "color": "#c99468" },
+        { "id": "brown", "name": "Brown", "color": "#9a6a45" },
+        { "id": "dark", "name": "Dark", "color": "#6e4630" },
+        { "id": "deep", "name": "Deep", "color": "#4a2f22" }
+    ],
+    "hair": [
+        { "id": "short", "name": "Short" },
+        { "id": "long", "name": "Long" },
+        { "id": "ponytail", "name": "Ponytail" },
+        { "id": "spiky", "name": "Spiky" },
+        { "id": "bald", "name": "Bald" }
+    ],
+    "hairColor": [
+        { "id": "black", "name": "Black", "color": "#1f1b1c" },
+        { "id": "brown", "name": "Brown", "color": "#5a3825" },
+        { "id": "chestnut", "name": "Chestnut", "color": "#8a4b2a" },
+        { "id": "blond", "name": "Blond", "color": "#d8b45e" },
+        { "id": "red", "name": "Red", "color": "#b4442b" },
+        { "id": "gray", "name": "Gray", "color": "#a8a8a8" },
+        { "id": "white", "name": "White", "color": "#ebe6dc" }
+    ]
+}
