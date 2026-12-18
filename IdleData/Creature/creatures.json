@@ -23,19 +23,6 @@
             "creatures": [
                 "roadside_bandit"
             ]
-        },
-        {
-            "type": "animal",
-            "creatures": [
-                "rat",
-                "cave_rat"
-            ]
-        },
-        {
-            "type": "undead",
-            "creatures": [
-                "skeleton"
-            ]
         }
     ]
 }
