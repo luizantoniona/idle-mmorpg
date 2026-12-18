@@ -1,4 +1,4 @@
-import { Component, Input, OnDestroy, OnInit } from "@angular/core";
+import { Component, Input, OnChanges, OnDestroy, OnInit, SimpleChanges } from "@angular/core";
 import { Subscription } from "rxjs";
 
 import { ImageCacheService, ServerService } from "../../../service";
@@ -9,7 +9,8 @@ import { ImageCacheService, ServerService } from "../../../service";
     styleUrls: ["./image.component.scss"]
 })
 
-export class ImageComponent implements OnInit, OnDestroy {
+/** Carrega a imagem do servidor pelo id em `src` e a recarrega quando o `src` muda com o elemento reaproveitado. */
+export class ImageComponent implements OnInit, OnChanges, OnDestroy {
 
     @Input() src!: string;
     @Input() alt = '';
@@ -21,6 +22,7 @@ export class ImageComponent implements OnInit, OnDestroy {
     dataUrl: string | null = null;
 
     private loadId = 0;
+    private serverReady = false;
     private subscription = new Subscription();
 
     constructor(
@@ -35,8 +37,27 @@ export class ImageComponent implements OnInit, OnDestroy {
         }
 
         this.subscription.add(
-            this.serverService.server$.subscribe(server => server ? this.load() : this.reset())
+            this.serverService.server$.subscribe(server => {
+                this.serverReady = !!server;
+                server ? this.load() : this.reset();
+            })
         );
+    }
+
+    ngOnChanges(changes: SimpleChanges): void {
+        const change = changes['src'];
+
+        if (!change || change.firstChange || !this.serverReady) {
+            return;
+        }
+
+        if (!this.src) {
+            this.reset();
+            this.error = true;
+            return;
+        }
+
+        this.load();
     }
 
     ngOnDestroy(): void {
@@ -55,6 +76,7 @@ export class ImageComponent implements OnInit, OnDestroy {
 
         this.loading = true;
         this.error = false;
+        this.dataUrl = null;
 
         try {
             const dataUrl = await this.imageCache.loadImage(this.src);
