@@ -33,7 +33,7 @@ following section documents the expected fields for each event.
 | `VITAL_HEALTH_CHANGED`          | Current health changed (pos/neg)                   | `value`: double |
 | `VITAL_MANA_CHANGED`            | Current mana changed (pos/neg)                     | `value`: double |
 | `VITAL_STAMINA_CHANGED`         | Current stamina changed (pos/neg)                  | `value`: double |
-| `WALLET_COIN_GAINED`            | Currency added to wallet                           | `item`: string (`coin_*` )<br>`amount`: int |
+| `CURRENCY_GAINED`               | Currency added to wallet (loot, stage rewards)     | `type`: string (a currency type, e.g. `BASE`)<br>`amount`: int |
 | `UNKNOWN`                       | Placeholder / default                              | ignored        |
 
 > **Note:** the types above correspond exactly to the entries in

@@ -37,8 +37,13 @@ schema the server reads.
 - **Enum-backed fields** (skill and mastery `id`, action `id`, hotspot `type`,
   milestone `type`) must match a value known to the server. A new value needs
   server code before it can be used in data. Item types are data.
-- **Currencies** (`coin_copper`, `coin_silver`, `coin_gold`) are handled by the
-  server and have no item file; they can be used in loot and rewards.
+- **Currencies** are listed in `Configuration/configuration.json` (`currencies`:
+  `type`, `name`, `symbol`, `icon`) and have no item file. A currency is written
+  only with its `type` and an amount in loot, rewards and costs (`{ "type":
+  "CURRENCY_BASE", "amount": 5 }`), never as an item id. Exactly one has type
+  `CURRENCY_BASE`, the currency an item `price` is written in; the other type is
+  `CURRENCY_PREMIUM`. There is no conversion between
+  currencies.
 - **Load order matters for references**: items (which also declare masteries
   and spells), creatures, skills, actions, then the world.
 

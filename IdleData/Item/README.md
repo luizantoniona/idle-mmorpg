@@ -64,7 +64,8 @@ There are no tool items or tool slots: gathering depends only on skills.
 ### Item fields
 
 - `id` – unique across **all** types, stable.
-- `name`, `description`, `icon`, `price`.
+- `name`, `description`, `icon`, `price` (in the **base currency**, see
+  `Configuration`).
 - `attackSpeed` *(optional)* – replaces the type's.
 - `bonus` – `{ "skill": "MINING", "value": 1 }`; leave out when there is none.
 - `combat` – `{ "attack": 2.0, "defense": 0.0 }`; used by equipment, weapons and

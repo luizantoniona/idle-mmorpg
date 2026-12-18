@@ -110,7 +110,7 @@ visited. A hub without one is always available.
 "unlock": {
     "minLevel": 5,
     "requires": [ { "hub": "lantern_crossroads", "stage": 2 } ],
-    "cost": [ { "type": "ITEM", "id": "coin_copper", "amount": 30 } ]
+    "cost": [ { "type": "CURRENCY_BASE", "amount": 30 } ]
 }
 ```
 
@@ -155,7 +155,7 @@ which leads to `saltmere`.
         { "type": "KILL", "target": "carrion_crow", "amount": 5 }
     ],
     "rewards": [
-        { "type": "ITEM", "id": "coin_copper", "amount": 30 }
+        { "type": "CURRENCY_BASE", "amount": 30 }
     ]
 }
 ```
@@ -172,9 +172,9 @@ which leads to `saltmere`.
   - `COLLECT` – `target` is an item id. Progress follows the amount held in
     the inventory, and the items are **delivered** (removed) when the
     character moves to the next stage.
-- `rewards` – `type` is currently only `ITEM`; `id` is an item id or a
-  currency (`coin_copper`, ...). Granted when the character moves to the next
-  stage.
+- `rewards` – `type` is `ITEM` (then `id` is an item id) or a currency type
+  such as `CURRENCY_BASE`, which needs only `amount`. Granted when the character moves
+  to the next stage. An unlock `cost` has the same shape.
 
 ## Editing tips
 

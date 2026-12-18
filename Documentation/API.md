@@ -168,6 +168,35 @@ Errors: *401 Unauthorized* when the session is invalid.
 
 ---
 
+## 🪙 GET /currencies
+
+**Description:** Returns the currencies of the server, to show an amount of money
+(the `CHARACTER_WALLET` message carries the balances by currency `type`). A currency
+is identified by its `type`, and there is at most one per type. `CURRENCY_BASE` is the
+currency in which item prices are written; the other type is `CURRENCY_PREMIUM`.
+
+**Request headers:**
+```json
+{
+  "Authorization": "X-Session 5f5c...7a"
+}
+```
+
+**Success Response** *(200 OK)*:
+```json
+{
+  "currencies": [
+    { "type": "CURRENCY_BASE", "name": "Immols", "symbol": "$iMo", "icon": "icon" }
+  ]
+}
+```
+
+`icon` is an image id served at `GET /image/<icon>`.
+
+Errors: *401 Unauthorized* when the session is invalid.
+
+---
+
 ## 🗑️ POST /character/remove
 
 **Description:** Delete one of the user's characters.

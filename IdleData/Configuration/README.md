@@ -18,6 +18,9 @@ Global values read by the server at startup. Changing them requires a restart.
         "logo": "logo/logo.svg",
         "icon": "logo/icon.svg"
     },
+    "currencies": [
+        { "type": "CURRENCY_BASE", "name": "Immols", "symbol": "$iMo", "icon": "icon" }
+    ],
     "newCharacter": {
         "hub": "dawnwick",
         "equipment": [ "sword_rusty", "shield_wooden" ],
@@ -39,7 +42,7 @@ Global values read by the server at startup. Changing them requires a restart.
             "restSeconds": 5
         },
         "appearance": {
-            "editCost": { "id": "coin_silver", "amount": 1 }
+            "editCost": { "type": "CURRENCY_BASE", "amount": 100 }
         }
     }
 }
@@ -52,6 +55,16 @@ Global values read by the server at startup. Changing them requires a restart.
 - `server.logo` – logo path relative to this folder.
 - `server.icon` – square emblem used as the browser tab icon, path relative to
   this folder; optional, defaults to `server.logo`.
+- `currencies` – the game's currencies, shown by the client with their `name`,
+  `symbol` and `icon` (an image id; `icon` is the server icon served at
+  `/image/icon`). A currency is identified by its `type`, `CURRENCY_BASE` or
+  `CURRENCY_PREMIUM`, and there is **at most one currency per type** (so "the premium
+  currency" is never ambiguous); `CURRENCY_BASE` is the currency of item prices. If
+  there is no `CURRENCY_BASE`, a default one is added (logged at boot); a second
+  currency of a type already taken, or a missing or unknown `type`, is ignored (logged).
+  The type is how loot, rewards, hub costs and `rates.appearance.editCost` refer to a
+  currency, and it is the key of each character's saved balance, so these names must
+  not change.
 - `newCharacter.hub` – id of the hub where new characters start (and where a
   character whose saved hub no longer exists is placed). It must be a hub listed
   in `World/world.json`; an unknown one is logged at boot and the first hub of
@@ -68,8 +81,9 @@ Global values read by the server at startup. Changing them requires a restart.
   ends (vitals regenerate meanwhile) before it repeats or closes; optional,
   default `5`.
 - `rates.appearance.editCost` – price of changing the appearance at a `SALON`
-  hotspot: a currency (`coin_copper`, `coin_silver`, `coin_gold`) or an item id,
-  and an `amount`. A missing or zero cost makes the edit free (logged at boot).
+  hotspot: `{ "type": "CURRENCY_BASE", "amount": 100 }` for a currency, or `{ "type": "ITEM",
+  "id": "...", "amount": 1 }` for an item. A missing or invalid cost makes the edit
+  free (logged at boot).
 
 Balancing numbers that are still hardcoded in the server (such as vitals
 regeneration) are meant to move here.

@@ -94,14 +94,22 @@ The client sends events to the server to perform actions or request changes:
 }
 ```
 
-- **CHARACTER_APPEARANCE** – the character's current appearance and the price of changing it. Sent on login and after every accepted `CHARACTER_APPEARANCE_SET`. `editCost.id` is a currency (`coin_copper`, `coin_silver` or `coin_gold`) or an item id:
+- **CHARACTER_APPEARANCE** – the character's current appearance and the price of changing it. Sent on login and after every accepted `CHARACTER_APPEARANCE_SET`. `editCost` is `{ "type": "ITEM", "id": ..., "amount": ... }` for an item or `{ "type": <currency type>, "amount": ... }` for a currency (see `GET /currencies`):
 ```json
 {
   "type": "CHARACTER_APPEARANCE",
   "payload": {
     "appearance": { "body": "slim", "skinTone": "fair", "hair": "short", "hairColor": "black" },
-    "editCost": { "id": "coin_silver", "amount": 1 }
+    "editCost": { "type": "CURRENCY_BASE", "amount": 100 }
   }
+}
+```
+
+- **CHARACTER_WALLET** – the character's balance per currency `type` (`GET /currencies` lists the currencies). A currency that is missing from the object has a balance of zero:
+```json
+{
+  "type": "CHARACTER_WALLET",
+  "payload": { "wallet": { "CURRENCY_BASE": 325 } }
 }
 ```
 

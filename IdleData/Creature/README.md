@@ -30,8 +30,7 @@ Creature definitions used by stages and combat.
     "vitals": { "health": 3, "mana": 3, "stamina": 3 },
     "combat": { "attack": 1.0, "defense": 2.0, "speed": 1.0 },
     "loot": [
-        { "id": "food_cheese", "chance": 0.1, "minAmount": 1, "maxAmount": 1 },
-        { "id": "coin_copper", "chance": 0.35, "minAmount": 1, "maxAmount": 1 }
+        { "id": "food_cheese", "chance": 0.1, "minAmount": 1, "maxAmount": 1 }
     ]
 }
 ```
@@ -43,8 +42,12 @@ Creature definitions used by stages and combat.
 - `combat.attack`, `combat.defense` – combat stats.
 - `combat.speed` – **seconds** between attacks.
 - `loot` – each entry is rolled independently per character: `chance` is
-  `0.0`–`1.0`, the amount is random between `minAmount` and `maxAmount`. `id`
-  is an item id or a currency (`coin_copper`, `coin_silver`, `coin_gold`).
+  `0.0`–`1.0`, the amount is random between `minAmount` and `maxAmount`. An
+  item entry has an `id`; a currency entry has a `type` instead (`CURRENCY_BASE`, see
+  `Configuration`) and goes straight to the character's wallet, for example
+  `{ "type": "CURRENCY_BASE", "chance": 0.8, "minAmount": 1, "maxAmount": 3 }`. By design
+  only creatures that plausibly carry money (humanoids) drop currency; beasts and
+  other creatures drop items only, and an empty list (`"loot": []`) is valid.
 
 ## Editing tips
 
