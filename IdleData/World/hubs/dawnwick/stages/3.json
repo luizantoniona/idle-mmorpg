@@ -9,6 +9,6 @@
         { "type": "COLLECT", "target": "wood", "amount": 5 }
     ],
     "rewards": [
-        { "type": "ITEM", "id": "coin_copper", "amount": 10 }
+        { "type": "CURRENCY_BASE", "amount": 10 }
     ]
 }

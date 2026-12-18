@@ -7,7 +7,7 @@
         { "type": "KILL", "target": "wild_boar", "amount": 6 }
     ],
     "rewards": [
-        { "type": "ITEM", "id": "coin_copper", "amount": 30 },
+        { "type": "CURRENCY_BASE", "amount": 30 },
         { "type": "ITEM", "id": "food_meat", "amount": 3 }
     ]
 }

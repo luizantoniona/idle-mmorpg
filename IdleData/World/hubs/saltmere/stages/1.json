@@ -7,6 +7,6 @@
         { "type": "KILL", "target": "salt_crab", "amount": 4 }
     ],
     "rewards": [
-        { "type": "ITEM", "id": "coin_copper", "amount": 15 }
+        { "type": "CURRENCY_BASE", "amount": 15 }
     ]
 }

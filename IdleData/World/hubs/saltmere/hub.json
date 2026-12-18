@@ -8,7 +8,7 @@
             { "hub": "lantern_crossroads", "stage": 2 }
         ],
         "cost": [
-            { "type": "ITEM", "id": "coin_copper", "amount": 30 }
+            { "type": "CURRENCY_BASE", "amount": 30 }
         ]
     },
     "map": { "x": 720, "y": 250 },

@@ -7,6 +7,6 @@
         { "type": "KILL", "target": "mire_toad", "amount": 4 }
     ],
     "rewards": [
-        { "type": "ITEM", "id": "coin_copper", "amount": 5 }
+        { "type": "CURRENCY_BASE", "amount": 5 }
     ]
 }

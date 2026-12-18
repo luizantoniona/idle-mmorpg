@@ -16,6 +16,6 @@
     },
     "loot": [
         { "id": "food_meat", "chance": 0.1, "minAmount": 1, "maxAmount": 1 },
-        { "id": "coin_copper", "chance": 0.8, "minAmount": 1, "maxAmount": 3 }
+        { "type": "CURRENCY_BASE", "chance": 0.8, "minAmount": 1, "maxAmount": 3 }
     ]
 }

@@ -4,6 +4,9 @@
         "logo": "logo/logo.svg",
         "icon": "logo/icon.svg"
     },
+    "currencies": [
+        { "type": "CURRENCY_BASE", "name": "Immols", "symbol": "$iMo", "icon": "icon" }
+    ],
     "newCharacter": {
         "hub": "dawnwick",
         "equipment": [ "sword_rusty", "shield_wooden" ],
@@ -25,7 +28,7 @@
             "restSeconds": 5
         },
         "appearance": {
-            "editCost": { "id": "coin_silver", "amount": 1 }
+            "editCost": { "type": "CURRENCY_BASE", "amount": 100 }
         }
     }
 }

@@ -7,6 +7,6 @@
         { "type": "KILL", "target": "roadside_bandit", "amount": 6 }
     ],
     "rewards": [
-        { "type": "ITEM", "id": "coin_copper", "amount": 20 }
+        { "type": "CURRENCY_BASE", "amount": 20 }
     ]
 }

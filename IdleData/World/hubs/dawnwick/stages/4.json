@@ -10,6 +10,6 @@
         { "type": "COLLECT", "target": "herb_bellflower", "amount": 4 }
     ],
     "rewards": [
-        { "type": "ITEM", "id": "coin_copper", "amount": 12 }
+        { "type": "CURRENCY_BASE", "amount": 12 }
     ]
 }
