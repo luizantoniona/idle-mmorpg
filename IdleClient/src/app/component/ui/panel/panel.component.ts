@@ -8,6 +8,7 @@ import { CommonModule } from "@angular/common";
     imports: [
         CommonModule,
     ],
+    host: { "[attr.title]": "null" },
 })
 
 export class PanelComponent {

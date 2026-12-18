@@ -30,6 +30,9 @@
 
 .skill {
     position: relative;
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
     padding: 6px;
     color: inherit;
     background: transparent;

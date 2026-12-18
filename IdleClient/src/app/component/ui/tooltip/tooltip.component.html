@@ -1,9 +1,9 @@
-<div class="tooltip-container">
+<div class="tooltip-container" #container (mouseenter)="show()" (mouseleave)="hide()">
     <div class="tooltip-target">
         <ng-content select="[tooltip-target]"></ng-content>
     </div>
 
-    <div class="tooltip">
+    <div class="tooltip" popover="manual" #balloon>
         <ng-content select="[tooltip-content]"></ng-content>
     </div>
 </div>

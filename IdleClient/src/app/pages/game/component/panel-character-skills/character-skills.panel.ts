@@ -1,7 +1,7 @@
 import { Component, Input, OnChanges, inject } from "@angular/core";
 import { CommonModule } from "@angular/common";
 
-import { BarComponent, PanelComponent } from "../../../../component/ui";
+import { BarComponent, PanelComponent, TooltipComponent } from "../../../../component/ui";
 import { SkillTreeComponent } from "../../../../component/game";
 
 import { Character, CharacterSkill, CharacterSkillTree } from "../../../../model";
@@ -20,6 +20,7 @@ const UNCATEGORIZED = "Uncategorized";
         BarComponent,
         PanelComponent,
         SkillTreeComponent,
+        TooltipComponent,
     ],
 })
 
@@ -66,10 +67,6 @@ export class CharacterSkillsPanel implements OnChanges {
                 payload: { skill: this.selectedType, node: idNode },
             });
         }
-    }
-
-    getTooltip(characterSkill: CharacterSkill): string {
-        return `${characterSkill.skill.description} (${characterSkill.experience} / ${characterSkill.experienceNextLevel} XP)`;
     }
 
     groupSkillsByCategory(skills: CharacterSkill[]): Map<string, CharacterSkill[]> {

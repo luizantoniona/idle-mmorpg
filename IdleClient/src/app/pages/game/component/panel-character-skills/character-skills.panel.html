@@ -8,17 +8,29 @@
             <strong class="category-title">{{ category.key | titlecase }}</strong>
 
             @for (characterSkill of category.value; track characterSkill.type) {
-            <button type="button" class="skill" [class.selected]="characterSkill.type === selectedType"
-                [attr.title]="getTooltip(characterSkill)" (click)="select(characterSkill.type)">
-                @if (pointsOf(characterSkill.type) > 0) {
-                <span class="skill-points" aria-label="Unspent skill points">{{ pointsOf(characterSkill.type) }}</span>
-                }
-                <app-bar
-                    [label]="characterSkill.skill.name + ' (LVL ' + characterSkill.level + ')' + (characterSkill.bonusLevel ? ' [+' + characterSkill.bonusLevel + ']' : '')"
-                    [value]="characterSkill.experience" [max]="characterSkill.experienceNextLevel"
-                    color="var(--color-skill)">
-                </app-bar>
-            </button>
+            <app-tooltip>
+                <button tooltip-target type="button" class="skill" [class.selected]="characterSkill.type === selectedType"
+                    (click)="select(characterSkill.type)">
+                    @if (pointsOf(characterSkill.type) > 0) {
+                    <span class="skill-points" aria-label="Unspent skill points">{{ pointsOf(characterSkill.type) }}</span>
+                    }
+                    <app-bar
+                        [label]="characterSkill.skill.name + ' (LVL ' + characterSkill.level + ')' + (characterSkill.bonusLevel ? ' [+' + characterSkill.bonusLevel + ']' : '')"
+                        [value]="characterSkill.experience" [max]="characterSkill.experienceNextLevel"
+                        color="var(--color-skill)" [titled]="false">
+                    </app-bar>
+                </button>
+
+                <div tooltip-content>
+                    <strong>{{ characterSkill.skill.name }}</strong><br />
+                    Level: {{ characterSkill.level }}<br />
+                    Experience: {{ characterSkill.experience }} / {{ characterSkill.experienceNextLevel }}<br />
+                    @if (pointsOf(characterSkill.type) > 0) {
+                    Skill points: {{ pointsOf(characterSkill.type) }}<br />
+                    }
+                    {{ characterSkill.skill.description }}
+                </div>
+            </app-tooltip>
             }
             }
         </div>

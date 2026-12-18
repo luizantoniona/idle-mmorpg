@@ -1,5 +1,7 @@
 import { Component, EventEmitter, Input, Output } from "@angular/core";
 
+import { TooltipComponent } from "../../ui";
+
 import { CharacterSkillTree, SkillBranch, SkillNode } from "../../../model";
 
 export type SkillNodeState = "maxed" | "available" | "locked";
@@ -13,6 +15,9 @@ export type SkillNodeState = "maxed" | "available" | "locked";
     selector: "app-skill-tree",
     templateUrl: "./skill-tree.component.html",
     styleUrls: ["./skill-tree.component.scss"],
+    imports: [
+        TooltipComponent,
+    ],
 })
 
 export class SkillTreeComponent {
