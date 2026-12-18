@@ -5,14 +5,14 @@
             "id": "ore_copper",
             "name": "Copper Ore",
             "description": "A soft reddish ore mined from rocks. Used for creating ingots.",
-            "icon": "ore_iron.gif",
+            "icon": "ore_copper.svg",
             "price": 1
         },
         {
             "id": "ore_iron",
             "name": "Iron Ore",
             "description": "A basic metal ore commonly mined from rocks. Used for creating ingots.",
-            "icon": "ore_iron.gif",
+            "icon": "ore_iron.svg",
             "price": 2
         }
     ]

@@ -5,7 +5,7 @@
             "id": "wood",
             "name": "Wood",
             "description": "Simple log of wood. Used in crafting.",
-            "icon": "wood.gif",
+            "icon": "wood.svg",
             "price": 2
         }
     ]
