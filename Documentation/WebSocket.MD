@@ -291,6 +291,12 @@ Every level of a skill gives one point to spend on the tree of **that** skill. `
 
 `CHARACTER_EQUIPMENT` carries one entry per slot (`helmet`, `armor`, `leg`, `boot`, `weapon`, `offhand`, `amulet`, `ring`) plus `slots`, the slot definitions of the world: `[ { "id": "WEAPON", "name": "Weapon", "categories": [ "AXE", "DAGGER", "SWORD" ] }, ... ]`. `CHARACTER_ITEM_EQUIP` is ignored when the item's category is not accepted by the slot. Items carry `usable`, which tells whether `CHARACTER_ITEM_USE` can consume them.
 
+## Combat stats and effects
+
+`CHARACTER_COMBAT` carries `{ "combat": { "inCombat", "autoRepeat", "attack", "defense", "attackBonus", "defenseBonus", "attackInterval", "attackCounter", "attackDuration" } }`. `attack` is the base of 1 plus the gear and half a point per level of the weapon skill; `defense` is the gear. `attackBonus` and `defenseBonus` are what the skill tree adds, only counting nodes whose skill is active with the equipped items; the blow uses `attack + attackBonus` and the defense of a target is `defense + defenseBonus`. `attackInterval` is the seconds between blows. It is sent on login and whenever the gear, a skill level or a skill node changes.
+
+`CHARACTER_EFFECTS` carries `{ "effects": [ { "source", "sourceName", "health", "mana", "stamina", "duration", "counter" } ] }`: a timed effect (food) that adds `health`, `mana` and `stamina` every second until `counter` reaches `duration` (both in ticks, so use the ratio).
+
 ## Hubs
 
 Each character is in one hub (a city) and has its own stage progress per hub. Hubs are linked by routes; a hub with an unlock must be unlocked once (level and cost, paid once per character) before the character can travel to it.

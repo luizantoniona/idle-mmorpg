@@ -27,6 +27,10 @@ CharacterCombatController::CharacterCombatController( CharacterEventBus& eventBu
     _eventBus.subscribe( CharacterEventType::SKILL_LEVEL_GAINED, [ this ]( const CharacterEvent& event ) {
         onSkillLeveledUp( event );
     } );
+
+    _eventBus.subscribe( CharacterEventType::SKILL_NODE_BOUGHT, [ this ]( const CharacterEvent& ) {
+        recomputeCombatAttributes();
+    } );
 }
 
 void CharacterCombatController::onEnterWorld() {
@@ -103,6 +107,9 @@ void CharacterCombatController::recomputeCombatAttributes() {
 
     _characterCombat.setAttack( attack );
     _characterCombat.setDefense( defense );
+    _characterCombat.setAttackBonus( CombatHelper::skillTreeBonus( _character, Domain::SkillNodeEffectType::ATTACK_BONUS ) );
+    _characterCombat.setDefenseBonus( CombatHelper::skillTreeBonus( _character, Domain::SkillNodeEffectType::DEFENSE_BONUS ) );
+    _characterCombat.setAttackInterval( speed );
     _characterCombat.setAttackDuration( speed * _serverConfiguration.tickRate() );
 
     _messageSender.sendMessage( MessageSenderType::CHARACTER_COMBAT, _characterCombat.toJson() );
