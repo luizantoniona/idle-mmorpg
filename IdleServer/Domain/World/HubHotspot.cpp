@@ -1,5 +1,7 @@
 #include "HubHotspot.h"
 
+#include <algorithm>
+
 #include "HotspotHelper.h"
 
 namespace Domain {
@@ -10,6 +12,7 @@ HubHotspot::HubHotspot() :
     _caption( "" ),
     _tone( "action" ),
     _art( "" ),
+    _stock(),
     _type( HotspotType::UNKNOWN ),
     _scale( 1.0 ),
     _x( 0 ),
@@ -96,6 +99,18 @@ ActionType HubHotspot::actionType() const {
 
 std::string HubHotspot::screen() const {
     return HotspotHelper::screen( _type );
+}
+
+const std::vector<std::string>& HubHotspot::stock() const {
+    return _stock;
+}
+
+void HubHotspot::setStock( const std::vector<std::string>& stock ) {
+    _stock = stock;
+}
+
+bool HubHotspot::sells( const std::string& idItem ) const {
+    return std::find( _stock.begin(), _stock.end(), idItem ) != _stock.end();
 }
 
 double HubHotspot::scale() const {

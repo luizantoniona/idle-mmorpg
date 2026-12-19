@@ -2,6 +2,7 @@
 #define HUBHOTSPOT_H
 
 #include <string>
+#include <vector>
 
 #include <json/json.h>
 
@@ -38,6 +39,10 @@ public:
     ActionType actionType() const;
     std::string screen() const;
 
+    const std::vector<std::string>& stock() const;
+    void setStock( const std::vector<std::string>& stock );
+    bool sells( const std::string& idItem ) const;
+
     double scale() const;
     void setScale( double scale );
 
@@ -53,6 +58,7 @@ private:
     std::string _caption;
     std::string _tone;
     std::string _art;
+    std::vector<std::string> _stock;
     HotspotType _type;
     double _scale;
     int _x;

@@ -9,6 +9,7 @@ MessageReceiverType MessageHelper::stringToType( const std::string& type ) {
         { "CHARACTER_ACTION_SET", MessageReceiverType::CHARACTER_ACTION_SET },
         { "CHARACTER_ITEM_EQUIP", MessageReceiverType::CHARACTER_ITEM_EQUIP },
         { "CHARACTER_ITEM_USE", MessageReceiverType::CHARACTER_ITEM_USE },
+        { "CHARACTER_ITEM_BUY", MessageReceiverType::CHARACTER_ITEM_BUY },
         { "CHARACTER_CAST_SPELL", MessageReceiverType::CHARACTER_CAST_SPELL },
         { "CHARACTER_SKILL_NODE_BUY", MessageReceiverType::CHARACTER_SKILL_NODE_BUY },
         { "CHARACTER_APPEARANCE_SET", MessageReceiverType::CHARACTER_APPEARANCE_SET },

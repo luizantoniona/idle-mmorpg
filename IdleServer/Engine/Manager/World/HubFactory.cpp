@@ -92,7 +92,7 @@ std::unique_ptr<Domain::Hub> HubFactory::createHub( const std::string& worldPath
                 return nullptr;
             }
 
-            if ( cost.isCurrency() && !Commons::Singleton<Manager::ServerConfigurationManager>::instance().currencyByType( cost.currency() ) ) {
+            if ( cost.isCurrency() && !Commons::Singleton<Manager::ServerConfigurationManager>::instance().economy().currencyByType( cost.currency() ) ) {
                 std::cerr << "HubFactory::createHub [UNKNOWN UNLOCK COST CURRENCY] " << costJson[ "type" ].asString() << " in hub " << idHub << std::endl;
 
             } else if ( !cost.isCurrency() && !Commons::Singleton<Manager::ItemManager>::instance().itemById( cost.id() ) ) {
@@ -254,6 +254,34 @@ std::string HubFactory::loadArt( const std::string& worldPath, const std::string
     return imageId;
 }
 
+std::vector<std::string> HubFactory::createStock( const Json::Value& stockJson, const Domain::HubHotspot& hotspot, const Domain::Hub& hub ) {
+    std::vector<std::string> stock;
+    const auto& itemManager = Commons::Singleton<Manager::ItemManager>::instance();
+
+    for ( const Json::Value& idJson : stockJson ) {
+        const std::string idItem = idJson.asString();
+        const Domain::Item* item = itemManager.itemById( idItem );
+
+        if ( !item || item->price() <= 0 ) {
+            std::cerr << "HubFactory::createStock [INVALID STOCK ITEM] '" << idItem << "' in merchant " << hotspot.id() << " of hub " << hub.id() << " (needs an existing item with a price above 0)" << std::endl;
+            continue;
+        }
+
+        if ( std::find( stock.begin(), stock.end(), idItem ) != stock.end() ) {
+            std::cerr << "HubFactory::createStock [DUPLICATE STOCK ITEM] '" << idItem << "' in merchant " << hotspot.id() << " of hub " << hub.id() << std::endl;
+            continue;
+        }
+
+        stock.push_back( idItem );
+    }
+
+    if ( stock.empty() ) {
+        std::cerr << "HubFactory::createStock [EMPTY STOCK] merchant " << hotspot.id() << " of hub " << hub.id() << " sells nothing" << std::endl;
+    }
+
+    return stock;
+}
+
 std::vector<Domain::HubHotspot> HubFactory::createHotspots( const std::string& worldPath, const Json::Value& sceneJson, const Domain::Hub& hub, std::size_t& hubArtBytes ) {
     std::vector<Domain::HubHotspot> hotspots;
     bool hasCombatHotspot = false;
@@ -321,6 +349,10 @@ std::vector<Domain::HubHotspot> HubFactory::createHotspots( const std::string& w
                 hotspot.setArt( loadArt( worldPath, BUILDING_FOLDER, BUILDING_TYPE, hotspotJson[ "art" ].asString(), hub.id(), hubArtBytes ) );
                 hotspot.setScale( scaleJson.asDouble() );
             }
+        }
+
+        if ( hotspotType == Domain::HotspotType::MERCHANT ) {
+            hotspot.setStock( createStock( hotspotJson[ "stock" ], hotspot, hub ) );
         }
 
         hotspots.push_back( hotspot );

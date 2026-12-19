@@ -15,6 +15,7 @@ enum class HotspotType {
     HERO,
     BAG,
     SALON,
+    MERCHANT,
 
     UNKNOWN,
 };
