@@ -48,6 +48,9 @@ The server sends events to the client to inform it of changes or updates:
 - CHARACTER_VITALS
 - CHARACTER_WALLET
 
+**Merchants**:
+- MERCHANT
+
 **Stage Updates**:
 - STAGE
 
@@ -69,6 +72,10 @@ The client sends events to the server to perform actions or request changes:
 - CHARACTER_SKILL_NODE_BUY
 - CHARACTER_APPEARANCE_SET
 - CHARACTER_ITEM_BUY
+- CHARACTER_ITEM_SELL
+
+**Merchants**:
+- MERCHANT_OPEN
 
 **Combat Room Management**: 
 - COMBAT_ROOM_CREATE
@@ -111,6 +118,21 @@ The client sends events to the server to perform actions or request changes:
 {
   "type": "CHARACTER_WALLET",
   "payload": { "wallet": { "CURRENCY_BASE": 325 } }
+}
+```
+
+- **MERCHANT** – a merchant's stock, sent after `MERCHANT_OPEN` and after every purchase or sale. `stock` lists `{ "item": <item>, "cost": <unit price>, "amount": <left> }`: an entry **without** `amount` is always available; an entry with `amount` comes from items other players sold to the hub. `treasury` is the balance, in the base currency, that the hub treasury has left to pay for what the player sells:
+```json
+{
+  "type": "MERCHANT",
+  "payload": {
+    "hotspot": "general_store",
+    "treasury": 120,
+    "stock": [
+      { "item": { "id": "food_cheese", "name": "Cheese", "price": 5 }, "cost": { "type": "CURRENCY_BASE", "amount": 6 } },
+      { "item": { "id": "sword_iron", "name": "Iron Sword", "price": 40 }, "cost": { "type": "CURRENCY_BASE", "amount": 44 }, "amount": 2 }
+    ]
+  }
 }
 ```
 
@@ -188,14 +210,31 @@ An empty `item` unequips the slot.
 ```
 The server ignores the message (no error message is sent) unless the character is in a hub with a `SALON` hotspot, the ids are valid, the appearance differs from the current one and the character can pay. On success it charges the price, sends `CHARACTER_WALLET` and `CHARACTER_APPEARANCE`, and the new look shows up in `COMBAT` from the next tick.
 
-- **CHARACTER_ITEM_BUY** – buy an item from a merchant. `hotspot` is the id of a `MERCHANT` hotspot of the current hub, `item` is one of the ids in that hotspot's `stock` (sent in the `HUB` message) and `amount` is at least 1:
+- **MERCHANT_OPEN** – ask for the stock of a merchant. `hotspot` is the id of a `MERCHANT` hotspot of the current hub; the server answers with `MERCHANT` (and ignores the message if the hub has no such merchant):
+```json
+{
+  "type": "MERCHANT_OPEN",
+  "payload": { "hotspot": "general_store" }
+}
+```
+
+- **CHARACTER_ITEM_BUY** – buy an item from a merchant. `hotspot` is the id of a `MERCHANT` hotspot of the current hub, `item` is one of the ids in the `stock` of its `MERCHANT` message and `amount` is at least 1:
 ```json
 {
   "type": "CHARACTER_ITEM_BUY",
   "payload": { "hotspot": "general_store", "item": "food_cheese", "amount": 1 }
 }
 ```
-The server ignores the message (no error message is sent) unless the character is in a hub with that merchant, the merchant sells the item, the amount is valid and the character can pay `amount` times the unit price in the `stock` entry. On success it charges the price, sends `CHARACTER_WALLET` and `CHARACTER_INVENTORY`. A `MERCHANT` hotspot in `HUB` carries `stock`: a list of `{ "item": <item>, "cost": { "type": <currency type>, "amount": <unit price> } }`.
+The server ignores the message (no error message is sent) unless the character is in a hub with that merchant, the merchant sells the item (and, for an item with an `amount` in the stock, has at least that many), the amount is valid and the character can pay `amount` times the unit price in the `stock` entry. On success it charges the price, sends `CHARACTER_WALLET`, `CHARACTER_INVENTORY` and a fresh `MERCHANT`. What the character pays is added to the treasury of the hub.
+
+- **CHARACTER_ITEM_SELL** – sell items from the bag to a merchant, for the item's `price` (no markup):
+```json
+{
+  "type": "CHARACTER_ITEM_SELL",
+  "payload": { "hotspot": "general_store", "item": "sword_rusty", "amount": 1 }
+}
+```
+The server ignores the message unless the character is in a hub with that merchant, the merchant does not already sell the item (a merchant does not buy what it sells), the item has a `price`, the bag holds the amount (an equipped item is not in the bag) and the **treasury of the hub can pay the whole total**: there is no partial purchase. On success the character loses the items and receives the currency (`CHARACTER_INVENTORY`, `CHARACTER_WALLET`), the items join the extra stock of the hub, and a fresh `MERCHANT` is sent.
 
 - **COMBAT_ROOM_CREATE** – payload is an empty object `{}`.
 

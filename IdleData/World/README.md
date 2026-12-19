@@ -81,6 +81,11 @@ item's `price` plus `economy.merchant.markupPercent` (rounded up), in the
 repeated is ignored (logged at boot). What the player pays goes to the hub's
 treasury.
 
+A merchant also **buys** items from players, for the item's `price`, but only
+what it does not sell itself, and only while the treasury of the hub can pay the
+whole amount. What it buys becomes extra stock of the hub, which every merchant
+of that hub can sell back at the marked-up price.
+
 An activity hotspot only appears while the character has that action, so the
 hub must list the matching action in `actions`. A new type needs server code
 (`HotspotType`, `HotspotHelper`).
