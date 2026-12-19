@@ -6,8 +6,9 @@ schema the server reads.
 
 ### ✅ Modules
 
-- [🎨 `Appearance`](./Appearance/README.md) – what a player can pick for the
-  character's look (body, skin tone, hair, hair color).
+- [🎨 `Appearance`](./Appearance/README.md) – the character's look: eleven
+  fields (body, skin, face, ears, nose, eyes, eye color, mouth, hair, hair
+  color, beard), the SVG layers that draw them and what the salon can change.
 - [🗡️ `Item`](./Item/README.md) – item types: each holds its items, and, for
   weapons, shields and tomes, the mastery (skill line, tree) and the spells.
 - [🐾 `Creature`](./Creature/README.md) – creatures,
@@ -60,6 +61,8 @@ At boot the server logs (to stderr) content problems it can detect:
   the starting hub;
 - a `KILL` objective whose target is not one of the stage's creatures;
 - loot, rewards or action items that do not exist;
+- an appearance option with a missing or unknown layer, a palette color that is
+  not `#rrggbb`, or a `salonFields` entry that is not a field;
 - images that cannot be read.
 
 Watch the server output after editing data.

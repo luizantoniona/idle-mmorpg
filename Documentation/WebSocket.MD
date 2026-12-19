@@ -262,7 +262,7 @@ A combat room goes through three states, sent in `COMBAT` as `state`:
 
 `CHARACTER_CAST_SPELL` only works while the character is in a `RUNNING` combat room, and is ignored when the spell is unknown to the character, still cooling down, costs more mana than the character has, has no bought node in its skill tree, needs an equipped item of its skill line (any item in the weapon or offhand slot whose category has that skill, such as a spellbook or a staff) that the character does not wear, or has no valid target. Every spell belongs to a skill (`skill` in `CHARACTER_SPELLS`), a character learns it by buying its node in that skill's tree, and a successful cast grants experience in that skill. A `damage` spell hits the first living creature and a `heal` spell restores the caster's health. The cost is paid and the cooldown starts only when the cast succeeds; the result shows up in the next `COMBAT`, `CHARACTER_VITALS` and `CHARACTER_SPELLS`.
 
-In `CHARACTER_SPELLS`, `cooldown` and `count` are in **ticks** (the server tick rate is 20 Hz): the spell is ready when `count >= cooldown`. While any spell is cooling down the server sends `CHARACTER_SPELLS` on every tick.
+In `CHARACTER_SPELLS`, `cooldown` and `count` are in **ticks**: the spell is ready when `count >= cooldown`. `cooldownSeconds` is the same recharge in seconds, so a client shows the time left as `cooldownSeconds * (cooldown - count) / cooldown` without knowing the tick rate. While any spell is cooling down the server sends `CHARACTER_SPELLS` on every tick.
 
 ## Skill trees
 
