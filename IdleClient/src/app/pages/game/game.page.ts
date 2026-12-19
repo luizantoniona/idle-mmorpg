@@ -4,7 +4,7 @@ import { Subscription } from "rxjs";
 
 import {
     ActionChoicePopup, CharacterDataPanel, CharacterEquipmentPanel, CharacterInventoryPanel,
-    CharacterSkillsPanel, CharacterSpellsPanel, CombatSceneComponent, DockComponent, HeroPanel,
+    CharacterSkillsPanel, CombatSceneComponent, DockComponent, HeroPanel,
     HubPanel, HubSceneComponent, OptionsPanel, SalonPanel, ShopPanel, StagePanel, WalletComponent
 } from "./component";
 import type { SceneActivity, SceneHotspot } from "./component";
@@ -30,7 +30,6 @@ import { GameScreen, SCREEN_TITLES } from "./game-screen";
         CharacterEquipmentPanel,
         CharacterInventoryPanel,
         CharacterSkillsPanel,
-        CharacterSpellsPanel,
         CombatSceneComponent,
         DockComponent,
         HeroPanel,
