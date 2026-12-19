@@ -34,6 +34,7 @@ public:
 
     Stage* stageByLevel( int stageLevel );
     bool hasStageByLevel( int stageLevel ) const;
+    int lastStageLevel() const;
 
     bool hasUnlock() const;
     void setHasUnlock( bool hasUnlock );

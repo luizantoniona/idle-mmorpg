@@ -44,11 +44,12 @@ private:
     void editAppearance( CharacterInstance* characterInstance, const Json::Value& payload );
     void sendAppearance( CharacterInstance* characterInstance );
     void sendWorldMap( CharacterInstance* characterInstance );
-    Json::Value activitiesJson( const Domain::Hub& hub ) const;
+    Json::Value featuresJson( const Domain::Hub& hub ) const;
     Json::Value unlockJson( Domain::Character& character, const Domain::Hub& hub ) const;
     bool isHubUnlocked( Domain::Character& character, const Domain::Hub& hub ) const;
     bool isHubDiscovered( Domain::Character& character, const Domain::Hub& hub ) const;
     bool isRequirementMet( Domain::Character& character, const Domain::HubRequirement& requirement ) const;
+    bool isHubCompleted( Domain::Character& character, const Domain::Hub& hub ) const;
     bool areRequirementsMet( Domain::Character& character, const Domain::Hub& hub ) const;
 
     void processCommands();

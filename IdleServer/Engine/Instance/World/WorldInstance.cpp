@@ -520,7 +520,8 @@ void WorldInstance::sendWorldMap( CharacterInstance* characterInstance ) {
         hubJson[ "current" ] = hub->id() == character.idHub();
         hubJson[ "adjacent" ] = _world->connected( character.idHub(), hub->id() );
         hubJson[ "unlocked" ] = unlocked;
-        hubJson[ "activities" ] = activitiesJson( *hub );
+        hubJson[ "completed" ] = isHubCompleted( character, *hub );
+        hubJson[ "features" ] = featuresJson( *hub );
 
         if ( !unlocked ) {
             hubJson[ "unlock" ] = unlockJson( character, *hub );
@@ -544,23 +545,23 @@ void WorldInstance::sendWorldMap( CharacterInstance* characterInstance ) {
     characterInstance->sendMessage( MessageSenderType::WORLD_MAP, payload );
 }
 
-Json::Value WorldInstance::activitiesJson( const Domain::Hub& hub ) const {
-    Json::Value activities( Json::arrayValue );
+Json::Value WorldInstance::featuresJson( const Domain::Hub& hub ) const {
+    Json::Value features( Json::arrayValue );
     std::set<std::string> seen;
 
     for ( const auto& hotspot : hub.hotspots() ) {
-        if ( !Domain::HotspotHelper::isActivity( hotspot.type() ) ) {
+        if ( !Domain::HotspotHelper::isMapFeature( hotspot.type() ) ) {
             continue;
         }
 
         const std::string type = Domain::HotspotHelper::typeToString( hotspot.type() );
 
         if ( seen.insert( type ).second ) {
-            activities.append( type );
+            features.append( type );
         }
     }
 
-    return activities;
+    return features;
 }
 
 Json::Value WorldInstance::unlockJson( Domain::Character& character, const Domain::Hub& hub ) const {
@@ -601,6 +602,19 @@ bool WorldInstance::isRequirementMet( Domain::Character& character, const Domain
     const Domain::CharacterStage& progress = iterator->second;
 
     return progress.stageLevel() > requirement.stage() || ( progress.stageLevel() == requirement.stage() && progress.completed() );
+}
+
+bool WorldInstance::isHubCompleted( Domain::Character& character, const Domain::Hub& hub ) const {
+    const int lastLevel = hub.lastStageLevel();
+    auto iterator = character.hubs().find( hub.id() );
+
+    if ( lastLevel < 1 || iterator == character.hubs().end() ) {
+        return false;
+    }
+
+    const Domain::CharacterStage& progress = iterator->second;
+
+    return progress.stageLevel() > lastLevel || ( progress.stageLevel() == lastLevel && progress.completed() );
 }
 
 bool WorldInstance::areRequirementsMet( Domain::Character& character, const Domain::Hub& hub ) const {

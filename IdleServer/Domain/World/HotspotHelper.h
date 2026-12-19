@@ -17,6 +17,7 @@ public:
     static ActionType actionType( HotspotType type );
     static std::string screen( HotspotType type );
     static bool isActivity( HotspotType type );
+    static bool isMapFeature( HotspotType type );
 };
 
 } // namespace Domain

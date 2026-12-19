@@ -79,4 +79,8 @@ bool HotspotHelper::isActivity( HotspotType type ) {
     return type != HotspotType::MAP && type != HotspotType::HERO && type != HotspotType::BAG && type != HotspotType::SALON && type != HotspotType::MERCHANT && type != HotspotType::UNKNOWN;
 }
 
+bool HotspotHelper::isMapFeature( HotspotType type ) {
+    return isActivity( type ) || type == HotspotType::SALON || type == HotspotType::MERCHANT;
+}
+
 } // namespace Domain

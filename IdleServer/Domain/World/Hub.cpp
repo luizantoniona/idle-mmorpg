@@ -1,5 +1,7 @@
 #include "Hub.h"
 
+#include <algorithm>
+
 namespace Domain {
 
 Hub::Hub() :
@@ -73,6 +75,16 @@ bool Hub::hasStageByLevel( int stageLevel ) const {
         }
     }
     return false;
+}
+
+int Hub::lastStageLevel() const {
+    int lastLevel = 0;
+
+    for ( const auto& stage : _stages ) {
+        lastLevel = std::max( lastLevel, stage->level() );
+    }
+
+    return lastLevel;
 }
 
 bool Hub::hasUnlock() const {
