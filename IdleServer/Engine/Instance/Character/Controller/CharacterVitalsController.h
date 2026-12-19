@@ -2,7 +2,7 @@
 #define CHARACTERVITALSCONTROLLER_H
 
 #include <Domain/Character/Character.h>
-#include <Engine/Manager/Server/ServerConfigurationManager.h>
+#include <Domain/Configuration/ServerConfiguration.h>
 
 #include "CharacterController.h"
 
@@ -12,7 +12,7 @@ class CharacterVitalsController : public CharacterController {
 public:
     explicit CharacterVitalsController( CharacterEventBus& eventBus, CharacterMessageSender& messageSender,
                                         Domain::Character& character,
-                                        Manager::ServerConfigurationManager& configurationManager );
+                                        const Domain::ServerConfiguration& serverConfiguration );
 
     void onEnterWorld() override;
     void onLeaveWorld() override;
@@ -33,7 +33,7 @@ private:
 private:
     Domain::Character& _character;
     Domain::CharacterVitals& _characterVitals;
-    Manager::ServerConfigurationManager& _configurationManager;
+    const Domain::ServerConfiguration& _serverConfiguration;
 };
 
 } // namespace Engine

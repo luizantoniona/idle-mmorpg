@@ -48,13 +48,13 @@ std::unique_ptr<Domain::World> WorldFactory::createWorld( const std::string& map
         return nullptr;
     }
 
-    const std::string& configuredHub = Commons::Singleton<Manager::ServerConfigurationManager>::instance().newCharacterHub();
+    const std::string& configuredHub = Commons::Singleton<Manager::ServerConfigurationManager>::instance().characters().startHub();
 
     if ( world->hubById( configuredHub ) ) {
         world->setStartingHub( configuredHub );
 
     } else {
-        std::cerr << "WorldFactory::createWorld [UNKNOWN STARTING HUB] '" << configuredHub << "' (newCharacter.hub in configuration.json); using '" << world->startingHub()->id() << "'" << std::endl;
+        std::cerr << "WorldFactory::createWorld [UNKNOWN STARTING HUB] '" << configuredHub << "' (characters.start.hub in configuration.json); using '" << world->startingHub()->id() << "'" << std::endl;
     }
 
     for ( const auto& hub : world->hubs() ) {

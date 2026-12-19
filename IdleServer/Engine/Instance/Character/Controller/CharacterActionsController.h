@@ -2,9 +2,9 @@
 #define CHARACTERACTIONSCONTROLLER_H
 
 #include <Domain/Character/Character.h>
+#include <Domain/Configuration/ServerConfiguration.h>
 #include <Domain/World/World.h>
 #include <Engine/Manager/Action/ActionManager.h>
-#include <Engine/Manager/Server/ServerConfigurationManager.h>
 
 #include "CharacterController.h"
 
@@ -16,7 +16,7 @@ public:
                                          Domain::Character& character,
                                          Domain::World& world,
                                          Manager::ActionManager& actionManager,
-                                         Manager::ServerConfigurationManager& configurationManager );
+                                         const Domain::ServerConfiguration& serverConfiguration );
 
     void onEnterWorld() override;
     void onLeaveWorld() override;
@@ -50,7 +50,7 @@ private:
     Domain::World& _world;
     Domain::CharacterActions& _characterActions;
     Manager::ActionManager& _actionManager;
-    Manager::ServerConfigurationManager& _configurationManager;
+    const Domain::ServerConfiguration& _serverConfiguration;
 };
 
 } // namespace Engine

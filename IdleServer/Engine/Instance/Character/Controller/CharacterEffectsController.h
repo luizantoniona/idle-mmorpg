@@ -2,8 +2,8 @@
 #define CHARACTEREFFECTSCONTROLLER_H
 
 #include <Domain/Character/Character.h>
+#include <Domain/Configuration/ServerConfiguration.h>
 #include <Engine/Manager/Item/ItemManager.h>
-#include <Engine/Manager/Server/ServerConfigurationManager.h>
 
 #include "CharacterController.h"
 
@@ -14,7 +14,7 @@ public:
     explicit CharacterEffectsController( CharacterEventBus& eventBus, CharacterMessageSender& messageSender,
                                          Domain::Character& character,
                                          Manager::ItemManager& itemManager,
-                                         Manager::ServerConfigurationManager& configurationManager );
+                                         const Domain::ServerConfiguration& serverConfiguration );
 
     void onEnterWorld() override;
     void onLeaveWorld() override;
@@ -30,7 +30,6 @@ private:
 private:
     Domain::CharacterEffects& _characterEffects;
     Manager::ItemManager& _itemManager;
-    Manager::ServerConfigurationManager& _configurationManager;
 
     int _tickRate;
 };

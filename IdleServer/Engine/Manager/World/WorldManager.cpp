@@ -41,7 +41,7 @@ void WorldManager::initialize( const std::string& mapPath ) {
         return;
     }
 
-    const int tick = Commons::Singleton<Manager::ServerConfigurationManager>::instance().tickRate();
+    const int tick = Commons::Singleton<Manager::ServerConfigurationManager>::instance().server().tickRate();
     const int msPerTick = 1000 / tick;
 
     _running = true;

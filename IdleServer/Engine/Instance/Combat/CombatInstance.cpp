@@ -37,7 +37,7 @@ CombatInstance::CombatInstance( Domain::Stage* stage, const std::string& id, con
     _restCounter( 0 ),
     _closed( false ) {
 
-    _combatController = std::make_unique<CombatController>( Commons::Singleton<Manager::ServerConfigurationManager>::instance() );
+    _combatController = std::make_unique<CombatController>();
 }
 
 CombatInstance::~CombatInstance() = default;
@@ -299,7 +299,7 @@ void CombatInstance::finishRound( const std::string& result ) {
     }
 
     auto& configuration = Commons::Singleton<Manager::ServerConfigurationManager>::instance();
-    _restCounter = static_cast<int>( std::lround( configuration.combatRestSeconds() * configuration.tickRate() ) );
+    _restCounter = static_cast<int>( std::lround( configuration.combat().restSeconds() * configuration.server().tickRate() ) );
 }
 
 void CombatInstance::resetRound() {
@@ -326,7 +326,7 @@ void CombatInstance::spawnCreatures() {
     _creatures.clear();
 
     const auto& stageCreatures = _stage->creatures();
-    const int tickRate = Commons::Singleton<Manager::ServerConfigurationManager>::instance().tickRate();
+    const int tickRate = Commons::Singleton<Manager::ServerConfigurationManager>::instance().server().tickRate();
 
     for ( const auto& stageCreature : stageCreatures ) {
 

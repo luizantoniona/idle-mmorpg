@@ -4,17 +4,14 @@
         "logo": "logo/logo.svg",
         "icon": "logo/icon.svg"
     },
-    "currencies": [
-        { "type": "CURRENCY_BASE", "name": "Immols", "symbol": "$iMo", "icon": "icon" }
-    ],
-    "newCharacter": {
-        "hub": "dawnwick",
-        "equipment": [ "sword_rusty", "shield_wooden" ],
-        "items": [
-            { "id": "food_cheese", "amount": 3 }
-        ]
-    },
-    "rates": {
+    "characters": {
+        "start": {
+            "hub": "dawnwick",
+            "equipment": [ "sword_rusty", "shield_wooden" ],
+            "items": [
+                { "id": "food_cheese", "amount": 3 }
+            ]
+        },
         "progression": {
             "baseExperience": 100,
             "growthRate": 1.05
@@ -23,12 +20,23 @@
             "health": 10,
             "mana": 10,
             "stamina": 10
-        },
-        "combat": {
-            "restSeconds": 5
-        },
-        "appearance": {
+        }
+    },
+    "combat": {
+        "restSeconds": 5
+    },
+    "economy": {
+        "currencies": [
+            { "type": "CURRENCY_BASE", "name": "Immols", "symbol": "$iMo", "icon": "icon" }
+        ],
+        "salon": {
             "editCost": { "type": "CURRENCY_BASE", "amount": 100 }
+        },
+        "merchant": {
+            "markupPercent": 10
+        },
+        "treasury": {
+            "initial": []
         }
     }
 }

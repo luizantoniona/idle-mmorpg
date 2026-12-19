@@ -12,13 +12,13 @@ CharacterActionsController::CharacterActionsController( CharacterEventBus& event
                                                         Domain::Character& character,
                                                         Domain::World& world,
                                                         Manager::ActionManager& actionManager,
-                                                        Manager::ServerConfigurationManager& configurationManager ) :
+                                                        const Domain::ServerConfiguration& serverConfiguration ) :
     CharacterController( eventBus, messageSender ),
     _character( character ),
     _world( world ),
     _characterActions( character.actions() ),
     _actionManager( actionManager ),
-    _configurationManager( configurationManager ) {
+    _serverConfiguration( serverConfiguration ) {
 
     _eventBus.subscribe( CharacterEventType::STAGE_LEVEL_CHANGED, [ this ]( const CharacterEvent& ) {
         refreshActions();
@@ -317,7 +317,7 @@ int CharacterActionsController::durationInTicks( const Domain::CharacterActionOp
         return 0;
     }
 
-    const int ticks = static_cast<int>( std::lround( option.duration() * _configurationManager.tickRate() ) );
+    const int ticks = static_cast<int>( std::lround( option.duration() * _serverConfiguration.tickRate() ) );
 
     return ( std::max )( 1, ticks );
 }

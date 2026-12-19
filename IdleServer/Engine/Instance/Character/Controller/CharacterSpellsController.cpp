@@ -20,7 +20,7 @@ CharacterSpellsController::CharacterSpellsController( CharacterEventBus& eventBu
 }
 
 void CharacterSpellsController::onEnterWorld() {
-    const int tickRate = Commons::Singleton<Manager::ServerConfigurationManager>::instance().tickRate();
+    const int tickRate = Commons::Singleton<Manager::ServerConfigurationManager>::instance().server().tickRate();
 
     for ( auto& spell : _characterSpells.spells() ) {
         resolveSpell( spell, tickRate );
@@ -53,7 +53,7 @@ void CharacterSpellsController::onSkillNodeBought( const CharacterEvent& event )
 
     Domain::CharacterSpell characterSpell;
     characterSpell.setId( payload[ "spell" ].asString() );
-    resolveSpell( characterSpell, Commons::Singleton<Manager::ServerConfigurationManager>::instance().tickRate() );
+    resolveSpell( characterSpell, Commons::Singleton<Manager::ServerConfigurationManager>::instance().server().tickRate() );
 
     if ( !characterSpell.spell() ) {
         return;

@@ -4,10 +4,10 @@ namespace Engine {
 
 CharacterProgressionController::CharacterProgressionController( CharacterEventBus& eventBus, CharacterMessageSender& messageSender,
                                                                 Domain::Character& character,
-                                                                Manager::ServerConfigurationManager& configurationManager ) :
+                                                                const Domain::CharactersConfiguration& charactersConfiguration ) :
     CharacterController( eventBus, messageSender ),
     _characterProgression( character.progression() ),
-    _configurationManager( configurationManager ) {
+    _charactersConfiguration( charactersConfiguration ) {
 
     _eventBus.subscribe( CharacterEventType::PROGRESSION_EXPERIENCE_GAINED, [ this ]( const CharacterEvent& event ) {
         onProgressionExperienceGained( event );
@@ -15,8 +15,8 @@ CharacterProgressionController::CharacterProgressionController( CharacterEventBu
 }
 
 void CharacterProgressionController::onEnterWorld() {
-    _characterProgression.setBaseExperience( _configurationManager.baseExperience() );
-    _characterProgression.setGrowthRate( _configurationManager.growthRate() );
+    _characterProgression.setBaseExperience( _charactersConfiguration.baseExperience() );
+    _characterProgression.setGrowthRate( _charactersConfiguration.growthRate() );
 
     _messageSender.sendMessage( MessageSenderType::CHARACTER_PROGRESSION, _characterProgression.toJson() );
 }
@@ -61,15 +61,15 @@ void CharacterProgressionController::onProgressionExperienceGained( const Charac
 
 void CharacterProgressionController::applyLevelUp() {
     Json::Value healthPayload;
-    healthPayload[ "value" ] = _configurationManager.vitalsRate().health;
+    healthPayload[ "value" ] = _charactersConfiguration.healthPerLevel();
     _eventBus.publish( CharacterEvent( CharacterEventType::VITAL_MAX_HEALTH_GAINED, healthPayload ) );
 
     Json::Value manaPayload;
-    manaPayload[ "value" ] = _configurationManager.vitalsRate().mana;
+    manaPayload[ "value" ] = _charactersConfiguration.manaPerLevel();
     _eventBus.publish( CharacterEvent( CharacterEventType::VITAL_MAX_MANA_GAINED, manaPayload ) );
 
     Json::Value staminaPayload;
-    staminaPayload[ "value" ] = _configurationManager.vitalsRate().stamina;
+    staminaPayload[ "value" ] = _charactersConfiguration.staminaPerLevel();
     _eventBus.publish( CharacterEvent( CharacterEventType::VITAL_MAX_STAMINA_GAINED, staminaPayload ) );
 }
 

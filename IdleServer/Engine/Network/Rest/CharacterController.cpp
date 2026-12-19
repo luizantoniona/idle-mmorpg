@@ -69,10 +69,10 @@ bool readAppearance( const Json::Value& body, Domain::CharacterAppearance& appea
 }
 
 void buildStartingKit( Domain::CharacterEquipment& equipment, Domain::CharacterInventory& inventory ) {
-    auto& configuration = Commons::Singleton<Manager::ServerConfigurationManager>::instance();
+    const auto& characters = Commons::Singleton<Manager::ServerConfigurationManager>::instance().characters();
     auto& itemManager = Commons::Singleton<Manager::ItemManager>::instance();
 
-    for ( const std::string& idItem : configuration.newCharacterEquipment() ) {
+    for ( const std::string& idItem : characters.startEquipment() ) {
         const Domain::Item* item = itemManager.itemById( idItem );
         const Domain::ItemCategory* category = item ? item->categoryDefinition() : nullptr;
         Domain::CharacterEquipmentItem* slot = category ? equipment.slotById( category->slot() ) : nullptr;
@@ -90,7 +90,7 @@ void buildStartingKit( Domain::CharacterEquipment& equipment, Domain::CharacterI
         slot->setId( idItem );
     }
 
-    for ( const auto& [ idItem, amount ] : configuration.newCharacterItems() ) {
+    for ( const auto& [ idItem, amount ] : characters.startItems() ) {
         if ( !itemManager.itemById( idItem ) ) {
             std::cerr << "CharacterController::create [UNKNOWN STARTING ITEM] '" << idItem << "'" << std::endl;
             continue;
@@ -226,7 +226,7 @@ void CharacterController::appearance( const drogon::HttpRequestPtr& request, std
 void CharacterController::currencies( const drogon::HttpRequestPtr& request, std::function<void( const drogon::HttpResponsePtr& )>&& callback ) const {
     Json::Value currenciesJson( Json::arrayValue );
 
-    for ( const auto& currency : Commons::Singleton<Manager::ServerConfigurationManager>::instance().currencies() ) {
+    for ( const auto& currency : Commons::Singleton<Manager::ServerConfigurationManager>::instance().economy().currencies() ) {
         currenciesJson.append( currency.toJson() );
     }
 

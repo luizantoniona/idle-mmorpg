@@ -3,13 +3,12 @@
 
 #include <Domain/Creature/Creature.h>
 #include <Engine/Instance/Character/CharacterInstance.h>
-#include <Engine/Manager/Server/ServerConfigurationManager.h>
 
 namespace Engine {
 
 class CombatController {
 public:
-    explicit CombatController( Manager::ServerConfigurationManager& serverManager );
+    explicit CombatController();
     virtual ~CombatController();
 
     bool resolveCharacterSpell( CharacterInstance& caster, Domain::CharacterSpell& characterSpell, Domain::Creature* target );
@@ -19,9 +18,6 @@ public:
 
     void computeCharactersLoot( std::unordered_map<std::string, CharacterInstance*>& characters, std::vector<Domain::Creature*>& creatures );
     void computeCharactersExperience( std::unordered_map<std::string, CharacterInstance*>& characters, std::vector<Domain::Creature*>& creatures );
-
-private:
-    Manager::ServerConfigurationManager& _serverManager;
 };
 
 } // namespace Engine

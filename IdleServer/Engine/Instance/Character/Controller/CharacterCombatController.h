@@ -2,7 +2,7 @@
 #define CHARACTERCOMBATCONTROLLER_H
 
 #include <Domain/Character/Character.h>
-#include <Engine/Manager/Server/ServerConfigurationManager.h>
+#include <Domain/Configuration/ServerConfiguration.h>
 
 #include "CharacterController.h"
 
@@ -12,7 +12,7 @@ class CharacterCombatController : public CharacterController {
 public:
     explicit CharacterCombatController( CharacterEventBus& eventBus, CharacterMessageSender& messageSender,
                                         Domain::Character& character,
-                                        Manager::ServerConfigurationManager& configurationManager );
+                                        const Domain::ServerConfiguration& serverConfiguration );
 
     void onEnterWorld() override;
     void onLeaveWorld() override;
@@ -35,7 +35,7 @@ private:
 private:
     Domain::Character& _character;
     Domain::CharacterCombat& _characterCombat;
-    Manager::ServerConfigurationManager& _configurationManager;
+    const Domain::ServerConfiguration& _serverConfiguration;
 };
 
 } // namespace Engine

@@ -92,7 +92,7 @@ std::unique_ptr<Domain::Stage> StageFactory::createStage( const std::string& sta
                 std::cerr << "StageFactory::createStage [UNKNOWN REWARD ITEM] " << reward.id() << " in " << stageFile << std::endl;
             }
 
-        } else if ( !Commons::Singleton<Manager::ServerConfigurationManager>::instance().currencyByType( Domain::CurrencyHelper::stringToType( reward.type() ) ) ) {
+        } else if ( !Commons::Singleton<Manager::ServerConfigurationManager>::instance().economy().currencyByType( Domain::CurrencyHelper::stringToType( reward.type() ) ) ) {
             std::cerr << "StageFactory::createStage [UNKNOWN REWARD TYPE] " << reward.type() << " in " << stageFile << " (use ITEM or a currency type)" << std::endl;
         }
 

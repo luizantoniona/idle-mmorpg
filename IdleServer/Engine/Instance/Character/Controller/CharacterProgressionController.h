@@ -2,7 +2,7 @@
 #define CHARACTERPROGRESSIONCONTROLLER_H
 
 #include <Domain/Character/Character.h>
-#include <Engine/Manager/Server/ServerConfigurationManager.h>
+#include <Domain/Configuration/CharactersConfiguration.h>
 
 #include "CharacterController.h"
 
@@ -12,7 +12,7 @@ class CharacterProgressionController : public CharacterController {
 public:
     explicit CharacterProgressionController( CharacterEventBus& eventBus, CharacterMessageSender& messageSender,
                                              Domain::Character& character,
-                                             Manager::ServerConfigurationManager& configurationManager );
+                                             const Domain::CharactersConfiguration& charactersConfiguration );
 
     void onEnterWorld() override;
     void onLeaveWorld() override;
@@ -29,7 +29,7 @@ private:
 
 private:
     Domain::CharacterProgression& _characterProgression;
-    Manager::ServerConfigurationManager& _configurationManager;
+    const Domain::CharactersConfiguration& _charactersConfiguration;
 };
 
 } // namespace Engine

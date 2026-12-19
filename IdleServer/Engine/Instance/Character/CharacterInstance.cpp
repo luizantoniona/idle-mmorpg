@@ -24,11 +24,11 @@ CharacterInstance::CharacterInstance( std::unique_ptr<Domain::Character> charact
     _controllers.push_back( _skillsController.get() );
 
     // --- Progression ---
-    _progressionController = std::make_unique<CharacterProgressionController>( _eventBus, _messageSender, *_character, Commons::Singleton<Manager::ServerConfigurationManager>::instance() );
+    _progressionController = std::make_unique<CharacterProgressionController>( _eventBus, _messageSender, *_character, Commons::Singleton<Manager::ServerConfigurationManager>::instance().characters() );
     _controllers.push_back( _progressionController.get() );
 
     // --- Actions ---
-    _actionsController = std::make_unique<CharacterActionsController>( _eventBus, _messageSender, *_character, world, Commons::Singleton<Manager::ActionManager>::instance(), Commons::Singleton<Manager::ServerConfigurationManager>::instance() );
+    _actionsController = std::make_unique<CharacterActionsController>( _eventBus, _messageSender, *_character, world, Commons::Singleton<Manager::ActionManager>::instance(), Commons::Singleton<Manager::ServerConfigurationManager>::instance().server() );
     _controllers.push_back( _actionsController.get() );
 
     // --- Equipment --- Inventory --- Wallet ---
@@ -40,15 +40,15 @@ CharacterInstance::CharacterInstance( std::unique_ptr<Domain::Character> charact
     _controllers.push_back( _spellsController.get() );
 
     // --- Vitals ---
-    _vitalsController = std::make_unique<CharacterVitalsController>( _eventBus, _messageSender, *_character, Commons::Singleton<Manager::ServerConfigurationManager>::instance() );
+    _vitalsController = std::make_unique<CharacterVitalsController>( _eventBus, _messageSender, *_character, Commons::Singleton<Manager::ServerConfigurationManager>::instance().server() );
     _controllers.push_back( _vitalsController.get() );
 
     // --- Combat ---
-    _combatController = std::make_unique<CharacterCombatController>( _eventBus, _messageSender, *_character, Commons::Singleton<Manager::ServerConfigurationManager>::instance() );
+    _combatController = std::make_unique<CharacterCombatController>( _eventBus, _messageSender, *_character, Commons::Singleton<Manager::ServerConfigurationManager>::instance().server() );
     _controllers.push_back( _combatController.get() );
 
     // --- Effects ---
-    _effectsController = std::make_unique<CharacterEffectsController>( _eventBus, _messageSender, *_character, Commons::Singleton<Manager::ItemManager>::instance(), Commons::Singleton<Manager::ServerConfigurationManager>::instance() );
+    _effectsController = std::make_unique<CharacterEffectsController>( _eventBus, _messageSender, *_character, Commons::Singleton<Manager::ItemManager>::instance(), Commons::Singleton<Manager::ServerConfigurationManager>::instance().server() );
     _controllers.push_back( _effectsController.get() );
 
     // --- Stage ---

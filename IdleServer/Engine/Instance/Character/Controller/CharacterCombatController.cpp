@@ -6,11 +6,11 @@ namespace Engine {
 
 CharacterCombatController::CharacterCombatController( CharacterEventBus& eventBus, CharacterMessageSender& messageSender,
                                                       Domain::Character& character,
-                                                      Manager::ServerConfigurationManager& configurationManager ) :
+                                                      const Domain::ServerConfiguration& serverConfiguration ) :
     CharacterController( eventBus, messageSender ),
     _character( character ),
     _characterCombat( character.combat() ),
-    _configurationManager( configurationManager ) {
+    _serverConfiguration( serverConfiguration ) {
 
     _eventBus.subscribe( CharacterEventType::COMBAT_ENTER, [ this ]( const CharacterEvent& event ) {
         onCombatEnter( event );
@@ -103,7 +103,7 @@ void CharacterCombatController::recomputeCombatAttributes() {
 
     _characterCombat.setAttack( attack );
     _characterCombat.setDefense( defense );
-    _characterCombat.setAttackDuration( speed * _configurationManager.tickRate() );
+    _characterCombat.setAttackDuration( speed * _serverConfiguration.tickRate() );
 
     _messageSender.sendMessage( MessageSenderType::CHARACTER_COMBAT, _characterCombat.toJson() );
 }

@@ -7,12 +7,11 @@ namespace Engine {
 CharacterEffectsController::CharacterEffectsController( CharacterEventBus& eventBus, CharacterMessageSender& messageSender,
                                                         Domain::Character& character,
                                                         Manager::ItemManager& itemManager,
-                                                        Manager::ServerConfigurationManager& configurationManager ) :
+                                                        const Domain::ServerConfiguration& serverConfiguration ) :
     CharacterController( eventBus, messageSender ),
     _characterEffects( character.effects() ),
     _itemManager( itemManager ),
-    _configurationManager( configurationManager ),
-    _tickRate( configurationManager.tickRate() ) {
+    _tickRate( serverConfiguration.tickRate() ) {
 
     _eventBus.subscribe( CharacterEventType::EFFECT_APPLY, [ this ]( const CharacterEvent& event ) {
         onApplyEffect( event );

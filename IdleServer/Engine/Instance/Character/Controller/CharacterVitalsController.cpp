@@ -4,11 +4,11 @@ namespace Engine {
 
 CharacterVitalsController::CharacterVitalsController( CharacterEventBus& eventBus, CharacterMessageSender& messageSender,
                                                       Domain::Character& character,
-                                                      Manager::ServerConfigurationManager& configurationManager ) :
+                                                      const Domain::ServerConfiguration& serverConfiguration ) :
     CharacterController( eventBus, messageSender ),
     _character( character ),
     _characterVitals( character.vitals() ),
-    _configurationManager( configurationManager ) {
+    _serverConfiguration( serverConfiguration ) {
 
     _eventBus.subscribe( CharacterEventType::VITAL_MAX_HEALTH_GAINED, [ this ]( const CharacterEvent& event ) {
         onVitalMaxHealthGained( event );
@@ -31,7 +31,7 @@ CharacterVitalsController::CharacterVitalsController( CharacterEventBus& eventBu
 }
 
 void CharacterVitalsController::onEnterWorld() {
-    _characterVitals.setRegenDuration( _configurationManager.tickRate() );
+    _characterVitals.setRegenDuration( _serverConfiguration.tickRate() );
 
     _messageSender.sendMessage( MessageSenderType::CHARACTER_VITALS, _characterVitals.toJson() );
 }

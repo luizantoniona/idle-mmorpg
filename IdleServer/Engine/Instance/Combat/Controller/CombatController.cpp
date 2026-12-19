@@ -8,8 +8,7 @@
 
 namespace Engine {
 
-CombatController::CombatController( Manager::ServerConfigurationManager& serverManager ) :
-    _serverManager( serverManager ) {
+CombatController::CombatController() {
 }
 
 CombatController::~CombatController() = default;

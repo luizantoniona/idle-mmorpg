@@ -81,7 +81,7 @@ std::unique_ptr<Domain::Creature> CreatureFactory::createCreature( const std::st
         if ( lootJson.isMember( "type" ) ) {
             loot.setCurrency( Domain::CurrencyHelper::stringToType( lootJson[ "type" ].asString() ) );
 
-            if ( !Commons::Singleton<Manager::ServerConfigurationManager>::instance().currencyByType( loot.currency() ) ) {
+            if ( !Commons::Singleton<Manager::ServerConfigurationManager>::instance().economy().currencyByType( loot.currency() ) ) {
                 std::cerr << "CreatureFactory::createCreature [UNKNOWN LOOT CURRENCY] " << lootJson[ "type" ].asString() << " in " << creaturePath << std::endl;
             }
 
