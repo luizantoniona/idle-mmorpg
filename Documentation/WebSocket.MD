@@ -146,7 +146,22 @@ The client sends events to the server to perform actions or request changes:
 }
 ```
 
-- **COMBAT** – current combat state when inside a room.
+- **COMBAT** – current combat state when inside a room. Each entry of `creatures` carries `id`, `name`, `size`, `combat`, `vitals` and `art`:
+```json
+{
+  "id": 1,
+  "name": "Hollow Wolf Pup",
+  "size": "medium",
+  "art": {
+    "viewBox": [ -40, -64, 80, 64 ],
+    "layers": [
+      { "id": "tail", "image": "creature-wolf_pup-tail" },
+      { "id": "body", "image": "creature-wolf_pup-body" }
+    ]
+  }
+}
+```
+`size` is one of `tiny`, `small`, `medium`, `large`, `huge`. `art.viewBox` is `[ x, y, width, height ]` in world units (the creature stands on the origin, a character is 160 units tall) and `art.layers` is the drawing order, back to front. Each `image` is an id served at `GET /image/<image>`, drawn over the whole box.
 
 ### Client → Server
 
