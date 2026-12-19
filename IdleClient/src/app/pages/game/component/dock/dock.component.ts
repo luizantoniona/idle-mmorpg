@@ -19,8 +19,8 @@ export class DockComponent {
     @Input() character!: Character;
     @Input() activeScreen: GameScreen | null = null;
 
-    /** Skill points not yet spent, summed over all trees; shown as a badge on the Hero button. */
-    @Input() heroPoints = 0;
+    /** Skill points not yet spent, summed over all trees; shown as a badge on the Skills button. */
+    @Input() skillPoints = 0;
 
     @Output() screenSelected = new EventEmitter<GameScreen>();
     @Output() idleSelected = new EventEmitter<void>();
@@ -39,6 +39,6 @@ export class DockComponent {
     }
 
     pendingOf(screen: GameScreen): number {
-        return screen === "hero" ? this.heroPoints : 0;
+        return screen === "skills" ? this.skillPoints : 0;
     }
 }

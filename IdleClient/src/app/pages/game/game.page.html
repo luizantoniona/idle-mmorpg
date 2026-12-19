@@ -20,7 +20,7 @@
         </div>
     </header>
 
-    <app-dock class="dock" [character]="character!" [activeScreen]="screen" [heroPoints]="freeSkillPoints"
+    <app-dock class="dock" [character]="character!" [activeScreen]="screen" [skillPoints]="freeSkillPoints"
         (screenSelected)="toggleScreen($event)"
         (idleSelected)="onIdleSelected()" (actionPicked)="onActionPicked($event)" (spellCast)="onSpellCast($event)"
         (leave)="leave()"></app-dock>
@@ -29,7 +29,9 @@
     <app-screen [title]="screenTitle" [visible]="screen !== null && screen !== 'combat'" (closed)="closeScreen()">
         @switch (screen) {
         @case ('hero') {
-        <app-hero-panel class="hero" [character]="character!"></app-hero-panel>
+        <app-hero-panel class="fill" [character]="character!"></app-hero-panel>
+        }
+        @case ('skills') {
         <app-character-skills-panel class="fill" [character]="character!" [trees]="skillTrees"></app-character-skills-panel>
         }
         @case ('bag') {
