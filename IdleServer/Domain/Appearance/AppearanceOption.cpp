@@ -3,6 +3,7 @@
 namespace Domain {
 
 AppearanceOption::AppearanceOption() :
+    _layers(),
     _id( "" ),
     _name( "" ),
     _color( "" ) {
@@ -15,6 +16,16 @@ Json::Value AppearanceOption::toJson() const {
 
     if ( !color().empty() ) {
         values[ "color" ] = color();
+    }
+
+    if ( !_layers.empty() ) {
+        Json::Value layersJson( Json::objectValue );
+
+        for ( const auto& [ layer, idImage ] : _layers ) {
+            layersJson[ layer ] = idImage;
+        }
+
+        values[ "layers" ] = layersJson;
     }
 
     return values;
@@ -42,6 +53,14 @@ std::string AppearanceOption::color() const {
 
 void AppearanceOption::setColor( const std::string& color ) {
     _color = color;
+}
+
+const std::map<std::string, std::string>& AppearanceOption::layers() const {
+    return _layers;
+}
+
+void AppearanceOption::setLayer( const std::string& layer, const std::string& idImage ) {
+    _layers[ layer ] = idImage;
 }
 
 } // namespace Domain

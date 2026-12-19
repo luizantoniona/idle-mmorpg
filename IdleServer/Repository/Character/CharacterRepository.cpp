@@ -2,6 +2,11 @@
 
 #include <exception>
 #include <iostream>
+#include <string>
+#include <utility>
+#include <vector>
+
+#include <Domain/Appearance/AppearanceCatalog.h>
 
 #include <Infrastructure/Database/Query.h>
 #include <Infrastructure/Database/Transaction.h>
@@ -18,13 +23,64 @@
 namespace Repository {
 
 namespace {
+const std::vector<std::pair<std::string, std::string>> APPEARANCE_COLUMNS = {
+    { Domain::AppearanceCatalog::FIELD_BODY, "id_body" },
+    { Domain::AppearanceCatalog::FIELD_SKIN_TONE, "id_skin_tone" },
+    { Domain::AppearanceCatalog::FIELD_FACE, "id_face" },
+    { Domain::AppearanceCatalog::FIELD_EARS, "id_ears" },
+    { Domain::AppearanceCatalog::FIELD_NOSE, "id_nose" },
+    { Domain::AppearanceCatalog::FIELD_EYES, "id_eyes" },
+    { Domain::AppearanceCatalog::FIELD_EYE_COLOR, "id_eye_color" },
+    { Domain::AppearanceCatalog::FIELD_MOUTH, "id_mouth" },
+    { Domain::AppearanceCatalog::FIELD_HAIR, "id_hair" },
+    { Domain::AppearanceCatalog::FIELD_HAIR_COLOR, "id_hair_color" },
+    { Domain::AppearanceCatalog::FIELD_BEARD, "id_beard" },
+};
+
+std::string appearanceColumns() {
+    std::string columns;
+
+    for ( const auto& [ field, column ] : APPEARANCE_COLUMNS ) {
+        columns += ( columns.empty() ? "" : ", " ) + column;
+    }
+
+    return columns;
+}
+
+std::string appearancePlaceholders() {
+    std::string placeholders;
+
+    for ( size_t index = 0; index < APPEARANCE_COLUMNS.size(); ++index ) {
+        placeholders += index == 0 ? "?" : ", ?";
+    }
+
+    return placeholders;
+}
+
+std::string appearanceAssignments() {
+    std::string assignments;
+
+    for ( const auto& [ field, column ] : APPEARANCE_COLUMNS ) {
+        assignments += ( assignments.empty() ? "" : ", " ) + column + " = ?";
+    }
+
+    return assignments;
+}
+
 Domain::CharacterAppearance appearanceFromRow( Database::Query& query, int firstColumn ) {
     Domain::CharacterAppearance appearance;
-    appearance.setBody( query.getColumnText( firstColumn ) );
-    appearance.setSkinTone( query.getColumnText( firstColumn + 1 ) );
-    appearance.setHair( query.getColumnText( firstColumn + 2 ) );
-    appearance.setHairColor( query.getColumnText( firstColumn + 3 ) );
+
+    for ( size_t index = 0; index < APPEARANCE_COLUMNS.size(); ++index ) {
+        appearance.setValue( APPEARANCE_COLUMNS[ index ].first, query.getColumnText( firstColumn + static_cast<int>( index ) ) );
+    }
+
     return appearance;
+}
+
+void bindAppearance( Database::Query& query, int firstParameter, const Domain::CharacterAppearance& appearance ) {
+    for ( size_t index = 0; index < APPEARANCE_COLUMNS.size(); ++index ) {
+        query.bindText( firstParameter + static_cast<int>( index ), appearance.value( APPEARANCE_COLUMNS[ index ].first ) );
+    }
 }
 } // namespace
 
@@ -39,26 +95,13 @@ int CharacterRepository::createCharacter( const int idUser, const std::string& d
         return 0;
     }
 
-    const std::string sql = R"SQL(
-        INSERT INTO character (
-            id_user,
-            ds_name,
-            id_hub,
-            id_body,
-            id_skin_tone,
-            id_hair,
-            id_hair_color
-        ) VALUES (?, ?, ?, ?, ?, ?, ?)
-    )SQL";
+    const std::string sql = "INSERT INTO character ( id_user, ds_name, id_hub, " + appearanceColumns() + " ) VALUES ( ?, ?, ?, " + appearancePlaceholders() + " )";
     Database::Query query( _db, sql );
 
     query.bindInt( 1, idUser );
     query.bindText( 2, dsName );
     query.bindText( 3, idHub );
-    query.bindText( 4, appearance.body() );
-    query.bindText( 5, appearance.skinTone() );
-    query.bindText( 6, appearance.hair() );
-    query.bindText( 7, appearance.hairColor() );
+    bindAppearance( query, 4, appearance );
 
     if ( !query.exec() ) {
         return 0;
@@ -133,19 +176,7 @@ bool CharacterRepository::deleteCharacter( int idCharacter ) {
 }
 
 std::vector<std::unique_ptr<Domain::Character>> CharacterRepository::findAllByIdUser( const int idUser ) {
-    const std::string sql = R"SQL(
-        SELECT
-            id_character,
-            id_user,
-            ds_name,
-            id_hub,
-            id_body,
-            id_skin_tone,
-            id_hair,
-            id_hair_color
-        FROM character
-        WHERE id_user = ?
-    )SQL";
+    const std::string sql = "SELECT id_character, id_user, ds_name, id_hub, " + appearanceColumns() + " FROM character WHERE id_user = ?";
     Database::Query query( _db, sql );
 
     query.bindInt( 1, idUser );
@@ -189,19 +220,7 @@ std::unique_ptr<Domain::Character> CharacterRepository::findByIdUserAndIdCharact
 }
 
 std::unique_ptr<Domain::Character> CharacterRepository::loadCharacter( const int idUser, const int idCharacter ) {
-    const std::string sql = R"SQL(
-        SELECT
-            id_character,
-            id_user,
-            ds_name,
-            id_hub,
-            id_body,
-            id_skin_tone,
-            id_hair,
-            id_hair_color
-        FROM character
-        WHERE id_user = ? AND id_character = ?
-    )SQL";
+    const std::string sql = "SELECT id_character, id_user, ds_name, id_hub, " + appearanceColumns() + " FROM character WHERE id_user = ? AND id_character = ?";
     Database::Query query( _db, sql );
 
     query.bindInt( 1, idUser );
@@ -273,21 +292,11 @@ bool CharacterRepository::updateCurrentHub( int idCharacter, const std::string& 
 }
 
 bool CharacterRepository::updateAppearance( int idCharacter, const Domain::CharacterAppearance& appearance ) {
-    const std::string sql = R"SQL(
-        UPDATE character SET
-            id_body = ?,
-            id_skin_tone = ?,
-            id_hair = ?,
-            id_hair_color = ?
-        WHERE id_character = ?
-    )SQL";
+    const std::string sql = "UPDATE character SET " + appearanceAssignments() + " WHERE id_character = ?";
 
     Database::Query query( _db, sql );
-    query.bindText( 1, appearance.body() );
-    query.bindText( 2, appearance.skinTone() );
-    query.bindText( 3, appearance.hair() );
-    query.bindText( 4, appearance.hairColor() );
-    query.bindInt( 5, idCharacter );
+    bindAppearance( query, 1, appearance );
+    query.bindInt( static_cast<int>( APPEARANCE_COLUMNS.size() ) + 1, idCharacter );
 
     return query.exec();
 }

@@ -1,29 +1,41 @@
 #include "AppearanceCatalog.h"
 
+#include <algorithm>
+
 namespace Domain {
 
 AppearanceCatalog::AppearanceCatalog() :
-    _options() {
+    _options(),
+    _salonFields() {
 }
 
 const std::vector<std::string>& AppearanceCatalog::fields() {
-    static const std::vector<std::string> FIELDS = { FIELD_BODY, FIELD_SKIN_TONE, FIELD_HAIR, FIELD_HAIR_COLOR };
+    static const std::vector<std::string> FIELDS = { FIELD_BODY, FIELD_SKIN_TONE, FIELD_FACE, FIELD_EARS, FIELD_NOSE, FIELD_EYES, FIELD_EYE_COLOR, FIELD_MOUTH, FIELD_HAIR, FIELD_HAIR_COLOR, FIELD_BEARD };
     return FIELDS;
 }
 
 Json::Value AppearanceCatalog::toJson() const {
-    Json::Value values;
+    Json::Value optionsJson( Json::objectValue );
 
     for ( const std::string& field : fields() ) {
-        Json::Value optionsJson( Json::arrayValue );
+        Json::Value fieldJson( Json::arrayValue );
 
         for ( const AppearanceOption& option : options( field ) ) {
-            optionsJson.append( option.toJson() );
+            fieldJson.append( option.toJson() );
         }
 
-        values[ field ] = optionsJson;
+        optionsJson[ field ] = fieldJson;
     }
 
+    Json::Value salonFieldsJson( Json::arrayValue );
+
+    for ( const std::string& field : _salonFields ) {
+        salonFieldsJson.append( field );
+    }
+
+    Json::Value values;
+    values[ "options" ] = optionsJson;
+    values[ "salonFields" ] = salonFieldsJson;
     return values;
 }
 
@@ -61,6 +73,14 @@ std::string AppearanceCatalog::defaultId( const std::string& field ) const {
     }
 
     return fieldOptions.front().id();
+}
+
+void AppearanceCatalog::addSalonField( const std::string& field ) {
+    _salonFields.push_back( field );
+}
+
+bool AppearanceCatalog::isSalonField( const std::string& field ) const {
+    return std::find( _salonFields.begin(), _salonFields.end(), field ) != _salonFields.end();
 }
 
 } // namespace Domain

@@ -1,53 +1,35 @@
 #include "CharacterAppearance.h"
 
+#include <Domain/Appearance/AppearanceCatalog.h>
+
 namespace Domain {
 
 CharacterAppearance::CharacterAppearance() :
-    _body( "" ),
-    _skinTone( "" ),
-    _hair( "" ),
-    _hairColor( "" ) {
+    _values() {
 }
 
 Json::Value CharacterAppearance::toJson() const {
     Json::Value values;
-    values[ "body" ] = body();
-    values[ "skinTone" ] = skinTone();
-    values[ "hair" ] = hair();
-    values[ "hairColor" ] = hairColor();
+
+    for ( const std::string& field : AppearanceCatalog::fields() ) {
+        values[ field ] = value( field );
+    }
+
     return values;
 }
 
-std::string CharacterAppearance::body() const {
-    return _body;
+std::string CharacterAppearance::value( const std::string& field ) const {
+    auto it = _values.find( field );
+
+    if ( it == _values.end() ) {
+        return "";
+    }
+
+    return it->second;
 }
 
-void CharacterAppearance::setBody( const std::string& body ) {
-    _body = body;
-}
-
-std::string CharacterAppearance::skinTone() const {
-    return _skinTone;
-}
-
-void CharacterAppearance::setSkinTone( const std::string& skinTone ) {
-    _skinTone = skinTone;
-}
-
-std::string CharacterAppearance::hair() const {
-    return _hair;
-}
-
-void CharacterAppearance::setHair( const std::string& hair ) {
-    _hair = hair;
-}
-
-std::string CharacterAppearance::hairColor() const {
-    return _hairColor;
-}
-
-void CharacterAppearance::setHairColor( const std::string& hairColor ) {
-    _hairColor = hairColor;
+void CharacterAppearance::setValue( const std::string& field, const std::string& idOption ) {
+    _values[ field ] = idOption;
 }
 
 } // namespace Domain

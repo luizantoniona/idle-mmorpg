@@ -393,21 +393,31 @@ void WorldInstance::editAppearance( CharacterInstance* characterInstance, const 
 
     const Json::Value& requested = payload[ "appearance" ];
 
-    Domain::CharacterAppearance appearance;
-    appearance.setBody( requested[ "body" ].asString() );
-    appearance.setSkinTone( requested[ "skinTone" ].asString() );
-    appearance.setHair( requested[ "hair" ].asString() );
-    appearance.setHairColor( requested[ "hairColor" ].asString() );
-
     const auto& catalog = Commons::Singleton<Manager::AppearanceManager>::instance().catalog();
-
-    if ( !catalog.contains( Domain::AppearanceCatalog::FIELD_BODY, appearance.body() ) || !catalog.contains( Domain::AppearanceCatalog::FIELD_SKIN_TONE, appearance.skinTone() ) || !catalog.contains( Domain::AppearanceCatalog::FIELD_HAIR, appearance.hair() ) || !catalog.contains( Domain::AppearanceCatalog::FIELD_HAIR_COLOR, appearance.hairColor() ) ) {
-        return;
-    }
-
     const Domain::CharacterAppearance& current = character.appearance();
 
-    if ( appearance.body() == current.body() && appearance.skinTone() == current.skinTone() && appearance.hair() == current.hair() && appearance.hairColor() == current.hairColor() ) {
+    Domain::CharacterAppearance appearance;
+    bool changed = false;
+
+    for ( const std::string& field : Domain::AppearanceCatalog::fields() ) {
+        const std::string chosen = requested[ field ].asString();
+
+        if ( !catalog.contains( field, chosen ) ) {
+            return;
+        }
+
+        if ( chosen != current.value( field ) ) {
+            if ( !catalog.isSalonField( field ) ) {
+                return;
+            }
+
+            changed = true;
+        }
+
+        appearance.setValue( field, chosen );
+    }
+
+    if ( !changed ) {
         return;
     }
 

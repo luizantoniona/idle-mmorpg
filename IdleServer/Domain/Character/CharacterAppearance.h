@@ -1,6 +1,7 @@
 #ifndef CHARACTERAPPEARANCE_H
 #define CHARACTERAPPEARANCE_H
 
+#include <map>
 #include <string>
 
 #include <json/json.h>
@@ -13,23 +14,11 @@ public:
 
     Json::Value toJson() const;
 
-    std::string body() const;
-    void setBody( const std::string& body );
-
-    std::string skinTone() const;
-    void setSkinTone( const std::string& skinTone );
-
-    std::string hair() const;
-    void setHair( const std::string& hair );
-
-    std::string hairColor() const;
-    void setHairColor( const std::string& hairColor );
+    std::string value( const std::string& field ) const;
+    void setValue( const std::string& field, const std::string& idOption );
 
 private:
-    std::string _body;
-    std::string _skinTone;
-    std::string _hair;
-    std::string _hairColor;
+    std::map<std::string, std::string> _values;
 };
 
 } // namespace Domain

@@ -11,8 +11,15 @@ CREATE TABLE IF NOT EXISTS 'character' (
     id_hub TEXT NOT NULL DEFAULT '',
     id_body TEXT NOT NULL DEFAULT '',
     id_skin_tone TEXT NOT NULL DEFAULT '',
+    id_face TEXT NOT NULL DEFAULT '',
+    id_ears TEXT NOT NULL DEFAULT '',
+    id_nose TEXT NOT NULL DEFAULT '',
+    id_eyes TEXT NOT NULL DEFAULT '',
+    id_eye_color TEXT NOT NULL DEFAULT '',
+    id_mouth TEXT NOT NULL DEFAULT '',
     id_hair TEXT NOT NULL DEFAULT '',
     id_hair_color TEXT NOT NULL DEFAULT '',
+    id_beard TEXT NOT NULL DEFAULT '',
 
     FOREIGN KEY (id_user) REFERENCES user(id_user) ON DELETE CASCADE
 );

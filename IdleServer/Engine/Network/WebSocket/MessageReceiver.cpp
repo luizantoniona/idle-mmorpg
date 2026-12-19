@@ -2,6 +2,7 @@
 
 #include <iostream>
 
+#include <Domain/Appearance/AppearanceCatalog.h>
 #include <Engine/Message/MessageHelper.h>
 #include <Engine/Message/MessageReceiverType.h>
 #include <Shared/Commons/Singleton.h>
@@ -30,7 +31,13 @@ bool hasAppearance( const Json::Value& payload ) {
 
     const Json::Value& appearance = payload[ "appearance" ];
 
-    return hasString( appearance, "body" ) && hasString( appearance, "skinTone" ) && hasString( appearance, "hair" ) && hasString( appearance, "hairColor" );
+    for ( const std::string& field : Domain::AppearanceCatalog::fields() ) {
+        if ( !hasString( appearance, field.c_str() ) ) {
+            return false;
+        }
+    }
+
+    return true;
 }
 
 bool isPayloadValid( const Engine::MessageReceiverType type, const Json::Value& payload ) {

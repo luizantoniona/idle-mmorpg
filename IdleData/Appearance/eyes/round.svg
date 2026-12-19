@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 -160 120 160" width="120" height="160">
+    <g fill="#ffffff" stroke="#3a2a22" stroke-width="0.6">
+        <circle cx="-6.2" cy="-125.5" r="3.5" />
+        <circle cx="6.2" cy="-125.5" r="3.5" />
+    </g>
+    <g fill="#3f7fbf" data-fill="eye">
+        <circle cx="-6.2" cy="-125.5" r="2.3" />
+        <circle cx="6.2" cy="-125.5" r="2.3" />
+    </g>
+    <g fill="#16110f">
+        <circle cx="-6.2" cy="-125.5" r="1.1" />
+        <circle cx="6.2" cy="-125.5" r="1.1" />
+    </g>
+    <g fill="#ffffff">
+        <circle cx="-5.5" cy="-126.3" r="0.6" />
+        <circle cx="6.9" cy="-126.3" r="0.6" />
+    </g>
+    <g fill="none" stroke="#5a3825" data-stroke="hair" stroke-width="1.6" stroke-linecap="round">
+        <path d="M-10 -131 Q-6.2 -133.4 -2.6 -131.4" />
+        <path d="M10 -131 Q6.2 -133.4 2.6 -131.4" />
+    </g>
+</svg>

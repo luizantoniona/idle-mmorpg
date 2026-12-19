@@ -52,19 +52,16 @@ bool readAppearance( const Json::Value& body, Domain::CharacterAppearance& appea
         return false;
     }
 
-    std::string bodyId;
-    std::string skinTone;
-    std::string hair;
-    std::string hairColor;
+    for ( const std::string& field : Domain::AppearanceCatalog::fields() ) {
+        std::string chosen;
 
-    if ( !chooseAppearanceId( requested, Domain::AppearanceCatalog::FIELD_BODY, bodyId ) || !chooseAppearanceId( requested, Domain::AppearanceCatalog::FIELD_SKIN_TONE, skinTone ) || !chooseAppearanceId( requested, Domain::AppearanceCatalog::FIELD_HAIR, hair ) || !chooseAppearanceId( requested, Domain::AppearanceCatalog::FIELD_HAIR_COLOR, hairColor ) ) {
-        return false;
+        if ( !chooseAppearanceId( requested, field, chosen ) ) {
+            return false;
+        }
+
+        appearance.setValue( field, chosen );
     }
 
-    appearance.setBody( bodyId );
-    appearance.setSkinTone( skinTone );
-    appearance.setHair( hair );
-    appearance.setHairColor( hairColor );
     return true;
 }
 
