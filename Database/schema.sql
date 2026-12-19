@@ -17,6 +17,15 @@ CREATE TABLE 'character' (
     FOREIGN KEY (id_user) REFERENCES user(id_user) ON DELETE CASCADE
 );
 
+CREATE TABLE character_currency (
+    id_character INTEGER NOT NULL,
+    id_currency TEXT NOT NULL,
+    amount INTEGER NOT NULL DEFAULT 0,
+
+    PRIMARY KEY (id_character, id_currency),
+    FOREIGN KEY (id_character) REFERENCES 'character'(id_character) ON DELETE CASCADE
+);
+
 CREATE TABLE character_equipment (
     id_character INTEGER PRIMARY KEY,
     helmet_item_id TEXT DEFAULT NULL,
@@ -31,6 +40,17 @@ CREATE TABLE character_equipment (
     FOREIGN KEY (id_character) REFERENCES 'character'(id_character) ON DELETE CASCADE
 );
 
+CREATE TABLE character_hub (
+    id_character INTEGER NOT NULL,
+    id_hub TEXT NOT NULL,
+    stage_level INTEGER NOT NULL DEFAULT 1,
+    completed BOOLEAN DEFAULT 0,
+    unlocked BOOLEAN DEFAULT 0,
+
+    PRIMARY KEY (id_character, id_hub),
+    FOREIGN KEY (id_character) REFERENCES 'character'(id_character) ON DELETE CASCADE
+);
+
 CREATE TABLE character_inventory (
     id_character INTEGER NOT NULL,
     id_item TEXT NOT NULL,
@@ -40,21 +60,21 @@ CREATE TABLE character_inventory (
     FOREIGN KEY (id_character) REFERENCES 'character'(id_character) ON DELETE CASCADE
 );
 
+CREATE TABLE character_objective (
+    id_character INTEGER NOT NULL,
+    id_hub TEXT NOT NULL,
+    position INTEGER NOT NULL,
+    current_amount INTEGER NOT NULL DEFAULT 0,
+
+    PRIMARY KEY (id_character, id_hub, position),
+    FOREIGN KEY (id_character) REFERENCES 'character'(id_character) ON DELETE CASCADE
+);
+
 CREATE TABLE character_progression (
     id_character INTEGER PRIMARY KEY,
     'level' INTEGER NOT NULL DEFAULT 0,
     experience INTEGER NOT NULL DEFAULT 0,
 
-    FOREIGN KEY (id_character) REFERENCES 'character'(id_character) ON DELETE CASCADE
-);
-
-CREATE TABLE character_skills (
-    id_character INTEGER NOT NULL,
-    id_skill TEXT NOT NULL,
-    experience INTEGER DEFAULT 0,
-    level INTEGER DEFAULT 0,
-
-    PRIMARY KEY (id_character, id_skill),
     FOREIGN KEY (id_character) REFERENCES 'character'(id_character) ON DELETE CASCADE
 );
 
@@ -68,32 +88,21 @@ CREATE TABLE character_skill_nodes (
     FOREIGN KEY (id_character) REFERENCES 'character'(id_character) ON DELETE CASCADE
 );
 
+CREATE TABLE character_skills (
+    id_character INTEGER NOT NULL,
+    id_skill TEXT NOT NULL,
+    experience INTEGER DEFAULT 0,
+    level INTEGER DEFAULT 0,
+
+    PRIMARY KEY (id_character, id_skill),
+    FOREIGN KEY (id_character) REFERENCES 'character'(id_character) ON DELETE CASCADE
+);
+
 CREATE TABLE character_spells (
     id_character INTEGER NOT NULL,
     id_spell TEXT NOT NULL,
 
     PRIMARY KEY (id_character, id_spell),
-    FOREIGN KEY (id_character) REFERENCES 'character'(id_character) ON DELETE CASCADE
-); 
-
-CREATE TABLE character_hub (
-    id_character INTEGER NOT NULL,
-    id_hub TEXT NOT NULL,
-    stage_level INTEGER NOT NULL DEFAULT 1,
-    completed BOOLEAN DEFAULT 0,
-    unlocked BOOLEAN DEFAULT 0,
-
-    PRIMARY KEY (id_character, id_hub),
-    FOREIGN KEY (id_character) REFERENCES 'character'(id_character) ON DELETE CASCADE
-);
-
-CREATE TABLE character_objective (
-    id_character INTEGER NOT NULL,
-    id_hub TEXT NOT NULL,
-    position INTEGER NOT NULL,
-    current_amount INTEGER NOT NULL DEFAULT 0,
-
-    PRIMARY KEY (id_character, id_hub, position),
     FOREIGN KEY (id_character) REFERENCES 'character'(id_character) ON DELETE CASCADE
 );
 
@@ -109,11 +118,12 @@ CREATE TABLE character_vitals (
     FOREIGN KEY (id_character) REFERENCES 'character'(id_character) ON DELETE CASCADE
 );
 
-CREATE TABLE character_currency (
-    id_character INTEGER NOT NULL,
+CREATE TABLE hub_treasury (
+    id_hub TEXT NOT NULL,
     id_currency TEXT NOT NULL,
     amount INTEGER NOT NULL DEFAULT 0,
+    total_received INTEGER NOT NULL DEFAULT 0,
+    total_paid INTEGER NOT NULL DEFAULT 0,
 
-    PRIMARY KEY (id_character, id_currency),
-    FOREIGN KEY (id_character) REFERENCES 'character'(id_character) ON DELETE CASCADE
+    PRIMARY KEY (id_hub, id_currency)
 );
