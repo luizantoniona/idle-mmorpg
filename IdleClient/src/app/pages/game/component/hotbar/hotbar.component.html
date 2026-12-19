@@ -1,20 +1,29 @@
 <div class="hotbar">
-    <button type="button" class="slot" [class.current]="idle" title="Stop and rest" (click)="idleSelected.emit()">
-        <span class="slot-label">Idle</span>
-    </button>
+    <div class="group" role="group" aria-label="Spells">
+        @for (slot of spellSlots; track slot.key) {
+        @if (slot.spell; as spell) {
+        <div class="slot spell">
+            <app-spell [spell]="spell" (spellClick)="spellCast.emit($event)"></app-spell>
+        </div>
+        } @else {
+        <span class="slot empty" title="Empty spell slot"></span>
+        }
+        }
 
-    @for (slot of slots; track slot.key) {
-    @if (slot.action; as action) {
-    <button type="button" class="slot" [class.current]="isCurrent(action)" [title]="action.description"
-        (click)="actionPicked.emit(action)">
-        <span class="slot-label">{{ action.description }}</span>
-    </button>
-    } @else if (slot.spell; as spell) {
-    <div class="slot spell">
-        <app-spell [spell]="spell" (spellClick)="spellCast.emit($event)"></app-spell>
+        @if (hiddenSpells.length) {
+        <span class="more" [title]="hiddenSpellsTitle">+{{ hiddenSpells.length }}</span>
+        }
     </div>
-    } @else {
-    <span class="slot empty"></span>
-    }
-    }
+
+    <span class="divider" aria-hidden="true"></span>
+
+    <div class="group" role="group" aria-label="Consumables">
+        @for (index of consumableSlots; track index) {
+        <span class="slot consumable" title="Consumable slot">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7.5 15h9" />
+            </svg>
+        </span>
+        }
+    </div>
 </div>

@@ -84,6 +84,8 @@ export class HubSceneComponent implements OnChanges {
     @Input() background: string | null = null;
     @Input() hero: ScenePoint | null = null;
     @Output() hotspotSelected = new EventEmitter<string>();
+    /** Emits when the player stops the current activity from its progress bar. */
+    @Output() activityStopped = new EventEmitter<void>();
 
     readonly sceneWidth = SCENE_WIDTH;
     readonly sceneHeight = SCENE_HEIGHT;

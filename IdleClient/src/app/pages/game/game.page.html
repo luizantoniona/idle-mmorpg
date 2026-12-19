@@ -2,7 +2,7 @@
     <app-hub-scene [hotspots]="hotspots" [activity]="activity" [battle]="inCombat || screen === 'combat'"
         [background]="hub?.scene?.background ?? null" [hero]="hub?.scene?.hero ?? null"
         [appearance]="character?.appearance ?? null"
-        (hotspotSelected)="onHotspotSelected($event)"></app-hub-scene>
+        (hotspotSelected)="onHotspotSelected($event)" (activityStopped)="onIdleSelected()"></app-hub-scene>
 
     @if (inCombat || screen === 'combat') {
     <app-combat-scene [character]="character!" [combat]="combat" [lobby]="screen === 'combat'" [rooms]="combatRooms"
@@ -21,8 +21,7 @@
     </header>
 
     <app-dock class="dock" [character]="character!" [activeScreen]="screen" [skillPoints]="freeSkillPoints"
-        (screenSelected)="toggleScreen($event)"
-        (idleSelected)="onIdleSelected()" (actionPicked)="onActionPicked($event)" (spellCast)="onSpellCast($event)"
+        (screenSelected)="toggleScreen($event)" (spellCast)="onSpellCast($event)"
         (leave)="leave()"></app-dock>
     }
 

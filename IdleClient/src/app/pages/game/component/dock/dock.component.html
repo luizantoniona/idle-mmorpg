@@ -7,9 +7,7 @@
         </span>
     </button>
 
-    <app-hotbar [character]="character" (idleSelected)="idleSelected.emit()"
-        (actionPicked)="actionPicked.emit($event)"
-        (spellCast)="spellCast.emit($event)"></app-hotbar>
+    <app-hotbar [character]="character" (spellCast)="spellCast.emit($event)"></app-hotbar>
 
     <nav class="screens">
         @for (screen of screens; track screen.id) {

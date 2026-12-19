@@ -2,16 +2,20 @@ import { Component, EventEmitter, Input, Output } from "@angular/core";
 
 import { SpellComponent } from "../../../../component/game";
 
-import { Action, ActionType, Character, Spell } from "../../../../model";
+import { Character, Spell } from "../../../../model";
 
-type HotbarSlot = {
+type SpellSlot = {
     key: string;
-    action?: Action;
     spell?: Spell;
 };
 
-const MIN_SLOTS = 6;
+const SPELL_SLOTS = 6;
+const CONSUMABLE_SLOTS = 3;
 
+/**
+ * Quick-use bar of the dock: the known spells on the left and slots reserved for consumables on the right.
+ * Only the first `SPELL_SLOTS` spells fit; the rest is counted in `hiddenSpells` until the slots become assignable.
+ */
 @Component({
     selector: "app-hotbar",
     templateUrl: "./hotbar.component.html",
@@ -23,32 +27,26 @@ const MIN_SLOTS = 6;
 
 export class HotbarComponent {
     @Input() character!: Character;
-    @Output() idleSelected = new EventEmitter<void>();
-    @Output() actionPicked = new EventEmitter<Action>();
     @Output() spellCast = new EventEmitter<Spell>();
 
-    get slots(): HotbarSlot[] {
-        const actions = (this.character?.actions?.availableActions ?? []).filter(action => action.type !== ActionType.IDLE);
-        const spells = this.character?.spells ?? [];
+    readonly consumableSlots = Array.from({ length: CONSUMABLE_SLOTS }, (_, index) => index);
 
-        const slots: HotbarSlot[] = [
-            ...actions.map(action => ({ key: `action-${action.type}`, action })),
-            ...spells.map(spell => ({ key: `spell-${spell.id}`, spell })),
-        ];
+    get spellSlots(): SpellSlot[] {
+        const spells = (this.character?.spells ?? []).slice(0, SPELL_SLOTS);
+        const slots: SpellSlot[] = spells.map(spell => ({ key: `spell-${spell.id}`, spell }));
 
-        for (let index = slots.length + 1; index < MIN_SLOTS; index++) {
+        for (let index = slots.length; index < SPELL_SLOTS; index++) {
             slots.push({ key: `empty-${index}` });
         }
 
         return slots;
     }
 
-    get idle(): boolean {
-        const type = this.character?.actions?.currentAction?.type;
-        return type === undefined || type === ActionType.IDLE || type === ActionType.UNKNOWN;
+    get hiddenSpells(): Spell[] {
+        return (this.character?.spells ?? []).slice(SPELL_SLOTS);
     }
 
-    isCurrent(action: Action): boolean {
-        return this.character?.actions?.currentAction?.type === action.type;
+    get hiddenSpellsTitle(): string {
+        return this.hiddenSpells.map(spell => spell.name).join(", ");
     }
 }

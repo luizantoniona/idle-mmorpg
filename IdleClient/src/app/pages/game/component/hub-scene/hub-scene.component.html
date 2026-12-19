@@ -34,8 +34,9 @@
     <foreignObject x="290" y="408" width="220" height="64">
         <div class="activity">
             <div class="activity-text">
-                <span>{{ activity.label }}</span>
+                <span class="activity-label">{{ activity.label }}</span>
                 <strong>{{ activity.percent }}%</strong>
+                <button type="button" class="activity-stop" title="Stop and rest" (click)="activityStopped.emit()">Stop</button>
             </div>
             <div class="activity-track">
                 <div class="activity-fill" [style.width.%]="activity.percent"></div>
