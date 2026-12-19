@@ -1,0 +1,13 @@
+<form [formGroup]="form" (ngSubmit)="handleSubmit()">
+    <app-panel title="New character">
+        <app-input-field label="Name" type="text" formControlName="name" placeholder="Enter character name" />
+
+        <app-appearance-editor (appearanceChange)="appearance = $event"></app-appearance-editor>
+
+        <app-button text="Create" type="submit" [disabled]="form.invalid || !appearance" />
+
+        @if(error){
+        <p class="error">{{ error }}</p>
+        }
+    </app-panel>
+</form>

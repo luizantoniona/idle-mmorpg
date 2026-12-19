@@ -1,0 +1,38 @@
+<div class="account-layout">
+    <header class="topbar">
+        <span class="brand">iMMO</span>
+
+        <div class="account">
+            <span class="account-name" [title]="'Session: ' + getSessionId()">{{ getUsername() }}</span>
+            <app-button text="Logout" type="button" (clickEvent)="logout()"></app-button>
+        </div>
+    </header>
+
+    <div class="content">
+        <app-tabs [tabs]="tabs" [active]="tab" (activeChange)="tab = $event"></app-tabs>
+
+        @if (tab === tabCharacters) {
+        <app-panel title="Choose your character">
+            @if(loading){
+            <app-loading></app-loading>
+            } @else if(characters.length) {
+            <app-character-list [characters]="characters" [selectedId]="selectedId"
+                (onSelect)="selectedId = $event.idCharacter"></app-character-list>
+            } @else if(!error) {
+            <p class="empty">No characters yet. Open the "New character" tab to create your first one.</p>
+            }
+
+            @if(error){
+            <p class="error">{{ error }}</p>
+            }
+        </app-panel>
+
+        @if (selectedCharacter; as character) {
+        <app-character-actions [character]="character" (startGame)="handleStartGame($event)"
+            (deleted)="onCharacterDeleted()"></app-character-actions>
+        }
+        } @else {
+        <app-character-form (created)="onCharacterCreated()" />
+        }
+    </div>
+</div>

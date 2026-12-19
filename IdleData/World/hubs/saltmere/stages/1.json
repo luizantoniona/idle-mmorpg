@@ -1,0 +1,12 @@
+{
+    "level": 1,
+    "creatures": [
+        { "id": "salt_crab", "amount": 1 }
+    ],
+    "objectives": [
+        { "type": "KILL", "target": "salt_crab", "amount": 4 }
+    ],
+    "rewards": [
+        { "type": "CURRENCY_BASE", "amount": 15 }
+    ]
+}

@@ -1,0 +1,49 @@
+$lunge: 46px;
+$shake: 7px;
+
+:host {
+    transition: opacity .4s, filter .4s;
+
+    &.attacking {
+        animation: actor-lunge .28s ease-out;
+    }
+
+    &.hurt {
+        animation: actor-hurt .3s linear;
+    }
+
+    &.attacking.hurt {
+        animation: actor-lunge .28s ease-out, actor-hurt .3s linear;
+    }
+
+    &.dead {
+        opacity: .4;
+        filter: grayscale(1);
+        transform: rotate(calc(var(--direction) * -82deg));
+        transition: transform .5s ease-in, opacity .5s, filter .5s;
+    }
+}
+
+@keyframes actor-lunge {
+    40% {
+        transform: translateX(calc(var(--direction) * #{$lunge}));
+    }
+}
+
+@keyframes actor-hurt {
+    20% {
+        transform: translateX(calc(var(--direction) * #{-$shake}));
+        filter: brightness(2.2);
+    }
+
+    60% {
+        transform: translateX(calc(var(--direction) * #{$shake * 0.5}));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :host.attacking,
+    :host.hurt {
+        animation: none;
+    }
+}

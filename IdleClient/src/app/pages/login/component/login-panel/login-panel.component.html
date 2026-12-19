@@ -1,0 +1,44 @@
+<app-panel>
+    <form class="section" [formGroup]="formServer" (ngSubmit)="handleServer()">
+        <div class="section-title">
+            <span>Server</span>
+            <app-status-circle [status]="status" />
+        </div>
+
+        <div class="inline">
+            <app-input-field label="" type="text" formControlName="baseUrl" placeholder="http://127.0.0.1:8080" />
+            <app-button text="Connect" [disabled]="formServer.invalid || status === 'loading'" />
+        </div>
+
+        @if(errorServer){
+        <p class="message error">{{ errorServer }}</p>
+        }
+    </form>
+
+    <hr class="divider" />
+
+    <form class="section" [formGroup]="formLogin" (ngSubmit)="handleLogin()">
+        <div class="section-title">
+            <span>Account</span>
+        </div>
+
+        <app-input-field label="Username" type="text" formControlName="username" placeholder="Enter your username" />
+
+        <app-input-field label="Password" type="password" formControlName="password"
+            placeholder="Enter your password" />
+
+        <div class="actions">
+            <app-button text="Login" [disabled]="formLogin.invalid || status !== 'online'" />
+            <app-button text="Register" type="button" [disabled]="formLogin.invalid || status !== 'online'"
+                (clickEvent)="handleRegister()" />
+        </div>
+
+        @if(status !== 'online') {
+        <p class="message hint">Connect to a server to log in.</p>
+        }
+
+        @if(errorLogin){
+        <p class="message error">{{ errorLogin }}</p>
+        }
+    </form>
+</app-panel>

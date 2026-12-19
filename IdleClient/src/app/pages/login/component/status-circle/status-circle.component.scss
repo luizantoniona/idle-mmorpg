@@ -1,0 +1,42 @@
+.status-circle {
+    display: inline-block;
+    border-radius: 50%;
+}
+
+.status-circle.online {
+    background-color: var(--color-positive);
+}
+
+.status-circle.offline {
+    background-color: var(--color-text-muted);
+}
+
+.status-circle.error {
+    background-color: var(--color-negative);
+}
+
+.status-circle.loading {
+    background-color: var(--color-warning);
+    animation: pulse 1s infinite ease-in-out;
+}
+
+.status-circle.unknown {
+    background-color: var(--color-text-muted);
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        opacity: 0.6;
+    }
+
+    50% {
+        transform: scale(1.3);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 0.6;
+    }
+}

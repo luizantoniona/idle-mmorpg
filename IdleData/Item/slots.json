@@ -1,0 +1,12 @@
+{
+    "slots": [
+        { "id": "HELMET", "name": "Helmet" },
+        { "id": "ARMOR", "name": "Armor" },
+        { "id": "LEG", "name": "Leg" },
+        { "id": "BOOT", "name": "Boot" },
+        { "id": "WEAPON", "name": "Weapon" },
+        { "id": "OFFHAND", "name": "Offhand" },
+        { "id": "AMULET", "name": "Amulet" },
+        { "id": "RING", "name": "Ring" }
+    ]
+}

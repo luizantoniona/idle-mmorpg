@@ -1,0 +1,35 @@
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.summary {
+    display: flex;
+    flex: 1 1 200px;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.name {
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.meta {
+    font-size: 13px;
+    color: var(--color-action);
+}
+
+.warning {
+    color: var(--color-negative);
+}
+
+.error {
+    margin: 0;
+    font-size: 13px;
+    color: var(--color-negative);
+}

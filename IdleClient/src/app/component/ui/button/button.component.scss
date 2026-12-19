@@ -1,0 +1,27 @@
+.custom-button {
+    background-color: var(--color-action);
+    color: var(--color-on-action);
+    padding: 12px 24px;
+    border: none;
+    border-radius: var(--border-radius);
+    font-family: var(--font-display);
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.custom-button.compact {
+    padding: 8px 14px;
+}
+
+.custom-button:hover:not(:disabled),
+.custom-button:focus-visible {
+    background-color: var(--color-accent);
+    box-shadow: var(--glow);
+    outline: none;
+}
+
+.custom-button:disabled {
+    background-color: var(--color-action-disabled);
+    cursor: not-allowed;
+}

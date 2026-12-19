@@ -1,0 +1,110 @@
+@if (character && character.vitals && character.progression && character.combat) {
+<div class="hero-layout">
+
+    <section class="identity">
+        <svg class="portrait" viewBox="-80 -230 160 250" role="img" [attr.aria-label]="character.name">
+            <ellipse cx="0" cy="2" rx="48" ry="8" class="shadow" />
+            <g app-hero-figure transform="scale(1.4)" [appearance]="character.appearance"></g>
+        </svg>
+
+        <h3 class="name">{{ character.name }}</h3>
+        <p class="level">Level {{ character.progression.level }}</p>
+
+        <app-bar label="XP {{ character.progression.experience }} / {{ character.progression.experienceNextLevel }}"
+            [value]="character.progression.experience" [max]="character.progression.experienceNextLevel"
+            color="var(--color-experience)" />
+    </section>
+
+    <div class="column">
+        <app-panel title="Vitals">
+            <app-bar label="Health {{ character.vitals.health | number:'1.0-0' }} / {{ character.vitals.maxHealth | number:'1.0-0' }}"
+                [value]="character.vitals.health" [max]="character.vitals.maxHealth" color="var(--color-health)" />
+            <app-bar label="Mana {{ character.vitals.mana | number:'1.0-0' }} / {{ character.vitals.maxMana | number:'1.0-0' }}"
+                [value]="character.vitals.mana" [max]="character.vitals.maxMana" color="var(--color-mana)" />
+            <app-bar label="Stamina {{ character.vitals.stamina | number:'1.0-0' }} / {{ character.vitals.maxStamina | number:'1.0-0' }}"
+                [value]="character.vitals.stamina" [max]="character.vitals.maxStamina" color="var(--color-stamina)" />
+        </app-panel>
+
+        <app-panel title="Combat">
+            <div class="stat">
+                <span class="stat-name">Attack</span>
+                <strong class="stat-value">{{ totalAttack | number:'1.0-1' }}</strong>
+                <span class="stat-detail">Gear and weapon skill {{ character.combat.attack | number:'1.0-1' }}
+                    @if (character.combat.attackBonus > 0) {
+                    · Skill tree +{{ character.combat.attackBonus | number:'1.0-1' }}
+                    }
+                </span>
+            </div>
+
+            <div class="stat">
+                <span class="stat-name">Defense</span>
+                <strong class="stat-value">{{ totalDefense | number:'1.0-1' }}</strong>
+                <span class="stat-detail">Gear {{ character.combat.defense | number:'1.0-1' }}
+                    @if (character.combat.defenseBonus > 0) {
+                    · Skill tree +{{ character.combat.defenseBonus | number:'1.0-1' }}
+                    }
+                </span>
+            </div>
+
+            <div class="stat">
+                <span class="stat-name">Attack speed</span>
+                <strong class="stat-value">{{ character.combat.attackInterval | number:'1.0-2' }} s</strong>
+                <span class="stat-detail">Time between two blows, set by the weapon</span>
+            </div>
+        </app-panel>
+
+        <app-panel class="grow" title="Skill bonuses">
+            @for (skill of boostedSkills; track skill.type) {
+            <div class="row">
+                <span>{{ skill.skill.name }}</span>
+                <span class="boost">+{{ skill.bonusLevel }} levels <span class="muted">({{ skill.level }} → {{ skill.level + skill.bonusLevel }})</span></span>
+            </div>
+            } @empty {
+            <p class="empty">No skill is boosted right now.</p>
+            }
+        </app-panel>
+    </div>
+
+    <div class="column">
+        <app-panel title="Equipment modifiers">
+            @for (entry of equipped; track entry.slot) {
+            <div class="gear">
+                <div class="row">
+                    <strong>{{ entry.item.name }}</strong>
+                    <span class="muted">{{ entry.slot }}</span>
+                </div>
+                <div class="gear-mods">
+                    @if (entry.item.combat.attack > 0) {
+                    <span class="mod">+{{ entry.item.combat.attack | number:'1.0-1' }} attack</span>
+                    }
+                    @if (entry.item.combat.defense > 0) {
+                    <span class="mod">+{{ entry.item.combat.defense | number:'1.0-1' }} defense</span>
+                    }
+                    @if (entry.item.bonus && entry.item.bonus.value) {
+                    <span class="mod">+{{ entry.item.bonus.value }} {{ skillName(entry.item.bonus.type) }} levels</span>
+                    }
+                </div>
+            </div>
+            } @empty {
+            <p class="empty">Nothing equipped.</p>
+            }
+        </app-panel>
+
+        <app-panel class="grow" title="Active regeneration">
+            @for (effect of effects; track effect.source) {
+            <div class="effect">
+                <div class="row">
+                    <strong>{{ effect.sourceName }}</strong>
+                    <span class="boost">Restores {{ effectParts(effect).join(', ') }} per second</span>
+                </div>
+                <app-bar label="" [value]="effect.duration - effect.counter" [max]="effect.duration"
+                    color="var(--color-info)" [titled]="false" />
+            </div>
+            } @empty {
+            <p class="empty">Nothing is regenerating you right now.</p>
+            }
+        </app-panel>
+    </div>
+
+</div>
+}

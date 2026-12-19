@@ -1,0 +1,366 @@
+$edge: 24px;
+
+:host {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: block;
+}
+
+.battle {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 50% 62%, transparent 30%, var(--color-overlay) 100%);
+}
+
+.field {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.creature-art {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    animation: fighter-breathe 1.6s ease-in-out infinite;
+
+    ::ng-deep img {
+        max-width: 100%;
+        max-height: 100%;
+        image-rendering: pixelated;
+    }
+}
+
+.tag {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 4px 8px;
+    color: var(--color-text);
+    background-color: var(--color-overlay);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+
+    &.own {
+        border-color: var(--color-accent);
+    }
+}
+
+.tag-name {
+    overflow: hidden;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.track {
+    height: 5px;
+    overflow: hidden;
+    background-color: var(--color-surface-sunken);
+    border-radius: 4px;
+}
+
+.fill {
+    height: 100%;
+    transition: width .15s linear;
+}
+
+.health {
+    --bar: var(--color-health);
+}
+
+.mana {
+    --bar: var(--color-mana);
+}
+
+.stamina {
+    --bar: var(--color-stamina);
+}
+
+.attack {
+    --bar: var(--color-experience);
+    height: 3px;
+}
+
+.fill {
+    background-color: var(--bar);
+}
+
+.popup {
+    fill: var(--color-warning);
+    stroke: var(--color-surface-sunken);
+    stroke-width: 4;
+    paint-order: stroke;
+    font-family: var(--font-display);
+    font-size: 34px;
+    font-weight: 800;
+    animation: popup-rise 1.5s ease-out forwards;
+
+    &.heal {
+        fill: var(--color-positive);
+    }
+}
+
+.banner {
+    position: absolute;
+    top: $edge;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 10px 22px;
+    color: var(--color-text);
+    background-color: var(--color-overlay);
+    border: 1px solid var(--color-negative);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+}
+
+.banner-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.caption {
+    font-size: 11px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--color-action);
+}
+
+.title {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.chip {
+    padding: 4px 12px;
+    color: var(--color-on-action);
+    background-color: var(--color-action);
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .08em;
+
+    &.running,
+    &.defeat {
+        background-color: var(--color-negative);
+    }
+
+    &.victory {
+        background-color: var(--color-positive);
+    }
+}
+
+.rooms {
+    position: absolute;
+    top: 120px;
+    right: $edge;
+    bottom: 116px;
+    width: 340px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    color: var(--color-text);
+    background-color: var(--color-overlay);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    overflow: hidden;
+}
+
+.rooms-title {
+    flex: none;
+    padding: 10px 14px;
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--color-action);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.room-list {
+    flex: 1;
+    min-height: 0;
+    margin: 0;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow-y: auto;
+    list-style: none;
+}
+
+.room {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    background-color: var(--color-surface-raised);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+}
+
+.room-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.room-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.room-members,
+.rooms-hint {
+    font-size: 13px;
+    color: var(--color-text-muted);
+}
+
+.bar {
+    position: absolute;
+    left: $edge;
+    right: $edge;
+    bottom: 16px;
+    box-sizing: border-box;
+    height: 84px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 0 18px;
+    color: var(--color-text);
+    background-color: var(--color-overlay);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+}
+
+.toggle {
+    width: 240px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0;
+    color: inherit;
+    background: none;
+    border: 0;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+
+    &:focus-visible {
+        outline: 2px solid var(--color-accent);
+        outline-offset: 4px;
+    }
+}
+
+.switch {
+    width: 46px;
+    height: 26px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    padding: 3px;
+    background-color: var(--color-action-disabled);
+    border-radius: 999px;
+    transition: background-color .2s;
+
+    &.on {
+        justify-content: flex-end;
+        background-color: var(--color-positive);
+    }
+}
+
+.knob {
+    width: 20px;
+    height: 20px;
+    background-color: var(--color-bg);
+    border-radius: 50%;
+}
+
+.spells {
+    display: flex;
+    gap: 10px;
+}
+
+.actions {
+    width: 240px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.action {
+    padding: 12px 20px;
+    color: var(--color-text);
+    background: none;
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+
+    &:focus-visible {
+        outline: 2px solid var(--color-accent);
+        outline-offset: 2px;
+    }
+
+    &.primary {
+        color: var(--color-on-action);
+        background-color: var(--color-action);
+        border-color: var(--color-action);
+    }
+
+    &.danger {
+        color: var(--color-negative);
+        border-color: var(--color-negative);
+    }
+}
+
+@keyframes fighter-breathe {
+    50% {
+        transform: translateY(-4px);
+    }
+}
+
+@keyframes popup-rise {
+    from {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    to {
+        transform: translateY(-46px);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 900px) {
+    .toggle,
+    .actions {
+        width: auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .creature-art,
+    .popup {
+        animation: none;
+    }
+}

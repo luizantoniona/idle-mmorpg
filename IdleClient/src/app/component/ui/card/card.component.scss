@@ -1,0 +1,14 @@
+.card {
+    background-color: var(--color-surface-raised);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    padding: 12px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover,
+.card.selected {
+    border-color: var(--color-accent);
+    box-shadow: var(--glow);
+    cursor: pointer;
+}

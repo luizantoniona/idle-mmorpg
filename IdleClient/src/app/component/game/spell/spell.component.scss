@@ -1,0 +1,70 @@
+.spell-box {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    background: var(--color-surface-raised);
+    border-radius: var(--border-radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset var(--box-shadow);
+}
+
+.spell-box img {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--border-radius);
+}
+
+.spell-box:hover {
+    transform: scale(1.05);
+}
+
+.spell-box.healing {
+    border: 1px solid;
+    border-color: var(--color-positive);
+}
+
+.spell-box.attack {
+    border: 1px solid;
+    border-color: var(--color-negative);
+}
+
+.spell-box.unaffordable img {
+    filter: grayscale(1);
+    opacity: 0.5;
+}
+
+.mana-cost {
+    position: absolute;
+    right: 1px;
+    bottom: 1px;
+    min-width: 14px;
+    padding: 0 3px;
+    box-sizing: border-box;
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 14px;
+    text-align: center;
+    color: var(--color-text);
+    background-color: var(--color-mana);
+    border-radius: 7px;
+}
+
+.spell-box.unaffordable .mana-cost {
+    background-color: var(--color-negative);
+}
+
+.cooldown-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    background-color: var(--color-overlay);
+    border-radius: var(--border-radius);
+}

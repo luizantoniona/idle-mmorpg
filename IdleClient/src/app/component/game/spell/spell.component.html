@@ -1,0 +1,19 @@
+<app-tooltip>
+    <div tooltip-target class="spell-box" [ngClass]="type" [class.unaffordable]="unaffordable" (click)="onClick()">
+        <app-image [src]="spell.icon" alt="{{ spell.name }}"></app-image>
+
+        @if (spell.manaCost > 0) {
+        <span class="mana-cost">{{ spell.manaCost }}</span>
+        }
+
+        @if (cooling) {
+        <span class="cooldown-overlay">{{ remainingSeconds }}</span>
+        }
+    </div>
+
+    <div tooltip-content>
+        <strong>{{ spell.name }}</strong><br />
+        {{ spell.description }}<br />
+        Mana: {{ spell.manaCost }}
+    </div>
+</app-tooltip>

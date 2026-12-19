@@ -1,0 +1,6 @@
+<div class="options">
+    <app-button text="Chat" type="button" [compact]="true" (clickEvent)="onChatClick()"></app-button>
+</div>
+
+<app-chat-popup [visible]="showChat" (closed)="onClose()">
+</app-chat-popup>

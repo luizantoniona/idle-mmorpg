@@ -1,0 +1,90 @@
+#ifndef HUB_H
+#define HUB_H
+
+#include <memory>
+#include <string>
+#include <vector>
+
+#include <Domain/Action/Action.h>
+#include <Domain/Stage/Stage.h>
+
+#include "HubCost.h"
+#include "HubHotspot.h"
+#include "HubRequirement.h"
+
+namespace Domain {
+
+class Hub {
+public:
+    Hub();
+
+    std::string id() const;
+    void setId( const std::string& id );
+
+    std::string name() const;
+    void setName( const std::string& name );
+
+    std::string description() const;
+    void setDescription( const std::string& description );
+
+    std::vector<std::unique_ptr<Stage>>& stages();
+    const std::vector<std::unique_ptr<Stage>>& stages() const;
+
+    void addStage( std::unique_ptr<Stage> stage );
+
+    Stage* stageByLevel( int stageLevel );
+    bool hasStageByLevel( int stageLevel ) const;
+    int lastStageLevel() const;
+
+    bool hasUnlock() const;
+    void setHasUnlock( bool hasUnlock );
+
+    int unlockMinLevel() const;
+    void setUnlockMinLevel( int unlockMinLevel );
+
+    const std::vector<HubCost>& unlockCosts() const;
+    void addUnlockCost( const HubCost& cost );
+
+    const std::vector<HubRequirement>& unlockRequirements() const;
+    void addUnlockRequirement( const HubRequirement& requirement );
+
+    int mapX() const;
+    int mapY() const;
+    void setMapPosition( int x, int y );
+
+    const std::vector<Action>& actions() const;
+    void setActions( const std::vector<Action>& actions );
+
+    const std::vector<HubHotspot>& hotspots() const;
+    void setHotspots( const std::vector<HubHotspot>& hotspots );
+
+    std::string background() const;
+    void setBackground( const std::string& background );
+
+    bool hasHero() const;
+    int heroX() const;
+    int heroY() const;
+    void setHero( int x, int y );
+
+private:
+    std::vector<std::unique_ptr<Stage>> _stages;
+    std::vector<Action> _actions;
+    std::vector<HubHotspot> _hotspots;
+    std::vector<HubCost> _unlockCosts;
+    std::vector<HubRequirement> _unlockRequirements;
+    std::string _id;
+    std::string _name;
+    std::string _description;
+    std::string _background;
+    int _unlockMinLevel;
+    int _heroX;
+    int _heroY;
+    int _mapX;
+    int _mapY;
+    bool _hasUnlock;
+    bool _hasHero;
+};
+
+} // namespace Domain
+
+#endif // HUB_H

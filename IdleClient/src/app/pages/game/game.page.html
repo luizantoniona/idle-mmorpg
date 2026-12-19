@@ -1,0 +1,56 @@
+<div class="game-layout">
+    <app-hub-scene [hotspots]="hotspots" [activity]="activity" [battle]="inCombat || screen === 'combat'"
+        [background]="hub?.scene?.background ?? null" [hero]="hub?.scene?.hero ?? null"
+        [appearance]="character?.appearance ?? null"
+        (hotspotSelected)="onHotspotSelected($event)" (activityStopped)="onIdleSelected()"></app-hub-scene>
+
+    @if (inCombat || screen === 'combat') {
+    <app-combat-scene [character]="character!" [combat]="combat" [lobby]="screen === 'combat'" [rooms]="combatRooms"
+        (spellCast)="onSpellCast($event)" (lobbyClosed)="closeScreen()"></app-combat-scene>
+
+    } @else {
+    <header class="hud">
+        <app-stage-panel [character]="character!" [stage]="stage!" [hub]="hub"></app-stage-panel>
+
+        <app-character-data-panel class="vitals" [character]="character!"></app-character-data-panel>
+
+        <div class="account">
+            <app-wallet [wallet]="character!.wallet"></app-wallet>
+            <app-options-panel [character]="character!" [stage]="stage!"></app-options-panel>
+        </div>
+    </header>
+
+    <app-dock class="dock" [character]="character!" [activeScreen]="screen" [skillPoints]="freeSkillPoints"
+        (screenSelected)="toggleScreen($event)" (spellCast)="onSpellCast($event)"
+        (leave)="leave()"></app-dock>
+    }
+
+    <app-screen [title]="screenTitle" [visible]="screen !== null && screen !== 'combat'" (closed)="closeScreen()">
+        @switch (screen) {
+        @case ('hero') {
+        <app-hero-panel class="fill" [character]="character!"></app-hero-panel>
+        }
+        @case ('skills') {
+        <app-character-skills-panel class="fill" [character]="character!" [trees]="skillTrees"></app-character-skills-panel>
+        }
+        @case ('bag') {
+        <app-character-equipment-panel class="equipment" [character]="character!"></app-character-equipment-panel>
+        <app-character-inventory-panel class="fill" [character]="character!"></app-character-inventory-panel>
+        }
+        @case ('map') {
+        <app-hub-panel class="fill" [character]="character!" [worldMap]="worldMap"></app-hub-panel>
+        }
+        @case ('salon') {
+        <app-salon-panel class="fill" [character]="character!" [editCost]="appearanceEditCost"
+            (confirmed)="onAppearanceConfirmed($event)"></app-salon-panel>
+        }
+        @case ('shop') {
+        <app-shop-panel class="fill" [character]="character!" [merchant]="merchant"
+            (bought)="onItemBought($event)" (sold)="onItemSold($event)"></app-shop-panel>
+        }
+        }
+    </app-screen>
+
+    <app-action-choice-popup [action]="choosingAction" (chosen)="onOptionChosen($event)"
+        (closed)="choosingAction = null"></app-action-choice-popup>
+</div>

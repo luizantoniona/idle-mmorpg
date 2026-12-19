@@ -1,0 +1,30 @@
+.tooltip-container {
+    position: relative;
+    display: block;
+}
+
+.tooltip {
+    display: none;
+    margin: 0;
+    border: 0;
+    inset: auto;
+    overflow: visible;
+    background-color: var(--color-surface-raised);
+    color: var(--color-text);
+    border-radius: var(--border-radius);
+    padding: 12px;
+    position: fixed;
+    min-width: 200px;
+    max-width: 200px;
+    text-align: center;
+    box-shadow: var(--box-shadow);
+
+    &:popover-open,
+    &.shown {
+        display: block;
+    }
+
+    &:empty {
+        display: none;
+    }
+}

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 -160 120 160" width="120" height="160">
+    <g fill="#ffffff" stroke="#3a2a22" stroke-width="0.6" stroke-linejoin="round">
+        <path d="M-10 -125.5 Q-6.2 -129.4 -2.4 -125.5 Q-6.2 -122.4 -10 -125.5Z" />
+        <path d="M10 -125.5 Q6.2 -129.4 2.4 -125.5 Q6.2 -122.4 10 -125.5Z" />
+    </g>
+    <g fill="#3f7fbf" data-fill="eye">
+        <circle cx="-6.2" cy="-125.6" r="1.8" />
+        <circle cx="6.2" cy="-125.6" r="1.8" />
+    </g>
+    <g fill="#16110f">
+        <circle cx="-6.2" cy="-125.6" r="0.9" />
+        <circle cx="6.2" cy="-125.6" r="0.9" />
+    </g>
+    <g fill="none" stroke="#5a3825" data-stroke="hair" stroke-width="1.5" stroke-linecap="round">
+        <path d="M-10.4 -130 Q-6.2 -133 -1.8 -130.6" />
+        <path d="M10.4 -130 Q6.2 -133 1.8 -130.6" />
+    </g>
+</svg>

@@ -1,0 +1,47 @@
+<section class="hub-card" [class.collapsed]="collapsed">
+    @if (character && character.stage) {
+    <div class="header">
+        <div class="titles">
+            <span class="caption">Beacon network</span>
+            <h1 class="hub-name">{{ hub?.name }}</h1>
+        </div>
+
+        <button type="button" class="toggle" [class.collapsed]="collapsed" [attr.aria-expanded]="!collapsed"
+            [attr.aria-label]="collapsed ? 'Expand hub card' : 'Collapse hub card'" (click)="onToggle()">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 15l6-6 6 6" />
+            </svg>
+        </button>
+    </div>
+
+    @if (!collapsed) {
+    <p class="description">{{ hub?.description }}</p>
+    }
+
+    <div class="stage">
+        <span class="stage-label">Stage {{ stageLevel }}</span>
+        <div class="track">
+            <div class="track-fill" [style.width.%]="progress * 100"></div>
+            @for (node of nodes; track $index) {
+            <span class="node" [class.done]="node.done" [style.left.%]="node.position * 100"></span>
+            }
+        </div>
+    </div>
+
+    <ul class="objectives">
+        @for (objective of objectives; track $index) {
+        <li [class.done]="objective.currentAmount >= objective.stageAmount">
+            <span>{{ objectiveLabel(objective) }} {{ objective.targetName }}</span>
+            <strong>{{ objective.currentAmount }} / {{ objective.stageAmount }}</strong>
+        </li>
+        }
+    </ul>
+
+    @if (!collapsed || completed) {
+    <app-button text="Next stage" type="button" (clickEvent)="onNextStage()" [disabled]="!completed"></app-button>
+    }
+
+    } @else {
+    <app-loading></app-loading>
+    }
+</section>

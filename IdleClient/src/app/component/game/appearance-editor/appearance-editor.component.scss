@@ -1,0 +1,116 @@
+:host {
+    display: block;
+    container-type: inline-size;
+}
+
+.editor {
+    display: grid;
+    grid-template-areas:
+        "error"
+        "preview"
+        "left"
+        "right";
+}
+
+.error {
+    grid-area: error;
+}
+
+.preview {
+    display: block;
+    grid-area: preview;
+    width: 120px;
+    height: 190px;
+    margin: 0 auto 12px;
+}
+
+.fields.left {
+    grid-area: left;
+}
+
+.fields.right {
+    grid-area: right;
+}
+
+@container (min-width: 800px) {
+    .editor {
+        grid-template-areas:
+            "error error error"
+            "left preview right";
+        grid-template-columns: minmax(0, 420px) 240px minmax(0, 420px);
+        justify-content: center;
+        column-gap: 32px;
+        align-items: center;
+    }
+
+    .preview {
+        width: auto;
+        height: clamp(220px, 46vh, 380px);
+        aspect-ratio: 120 / 190;
+        justify-self: center;
+        margin: 0;
+    }
+
+    .fields.left .field {
+        align-items: flex-end;
+    }
+
+    .fields.left .options {
+        justify-content: flex-end;
+    }
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.field-label {
+    font-size: 13px;
+    color: var(--color-text-muted);
+}
+
+.options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.choice {
+    padding: 6px 12px;
+    font: inherit;
+    font-size: 13px;
+    color: var(--color-text);
+    background: var(--color-surface-raised);
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.swatch {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 2px solid var(--color-border);
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.choice.selected,
+.swatch.selected {
+    border-color: var(--color-accent);
+}
+
+.choice:focus-visible,
+.swatch:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+.error {
+    margin: 0;
+    font-size: 13px;
+    color: var(--color-negative);
+}

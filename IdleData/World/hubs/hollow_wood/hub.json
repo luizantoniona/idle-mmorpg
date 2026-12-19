@@ -1,0 +1,28 @@
+{
+    "id": "hollow_wood",
+    "name": "Hollow Wood",
+    "description": "The old wood behind Dawnwick, where the village gets its timber. Wolf pups roam the undergrowth.",
+    "map": { "x": 140, "y": 200 },
+    "scene": {
+        "background": "backgrounds/hollow_wood.svg",
+        "hero": { "x": 400, "y": 698 },
+        "hotspots": [
+            { "id": "camp", "type": "WOODCUTTING", "label": "Woodcutter's Camp", "caption": "Chop", "x": 360, "y": 656, "tone": "action", "art": "buildings/lumber_camp.svg", "scale": 1.2 },
+            { "id": "den", "type": "COMBAT", "label": "Wolf Den", "caption": "Combat", "x": 720, "y": 656, "tone": "danger", "art": "buildings/arena_gate.svg", "scale": 0.8 },
+            { "id": "signpost", "type": "MAP", "label": "Wood Path", "caption": "Travel", "x": 1000, "y": 656, "tone": "action", "art": "buildings/signpost.svg", "scale": 0.9 }
+        ]
+    },
+    "actions": [
+        {
+            "id": "WOODCUTTING",
+            "options": [
+                { "minSkillLevel": 0, "duration": 4, "experience": 1, "item": "wood", "description": "Gather fallen branches" },
+                { "minSkillLevel": 5, "duration": 4, "experience": 2, "item": "wood", "description": "Fell young oaks" }
+            ]
+        }
+    ],
+    "stages": [
+        "stages/1",
+        "stages/2"
+    ]
+}

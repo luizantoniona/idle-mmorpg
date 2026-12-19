@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="900" viewBox="0 0 1280 900">
+    <style>
+        .cloud { animation: cloud 70s ease-in-out infinite alternate; }
+        .blades { animation: spin 14s linear infinite; transform-origin: 940px 470px; }
+        .petal { animation: petal 9s ease-in-out infinite alternate; }
+        .petal-slow { animation: petal 13s ease-in-out infinite alternate; }
+        @keyframes cloud { to { transform: translateX(150px); } }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        @keyframes petal { to { transform: translate(60px, 30px); opacity: 0.3; } }
+        @media (prefers-reduced-motion: reduce) { * { animation: none; } }
+    </style>
+    <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#8aa8e0" />
+            <stop offset="0.6" stop-color="#e6d0ee" />
+            <stop offset="1" stop-color="#fbe8d4" />
+        </linearGradient>
+        <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f4e8f6" stop-opacity="0" />
+            <stop offset="1" stop-color="#f4e8f6" stop-opacity="0.45" />
+        </linearGradient>
+    </defs>
+
+    <rect width="1280" height="900" fill="url(#sky)" />
+    <g fill="#ffffff" opacity="0.6">
+        <g class="cloud">
+            <ellipse cx="300" cy="140" rx="130" ry="24" />
+            <ellipse cx="400" cy="124" rx="76" ry="18" />
+        </g>
+        <g class="cloud">
+            <ellipse cx="960" cy="200" rx="120" ry="20" />
+        </g>
+    </g>
+
+    <path fill="#a9b6dc" d="M0 480 Q220 420 460 470 T900 450 T1280 440 V660 H0Z" />
+    <path fill="#8fb48a" d="M0 540 Q260 490 520 534 T1040 526 T1280 510 V660 H0Z" />
+
+    <g>
+        <path d="M910 560 L920 480 H960 L970 560Z" fill="#e8dcc0" stroke="#8a7656" stroke-width="2" />
+        <path d="M904 482 L940 446 L976 482Z" fill="#a8523a" />
+        <rect x="932" y="528" width="16" height="32" fill="#6b4a32" />
+        <g class="blades" stroke="#6b4a32" stroke-width="5" stroke-linecap="round">
+            <path d="M940 470 V418 M940 470 V522 M940 470 H888 M940 470 H992" />
+        </g>
+        <circle cx="940" cy="470" r="6" fill="#4a3220" />
+    </g>
+
+    <g stroke="#6aa05a" stroke-width="2.5" stroke-linecap="round">
+        <path d="M60 640 V600 M100 636 V596 M180 640 V604 M300 634 V598 M420 640 V606 M560 634 V600 M700 640 V604 M1040 636 V600 M1120 640 V604 M1200 634 V598" />
+    </g>
+    <g fill="#8fa8e8" stroke="#4c5fa8" stroke-width="1.2">
+        <circle cx="60" cy="596" r="6" />
+        <circle cx="180" cy="600" r="6" />
+        <circle cx="420" cy="602" r="6" />
+        <circle cx="700" cy="600" r="6" />
+        <circle cx="1120" cy="600" r="6" />
+    </g>
+    <g fill="#f2d98a">
+        <circle cx="100" cy="592" r="5" />
+        <circle cx="300" cy="594" r="5" />
+        <circle cx="560" cy="596" r="5" />
+        <circle cx="1040" cy="596" r="5" />
+        <circle cx="1200" cy="594" r="5" />
+    </g>
+
+    <rect y="540" width="1280" height="116" fill="url(#mist)" />
+
+    <g fill="#c9d4f8">
+        <ellipse class="petal" cx="360" cy="560" rx="4" ry="2" />
+        <ellipse class="petal-slow" cx="620" cy="580" rx="4" ry="2" />
+        <ellipse class="petal" cx="1000" cy="570" rx="4" ry="2" />
+    </g>
+
+    <path d="M0 656 Q640 632 1280 656 V900H0Z" fill="#78ab5c" />
+    <path d="M0 656 Q640 632 1280 656" fill="none" stroke="#b4d680" stroke-width="3" />
+    <path d="M0 702 Q640 678 1280 702 M0 752 Q640 728 1280 752 M0 810 Q640 786 1280 810" stroke="#659a4a" stroke-width="2" fill="none" />
+    <g fill="#8fa8e8" opacity="0.9">
+        <circle cx="120" cy="780" r="5" />
+        <circle cx="460" cy="830" r="5" />
+        <circle cx="820" cy="770" r="5" />
+        <circle cx="1130" cy="820" r="5" />
+    </g>
+    <g fill="#f2d98a">
+        <circle cx="240" cy="820" r="4" />
+        <circle cx="640" cy="790" r="4" />
+        <circle cx="980" cy="840" r="4" />
+    </g>
+</svg>

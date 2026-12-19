@@ -1,0 +1,28 @@
+{
+    "types": [
+        {
+            "type": "beast",
+            "creatures": [
+                "field_rat",
+                "carrion_crow",
+                "wild_boar",
+                "wolf_pup",
+                "mire_toad",
+                "quarry_beetle",
+                "salt_crab"
+            ]
+        },
+        {
+            "type": "fey",
+            "creatures": [
+                "briar_sprite"
+            ]
+        },
+        {
+            "type": "humanoid",
+            "creatures": [
+                "roadside_bandit"
+            ]
+        }
+    ]
+}

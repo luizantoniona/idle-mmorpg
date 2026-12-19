@@ -1,0 +1,14 @@
+{
+    "level": 2,
+    "creatures": [
+        { "id": "field_rat", "amount": 2 },
+        { "id": "carrion_crow", "amount": 1 }
+    ],
+    "objectives": [
+        { "type": "KILL", "target": "field_rat", "amount": 5 },
+        { "type": "KILL", "target": "carrion_crow", "amount": 2 }
+    ],
+    "rewards": [
+        { "type": "CURRENCY_BASE", "amount": 8 }
+    ]
+}

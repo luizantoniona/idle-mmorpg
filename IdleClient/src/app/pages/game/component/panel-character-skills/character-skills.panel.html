@@ -1,0 +1,56 @@
+@if (character && character.skills && character.skills.length) {
+<div class="skills-layout">
+
+    <div class="skill-list">
+        @for (category of groupSkillsByCategory(character.skills) | keyvalue; track category.key) {
+        <strong class="category-title">{{ category.key | titlecase }}</strong>
+
+        @for (characterSkill of category.value; track characterSkill.type) {
+        <button type="button" class="skill" [class.selected]="characterSkill.type === selectedType"
+            (click)="select(characterSkill.type)">
+            @if (pointsOf(characterSkill.type) > 0) {
+            <span class="skill-points" aria-label="Unspent skill points">{{ pointsOf(characterSkill.type) }}</span>
+            }
+            <app-bar
+                [label]="characterSkill.skill.name + ' (LVL ' + characterSkill.level + ')' + (characterSkill.bonusLevel ? ' [+' + characterSkill.bonusLevel + ']' : '')"
+                [value]="characterSkill.experience" [max]="characterSkill.experienceNextLevel"
+                color="var(--color-skill)" [titled]="false">
+            </app-bar>
+        </button>
+        }
+        }
+    </div>
+
+    <div class="skill-detail">
+        @if (selectedSkill; as skill) {
+        <header class="detail-header">
+            <h3 class="detail-title">{{ skill.skill.name }}</h3>
+            <p class="detail-description">{{ skill.skill.description }}</p>
+
+            <div class="detail-stats">
+                <span>Level <strong>{{ skill.level }}</strong>
+                    @if (skill.bonusLevel > 0) {
+                    <span class="boost">+{{ skill.bonusLevel }}</span>
+                    }
+                </span>
+                <span>Experience <strong>{{ skill.experience }} / {{ skill.experienceNextLevel }}</strong></span>
+            </div>
+        </header>
+
+        @if (selectedTree) {
+        <app-skill-tree [entry]="selectedTree" (nodeBuy)="buyNode($event)"></app-skill-tree>
+
+        } @else {
+        <p class="empty">This skill has no tree yet.</p>
+        }
+
+        } @else {
+        <p class="empty">Select a skill.</p>
+        }
+    </div>
+
+</div>
+
+} @else {
+<strong class="category-title">No skills</strong>
+}

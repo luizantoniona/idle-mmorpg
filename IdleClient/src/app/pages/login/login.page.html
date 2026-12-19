@@ -1,0 +1,16 @@
+<div class="login-layout">
+    <div class="appearance-button">
+        <app-button text="Theme" (clickEvent)="showAppearance = true"></app-button>
+    </div>
+
+    <main class="login-card">
+        <div class="logo">
+            <app-image src="logo" alt="iMMO"></app-image>
+        </div>
+
+        <app-login-panel></app-login-panel>
+    </main>
+</div>
+
+<app-appearance-popup [visible]="showAppearance" (closed)="showAppearance = false">
+</app-appearance-popup>

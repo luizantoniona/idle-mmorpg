@@ -1,0 +1,23 @@
+{
+    "id": "lantern_crossroads",
+    "name": "Lantern Crossroads",
+    "description": "Where the Dawnwick track meets the Beacon Road. Two lantern posts still burn here, and the way to Saltmere starts at the signpost.",
+    "unlock": {
+        "requires": [
+            { "hub": "dawnwick", "stage": 6 }
+        ]
+    },
+    "map": { "x": 520, "y": 310 },
+    "scene": {
+        "background": "backgrounds/lantern_crossroads.svg",
+        "hero": { "x": 400, "y": 698 },
+        "hotspots": [
+            { "id": "ambush", "type": "COMBAT", "label": "Roadside Ambush", "caption": "Combat", "x": 420, "y": 656, "tone": "danger", "art": "buildings/arena_gate.svg", "scale": 0.9 },
+            { "id": "signpost", "type": "MAP", "label": "Beacon Road Signpost", "caption": "Travel", "x": 800, "y": 656, "tone": "action", "art": "buildings/signpost.svg", "scale": 1.2 }
+        ]
+    },
+    "stages": [
+        "stages/1",
+        "stages/2"
+    ]
+}

@@ -1,0 +1,71 @@
+{
+    "salonFields": [ "hair", "hairColor", "beard" ],
+    "body": [
+        { "id": "slim", "name": "Slim", "layers": { "legs": "body/slim_legs.svg", "torso": "body/slim_torso.svg", "arms": "body/slim_arms.svg" } },
+        { "id": "sturdy", "name": "Sturdy", "layers": { "legs": "body/sturdy_legs.svg", "torso": "body/sturdy_torso.svg", "arms": "body/sturdy_arms.svg" } }
+    ],
+    "skinTone": [
+        { "id": "fair", "name": "Fair", "color": "#f3d9c2" },
+        { "id": "light", "name": "Light", "color": "#e8bf9b" },
+        { "id": "tan", "name": "Tan", "color": "#c99468" },
+        { "id": "brown", "name": "Brown", "color": "#9a6a45" },
+        { "id": "dark", "name": "Dark", "color": "#6e4630" },
+        { "id": "deep", "name": "Deep", "color": "#4a2f22" }
+    ],
+    "face": [
+        { "id": "oval", "name": "Oval", "layers": { "face": "face/oval.svg" } },
+        { "id": "round", "name": "Round", "layers": { "face": "face/round.svg" } },
+        { "id": "square", "name": "Square", "layers": { "face": "face/square.svg" } }
+    ],
+    "ears": [
+        { "id": "small", "name": "Small", "layers": { "ears": "ears/small.svg" } },
+        { "id": "large", "name": "Large", "layers": { "ears": "ears/large.svg" } },
+        { "id": "pointed", "name": "Pointed", "layers": { "ears": "ears/pointed.svg" } }
+    ],
+    "nose": [
+        { "id": "small", "name": "Small", "layers": { "nose": "nose/small.svg" } },
+        { "id": "broad", "name": "Broad", "layers": { "nose": "nose/broad.svg" } },
+        { "id": "pointed", "name": "Pointed", "layers": { "nose": "nose/pointed.svg" } }
+    ],
+    "eyes": [
+        { "id": "round", "name": "Round", "layers": { "eyes": "eyes/round.svg" } },
+        { "id": "almond", "name": "Almond", "layers": { "eyes": "eyes/almond.svg" } },
+        { "id": "narrow", "name": "Narrow", "layers": { "eyes": "eyes/narrow.svg" } }
+    ],
+    "eyeColor": [
+        { "id": "blue", "name": "Blue", "color": "#3f7fbf" },
+        { "id": "green", "name": "Green", "color": "#4c9a5a" },
+        { "id": "hazel", "name": "Hazel", "color": "#9a7b3c" },
+        { "id": "brown", "name": "Brown", "color": "#5a3825" },
+        { "id": "gray", "name": "Gray", "color": "#8a98a3" },
+        { "id": "violet", "name": "Violet", "color": "#8a5bb8" }
+    ],
+    "mouth": [
+        { "id": "smile", "name": "Smile", "layers": { "mouth": "mouth/smile.svg" } },
+        { "id": "neutral", "name": "Neutral", "layers": { "mouth": "mouth/neutral.svg" } },
+        { "id": "full", "name": "Full", "layers": { "mouth": "mouth/full.svg" } }
+    ],
+    "hair": [
+        { "id": "short", "name": "Short", "layers": { "front": "hair/short_front.svg" } },
+        { "id": "long", "name": "Long", "layers": { "back": "hair/long_back.svg", "front": "hair/long_front.svg" } },
+        { "id": "ponytail", "name": "Ponytail", "layers": { "back": "hair/ponytail_back.svg", "front": "hair/ponytail_front.svg" } },
+        { "id": "spiky", "name": "Spiky", "layers": { "front": "hair/spiky_front.svg" } },
+        { "id": "bald", "name": "Bald" }
+    ],
+    "hairColor": [
+        { "id": "black", "name": "Black", "color": "#1f1b1c" },
+        { "id": "brown", "name": "Brown", "color": "#5a3825" },
+        { "id": "chestnut", "name": "Chestnut", "color": "#8a4b2a" },
+        { "id": "blond", "name": "Blond", "color": "#d8b45e" },
+        { "id": "red", "name": "Red", "color": "#b4442b" },
+        { "id": "gray", "name": "Gray", "color": "#a8a8a8" },
+        { "id": "white", "name": "White", "color": "#ebe6dc" }
+    ],
+    "beard": [
+        { "id": "none", "name": "None" },
+        { "id": "stubble", "name": "Stubble", "layers": { "beard": "beard/stubble.svg" } },
+        { "id": "goatee", "name": "Goatee", "layers": { "beard": "beard/goatee.svg" } },
+        { "id": "short", "name": "Short", "layers": { "beard": "beard/short.svg" } },
+        { "id": "full", "name": "Full", "layers": { "beard": "beard/full.svg" } }
+    ]
+}

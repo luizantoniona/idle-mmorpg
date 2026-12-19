@@ -1,0 +1,104 @@
+<div class="battle">
+    <svg class="field" appSceneViewport preserveAspectRatio="xMidYMax slice" role="img"
+        aria-label="Battle between the party and the creatures">
+        @for (creature of creatures; track creature.key) {
+        <ellipse [attr.cx]="creature.x" [attr.cy]="creature.y + 2" rx="52" ry="9" fill="#000000" opacity="0.4" />
+        <g [attr.transform]="'translate(' + creature.x + ' ' + creature.y + ')'">
+            <g app-combat-actor facing="left" [attacking]="isAttacking(creature)" [hurt]="isHurt(creature)" [dead]="creature.health <= 0">
+                <foreignObject x="-70" y="-130" width="140" height="130">
+                    <div class="creature-art">
+                        <app-image [src]="creature.icon!" [alt]="creature.name"></app-image>
+                    </div>
+                </foreignObject>
+            </g>
+        </g>
+        }
+
+        @for (member of party; track member.key) {
+        <g [attr.transform]="'translate(' + member.x + ' ' + member.y + ')'">
+            <g app-combat-actor facing="right" [attacking]="isAttacking(member)" [hurt]="isHurt(member)" [dead]="member.health <= 0">
+                <g app-hero-figure pose="battle" [appearance]="member.appearance ?? null" transform="scale(1.5)"></g>
+            </g>
+        </g>
+        }
+
+        @for (fighter of fighters; track fighter.key) {
+        <foreignObject [attr.x]="fighter.x - 70" [attr.y]="fighter.tagY" width="140" height="64">
+            <div class="tag" [class.own]="fighter.own">
+                <span class="tag-name">{{ fighter.name }}</span>
+                <div class="track health">
+                    <div class="fill" [style.width.%]="fighter.maxHealth > 0 ? fighter.health / fighter.maxHealth * 100 : 0"></div>
+                </div>
+                <div class="track mana">
+                    <div class="fill" [style.width.%]="fighter.maxMana > 0 ? fighter.mana / fighter.maxMana * 100 : 0"></div>
+                </div>
+                <div class="track stamina">
+                    <div class="fill" [style.width.%]="fighter.maxStamina > 0 ? fighter.stamina / fighter.maxStamina * 100 : 0"></div>
+                </div>
+                <div class="track attack">
+                    <div class="fill" [style.width.%]="fighter.attackPercent"></div>
+                </div>
+            </div>
+        </foreignObject>
+        }
+
+        @for (popup of popups; track popup.id) {
+        <text class="popup" [class.heal]="popup.heal" [attr.x]="popup.x" [attr.y]="popup.y" text-anchor="middle">{{
+            popup.text }}</text>
+        }
+    </svg>
+
+    <header class="banner">
+        <div class="banner-text">
+            <span class="caption">Arena Gate</span>
+            <span class="title">{{ headline }}</span>
+        </div>
+        <span class="chip" [class.running]="state === 'RUNNING'" [class.victory]="finished && won"
+            [class.defeat]="finished && !won">{{ chip }}</span>
+    </header>
+
+    @if (lobby && !inRoom) {
+    <aside class="rooms" aria-label="Open combat rooms">
+        <header class="rooms-title">Open rooms</header>
+
+        <ul class="room-list">
+            @for (room of rooms; track room.id) {
+            <li class="room">
+                <div class="room-info">
+                    <strong class="room-name">{{ room.name }}</strong>
+                    <span class="room-members">{{ room.characters }} in the room</span>
+                </div>
+                <button type="button" class="action primary" (click)="onJoinRoom(room.id)">Join</button>
+            </li>
+            } @empty {
+            <li class="rooms-hint">No open rooms. Create one to start a fight.</li>
+            }
+        </ul>
+    </aside>
+    }
+
+    <footer class="bar">
+        <button type="button" class="toggle" role="switch" [attr.aria-checked]="autoRepeat" (click)="onAutoRepeat()">
+            <span class="switch" [class.on]="autoRepeat"><span class="knob"></span></span>
+            Auto repeat
+        </button>
+
+        <div class="spells">
+            @for (spell of character.spells; track spell.id) {
+            <app-spell [spell]="spell" [unaffordable]="!canCast(spell)" (spellClick)="spellCast.emit($event)"></app-spell>
+            }
+        </div>
+
+        <div class="actions">
+            @if (lobby && !inRoom) {
+            <button type="button" class="action primary" (click)="onCreateRoom()">Create room</button>
+            <button type="button" class="action danger" (click)="lobbyClosed.emit()">Leave</button>
+            } @else {
+            @if (waiting) {
+            <button type="button" class="action primary" (click)="onReady()">{{ ready ? 'Not ready' : 'Ready' }}</button>
+            }
+            <button type="button" class="action danger" (click)="onLeave()">Leave room</button>
+            }
+        </div>
+    </footer>
+</div>

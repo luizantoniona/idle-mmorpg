@@ -1,0 +1,12 @@
+.choice {
+    min-width: 260px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.title {
+    margin: 0 0 4px;
+    text-align: center;
+}

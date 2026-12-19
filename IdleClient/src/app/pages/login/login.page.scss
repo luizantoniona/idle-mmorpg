@@ -1,0 +1,33 @@
+.login-layout {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 24px;
+    box-sizing: border-box;
+    color: var(--color-text);
+    background:
+        radial-gradient(ellipse at 50% 30%, var(--color-surface-raised), transparent 65%),
+        var(--color-bg);
+}
+
+.login-card {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    max-width: 440px;
+}
+
+.logo {
+    display: flex;
+    justify-content: center;
+    height: 240px;
+}
+
+.appearance-button {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+}

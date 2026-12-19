@@ -1,0 +1,14 @@
+form {
+    width: 100%;
+}
+
+app-button {
+    align-self: center;
+}
+
+.error {
+    align-self: center;
+    margin: 0;
+    font-size: 13px;
+    color: var(--color-negative);
+}

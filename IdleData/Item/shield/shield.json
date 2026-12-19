@@ -1,0 +1,23 @@
+{
+    "id": "SHIELD",
+    "slot": "OFFHAND",
+    "blocks": true,
+    "mastery": {
+        "id": "SHIELD_MASTERY",
+        "name": "Shield Mastery",
+        "description": "Your mastery using shields.",
+        "category": "weapon",
+        "experience": { "base": 100, "growth": 1.05 },
+        "milestone": {}
+    },
+    "items": [
+        {
+            "id": "shield_wooden",
+            "name": "Wooden Shield",
+            "description": "A round shield of planks bound with an iron rim.",
+            "icon": "shield_wooden.svg",
+            "price": 5,
+            "combat": { "attack": 0.0, "defense": 1.0 }
+        }
+    ]
+}

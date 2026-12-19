@@ -1,0 +1,14 @@
+{
+    "id": "ARMOR",
+    "slot": "ARMOR",
+    "items": [
+        {
+            "id": "armor_padded",
+            "name": "Padded Armor",
+            "description": "Layers of quilted cloth. Better than nothing against a boar.",
+            "icon": "armor_padded.svg",
+            "price": 15,
+            "combat": { "attack": 0.0, "defense": 1.0 }
+        }
+    ]
+}

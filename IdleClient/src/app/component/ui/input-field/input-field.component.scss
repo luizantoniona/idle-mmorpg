@@ -1,0 +1,39 @@
+:host {
+    display: block;
+    min-width: 0;
+}
+
+.input-field {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+}
+
+.input-field label {
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+}
+
+.input-field input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface-sunken);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    border-radius: var(--border-radius);
+    font-size: 16px;
+    transition: border-color 0.2s ease;
+    box-shadow: inset var(--box-shadow);
+}
+
+.input-field input:focus {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: var(--glow);
+}

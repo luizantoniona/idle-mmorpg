@@ -1,0 +1,13 @@
+{
+    "level": 2,
+    "creatures": [
+        { "id": "briar_sprite", "amount": 2 }
+    ],
+    "objectives": [
+        { "type": "KILL", "target": "briar_sprite", "amount": 8 },
+        { "type": "COLLECT", "target": "herb_bellflower", "amount": 8 }
+    ],
+    "rewards": [
+        { "type": "CURRENCY_BASE", "amount": 12 }
+    ]
+}

@@ -1,0 +1,57 @@
+$dock-clearance: 116px;
+$edge: 24px;
+
+.backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background-color: var(--color-overlay);
+}
+
+.screen {
+    position: absolute;
+    top: $edge;
+    left: $edge;
+    right: $edge;
+    bottom: $dock-clearance;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    color: var(--color-text);
+}
+
+.header {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+    background-color: var(--color-surface-raised);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.title {
+    margin: 0;
+    font-size: 22px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.body {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    gap: 16px;
+    padding: 16px;
+}
+
+:host ::ng-deep .body > * {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}

@@ -1,0 +1,23 @@
+{
+    "id": "DAGGER",
+    "slot": "WEAPON",
+    "attackSpeed": 2.0,
+    "mastery": {
+        "id": "DAGGER_MASTERY",
+        "name": "Dagger Mastery",
+        "description": "Improve your speed with daggers.",
+        "category": "weapon",
+        "experience": { "base": 100, "growth": 1.05 },
+        "milestone": {}
+    },
+    "items": [
+        {
+            "id": "dagger_rusty",
+            "name": "Rusty Dagger",
+            "description": "A small, quick blade with a worn grip.",
+            "icon": "dagger_rusty.svg",
+            "price": 5,
+            "combat": { "attack": 1.0, "defense": 0.0 }
+        }
+    ]
+}

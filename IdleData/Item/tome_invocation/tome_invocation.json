@@ -1,0 +1,47 @@
+{
+    "id": "TOME_INVOCATION",
+    "slot": "OFFHAND",
+    "mastery": {
+        "id": "INVOCATION",
+        "name": "Invocation",
+        "description": "Your ability to concentrate and channel magical energy effectively.",
+        "category": "magic",
+        "experience": { "base": 100, "growth": 1.05 },
+        "milestone": {},
+        "tree": {
+            "branches": [
+                { "id": "storm", "name": "Storm" }
+            ],
+            "nodes": [
+                {
+                    "id": "lightning_bolt", "branch": "storm", "name": "Lightning Bolt",
+                    "description": "Strikes the target with a bolt of lightning.",
+                    "minSkillLevel": 0, "maxRank": 1, "cost": 1,
+                    "effect": { "type": "SPELL", "spell": "lightning_bolt" }
+                }
+            ]
+        }
+    },
+    "spells": [
+        {
+            "id": "lightning_bolt",
+            "name": "Lightning Bolt",
+            "description": "Strikes the target with a bolt of lightning, dealing electrical damage.",
+            "icon": "lightning_bolt.svg",
+            "type": "attack",
+            "manaCost": 10,
+            "cooldown": 5,
+            "effect": { "type": "damage", "value": 10 }
+        }
+    ],
+    "items": [
+        {
+            "id": "tome_invocation_apprentice",
+            "name": "Apprentice Tome of Invocation",
+            "description": "A worn spellbook of attack magic. Needed to cast Invocation spells.",
+            "icon": "tome_invocation_apprentice.svg",
+            "price": 10,
+            "combat": { "attack": 0.0, "defense": 0.0 }
+        }
+    ]
+}

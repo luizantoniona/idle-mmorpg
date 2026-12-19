@@ -1,0 +1,10 @@
+{
+    "routes": [
+        { "from": "dawnwick", "to": "hollow_wood" },
+        { "from": "dawnwick", "to": "mirror_pond" },
+        { "from": "dawnwick", "to": "bellflower_meadow" },
+        { "from": "dawnwick", "to": "old_quarry" },
+        { "from": "dawnwick", "to": "lantern_crossroads" },
+        { "from": "lantern_crossroads", "to": "saltmere" }
+    ]
+}

@@ -1,0 +1,60 @@
+.hotbar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.divider {
+    align-self: stretch;
+    width: 1px;
+    margin: 6px 0;
+    background-color: var(--color-border);
+}
+
+.slot {
+    position: relative;
+    box-sizing: border-box;
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text);
+    background-color: var(--color-surface-raised);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+}
+
+.empty,
+.consumable {
+    background-color: var(--color-surface-sunken);
+    border-style: dashed;
+}
+
+.consumable svg {
+    width: 26px;
+    height: 26px;
+    fill: none;
+    stroke: var(--color-text-muted);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0.5;
+}
+
+.more {
+    min-width: 28px;
+    padding: 2px 6px;
+    text-align: center;
+    color: var(--color-text-muted);
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+}

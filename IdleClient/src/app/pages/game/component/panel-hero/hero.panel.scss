@@ -1,0 +1,148 @@
+:host {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+}
+
+.hero-layout {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(260px, 320px) minmax(0, 1fr) minmax(0, 1fr);
+    gap: 16px;
+}
+
+.identity {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+    background-color: var(--color-surface-raised);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+}
+
+.portrait {
+    flex: 1 1 0;
+    min-height: 140px;
+    width: 100%;
+}
+
+.shadow {
+    fill: var(--color-surface-sunken);
+}
+
+.name,
+.level {
+    margin: 0;
+    text-align: center;
+}
+
+.name {
+    font-family: var(--font-display);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.level {
+    color: var(--color-text-muted);
+}
+
+.column {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.column app-panel {
+    flex: none;
+}
+
+.column app-panel.grow {
+    flex: 1 1 0;
+}
+
+.stat {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2px 12px;
+}
+
+.stat-name {
+    color: var(--color-text-muted);
+}
+
+.stat-value {
+    font-family: var(--font-display);
+    font-size: 18px;
+}
+
+.stat-detail {
+    grid-column: 1 / -1;
+    font-size: 12px;
+    color: var(--color-text-muted);
+}
+
+.row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.muted {
+    font-size: 12px;
+    color: var(--color-text-muted);
+}
+
+.boost {
+    color: var(--color-positive);
+}
+
+.gear {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--color-border);
+
+    &:last-child {
+        padding-bottom: 0;
+        border-bottom: 0;
+    }
+}
+
+.gear-mods {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    font-size: 12px;
+}
+
+.mod {
+    color: var(--color-info);
+}
+
+.effect {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.empty {
+    margin: 0;
+    color: var(--color-text-muted);
+}
+
+@media (max-width: 1100px) {
+    .hero-layout {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .identity {
+        grid-column: 1 / -1;
+        max-height: 280px;
+    }
+}

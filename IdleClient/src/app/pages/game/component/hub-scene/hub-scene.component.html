@@ -1,0 +1,65 @@
+<svg class="scene" appSceneViewport preserveAspectRatio="xMidYMax slice" role="img" aria-label="Hub scene">
+    <rect class="ground" [attr.x]="-sceneWidth" [attr.width]="sceneWidth * 3" [attr.height]="sceneHeight" />
+
+    @if (backgroundSrc) {
+    <g class="background">
+        <image preserveAspectRatio="none" [attr.href]="backgroundSrc" [attr.width]="sceneWidth"
+            [attr.height]="sceneHeight" [attr.transform]="'scale(-1 1)'" />
+        <image preserveAspectRatio="none" [attr.href]="backgroundSrc" [attr.width]="sceneWidth"
+            [attr.height]="sceneHeight" [attr.transform]="'translate(' + sceneWidth * 2 + ' 0) scale(-1 1)'" />
+        <image x="-1" y="0" preserveAspectRatio="none" [attr.href]="backgroundSrc"
+            [attr.width]="sceneWidth + 2" [attr.height]="sceneHeight" />
+    </g>
+    }
+
+    @for (layer of layers; track layer.key) {
+    @if (layer.hotspot; as hotspot) {
+    <g class="building" [class.available]="hotspot.available" [class.active]="hotspot.active"
+        [class.danger]="hotspot.tone === 'danger'" [attr.role]="hotspot.available ? 'button' : null"
+        [attr.tabindex]="hotspot.available ? 0 : null"
+        [attr.aria-label]="hotspot.available ? hotspot.label + ', ' + hotspot.caption : null"
+        (click)="select(hotspot)" (keydown.enter)="select(hotspot)"
+        (keydown.space)="select(hotspot); $event.preventDefault()">
+        <image [attr.href]="layer.box!.src" [attr.x]="layer.box!.x" [attr.y]="layer.box!.y"
+            [attr.width]="layer.box!.width" [attr.height]="layer.box!.height" />
+    </g>
+
+    } @else if (!battle) {
+    <g app-hero-figure [attr.transform]="'translate(' + heroPoint.x + ' ' + heroPoint.y + ') scale(1.5)'"
+        [appearance]="appearance"></g>
+    }
+    }
+
+    @if (activity && !battle) {
+    <foreignObject x="290" y="408" width="220" height="64">
+        <div class="activity">
+            <div class="activity-text">
+                <span class="activity-label">{{ activity.label }}</span>
+                <strong>{{ activity.percent }}%</strong>
+                <button type="button" class="activity-stop" title="Stop and rest" (click)="activityStopped.emit()">Stop</button>
+            </div>
+            <div class="activity-track">
+                <div class="activity-fill" [style.width.%]="activity.percent"></div>
+            </div>
+        </div>
+    </foreignObject>
+    }
+
+    @for (marker of battle ? [] : markers; track marker.hotspot.id) {
+    <foreignObject class="hotspot-box" [attr.x]="markerX(marker)" [attr.y]="marker.y" [attr.width]="hotspotWidth"
+        [attr.height]="hotspotHeight">
+        <div class="hotspot-slot" [class.anchored]="marker.anchored">
+            <button type="button" class="hotspot"
+                [class.danger]="marker.hotspot.tone === 'danger'"
+                [class.active]="marker.hotspot.active"
+                [attr.aria-label]="marker.hotspot.label + ', ' + marker.hotspot.caption" (click)="select(marker.hotspot)">
+                <span class="marker">
+                    <span class="pulse"></span>
+                    <span class="dot"></span>
+                </span>
+                <span class="label">{{ marker.hotspot.label }} <strong>{{ marker.hotspot.caption }}</strong></span>
+            </button>
+        </div>
+    </foreignObject>
+    }
+</svg>

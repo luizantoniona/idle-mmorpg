@@ -1,0 +1,12 @@
+{
+    "level": 1,
+    "creatures": [
+        { "id": "wolf_pup", "amount": 1 }
+    ],
+    "objectives": [
+        { "type": "KILL", "target": "wolf_pup", "amount": 4 }
+    ],
+    "rewards": [
+        { "type": "CURRENCY_BASE", "amount": 6 }
+    ]
+}

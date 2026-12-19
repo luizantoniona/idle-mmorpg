@@ -1,0 +1,142 @@
+.dock {
+    box-sizing: border-box;
+    height: 84px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 0 18px;
+    color: var(--color-text);
+    background-color: var(--color-overlay);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+}
+
+.identity {
+    width: 240px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0;
+    color: inherit;
+    background: none;
+    border: 0;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+
+    &:hover .badge,
+    &:focus-visible .badge {
+        box-shadow: var(--glow);
+    }
+
+    &:focus-visible {
+        outline: none;
+    }
+}
+
+.badge {
+    width: 52px;
+    height: 52px;
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-action);
+    background-color: var(--color-surface-raised);
+    border: 2px solid var(--color-accent);
+    border-radius: 50%;
+    font-weight: 800;
+    transition: box-shadow 0.2s ease;
+}
+
+.who {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+
+    strong {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-size: 16px;
+    }
+}
+
+.level {
+    font-size: 12px;
+    color: var(--color-text-muted);
+}
+
+.screens {
+    width: 240px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.screen-button {
+    position: relative;
+    width: 64px;
+    height: 56px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    color: var(--color-text);
+    background-color: var(--color-surface-raised);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    font: inherit;
+    font-size: 11px;
+    cursor: pointer;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+    svg {
+        width: 20px;
+        height: 20px;
+        color: var(--color-action);
+    }
+
+    &:hover,
+    &:focus-visible {
+        border-color: var(--color-accent);
+        box-shadow: var(--glow);
+        outline: none;
+    }
+}
+
+.pending {
+    position: absolute;
+    top: -7px;
+    right: -7px;
+    min-width: 18px;
+    padding: 0 5px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 18px;
+    color: var(--color-bg);
+    background-color: var(--color-action);
+    border-radius: 9px;
+    box-shadow: var(--glow);
+}
+
+.active {
+    border: 2px solid var(--color-action);
+    color: var(--color-action);
+    font-weight: 700;
+}
+
+@media (max-width: 900px) {
+    .identity,
+    .screens {
+        width: auto;
+    }
+
+    .who {
+        display: none;
+    }
+}

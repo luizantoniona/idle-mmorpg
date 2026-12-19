@@ -1,0 +1,8 @@
+<nav class="tabs" role="tablist">
+    @for(tab of tabs; track tab.id) {
+    <button class="tab" role="tab" type="button" [class.active]="tab.id === active"
+        [attr.aria-selected]="tab.id === active" (click)="select(tab.id)">
+        {{ tab.label }}
+    </button>
+    }
+</nav>

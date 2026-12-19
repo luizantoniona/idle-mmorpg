@@ -1,0 +1,19 @@
+{
+    "id": "FISH",
+    "items": [
+        {
+            "id": "fish_trout",
+            "name": "Pond Trout",
+            "description": "A silver trout from Mirror Pond. Good eating once cooked.",
+            "icon": "fish_trout.svg",
+            "price": 2
+        },
+        {
+            "id": "fish_saltfin",
+            "name": "Saltfin",
+            "description": "A sea fish caught off the Saltmere docks.",
+            "icon": "fish_saltfin.svg",
+            "price": 4
+        }
+    ]
+}

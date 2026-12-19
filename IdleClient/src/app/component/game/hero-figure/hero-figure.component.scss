@@ -1,0 +1,15 @@
+.figure {
+    animation: breathe 3.2s ease-in-out infinite;
+}
+
+@keyframes breathe {
+    50% {
+        transform: translateY(-4px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .figure {
+        animation: none;
+    }
+}

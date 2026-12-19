@@ -1,0 +1,95 @@
+.appearance {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 280px;
+}
+
+h3 {
+    margin: 0;
+    text-align: center;
+}
+
+section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.section-title {
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 12px;
+    color: var(--color-text-muted);
+}
+
+.themes {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.theme-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 12px;
+    background-color: var(--color-surface-raised);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    font-family: var(--font-body);
+    font-size: 14px;
+    cursor: pointer;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.theme-option:hover,
+.theme-option:focus-visible {
+    border-color: var(--color-accent);
+    outline: none;
+}
+
+.theme-option.selected {
+    border-color: var(--color-accent);
+    box-shadow: var(--glow);
+    font-weight: bold;
+}
+
+.swatches {
+    display: flex;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.swatches span {
+    width: 16px;
+    height: 24px;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+input[type="color"] {
+    width: 48px;
+    height: 40px;
+    padding: 0;
+    background: none;
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    cursor: pointer;
+}
+
+input[type="checkbox"] {
+    accent-color: var(--color-accent);
+    width: 18px;
+    height: 18px;
+}
+
+.footer {
+    justify-content: space-between;
+}

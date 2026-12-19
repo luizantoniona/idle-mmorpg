@@ -1,0 +1,21 @@
+{
+    "id": "roadside_bandit",
+    "name": "Roadside Bandit",
+    "description": "A desperate traveller who takes tolls at the Lantern Crossroads by force.",
+    "icon": "roadside_bandit.svg",
+    "experience": 10,
+    "vitals": {
+        "health": 22,
+        "mana": 4,
+        "stamina": 8
+    },
+    "combat": {
+        "attack": 5.0,
+        "defense": 3.0,
+        "speed": 1.6
+    },
+    "loot": [
+        { "id": "food_meat", "chance": 0.1, "minAmount": 1, "maxAmount": 1 },
+        { "type": "CURRENCY_BASE", "chance": 0.8, "minAmount": 1, "maxAmount": 3 }
+    ]
+}
