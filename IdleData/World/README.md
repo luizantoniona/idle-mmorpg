@@ -9,7 +9,7 @@ hubs are linked by routes.
 
 - `world.json` – `{ "hubs": [ "dawnwick", "hollow_wood", ... ] }`. Only the
   hubs listed here are loaded; a hub folder that is not listed stays on disk
-  unused. The starting hub is `newCharacter.hub` in
+  unused. The starting hub is `characters.start.hub` in
   `Configuration/configuration.json`.
 - `hubs/<id>/hub.json` – one folder per hub; the folder name must be the hub
   `id`.
@@ -72,7 +72,14 @@ also show up as icons over the hub on the world map.
 | `MAP` | screen | Opens the world map (travel). |
 | `HERO` | screen | Opens the hero screen. |
 | `BAG` | screen | Opens the bag screen. |
-| `SALON` | screen | Opens the appearance editor (paid, see `rates.appearance.editCost`). |
+| `SALON` | screen | Opens the appearance editor (paid, see `economy.salon.editCost`). |
+| `MERCHANT` | screen | Opens a shop. Needs `stock`: the ids of the items it sells (see below). |
+
+A `MERCHANT` hotspot sells the items in its `stock`, always available, at the
+item's `price` plus `economy.merchant.markupPercent` (rounded up), in the
+`CURRENCY_BASE` currency. A stock id that does not exist, has no `price` or is
+repeated is ignored (logged at boot). What the player pays goes to the hub's
+treasury.
 
 An activity hotspot only appears while the character has that action, so the
 hub must list the matching action in `actions`. A new type needs server code

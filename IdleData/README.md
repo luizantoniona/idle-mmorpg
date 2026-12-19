@@ -37,7 +37,7 @@ schema the server reads.
 - **Enum-backed fields** (skill and mastery `id`, action `id`, hotspot `type`,
   milestone `type`) must match a value known to the server. A new value needs
   server code before it can be used in data. Item types are data.
-- **Currencies** are listed in `Configuration/configuration.json` (`currencies`:
+- **Currencies** are listed in `Configuration/configuration.json` (`economy.currencies`:
   `type`, `name`, `symbol`, `icon`) and have no item file. A currency is written
   only with its `type` and an amount in loot, rewards and costs (`{ "type":
   "CURRENCY_BASE", "amount": 5 }`), never as an item id. Exactly one has type

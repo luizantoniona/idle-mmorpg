@@ -68,6 +68,7 @@ The client sends events to the server to perform actions or request changes:
 - CHARACTER_CAST_SPELL
 - CHARACTER_SKILL_NODE_BUY
 - CHARACTER_APPEARANCE_SET
+- CHARACTER_ITEM_BUY
 
 **Combat Room Management**: 
 - COMBAT_ROOM_CREATE
@@ -187,6 +188,15 @@ An empty `item` unequips the slot.
 ```
 The server ignores the message (no error message is sent) unless the character is in a hub with a `SALON` hotspot, the ids are valid, the appearance differs from the current one and the character can pay. On success it charges the price, sends `CHARACTER_WALLET` and `CHARACTER_APPEARANCE`, and the new look shows up in `COMBAT` from the next tick.
 
+- **CHARACTER_ITEM_BUY** – buy an item from a merchant. `hotspot` is the id of a `MERCHANT` hotspot of the current hub, `item` is one of the ids in that hotspot's `stock` (sent in the `HUB` message) and `amount` is at least 1:
+```json
+{
+  "type": "CHARACTER_ITEM_BUY",
+  "payload": { "hotspot": "general_store", "item": "food_cheese", "amount": 1 }
+}
+```
+The server ignores the message (no error message is sent) unless the character is in a hub with that merchant, the merchant sells the item, the amount is valid and the character can pay `amount` times the unit price in the `stock` entry. On success it charges the price, sends `CHARACTER_WALLET` and `CHARACTER_INVENTORY`. A `MERCHANT` hotspot in `HUB` carries `stock`: a list of `{ "item": <item>, "cost": { "type": <currency type>, "amount": <unit price> } }`.
+
 - **COMBAT_ROOM_CREATE** – payload is an empty object `{}`.
 
 - **COMBAT_ROOM_ENTER** – provide the target room id:
@@ -205,7 +215,7 @@ A combat room goes through three states, sent in `COMBAT` as `state`:
 
 1. `WAITING` – characters can join (`COMBAT_ROOM_ENTER`) and each one marks `COMBAT_ROOM_READY { "ready": true|false }`. The round starts as soon as every living character is ready. Only `WAITING` rooms appear in `COMBAT_ROOMS`.
 2. `RUNNING` – the stage's creatures are spawned once and nobody else can join. Resting vitals regeneration is paused for the fighters.
-3. `FINISHED` – the round ended with `result` `VICTORY` (all creatures dead; loot and experience are granted) or `DEFEAT` (all characters dead). After a rest period (`rates.combat.restSeconds`) the room closes and the characters leave it.
+3. `FINISHED` – the round ended with `result` `VICTORY` (all creatures dead; loot and experience are granted) or `DEFEAT` (all characters dead). After a rest period (`combat.restSeconds`) the room closes and the characters leave it.
 
 `COMBAT_ROOM_AUTO { "enabled": true|false }` toggles **auto repeat** for the character (`character.combat.autoRepeat`, also valid outside a room). While every character in a room has it on, a victory sends the room back to `WAITING` with everyone already ready, so a solo player keeps farming without clicking. Each character in `COMBAT` also carries `ready`.
 
