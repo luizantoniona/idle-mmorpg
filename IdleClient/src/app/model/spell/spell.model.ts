@@ -7,5 +7,7 @@ export type Spell = {
     type: string;
     skill: string;
     manaCost: number;
+    /** Recharge in ticks; the spell is ready when `count` reaches it. Use `cooldownSeconds` to show time. */
     cooldown: number;
+    cooldownSeconds: number;
 };

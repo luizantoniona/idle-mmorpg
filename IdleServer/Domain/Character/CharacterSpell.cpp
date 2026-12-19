@@ -22,6 +22,7 @@ Json::Value CharacterSpell::toJson() const {
         values[ "type" ] = spell()->type();
         values[ "manaCost" ] = spell()->manaCost();
         values[ "cooldown" ] = cooldownTicks();
+        values[ "cooldownSeconds" ] = spell()->cooldown();
         values[ "skill" ] = SkillHelper::typeToString( spell()->skill() );
     }
     return values;

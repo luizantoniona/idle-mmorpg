@@ -24,10 +24,19 @@ export class SpellComponent {
     @Input() unaffordable = false;
     @Output() spellClick = new EventEmitter<Spell>();
 
-    Math = Math;
-
     onClick() {
         this.spellClick.emit(this.spell);
+    }
+
+    get cooling(): boolean {
+        return this.spell.count < this.spell.cooldown;
+    }
+
+    /** Whole seconds left of the recharge: the share of ticks still missing, applied to the recharge in seconds, so it does not depend on the tick rate. */
+    get remainingSeconds(): number {
+        const { cooldown, count, cooldownSeconds } = this.spell;
+
+        return cooldown > 0 ? Math.ceil(cooldownSeconds * (cooldown - count) / cooldown) : 0;
     }
 
     get type(): SpellType {

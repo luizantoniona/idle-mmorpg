@@ -6,10 +6,9 @@
         <span class="mana-cost">{{ spell.manaCost }}</span>
         }
 
-        @if (spell.count < spell.cooldown) { <span class="cooldown-overlay">
-            {{ Math.ceil((spell.cooldown - spell.count) / 20) }}
-            </span>
-            }
+        @if (cooling) {
+        <span class="cooldown-overlay">{{ remainingSeconds }}</span>
+        }
     </div>
 
     <div tooltip-content>
