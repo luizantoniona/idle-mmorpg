@@ -1,5 +1,3 @@
-import type { MerchantStockEntry } from "./merchant-stock.model";
-
 /** Mirrors the server's `Domain::HotspotType`: what the hotspot does or which window it opens. */
 export const HotspotType = {
     TRAIN: "TRAIN",
@@ -29,7 +27,6 @@ export type HubHotspot = {
     screen?: string;
     art?: string;
     scale?: number;
-    stock?: MerchantStockEntry[];
 };
 
 export type HubScene = {

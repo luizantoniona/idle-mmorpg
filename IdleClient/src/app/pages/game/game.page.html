@@ -44,8 +44,8 @@
             (confirmed)="onAppearanceConfirmed($event)"></app-salon-panel>
         }
         @case ('shop') {
-        <app-shop-panel class="shop" [character]="character!" [stock]="merchantStock"
-            (bought)="onItemBought($event)"></app-shop-panel>
+        <app-shop-panel class="shop" [character]="character!" [merchant]="merchant"
+            (bought)="onItemBought($event)" (sold)="onItemSold($event)"></app-shop-panel>
         }
         @case ('combat') {
         <app-combat-rooms-panel class="fill" [character]="character!" [rooms]="combatRooms"></app-combat-rooms-panel>

@@ -13,7 +13,7 @@ import { ScreenComponent } from "../../component/ui";
 
 import {
     Action, ActionOption, ActionType, AppearanceEdit, Character, CharacterAppearance, CharacterSkillTree, Combat,
-    CombatInstance, HotspotType, Hub, HubCost, HubHotspot, MerchantStockEntry, Spell, Stage, WorldMap
+    CombatInstance, HotspotType, Hub, HubCost, HubHotspot, Merchant, Spell, Stage, WorldMap
 } from "../../model";
 
 import { WebsocketService } from "../../service";
@@ -60,8 +60,8 @@ export class GamePage implements OnInit, OnDestroy {
     screen: GameScreen | null = null;
     choosingAction: Action | null = null;
     appearanceEditCost: HubCost | null = null;
-    merchant: HubHotspot | null = null;
-    merchantStock: MerchantStockEntry[] = [];
+    merchantHotspot: HubHotspot | null = null;
+    merchant: Merchant | null = null;
 
     connectionStatus = 'Desconectado';
 
@@ -276,6 +276,12 @@ export class GamePage implements OnInit, OnDestroy {
                 }
                 break;
 
+            case 'MERCHANT':
+                if (typeof data.payload?.hotspot === 'string' && Array.isArray(data.payload?.stock)) {
+                    this.merchant = data.payload;
+                }
+                break;
+
             case 'WORLD_MAP':
                 if (Array.isArray(data.payload?.hubs) && Array.isArray(data.payload?.links)) {
                     this.worldMap = data.payload;
@@ -305,8 +311,8 @@ export class GamePage implements OnInit, OnDestroy {
     }
 
     get screenTitle(): string {
-        if (this.screen === 'shop' && this.merchant) {
-            return this.merchant.label;
+        if (this.screen === 'shop' && this.merchantHotspot) {
+            return this.merchantHotspot.label;
         }
 
         return this.screen ? SCREEN_TITLES[this.screen] : '';
@@ -416,14 +422,11 @@ export class GamePage implements OnInit, OnDestroy {
     }
 
     onItemBought(idItem: string): void {
-        if (!this.merchant) {
-            return;
-        }
+        this.tradeWithMerchant('CHARACTER_ITEM_BUY', idItem);
+    }
 
-        this.sendMessage({
-            type: 'CHARACTER_ITEM_BUY',
-            payload: { hotspot: this.merchant.id, item: idItem, amount: 1 },
-        });
+    onItemSold(idItem: string): void {
+        this.tradeWithMerchant('CHARACTER_ITEM_SELL', idItem);
     }
 
     onSpellCast(spell: Spell): void {
@@ -438,8 +441,21 @@ export class GamePage implements OnInit, OnDestroy {
             return;
         }
 
-        this.merchant = definition;
-        this.merchantStock = definition.stock ?? [];
+        this.merchantHotspot = definition;
+        this.merchant = null;
+
+        this.sendMessage({ type: 'MERCHANT_OPEN', payload: { hotspot: definition.id } });
+    }
+
+    private tradeWithMerchant(type: 'CHARACTER_ITEM_BUY' | 'CHARACTER_ITEM_SELL', idItem: string): void {
+        if (!this.merchantHotspot) {
+            return;
+        }
+
+        this.sendMessage({
+            type,
+            payload: { hotspot: this.merchantHotspot.id, item: idItem, amount: 1 },
+        });
     }
 
     private openScreen(screen: GameScreen): void {
