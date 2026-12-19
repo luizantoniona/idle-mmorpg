@@ -1,4 +1,4 @@
-<app-card [onClick]="onClick">
+<app-card [onClick]="onClick" [selected]="selected">
     <svg class="portrait" viewBox="-60 -170 120 190" role="img" [attr.aria-label]="character.name">
         <g app-hero-figure [appearance]="character.appearance"></g>
     </svg>
@@ -18,6 +18,4 @@
         <app-bar label="Stamina" [value]="character.vitals.stamina" [max]="character.vitals.maxStamina"
             color="var(--color-stamina)" />
     </div>
-
-    <span class="play">Play ▸</span>
 </app-card>

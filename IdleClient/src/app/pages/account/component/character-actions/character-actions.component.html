@@ -1,0 +1,21 @@
+<app-panel>
+    <div class="actions">
+        <div class="summary">
+            <span class="name">{{ character.name }}</span>
+            <span class="meta">Level {{ character.progression.level }} · Stage {{ character.stage.stageLevel }}</span>
+        </div>
+
+        @if (confirmingDelete) {
+        <span class="warning">Delete {{ character.name }} for good?</span>
+        <app-button text="Confirm" type="button" (clickEvent)="confirmDelete()" />
+        <app-button text="Cancel" type="button" (clickEvent)="cancelDelete()" />
+        } @else {
+        <app-button text="Play" type="button" (clickEvent)="startGame.emit(character)" />
+        <app-button text="Delete" type="button" (clickEvent)="requestDelete()" />
+        }
+    </div>
+
+    @if (error) {
+    <p class="error">{{ error }}</p>
+    }
+</app-panel>

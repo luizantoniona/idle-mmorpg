@@ -1,4 +1,4 @@
-import { Component, inject } from "@angular/core";
+import { Component, EventEmitter, Output, inject } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormBuilder, ReactiveFormsModule, Validators } from "@angular/forms";
 import { Router } from "@angular/router";
@@ -25,6 +25,9 @@ import { APIService } from "../../../../service";
 })
 
 export class CharacterFormComponent {
+    /** Emits once the server has created the character. */
+    @Output() created = new EventEmitter<void>();
+
     fb = inject(FormBuilder);
     router = inject(Router);
     form = this.fb.nonNullable.group({
@@ -49,7 +52,7 @@ export class CharacterFormComponent {
                 throw new Error('Character creation failed');
             }
 
-            window.location.reload();
+            this.created.emit();
 
         } catch (err: any) {
             console.error('Creation failed:', err);

@@ -9,13 +9,17 @@
     </header>
 
     <div class="content">
+        <app-tabs [tabs]="tabs" [active]="tab" (activeChange)="tab = $event"></app-tabs>
+
+        @if (tab === tabCharacters) {
         <app-panel title="Choose your character">
             @if(loading){
             <app-loading></app-loading>
             } @else if(characters.length) {
-            <app-character-list [characters]="characters" (onSelect)="handleStartGame($event)"></app-character-list>
+            <app-character-list [characters]="characters" [selectedId]="selectedId"
+                (onSelect)="selectedId = $event.idCharacter"></app-character-list>
             } @else if(!error) {
-            <p class="empty">No characters yet. Create your first one on the right.</p>
+            <p class="empty">No characters yet. Open the "New character" tab to create your first one.</p>
             }
 
             @if(error){
@@ -23,9 +27,12 @@
             }
         </app-panel>
 
-        <aside class="sidebar">
-            <app-character-form />
-            <app-character-delete [characters]="characters" />
-        </aside>
+        @if (selectedCharacter; as character) {
+        <app-character-actions [character]="character" (startGame)="handleStartGame($event)"
+            (deleted)="onCharacterDeleted()"></app-character-actions>
+        }
+        } @else {
+        <app-character-form (created)="onCharacterCreated()" />
+        }
     </div>
 </div>

@@ -19,5 +19,6 @@ import type { Character } from '../../../../model';
 })
 export class CharacterCardComponent {
     @Input() character!: Character;
+    @Input() selected = false;
     @Input() onClick?: () => void;
 }

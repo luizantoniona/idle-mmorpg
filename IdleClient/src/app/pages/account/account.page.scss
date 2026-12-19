@@ -40,13 +40,6 @@
 }
 
 .content {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 320px;
-    gap: 16px;
-    align-items: start;
-}
-
-.sidebar {
     display: flex;
     flex-direction: column;
     gap: 16px;
@@ -61,10 +54,4 @@
 .error {
     margin: 0;
     color: var(--color-negative);
-}
-
-@media (max-width: 900px) {
-    .content {
-        grid-template-columns: minmax(0, 1fr);
-    }
 }

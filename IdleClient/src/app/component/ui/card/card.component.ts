@@ -13,6 +13,8 @@ import { CommonModule } from "@angular/common";
 export class CardComponent {
     @Input() onClick?: () => void;
     @Input() clickable = false;
+    /** Keeps the highlighted border of a hovered card, for a card the user has picked. */
+    @Input() selected = false;
 
     handleClick(): void {
         if (this.clickable && this.onClick) {

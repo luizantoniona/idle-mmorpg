@@ -5,6 +5,7 @@ import { CharacterCardComponent } from "../character-card/character-card.compone
 
 import type { Character } from "../../../../model";
 
+/** Grid of the account's characters; clicking a card only selects it, `selectedId` says which one is selected. */
 @Component({
     selector: "app-character-list",
     templateUrl: "./character-list.component.html",
@@ -17,6 +18,7 @@ import type { Character } from "../../../../model";
 
 export class CharacterListComponent {
     @Input() characters: Character[] = [];
+    @Input() selectedId: number | null = null;
     @Output() onSelect = new EventEmitter<Character>();
 
     selectCharacter(character: Character) {
