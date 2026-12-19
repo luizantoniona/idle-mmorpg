@@ -5,7 +5,7 @@ import { Subscription } from "rxjs";
 import {
     ActionChoicePopup, CharacterDataPanel, CharacterEquipmentPanel, CharacterInventoryPanel,
     CharacterSkillsPanel, CharacterSpellsPanel, CombatRoomsPanel, CombatSceneComponent, DockComponent, HeroPanel,
-    HubPanel, HubSceneComponent, OptionsPanel, SalonPanel, StagePanel, WalletComponent
+    HubPanel, HubSceneComponent, OptionsPanel, SalonPanel, ShopPanel, StagePanel, WalletComponent
 } from "./component";
 import type { SceneActivity, SceneHotspot } from "./component";
 
@@ -13,7 +13,7 @@ import { ScreenComponent } from "../../component/ui";
 
 import {
     Action, ActionOption, ActionType, AppearanceEdit, Character, CharacterAppearance, CharacterSkillTree, Combat,
-    CombatInstance, Hub, HubCost, HubHotspot, Spell, Stage, WorldMap
+    CombatInstance, HotspotType, Hub, HubCost, HubHotspot, MerchantStockEntry, Spell, Stage, WorldMap
 } from "../../model";
 
 import { WebsocketService } from "../../service";
@@ -40,6 +40,7 @@ import { GameScreen, SCREEN_TITLES } from "./game-screen";
         OptionsPanel,
         SalonPanel,
         ScreenComponent,
+        ShopPanel,
         StagePanel,
         WalletComponent
     ],
@@ -59,6 +60,8 @@ export class GamePage implements OnInit, OnDestroy {
     screen: GameScreen | null = null;
     choosingAction: Action | null = null;
     appearanceEditCost: HubCost | null = null;
+    merchant: HubHotspot | null = null;
+    merchantStock: MerchantStockEntry[] = [];
 
     connectionStatus = 'Desconectado';
 
@@ -302,6 +305,10 @@ export class GamePage implements OnInit, OnDestroy {
     }
 
     get screenTitle(): string {
+        if (this.screen === 'shop' && this.merchant) {
+            return this.merchant.label;
+        }
+
         return this.screen ? SCREEN_TITLES[this.screen] : '';
     }
 
@@ -366,6 +373,7 @@ export class GamePage implements OnInit, OnDestroy {
         }
 
         if (definition.screen) {
+            this.selectMerchant(definition);
             this.openScreen(definition.screen as GameScreen);
             return;
         }
@@ -407,11 +415,31 @@ export class GamePage implements OnInit, OnDestroy {
         });
     }
 
+    onItemBought(idItem: string): void {
+        if (!this.merchant) {
+            return;
+        }
+
+        this.sendMessage({
+            type: 'CHARACTER_ITEM_BUY',
+            payload: { hotspot: this.merchant.id, item: idItem, amount: 1 },
+        });
+    }
+
     onSpellCast(spell: Spell): void {
         this.sendMessage({
             type: 'CHARACTER_CAST_SPELL',
             payload: { id: spell.id },
         });
+    }
+
+    private selectMerchant(definition: HubHotspot): void {
+        if (definition.type !== HotspotType.MERCHANT) {
+            return;
+        }
+
+        this.merchant = definition;
+        this.merchantStock = definition.stock ?? [];
     }
 
     private openScreen(screen: GameScreen): void {

@@ -1,0 +1,55 @@
+.stock {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.entry {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 8px;
+    background: var(--color-surface-raised);
+    border-radius: var(--border-radius);
+}
+
+.icon {
+    flex: none;
+    width: 32px;
+    height: 32px;
+}
+
+.details {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.description {
+    color: var(--color-text-muted);
+    font-size: 13px;
+}
+
+.price {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    &.short {
+        color: var(--color-negative);
+    }
+}
+
+.coin {
+    width: 18px;
+    height: 18px;
+}
+
+.empty {
+    margin: 0;
+    color: var(--color-text-muted);
+}

@@ -1,4 +1,4 @@
-export type GameScreen = "hero" | "bag" | "map" | "combat" | "salon";
+export type GameScreen = "hero" | "bag" | "map" | "combat" | "salon" | "shop";
 
 export type DockScreen = {
     id: GameScreen;
@@ -18,4 +18,5 @@ export const SCREEN_TITLES: Record<GameScreen, string> = {
     map: "Beacon network",
     combat: "Arena Gate",
     salon: "Barber's Corner",
+    shop: "General Store",
 };

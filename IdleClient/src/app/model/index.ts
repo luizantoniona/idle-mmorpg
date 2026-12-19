@@ -29,6 +29,7 @@ export type { CreatureVitals } from "./creature/creature-vitals.model";
 
 export { HotspotType } from "./hub/hub.model";
 export type { Hub, HubHotspot, HubScene } from "./hub/hub.model";
+export type { MerchantStockEntry } from "./hub/merchant-stock.model";
 export type {
     HubCost, HubRequirement, WorldMap, WorldMapHub, WorldMapLink, WorldMapUnlock
 } from "./hub/world-map.model";

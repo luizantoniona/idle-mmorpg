@@ -1,0 +1,32 @@
+<app-panel title="For sale">
+
+    @if (stock.length) {
+    <ul class="stock">
+        @for (entry of stock; track entry.item.id) {
+        <li class="entry">
+            <app-image class="icon" [src]="entry.item.icon" [alt]="entry.item.name" width="32px" height="32px"></app-image>
+
+            <span class="details">
+                <strong>{{ entry.item.name }}</strong>
+                <span class="description">{{ entry.item.description }}</span>
+            </span>
+
+            <span class="price" [class.short]="!affordable(entry)">
+                {{ entry.cost.amount }}
+                @if (currency(entry); as coin) {
+                <span class="coin" [title]="coin.name + ' (' + coin.symbol + ')'">
+                    <app-image [src]="coin.icon" [alt]="coin.name" width="18px" height="18px"></app-image>
+                </span>
+                }
+            </span>
+
+            <app-button text="Buy" type="button" [disabled]="!affordable(entry)" (clickEvent)="bought.emit(entry.item.id)" />
+        </li>
+        }
+    </ul>
+
+    } @else {
+    <p class="empty">Nothing for sale.</p>
+    }
+
+</app-panel>
