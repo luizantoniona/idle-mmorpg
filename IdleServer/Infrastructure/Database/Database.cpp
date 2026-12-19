@@ -1,12 +1,15 @@
 #include "Database.h"
 
+#include <fstream>
 #include <iostream>
+#include <sstream>
 
 namespace Database {
 
 Database::Database() :
     _database( nullptr ),
-    _databasePath( "" ) {
+    _databasePath( "" ),
+    _schemaPath( "" ) {
 }
 
 Database::~Database() {
@@ -15,6 +18,24 @@ Database::~Database() {
 
 bool Database::create() {
     if ( !open() ) {
+        return false;
+    }
+
+    std::ifstream schemaFile( _schemaPath );
+
+    if ( !schemaFile ) {
+        std::cerr << "[Database][create] schema file not found: '" << _schemaPath << "'" << std::endl;
+        return false;
+    }
+
+    std::stringstream schema;
+    schema << schemaFile.rdbuf();
+
+    char* errorMsg = nullptr;
+
+    if ( sqlite3_exec( _database, schema.str().c_str(), nullptr, nullptr, &errorMsg ) != SQLITE_OK ) {
+        std::cerr << "[Database][create] " << errorMsg << std::endl;
+        sqlite3_free( errorMsg );
         return false;
     }
 
@@ -47,8 +68,9 @@ bool Database::migrate() {
     return true;
 }
 
-bool Database::initialize( const std::string& databasePath ) {
+bool Database::initialize( const std::string& databasePath, const std::string& schemaPath ) {
     _databasePath = databasePath;
+    _schemaPath = schemaPath;
     return open() && create() && migrate();
 }
 

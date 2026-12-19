@@ -22,6 +22,7 @@
 namespace {
 // TODO See how to deploy
 constexpr const char* DATABASE_PATH = "../../../Database/server_data";
+constexpr const char* SCHEMA_PATH = "../../../Database/schema.sql";
 
 constexpr const char* DEFAULT_WORLD_PATH = "../../../IdleData/";
 constexpr const char* WORLD_ARGUMENT = "--world";
@@ -120,7 +121,10 @@ int main( int argc, char* argv[] ) {
     std::cout << "Starting Server [WORLD] " << worldPath << " [PORT] " << port << std::endl;
 
     // --- Database ---
-    Commons::Singleton<Database::Database>::instance().initialize( DATABASE_PATH );
+    if ( !Commons::Singleton<Database::Database>::instance().initialize( DATABASE_PATH, SCHEMA_PATH ) ) {
+        std::cerr << "main [DATABASE FAILED] could not open '" << DATABASE_PATH << "' or apply '" << SCHEMA_PATH << "'." << std::endl;
+        return 1;
+    }
 
     // --- Server Configuration ---
     Commons::Singleton<Manager::ServerConfigurationManager>::instance().initialize( worldPath + CONFIGURATION_FOLDER );

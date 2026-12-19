@@ -14,13 +14,14 @@ public:
 
     bool create();
     bool migrate();
-    bool initialize( const std::string& databasePath );
+    bool initialize( const std::string& databasePath, const std::string& schemaPath );
 
     sqlite3* database();
 
 private:
     sqlite3* _database;
     std::string _databasePath;
+    std::string _schemaPath;
 
     bool open();
     void close();

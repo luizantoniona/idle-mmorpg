@@ -1,10 +1,10 @@
-CREATE TABLE user (
+CREATE TABLE IF NOT EXISTS user (
     id_user INTEGER PRIMARY KEY AUTOINCREMENT,
     ds_username VARCHAR,
     ds_password VARCHAR
 );
 
-CREATE TABLE 'character' (
+CREATE TABLE IF NOT EXISTS 'character' (
     id_character INTEGER PRIMARY KEY AUTOINCREMENT,
     id_user INTEGER NOT NULL,
     ds_name VARCHAR(20) NOT NULL,
@@ -17,7 +17,7 @@ CREATE TABLE 'character' (
     FOREIGN KEY (id_user) REFERENCES user(id_user) ON DELETE CASCADE
 );
 
-CREATE TABLE character_currency (
+CREATE TABLE IF NOT EXISTS character_currency (
     id_character INTEGER NOT NULL,
     id_currency TEXT NOT NULL,
     amount INTEGER NOT NULL DEFAULT 0,
@@ -26,7 +26,7 @@ CREATE TABLE character_currency (
     FOREIGN KEY (id_character) REFERENCES 'character'(id_character) ON DELETE CASCADE
 );
 
-CREATE TABLE character_equipment (
+CREATE TABLE IF NOT EXISTS character_equipment (
     id_character INTEGER PRIMARY KEY,
     helmet_item_id TEXT DEFAULT NULL,
     armor_item_id TEXT DEFAULT NULL,
@@ -40,7 +40,7 @@ CREATE TABLE character_equipment (
     FOREIGN KEY (id_character) REFERENCES 'character'(id_character) ON DELETE CASCADE
 );
 
-CREATE TABLE character_hub (
+CREATE TABLE IF NOT EXISTS character_hub (
     id_character INTEGER NOT NULL,
     id_hub TEXT NOT NULL,
     stage_level INTEGER NOT NULL DEFAULT 1,
@@ -51,7 +51,7 @@ CREATE TABLE character_hub (
     FOREIGN KEY (id_character) REFERENCES 'character'(id_character) ON DELETE CASCADE
 );
 
-CREATE TABLE character_inventory (
+CREATE TABLE IF NOT EXISTS character_inventory (
     id_character INTEGER NOT NULL,
     id_item TEXT NOT NULL,
     amount INTEGER DEFAULT 0,
@@ -60,7 +60,7 @@ CREATE TABLE character_inventory (
     FOREIGN KEY (id_character) REFERENCES 'character'(id_character) ON DELETE CASCADE
 );
 
-CREATE TABLE character_objective (
+CREATE TABLE IF NOT EXISTS character_objective (
     id_character INTEGER NOT NULL,
     id_hub TEXT NOT NULL,
     position INTEGER NOT NULL,
@@ -70,7 +70,7 @@ CREATE TABLE character_objective (
     FOREIGN KEY (id_character) REFERENCES 'character'(id_character) ON DELETE CASCADE
 );
 
-CREATE TABLE character_progression (
+CREATE TABLE IF NOT EXISTS character_progression (
     id_character INTEGER PRIMARY KEY,
     'level' INTEGER NOT NULL DEFAULT 0,
     experience INTEGER NOT NULL DEFAULT 0,
@@ -78,7 +78,7 @@ CREATE TABLE character_progression (
     FOREIGN KEY (id_character) REFERENCES 'character'(id_character) ON DELETE CASCADE
 );
 
-CREATE TABLE character_skill_nodes (
+CREATE TABLE IF NOT EXISTS character_skill_nodes (
     id_character INTEGER NOT NULL,
     id_skill TEXT NOT NULL,
     id_node TEXT NOT NULL,
@@ -88,7 +88,7 @@ CREATE TABLE character_skill_nodes (
     FOREIGN KEY (id_character) REFERENCES 'character'(id_character) ON DELETE CASCADE
 );
 
-CREATE TABLE character_skills (
+CREATE TABLE IF NOT EXISTS character_skills (
     id_character INTEGER NOT NULL,
     id_skill TEXT NOT NULL,
     experience INTEGER DEFAULT 0,
@@ -98,7 +98,7 @@ CREATE TABLE character_skills (
     FOREIGN KEY (id_character) REFERENCES 'character'(id_character) ON DELETE CASCADE
 );
 
-CREATE TABLE character_spells (
+CREATE TABLE IF NOT EXISTS character_spells (
     id_character INTEGER NOT NULL,
     id_spell TEXT NOT NULL,
 
@@ -106,7 +106,7 @@ CREATE TABLE character_spells (
     FOREIGN KEY (id_character) REFERENCES 'character'(id_character) ON DELETE CASCADE
 );
 
-CREATE TABLE character_vitals (
+CREATE TABLE IF NOT EXISTS character_vitals (
     id_character INTEGER PRIMARY KEY,
     health NUMERIC DEFAULT 0.0,
     max_health NUMERIC DEFAULT 0.0,
@@ -118,7 +118,15 @@ CREATE TABLE character_vitals (
     FOREIGN KEY (id_character) REFERENCES 'character'(id_character) ON DELETE CASCADE
 );
 
-CREATE TABLE hub_treasury (
+CREATE TABLE IF NOT EXISTS hub_stock (
+    id_hub TEXT NOT NULL,
+    id_item TEXT NOT NULL,
+    amount INTEGER NOT NULL DEFAULT 0,
+
+    PRIMARY KEY (id_hub, id_item)
+);
+
+CREATE TABLE IF NOT EXISTS hub_treasury (
     id_hub TEXT NOT NULL,
     id_currency TEXT NOT NULL,
     amount INTEGER NOT NULL DEFAULT 0,
