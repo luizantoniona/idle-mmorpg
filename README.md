@@ -1,7 +1,5 @@
-# 🛡️🧙 iMMO — Idle-MMORPG
-
 <p align="center">
-  <img src="IdleData/Configuration/logo/logo.png" alt="iMMO Logo" height="300"/>
+  <img src="IdleData/Configuration/logo/logo.svg" alt="iMMO Logo" height="300"/>
 </p>
 
 # 💡 Motivation
