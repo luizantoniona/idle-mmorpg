@@ -3,7 +3,7 @@ import { CommonModule } from "@angular/common";
 
 import { PanelComponent } from "../../../../component/ui";
 
-import { ItemComponent } from "../../../../component/game";
+import { HeroFigureComponent, ItemComponent } from "../../../../component/game";
 
 import { CharacterEquipPanel } from "./character-equip.panel";
 
@@ -17,6 +17,7 @@ import { Character } from "../../../../model";
         CommonModule,
         PanelComponent,
         CharacterEquipPanel,
+        HeroFigureComponent,
         ItemComponent,
     ],
 })

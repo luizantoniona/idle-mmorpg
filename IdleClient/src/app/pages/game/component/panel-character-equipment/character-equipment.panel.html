@@ -28,14 +28,8 @@
                 mode="slot" (equip)="onSlotClick($event)"></app-item>
 
             <div class="figure" aria-hidden="true">
-                <svg viewBox="0 0 120 220">
-                    <ellipse class="platform" cx="60" cy="208" rx="52" ry="8" />
-                    <circle class="head" cx="60" cy="34" r="20" />
-                    <path class="visor" d="M48 30 H72 V38 H48Z" />
-                    <path class="shoulders" d="M22 66 Q60 48 98 66 L104 96 H16Z" />
-                    <path class="torso" d="M30 70 H90 L96 142 H24Z" />
-                    <circle class="core" cx="60" cy="98" r="9" />
-                    <path class="legs" d="M30 142 H90 L84 204 H66 L60 160 L54 204 H36Z" />
+                <svg viewBox="-60 -170 120 190">
+                    <g app-hero-figure [appearance]="character.appearance"></g>
                 </svg>
             </div>
         </div>

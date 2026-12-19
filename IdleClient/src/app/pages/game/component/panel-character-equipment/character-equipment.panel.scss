@@ -72,17 +72,8 @@
     svg {
         height: 100%;
         max-width: 100%;
-        filter: drop-shadow(0 0 18px var(--color-accent));
     }
 }
-
-.platform { fill: var(--color-surface-sunken); stroke: var(--color-border); stroke-width: 1; }
-.head { fill: var(--color-surface-raised); stroke: var(--color-border); stroke-width: 2; }
-.visor { fill: var(--color-accent); opacity: 0.8; }
-.shoulders { fill: var(--color-action); opacity: 0.85; }
-.torso { fill: var(--color-surface-raised); stroke: var(--color-border); stroke-width: 2; }
-.legs { fill: var(--color-surface-raised); stroke: var(--color-border); stroke-width: 2; }
-.core { fill: var(--color-accent); }
 
 .empty {
     text-align: center;
