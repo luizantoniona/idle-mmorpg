@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, Output, inject } from "@angular/core";
 
-import { ButtonComponent, ImageComponent, PanelComponent } from "../../../../component/ui";
+import { ButtonComponent, ImageComponent } from "../../../../component/ui";
 import { AppearanceEditorComponent } from "../../../../component/game";
 
 import { AppearanceField, Character, CharacterAppearance, Currency, HubCost } from "../../../../model";
@@ -16,7 +16,6 @@ import { CurrencyService } from "../../../../service";
         AppearanceEditorComponent,
         ButtonComponent,
         ImageComponent,
-        PanelComponent,
     ],
 })
 

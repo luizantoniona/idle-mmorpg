@@ -44,8 +44,10 @@
     }
 
     .preview {
-        width: 240px;
-        height: 380px;
+        width: auto;
+        height: clamp(220px, 46vh, 380px);
+        aspect-ratio: 120 / 190;
+        justify-self: center;
         margin: 0;
     }
 
