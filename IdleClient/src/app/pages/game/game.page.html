@@ -40,11 +40,11 @@
         <app-hub-panel class="fill" [character]="character!" [worldMap]="worldMap"></app-hub-panel>
         }
         @case ('salon') {
-        <app-salon-panel class="salon" [character]="character!" [editCost]="appearanceEditCost"
+        <app-salon-panel class="fill" [character]="character!" [editCost]="appearanceEditCost"
             (confirmed)="onAppearanceConfirmed($event)"></app-salon-panel>
         }
         @case ('shop') {
-        <app-shop-panel class="shop" [character]="character!" [merchant]="merchant"
+        <app-shop-panel class="fill" [character]="character!" [merchant]="merchant"
             (bought)="onItemBought($event)" (sold)="onItemSold($event)"></app-shop-panel>
         }
         @case ('combat') {

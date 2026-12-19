@@ -1,80 +1,82 @@
-<app-panel title="For sale">
+<div class="layout">
+    <app-panel title="For sale">
 
-    @if (forSale.length) {
-    <ul class="stock">
-        @for (entry of forSale; track entry.item.id) {
-        <li class="entry">
-            <app-image class="icon" [src]="entry.item.icon" [alt]="entry.item.name" width="32px" height="32px"></app-image>
+        @if (forSale.length) {
+        <ul class="stock">
+            @for (entry of forSale; track entry.item.id) {
+            <li class="entry">
+                <app-image class="icon" [src]="entry.item.icon" [alt]="entry.item.name" width="40px" height="40px"></app-image>
 
-            <span class="details">
-                <strong>{{ entry.item.name }}</strong>
-                <span class="description">{{ entry.item.description }}</span>
-            </span>
+                <span class="details">
+                    <strong>{{ entry.item.name }}</strong>
+                    <span class="description">{{ entry.item.description }}</span>
+                </span>
 
-            @if (entry.amount !== undefined) {
-            <span class="amount">x{{ entry.amount }}</span>
+                @if (entry.amount !== undefined) {
+                <span class="amount">x{{ entry.amount }}</span>
+                }
+
+                <span class="price" [class.short]="!affordable(entry)">
+                    {{ entry.cost.amount }}
+                    @if (currency(entry); as coin) {
+                    <span class="coin" [title]="coin.name + ' (' + coin.symbol + ')'">
+                        <app-image [src]="coin.icon" [alt]="coin.name" width="18px" height="18px"></app-image>
+                    </span>
+                    }
+                </span>
+
+                <app-button text="Buy" type="button" [disabled]="!affordable(entry)" (clickEvent)="bought.emit(entry.item.id)" />
+            </li>
             }
+        </ul>
 
-            <span class="price" [class.short]="!affordable(entry)">
-                {{ entry.cost.amount }}
-                @if (currency(entry); as coin) {
-                <span class="coin" [title]="coin.name + ' (' + coin.symbol + ')'">
-                    <app-image [src]="coin.icon" [alt]="coin.name" width="18px" height="18px"></app-image>
+        } @else {
+        <p class="empty">Nothing for sale.</p>
+        }
+
+    </app-panel>
+
+    <app-panel title="Sell">
+
+        @if (sellable.length) {
+        <ul class="stock">
+            @for (item of sellable; track item.id) {
+            <li class="entry">
+                <app-image class="icon" [src]="item.icon" [alt]="item.name" width="40px" height="40px"></app-image>
+
+                <span class="details">
+                    <strong>{{ item.name }}</strong>
+                    <span class="description">{{ item.description }}</span>
                 </span>
-                }
-            </span>
 
-            <app-button text="Buy" type="button" [disabled]="!affordable(entry)" (clickEvent)="bought.emit(entry.item.id)" />
-        </li>
-        }
-    </ul>
+                <span class="amount">x{{ item.amount }}</span>
 
-    } @else {
-    <p class="empty">Nothing for sale.</p>
-    }
-
-</app-panel>
-
-<app-panel title="Sell">
-
-    @if (sellable.length) {
-    <ul class="stock">
-        @for (item of sellable; track item.id) {
-        <li class="entry">
-            <app-image class="icon" [src]="item.icon" [alt]="item.name" width="32px" height="32px"></app-image>
-
-            <span class="details">
-                <strong>{{ item.name }}</strong>
-                <span class="description">{{ item.description }}</span>
-            </span>
-
-            <span class="amount">x{{ item.amount }}</span>
-
-            <span class="price" [class.short]="!buyable(item)">
-                {{ item.price }}
-                @if (baseCurrency; as coin) {
-                <span class="coin" [title]="coin.name + ' (' + coin.symbol + ')'">
-                    <app-image [src]="coin.icon" [alt]="coin.name" width="18px" height="18px"></app-image>
+                <span class="price" [class.short]="!buyable(item)">
+                    {{ item.price }}
+                    @if (baseCurrency; as coin) {
+                    <span class="coin" [title]="coin.name + ' (' + coin.symbol + ')'">
+                        <app-image [src]="coin.icon" [alt]="coin.name" width="18px" height="18px"></app-image>
+                    </span>
+                    }
                 </span>
-                }
+
+                <app-button text="Sell" type="button" [disabled]="!buyable(item)" (clickEvent)="sold.emit(item.id)" />
+            </li>
+            }
+        </ul>
+
+        } @else {
+        <p class="empty">Nothing in the bag this merchant buys.</p>
+        }
+
+        <p class="treasury">
+            The merchant can pay {{ treasury }}
+            @if (baseCurrency; as coin) {
+            <span class="coin" [title]="coin.name + ' (' + coin.symbol + ')'">
+                <app-image [src]="coin.icon" [alt]="coin.name" width="18px" height="18px"></app-image>
             </span>
+            }
+        </p>
 
-            <app-button text="Sell" type="button" [disabled]="!buyable(item)" (clickEvent)="sold.emit(item.id)" />
-        </li>
-        }
-    </ul>
-
-    } @else {
-    <p class="empty">Nothing in the bag this merchant buys.</p>
-    }
-
-    <p class="treasury">
-        The merchant can pay {{ treasury }}
-        @if (baseCurrency; as coin) {
-        <span class="coin" [title]="coin.name + ' (' + coin.symbol + ')'">
-            <app-image [src]="coin.icon" [alt]="coin.name" width="18px" height="18px"></app-image>
-        </span>
-        }
-    </p>
-
-</app-panel>
+    </app-panel>
+</div>
