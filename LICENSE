@@ -1,6 +1,10 @@
-MIT License
+MIT License with Attribution
 
 Copyright (c) 2025 Luiz Antonio Nicolau Anghinoni
+
+For the purposes of this license, the Software includes every file of this
+repository: the source code, the game data (JSON) and the artwork (SVG and
+other images).
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -11,6 +15,14 @@ furnished to do so, subject to the following conditions:
 
 The above copyright notice and this permission notice shall be included in all
 copies or substantial portions of the Software.
+
+Attribution: any use of the Software, in whole or in part, including the use of
+only its artwork or its game data, in a derivative work or in a product or
+service built from it, whether or not it is distributed, must credit the
+original project and link to its repository,
+https://github.com/luizantoniona/idle-mmorpg, where its users or readers can
+see it: for a game or a website, in its credits or about page; for source code,
+in its README and next to this license notice.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
