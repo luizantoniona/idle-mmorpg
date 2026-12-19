@@ -10,6 +10,7 @@ MessageReceiverType MessageHelper::stringToType( const std::string& type ) {
         { "CHARACTER_ITEM_EQUIP", MessageReceiverType::CHARACTER_ITEM_EQUIP },
         { "CHARACTER_ITEM_USE", MessageReceiverType::CHARACTER_ITEM_USE },
         { "CHARACTER_ITEM_BUY", MessageReceiverType::CHARACTER_ITEM_BUY },
+        { "CHARACTER_ITEM_SELL", MessageReceiverType::CHARACTER_ITEM_SELL },
         { "CHARACTER_CAST_SPELL", MessageReceiverType::CHARACTER_CAST_SPELL },
         { "CHARACTER_SKILL_NODE_BUY", MessageReceiverType::CHARACTER_SKILL_NODE_BUY },
         { "CHARACTER_APPEARANCE_SET", MessageReceiverType::CHARACTER_APPEARANCE_SET },
@@ -19,6 +20,8 @@ MessageReceiverType MessageHelper::stringToType( const std::string& type ) {
         { "CHARACTER_HUB_UNLOCK", MessageReceiverType::CHARACTER_HUB_UNLOCK },
         { "CHARACTER_HUB_TRAVEL", MessageReceiverType::CHARACTER_HUB_TRAVEL },
         { "WORLD_MAP_GET", MessageReceiverType::WORLD_MAP_GET },
+
+        { "MERCHANT_OPEN", MessageReceiverType::MERCHANT_OPEN },
 
         { "COMBAT_ROOM_CREATE", MessageReceiverType::COMBAT_ROOM_CREATE },
         { "COMBAT_ROOM_ENTER", MessageReceiverType::COMBAT_ROOM_ENTER },
@@ -73,6 +76,8 @@ std::string MessageHelper::typeToString( const MessageSenderType type ) {
         return "HUB";
     case MessageSenderType::WORLD_MAP:
         return "WORLD_MAP";
+    case MessageSenderType::MERCHANT:
+        return "MERCHANT";
 
     // --- Combat Rooms Updates ---
     case MessageSenderType::COMBAT_ROOMS:

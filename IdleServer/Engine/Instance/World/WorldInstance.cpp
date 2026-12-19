@@ -1,17 +1,12 @@
 #include "WorldInstance.h"
 
-#include <algorithm>
 #include <exception>
 #include <iostream>
-#include <limits>
 
-#include <Domain/Currency/CurrencyHelper.h>
 #include <Domain/World/HotspotHelper.h>
 #include <Engine/Manager/Appearance/AppearanceManager.h>
-#include <Engine/Manager/Item/ItemManager.h>
 #include <Engine/Manager/Server/ServerConfigurationManager.h>
 #include <Engine/Message/MessageReceiverType.h>
-#include <Repository/World/HubTreasuryRepository.h>
 #include <Shared/Commons/Singleton.h>
 
 namespace {
@@ -26,16 +21,6 @@ bool hasHotspot( const Domain::Hub& hub, const Domain::HotspotType type ) {
     return false;
 }
 
-const Domain::HubHotspot* merchantById( const Domain::Hub& hub, const std::string& idHotspot ) {
-    for ( const auto& hotspot : hub.hotspots() ) {
-        if ( hotspot.type() == Domain::HotspotType::MERCHANT && hotspot.id() == idHotspot ) {
-            return &hotspot;
-        }
-    }
-
-    return nullptr;
-}
-
 } // namespace
 
 namespace Engine {
@@ -45,11 +30,10 @@ WorldInstance::WorldInstance( Domain::World* world ) :
     _commandMutex(),
     _world( world ),
     _commands(),
-    _treasuries( Repository::HubTreasuryRepository().findAll() ),
+    _economyController( std::make_unique<HubEconomyController>( world ) ),
     _characters(),
     _stages(),
     _characterToStage() {
-    seedTreasuries();
 }
 
 void WorldInstance::enqueueCommand( std::unique_ptr<WorldCommand> command ) {
@@ -213,7 +197,7 @@ void WorldInstance::saveAll() {
 
     std::cout << "WorldInstance::saveAll [SAVED] " << saved << " / " << _characters.size() << std::endl;
 
-    saveTreasuries();
+    _economyController->save();
 }
 
 void WorldInstance::handleMessage( const std::string& sessionId, const MessageReceiverType type, const Json::Value& payload ) {
@@ -263,8 +247,17 @@ void WorldInstance::handleMessage( const std::string& sessionId, const MessageRe
         editAppearance( characterInstance, payload );
         break;
 
+        // --- Merchants ---
+    case Engine::MessageReceiverType::MERCHANT_OPEN:
+        _economyController->openMerchant( characterInstance, payload );
+        break;
+
     case Engine::MessageReceiverType::CHARACTER_ITEM_BUY:
-        buyItem( characterInstance, payload );
+        _economyController->buyItem( characterInstance, payload );
+        break;
+
+    case Engine::MessageReceiverType::CHARACTER_ITEM_SELL:
+        _economyController->sellItem( characterInstance, payload );
         break;
 
     case Engine::MessageReceiverType::CHARACTER_HUB_UNLOCK:
@@ -330,7 +323,7 @@ void WorldInstance::unlockHub( CharacterInstance* characterInstance, const std::
     }
 
     characterInstance->pay( hub->unlockCosts() );
-    depositInTreasury( idHub, hub->unlockCosts() );
+    _economyController->depositCosts( idHub, hub->unlockCosts() );
 
     Domain::CharacterStage& hubProgress = character.hubs()[ idHub ];
     hubProgress.setIdHub( idHub );
@@ -431,7 +424,7 @@ void WorldInstance::editAppearance( CharacterInstance* characterInstance, const 
     }
 
     characterInstance->pay( costs );
-    depositInTreasury( hub->id(), costs );
+    _economyController->depositCosts( hub->id(), costs );
 
     character.setAppearance( appearance );
 
@@ -444,132 +437,6 @@ void WorldInstance::sendAppearance( CharacterInstance* characterInstance ) {
     payload[ "editCost" ] = Commons::Singleton<Manager::ServerConfigurationManager>::instance().economy().appearanceEditCost().toJson();
 
     characterInstance->sendMessage( MessageSenderType::CHARACTER_APPEARANCE, payload );
-}
-
-void WorldInstance::buyItem( CharacterInstance* characterInstance, const Json::Value& payload ) {
-    const Domain::Hub* hub = _world->hubById( characterInstance->character().idHub() );
-
-    if ( !hub ) {
-        return;
-    }
-
-    const std::string idItem = payload[ "item" ].asString();
-    const int amount = payload[ "amount" ].asInt();
-    const Domain::HubHotspot* merchant = merchantById( *hub, payload[ "hotspot" ].asString() );
-
-    if ( !merchant || amount < 1 || !merchant->sells( idItem ) ) {
-        return;
-    }
-
-    const Domain::Item* item = Commons::Singleton<Manager::ItemManager>::instance().itemById( idItem );
-
-    if ( !item ) {
-        return;
-    }
-
-    const long long total = static_cast<long long>( merchantPrice( *item ) ) * amount;
-
-    if ( total > ( std::numeric_limits<int>::max )() ) {
-        return;
-    }
-
-    Domain::HubCost cost;
-    cost.setCurrency( Domain::CurrencyTypeEnum::BASE );
-    cost.setAmount( static_cast<int>( total ) );
-
-    const std::vector<Domain::HubCost> costs = { cost };
-
-    if ( !characterInstance->canPay( costs ) ) {
-        return;
-    }
-
-    characterInstance->pay( costs );
-    depositInTreasury( hub->id(), costs );
-
-    Json::Value gained;
-    gained[ "item" ] = idItem;
-    gained[ "amount" ] = amount;
-    characterInstance->publishEvent( CharacterEventType::ITEM_GAINED, gained );
-}
-
-int WorldInstance::merchantPrice( const Domain::Item& item ) const {
-    const long long markedUp = static_cast<long long>( item.price() ) * ( 100 + Commons::Singleton<Manager::ServerConfigurationManager>::instance().economy().merchantMarkupPercent() );
-    const long long rounded = ( markedUp + 99 ) / 100;
-
-    return static_cast<int>( ( std::min )( rounded, static_cast<long long>( ( std::numeric_limits<int>::max )() ) ) );
-}
-
-Json::Value WorldInstance::merchantStockJson( const Domain::HubHotspot& merchant ) const {
-    Json::Value stockJson( Json::arrayValue );
-    const auto& itemManager = Commons::Singleton<Manager::ItemManager>::instance();
-
-    for ( const std::string& idItem : merchant.stock() ) {
-        const Domain::Item* item = itemManager.itemById( idItem );
-
-        if ( !item ) {
-            continue;
-        }
-
-        Domain::HubCost cost;
-        cost.setCurrency( Domain::CurrencyTypeEnum::BASE );
-        cost.setAmount( merchantPrice( *item ) );
-
-        Json::Value entryJson;
-        entryJson[ "item" ] = item->toJson();
-        entryJson[ "cost" ] = cost.toJson();
-        stockJson.append( entryJson );
-    }
-
-    return stockJson;
-}
-
-void WorldInstance::depositInTreasury( const std::string& idHub, const std::vector<Domain::HubCost>& costs ) {
-    for ( const auto& cost : costs ) {
-        if ( cost.isCurrency() && cost.amount() > 0 ) {
-            _treasuries[ idHub ].deposit( Domain::CurrencyHelper::typeToString( cost.currency() ), cost.amount() );
-        }
-    }
-}
-
-void WorldInstance::seedTreasuries() {
-    const auto& initial = Commons::Singleton<Manager::ServerConfigurationManager>::instance().economy().treasuryInitial();
-
-    if ( initial.empty() || !_world ) {
-        return;
-    }
-
-    for ( const auto& hub : _world->hubs() ) {
-        if ( !hasHotspot( *hub, Domain::HotspotType::MERCHANT ) ) {
-            continue;
-        }
-
-        Domain::HubTreasury& treasury = _treasuries[ hub->id() ];
-
-        if ( !treasury.balances().empty() ) {
-            continue;
-        }
-
-        for ( const auto& amount : initial ) {
-            treasury.seed( Domain::CurrencyHelper::typeToString( amount.currency() ), amount.amount() );
-        }
-    }
-
-    saveTreasuries();
-}
-
-void WorldInstance::saveTreasuries() {
-    for ( auto& [ idHub, treasury ] : _treasuries ) {
-        if ( !treasury.changed() ) {
-            continue;
-        }
-
-        if ( Repository::HubTreasuryRepository().updateTreasury( idHub, treasury ) ) {
-            treasury.markSaved();
-
-        } else {
-            std::cerr << "WorldInstance::saveTreasuries [SQL ERROR] treasury of hub " << idHub << " was NOT saved" << std::endl;
-        }
-    }
 }
 
 void WorldInstance::sendHubMessages( CharacterInstance* characterInstance ) {
@@ -604,13 +471,7 @@ void WorldInstance::sendHubMessages( CharacterInstance* characterInstance ) {
     hubJson[ "hotspots" ] = Json::Value( Json::arrayValue );
 
     for ( const auto& hotspot : currentHub->hotspots() ) {
-        Json::Value hotspotJson = hotspot.toJson();
-
-        if ( hotspot.type() == Domain::HotspotType::MERCHANT ) {
-            hotspotJson[ "stock" ] = merchantStockJson( hotspot );
-        }
-
-        hubJson[ "hotspots" ].append( hotspotJson );
+        hubJson[ "hotspots" ].append( hotspot.toJson() );
     }
 
     Json::Value hubPayload;
@@ -786,7 +647,7 @@ void WorldInstance::processCommands() {
     }
 
     if ( !commands.empty() ) {
-        saveTreasuries();
+        _economyController->save();
     }
 }
 

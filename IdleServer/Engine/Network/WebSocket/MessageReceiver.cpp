@@ -45,7 +45,11 @@ bool isPayloadValid( const Engine::MessageReceiverType type, const Json::Value& 
         return hasString( payload, "item" );
 
     case Engine::MessageReceiverType::CHARACTER_ITEM_BUY:
+    case Engine::MessageReceiverType::CHARACTER_ITEM_SELL:
         return hasString( payload, "hotspot" ) && hasString( payload, "item" ) && hasInt( payload, "amount" );
+
+    case Engine::MessageReceiverType::MERCHANT_OPEN:
+        return hasString( payload, "hotspot" );
 
     case Engine::MessageReceiverType::CHARACTER_CAST_SPELL:
         return hasString( payload, "id" );

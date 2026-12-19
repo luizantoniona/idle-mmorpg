@@ -10,12 +10,11 @@
 #include <utility>
 #include <vector>
 
-#include <Domain/World/HubCost.h>
-#include <Domain/World/HubTreasury.h>
 #include <Domain/World/World.h>
 #include <Engine/Instance/Character/CharacterInstance.h>
 #include <Engine/Instance/Stage/StageInstance.h>
 #include <Engine/Instance/World/Command/WorldCommand.h>
+#include <Engine/Instance/World/Controller/HubEconomyController.h>
 #include <Engine/Message/MessageReceiverType.h>
 
 namespace Engine {
@@ -41,12 +40,6 @@ public:
 private:
     void unlockHub( CharacterInstance* characterInstance, const std::string& idHub );
     void travelToHub( const std::string& sessionId, CharacterInstance* characterInstance, StageInstance* currentStageInstance, const std::string& idHub );
-    void buyItem( CharacterInstance* characterInstance, const Json::Value& payload );
-    int merchantPrice( const Domain::Item& item ) const;
-    Json::Value merchantStockJson( const Domain::HubHotspot& merchant ) const;
-    void seedTreasuries();
-    void depositInTreasury( const std::string& idHub, const std::vector<Domain::HubCost>& costs );
-    void saveTreasuries();
     void sendHubMessages( CharacterInstance* characterInstance );
     void editAppearance( CharacterInstance* characterInstance, const Json::Value& payload );
     void sendAppearance( CharacterInstance* characterInstance );
@@ -67,7 +60,7 @@ private:
     mutable std::mutex _commandMutex;
     Domain::World* _world;
     std::vector<std::unique_ptr<WorldCommand>> _commands;
-    std::map<std::string, Domain::HubTreasury> _treasuries;
+    std::unique_ptr<HubEconomyController> _economyController;
     std::unordered_map<std::string, std::unique_ptr<CharacterInstance>> _characters;
     std::map<std::pair<std::string, int>, std::unique_ptr<StageInstance>> _stages;
     std::unordered_map<std::string, StageInstance*> _characterToStage;

@@ -11,6 +11,7 @@ enum class MessageReceiverType {
     CHARACTER_ITEM_EQUIP,
     CHARACTER_ITEM_USE,
     CHARACTER_ITEM_BUY,
+    CHARACTER_ITEM_SELL,
     CHARACTER_CAST_SPELL,
     CHARACTER_SKILL_NODE_BUY,
     CHARACTER_APPEARANCE_SET,
@@ -21,6 +22,9 @@ enum class MessageReceiverType {
     CHARACTER_HUB_UNLOCK,
     CHARACTER_HUB_TRAVEL,
     WORLD_MAP_GET,
+
+    // --- Merchants ---
+    MERCHANT_OPEN,
 
     // --- Combat Rooms Updates ---
     COMBAT_ROOM_CREATE,
