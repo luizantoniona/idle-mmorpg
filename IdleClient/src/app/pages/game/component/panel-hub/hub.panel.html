@@ -1,8 +1,47 @@
-<app-panel>
-    @if(worldMap) {
+@if(worldMap) {
     <div class="hub-layout">
         <div class="map-area">
-            <svg class="map" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet" role="img"
+            <aside class="legend" aria-label="Map legend">
+                <h4 class="legend-title">Locations</h4>
+                <ul class="legend-list">
+                    @for(item of legend; track item.kind) {
+                    <li class="legend-item" [class]="item.kind">
+                        <svg class="swatch" viewBox="-12 -12 24 24" aria-hidden="true">
+                            <circle class="swatch-ring" r="8" />
+                            <circle class="swatch-core" r="3.5" />
+                        </svg>
+                        {{ item.label }}
+                    </li>
+                    }
+                </ul>
+
+                <h4 class="legend-title">Hotspots</h4>
+                <ul class="legend-list">
+                    @for(icon of featureLegend; track icon.label) {
+                    <li class="legend-item">
+                        <svg class="swatch feature" viewBox="-14 -14 28 28" aria-hidden="true">
+                            <circle class="badge" [attr.r]="badgeRadius" />
+                            <path class="glyph" [attr.d]="icon.path" [attr.transform]="glyphTransform" />
+                        </svg>
+                        {{ icon.label }}
+                    </li>
+                    }
+                </ul>
+            </aside>
+
+            <div class="map-frame">
+            <div class="map-controls">
+                <button type="button" class="map-control" aria-label="Zoom in" title="Zoom in" [disabled]="!camera.canZoomIn"
+                    (click)="zoomIn()">+</button>
+                <button type="button" class="map-control" aria-label="Zoom out" title="Zoom out" [disabled]="!camera.canZoomOut"
+                    (click)="zoomOut()">&minus;</button>
+                <button type="button" class="map-control" aria-label="Show the whole map" title="Show the whole map"
+                    [disabled]="!camera.canZoomOut" (click)="fit()">Fit</button>
+                <button type="button" class="map-control" aria-label="Center on your location" title="Center on your location"
+                    [disabled]="!current" (click)="locate()">Here</button>
+            </div>
+
+            <svg class="map" [appPanZoom]="camera" #panZoom="panZoom" preserveAspectRatio="xMidYMid meet" role="img"
                 aria-label="Map of known locations">
                 @for(link of worldMap.links; track link.from + link.to) {
                 @if(linkPosition(link.from); as from) {
@@ -14,8 +53,9 @@
                 }
 
                 @for(hub of worldMap.hubs; track hub.id) {
-                <g class="node" tabindex="0" role="button" [class.unlocked]="hub.unlocked" [class.current]="hub.current"
-                    [class.selected]="hub.id === selectedId" [attr.aria-label]="hub.name" (click)="select(hub)"
+                <g class="node" tabindex="0" role="button" [class.unlocked]="hub.unlocked" [class.completed]="hub.completed"
+                    [class.current]="hub.current"
+                    [class.selected]="hub.id === selectedId" [attr.aria-label]="hub.name" (click)="panZoom.dragged || select(hub)"
                     (keydown.enter)="select(hub)">
                     @if(hub.current) {
                     <circle class="here-pulse" [attr.cx]="hub.x" [attr.cy]="hub.y" r="26" />
@@ -28,9 +68,11 @@
                     }
 
                     @for(icon of icons(hub); track icon.label; let index = $index) {
-                    <path class="activity" [attr.d]="icon.path" [attr.transform]="iconTransform(hub, index)">
+                    <g class="feature" [attr.transform]="badgeTransform(hub, index)">
                         <title>{{ icon.label }}</title>
-                    </path>
+                        <circle class="badge" [attr.r]="badgeRadius" />
+                        <path class="glyph" [attr.d]="icon.path" [attr.transform]="glyphTransform" />
+                    </g>
                     }
 
                     <text class="node-name" [attr.x]="hub.x" [attr.y]="hub.y + labelOffsetY" text-anchor="middle">{{
@@ -42,6 +84,7 @@
                 </g>
                 }
             </svg>
+            </div>
         </div>
 
         <aside class="side">
@@ -57,6 +100,10 @@
             <div class="detail">
                 <strong>{{ hub.name }}</strong>
                 <span>{{ hub.description }}</span>
+
+                @if(hub.completed) {
+                <span class="completed-note">All stages completed.</span>
+                }
 
                 @if(hub.unlock; as unlock) {
                 <ul class="requirements">
@@ -92,7 +139,6 @@
         </aside>
     </div>
 
-    } @else {
+} @else {
     <app-loading></app-loading>
-    }
-</app-panel>
+}

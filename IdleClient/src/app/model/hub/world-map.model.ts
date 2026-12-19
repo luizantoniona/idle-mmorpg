@@ -29,7 +29,10 @@ export type WorldMapHub = {
     current: boolean;
     adjacent: boolean;
     unlocked: boolean;
-    activities: HotspotType[];
+    /** Every stage the hub has today is done; a stage added later makes it `false` again. */
+    completed: boolean;
+    /** Hotspot types the hub has that are worth showing on the map (activities, barber, merchant). */
+    features: HotspotType[];
     unlock?: WorldMapUnlock;
 };
 
