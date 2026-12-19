@@ -5,6 +5,7 @@
         <strong class="points" [class.has-points]="entry.points > 0">{{ entry.points }}</strong>
     </header>
 
+    <div class="tree-body">
     <div class="graph-frame">
         <div class="graph-controls">
             <button type="button" class="graph-control" aria-label="Zoom in" title="Zoom in" [disabled]="!camera.canZoomIn"
@@ -46,8 +47,8 @@
         </svg>
     </div>
 
-    @if (selectedNode; as node) {
-    <div class="detail">
+    <aside class="detail" [class.idle]="!selectedNode" aria-live="polite">
+        @if (selectedNode; as node) {
         <div class="detail-head">
             <strong class="detail-name">{{ node.name }}</strong>
             <span class="detail-rank">{{ rank(node) }} / {{ node.maxRank }}</span>
@@ -57,12 +58,13 @@
         <span class="detail-cost">Cost: {{ node.cost }} per rank · Skill level {{ node.minSkillLevel }}+</span>
         <span class="detail-hint" [class.locked]="state(node) === 'locked'" [class.maxed]="state(node) === 'maxed'">{{ hint(node) }}</span>
         @if (state(node) === 'available') {
-        <app-button text="Buy rank" type="button" (clickEvent)="buy(node)" />
+        <app-button class="detail-buy" text="Buy rank" type="button" (clickEvent)="buy(node)" />
         }
-    </div>
 
-    } @else {
-    <p class="hint">Select a node to see what it does.</p>
-    }
+        } @else {
+        <p class="hint">Select a node to see what it does.</p>
+        }
+    </aside>
+    </div>
 </section>
 }

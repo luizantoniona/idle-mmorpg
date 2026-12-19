@@ -1,14 +1,20 @@
 :host {
-    display: block;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
 }
 
 .tree {
+    flex: 1;
+    min-height: 0;
     display: flex;
     flex-direction: column;
     gap: 12px;
 }
 
 .tree-header {
+    flex: none;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -31,10 +37,25 @@
     }
 }
 
+.tree-body {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 12px;
+}
+
 .graph-frame {
     position: relative;
-    height: min(380px, 45vh);
-    min-height: 240px;
+    min-width: 0;
+    min-height: 180px;
+}
+
+@media (max-width: 1000px) {
+    .tree-body {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: minmax(180px, 1fr) auto;
+    }
 }
 
 .graph {
@@ -177,7 +198,13 @@
     }
 }
 
+.detail-buy {
+    margin-top: auto;
+}
+
 .detail {
+    min-height: 0;
+    overflow-y: auto;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -230,9 +257,14 @@
     }
 }
 
+.detail.idle {
+    align-items: center;
+    justify-content: center;
+}
+
 .hint {
     margin: 0;
-    font-size: 12px;
+    font-size: 13px;
     text-align: center;
     color: var(--color-text-muted);
 }

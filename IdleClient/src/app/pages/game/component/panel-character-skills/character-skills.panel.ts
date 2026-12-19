@@ -1,7 +1,7 @@
 import { Component, Input, OnChanges, inject } from "@angular/core";
 import { CommonModule } from "@angular/common";
 
-import { BarComponent, PanelComponent, TooltipComponent } from "../../../../component/ui";
+import { BarComponent } from "../../../../component/ui";
 import { SkillTreeComponent } from "../../../../component/game";
 
 import { Character, CharacterSkill, CharacterSkillTree } from "../../../../model";
@@ -18,9 +18,7 @@ const UNCATEGORIZED = "Uncategorized";
     imports: [
         CommonModule,
         BarComponent,
-        PanelComponent,
         SkillTreeComponent,
-        TooltipComponent,
     ],
 })
 
