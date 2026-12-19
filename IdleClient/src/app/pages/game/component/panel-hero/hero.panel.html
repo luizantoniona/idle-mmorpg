@@ -97,7 +97,7 @@
                     <strong>{{ effect.sourceName }}</strong>
                     <span class="boost">Restores {{ effectParts(effect).join(', ') }} per second</span>
                 </div>
-                <app-bar [label]="effect.sourceName" [value]="effect.duration - effect.counter" [max]="effect.duration"
+                <app-bar label="" [value]="effect.duration - effect.counter" [max]="effect.duration"
                     color="var(--color-info)" [titled]="false" />
             </div>
             } @empty {
