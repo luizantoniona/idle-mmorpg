@@ -1,35 +1,68 @@
-@if (entry) {
+@if (entry && graph) {
 <section class="tree">
     <header class="tree-header">
         <span>Skill points</span>
         <strong class="points" [class.has-points]="entry.points > 0">{{ entry.points }}</strong>
     </header>
 
-    <div class="branches">
-        @for (branch of entry.tree.branches; track branch.id) {
-        <div class="branch">
-            <h4 class="branch-title">{{ branch.name }}</h4>
-
-            @for (node of nodesOf(branch); track node.id) {
-            <app-tooltip>
-                <button tooltip-target type="button" class="node" [class.available]="state(node) === 'available'"
-                    [class.maxed]="state(node) === 'maxed'" [class.locked]="state(node) === 'locked'"
-                    [attr.aria-disabled]="state(node) !== 'available'" (click)="buy(node)">
-                    <span class="node-name">{{ node.name }}</span>
-                    <span class="node-rank">{{ rank(node) }} / {{ node.maxRank }}</span>
-                    <span class="node-effect">{{ effectText(node) }}</span>
-                    <span class="node-hint">{{ hint(node) }}</span>
-                </button>
-
-                <div tooltip-content>
-                    <strong>{{ node.name }}</strong><br />
-                    {{ node.description }}<br />
-                    <em>Cost: {{ node.cost }} per rank · Skill level {{ node.minSkillLevel }}+</em>
-                </div>
-            </app-tooltip>
-            }
+    <div class="graph-frame">
+        <div class="graph-controls">
+            <button type="button" class="graph-control" aria-label="Zoom in" title="Zoom in" [disabled]="!camera.canZoomIn"
+                (click)="zoomIn()">+</button>
+            <button type="button" class="graph-control" aria-label="Zoom out" title="Zoom out" [disabled]="!camera.canZoomOut"
+                (click)="zoomOut()">&minus;</button>
+            <button type="button" class="graph-control" aria-label="Show the whole tree" title="Show the whole tree"
+                [disabled]="!camera.canZoomOut" (click)="fit()">Fit</button>
         </div>
+
+        <svg class="graph" [appPanZoom]="camera" #panZoom="panZoom" preserveAspectRatio="xMidYMid meet" role="img"
+            aria-label="Skill tree">
+            @for (branch of graph.branches; track branch.branch.id) {
+            <rect class="band" [attr.x]="branch.x" y="0" [attr.width]="branch.width" [attr.height]="graph.height" rx="8" />
+            <text class="branch-title" [attr.x]="branch.x + branch.width / 2" y="20" text-anchor="middle">{{ branch.branch.name }}</text>
+            }
+
+            @for (edge of graph.edges; track edge.from.node.id + edge.to.node.id) {
+            <line class="edge" [class.lit]="isLit(edge)" [attr.x1]="edge.from.x" [attr.y1]="edge.from.y"
+                [attr.x2]="edge.to.x" [attr.y2]="edge.to.y" />
+            }
+
+            @for (item of graph.nodes; track item.node.id) {
+            <g class="node" tabindex="0" role="button" [attr.transform]="'translate(' + item.x + ' ' + item.y + ')'"
+                [class.available]="state(item.node) === 'available'" [class.maxed]="state(item.node) === 'maxed'"
+                [class.locked]="state(item.node) === 'locked'" [class.selected]="item.node.id === selectedId"
+                [attr.aria-label]="item.node.name" (click)="panZoom.dragged || select(item)" (keydown.enter)="select(item)">
+                <title>{{ item.node.name }}</title>
+                @if (item.node.effect === 'SPELL') {
+                <polygon class="shape" [attr.points]="hexPoints" />
+                } @else {
+                <circle class="shape" [attr.r]="nodeRadius" />
+                }
+                <path class="glyph" [attr.d]="glyph(item.node)" [attr.transform]="glyphTransform" />
+                <text class="rank" y="46" text-anchor="middle">{{ rank(item.node) }} / {{ item.node.maxRank }}</text>
+                <text class="name" y="64" text-anchor="middle">{{ item.node.name }}</text>
+            </g>
+            }
+        </svg>
+    </div>
+
+    @if (selectedNode; as node) {
+    <div class="detail">
+        <div class="detail-head">
+            <strong class="detail-name">{{ node.name }}</strong>
+            <span class="detail-rank">{{ rank(node) }} / {{ node.maxRank }}</span>
+        </div>
+        <span class="detail-effect">{{ effectText(node) }}</span>
+        <p class="detail-description">{{ node.description }}</p>
+        <span class="detail-cost">Cost: {{ node.cost }} per rank · Skill level {{ node.minSkillLevel }}+</span>
+        <span class="detail-hint" [class.locked]="state(node) === 'locked'" [class.maxed]="state(node) === 'maxed'">{{ hint(node) }}</span>
+        @if (state(node) === 'available') {
+        <app-button text="Buy rank" type="button" (clickEvent)="buy(node)" />
         }
     </div>
+
+    } @else {
+    <p class="hint">Select a node to see what it does.</p>
+    }
 </section>
 }
