@@ -6,7 +6,7 @@ export type { AppearanceEdit } from "./appearance/appearance-edit.model";
 
 export type { Character } from "./character/character.model";
 export type { CharacterActions } from "./character/character-action.model";
-export type { CharacterAppearance } from "./character/character-appearance.model";
+export type { AppearanceField, CharacterAppearance } from "./character/character-appearance.model";
 export type { CharacterCombat } from "./character/character-combat.model";
 export type { CharacterEffect } from "./character/character-effect.model";
 export type { CharacterEquipment, EquipmentSlot } from "./character/character-equipment.model";

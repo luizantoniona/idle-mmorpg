@@ -1,6 +1,6 @@
 <app-panel title="Barber's Corner">
 
-    <app-appearance-editor [appearance]="character.appearance" (appearanceChange)="chosen = $event"></app-appearance-editor>
+    <app-appearance-editor [appearance]="character.appearance" [salonOnly]="true" (appearanceChange)="chosen = $event"></app-appearance-editor>
 
     @if (editCost) {
     <p class="cost" [class.short]="!affordable">

@@ -1,25 +1,34 @@
 import { Component, EventEmitter, Input, OnInit, Output, inject } from "@angular/core";
 
-import { AppearanceCatalog, AppearanceOption, CharacterAppearance } from "../../../model";
+import { AppearanceCatalog, AppearanceField, AppearanceOption, CharacterAppearance } from "../../../model";
 
 import { AppearanceService } from "../../../service";
 
 import { HeroFigureComponent } from "../hero-figure/hero-figure.component";
 
-type AppearanceField = {
-    key: keyof CharacterAppearance;
+type AppearanceFieldEntry = {
+    key: AppearanceField;
     label: string;
-    swatch: boolean;
 };
 
-const APPEARANCE_FIELDS: AppearanceField[] = [
-    { key: "body", label: "Body", swatch: false },
-    { key: "skinTone", label: "Skin", swatch: true },
-    { key: "hair", label: "Hair", swatch: false },
-    { key: "hairColor", label: "Hair color", swatch: true },
+const APPEARANCE_FIELDS: AppearanceFieldEntry[] = [
+    { key: "body", label: "Body" },
+    { key: "skinTone", label: "Skin" },
+    { key: "face", label: "Face" },
+    { key: "ears", label: "Ears" },
+    { key: "nose", label: "Nose" },
+    { key: "eyes", label: "Eyes" },
+    { key: "eyeColor", label: "Eye color" },
+    { key: "mouth", label: "Mouth" },
+    { key: "hair", label: "Hair" },
+    { key: "hairColor", label: "Hair color" },
+    { key: "beard", label: "Beard" },
 ];
 
-/** Appearance picker with a live preview. Starts from `appearance` (or the first option of each field) and emits the full appearance on every choice. */
+/**
+ * Appearance picker with a live preview. Starts from `appearance` (or the first option of each field) and emits the full appearance on every choice.
+ * With `salonOnly`, only the fields the server lets the salon change are shown; the others keep the values of `appearance`.
+ */
 @Component({
     selector: "app-appearance-editor",
     templateUrl: "./appearance-editor.component.html",
@@ -30,9 +39,10 @@ const APPEARANCE_FIELDS: AppearanceField[] = [
 export class AppearanceEditorComponent implements OnInit {
     /** Initial appearance; without it, the first catalog option of each field is used. */
     @Input() appearance: CharacterAppearance | null = null;
+    /** Shows only the fields the salon can edit, according to the catalog. */
+    @Input() salonOnly = false;
     @Output() appearanceChange = new EventEmitter<CharacterAppearance>();
 
-    readonly fields = APPEARANCE_FIELDS;
     catalog: AppearanceCatalog | null = null;
     current: CharacterAppearance | null = null;
     failed = false;
@@ -52,15 +62,29 @@ export class AppearanceEditorComponent implements OnInit {
         this.appearanceChange.emit(this.current);
     }
 
-    options(field: AppearanceField): AppearanceOption[] {
-        return this.catalog?.[field.key] ?? [];
+    get fields(): AppearanceFieldEntry[] {
+        const salonFields = this.catalog?.salonFields ?? [];
+
+        return this.salonOnly ? APPEARANCE_FIELDS.filter(field => salonFields.includes(field.key)) : APPEARANCE_FIELDS;
     }
 
-    isSelected(field: AppearanceField, option: AppearanceOption): boolean {
+    /** The visible fields in two halves, drawn on each side of the preview when there is room. */
+    get fieldGroups(): AppearanceFieldEntry[][] {
+        const fields = this.fields;
+        const half = Math.ceil(fields.length / 2);
+
+        return [fields.slice(0, half), fields.slice(half)];
+    }
+
+    options(field: AppearanceFieldEntry): AppearanceOption[] {
+        return this.catalog?.options[field.key] ?? [];
+    }
+
+    isSelected(field: AppearanceFieldEntry, option: AppearanceOption): boolean {
         return this.current?.[field.key] === option.id;
     }
 
-    select(field: AppearanceField, option: AppearanceOption): void {
+    select(field: AppearanceFieldEntry, option: AppearanceOption): void {
         if (!this.current) {
             return;
         }
@@ -70,11 +94,8 @@ export class AppearanceEditorComponent implements OnInit {
     }
 
     private defaultAppearance(catalog: AppearanceCatalog): CharacterAppearance {
-        return {
-            body: catalog.body[0]?.id ?? "",
-            skinTone: catalog.skinTone[0]?.id ?? "",
-            hair: catalog.hair[0]?.id ?? "",
-            hairColor: catalog.hairColor[0]?.id ?? "",
-        };
+        const firstOptions = APPEARANCE_FIELDS.map(field => [field.key, catalog.options[field.key][0]?.id ?? ""]);
+
+        return Object.fromEntries(firstOptions) as CharacterAppearance;
     }
 }

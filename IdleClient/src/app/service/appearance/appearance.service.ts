@@ -1,10 +1,10 @@
 import { Injectable, inject } from "@angular/core";
 
-import { AppearanceCatalog, AppearanceOption, CharacterAppearance } from "../../model";
+import { AppearanceCatalog, AppearanceField, AppearanceOption } from "../../model";
 
 import { APIService } from "../api/api.service";
 
-/** Holds the server's appearance catalog, fetched only once, for whoever draws the hero. */
+/** Holds the server's appearance catalog, fetched only once, for whoever draws or edits the hero. */
 @Injectable({
     providedIn: "root",
 })
@@ -22,8 +22,8 @@ export class AppearanceService {
     }
 
     /** Catalog option with the given id, or `undefined` if the catalog did not load or does not know the id. */
-    option(field: keyof CharacterAppearance, id: string | undefined): AppearanceOption | undefined {
-        return this.catalog?.[field].find(option => option.id === id);
+    option(field: AppearanceField, id: string | undefined): AppearanceOption | undefined {
+        return this.catalog?.options[field].find(option => option.id === id);
     }
 
     private async fetchCatalog(): Promise<void> {

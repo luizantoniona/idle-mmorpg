@@ -3,7 +3,7 @@ import { Component, EventEmitter, Input, Output, inject } from "@angular/core";
 import { ButtonComponent, ImageComponent, PanelComponent } from "../../../../component/ui";
 import { AppearanceEditorComponent } from "../../../../component/game";
 
-import { Character, CharacterAppearance, Currency, HubCost } from "../../../../model";
+import { AppearanceField, Character, CharacterAppearance, Currency, HubCost } from "../../../../model";
 
 import { CurrencyService } from "../../../../service";
 
@@ -43,12 +43,7 @@ export class SalonPanel {
         const current = this.character.appearance;
         const chosen = this.chosen;
 
-        return !!chosen && (
-            chosen.body !== current.body ||
-            chosen.skinTone !== current.skinTone ||
-            chosen.hair !== current.hair ||
-            chosen.hairColor !== current.hairColor
-        );
+        return !!chosen && (Object.keys(current) as AppearanceField[]).some(field => chosen[field] !== current[field]);
     }
 
     get affordable(): boolean {

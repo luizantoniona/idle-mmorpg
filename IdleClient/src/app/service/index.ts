@@ -1,4 +1,5 @@
 export { APIService } from "./api/api.service"
+export { AppearanceArtService } from "./appearance/appearance-art.service"
 export { AppearanceService } from "./appearance/appearance.service"
 export { AuthService } from "./auth/auth.service"
 export { CurrencyService } from "./currency/currency.service"

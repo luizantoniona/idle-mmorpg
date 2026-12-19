@@ -1,8 +1,61 @@
+:host {
+    display: block;
+    container-type: inline-size;
+}
+
+.editor {
+    display: grid;
+    grid-template-areas:
+        "error"
+        "preview"
+        "left"
+        "right";
+}
+
+.error {
+    grid-area: error;
+}
+
 .preview {
     display: block;
+    grid-area: preview;
     width: 120px;
     height: 190px;
-    margin: 0 auto;
+    margin: 0 auto 12px;
+}
+
+.fields.left {
+    grid-area: left;
+}
+
+.fields.right {
+    grid-area: right;
+}
+
+@container (min-width: 800px) {
+    .editor {
+        grid-template-areas:
+            "error error error"
+            "left preview right";
+        grid-template-columns: minmax(0, 420px) 240px minmax(0, 420px);
+        justify-content: center;
+        column-gap: 32px;
+        align-items: center;
+    }
+
+    .preview {
+        width: 240px;
+        height: 380px;
+        margin: 0;
+    }
+
+    .fields.left .field {
+        align-items: flex-end;
+    }
+
+    .fields.left .options {
+        justify-content: flex-end;
+    }
 }
 
 .field {

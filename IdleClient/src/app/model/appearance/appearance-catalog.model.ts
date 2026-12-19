@@ -1,9 +1,13 @@
-import { CharacterAppearance } from "../character/character-appearance.model";
+import { AppearanceField } from "../character/character-appearance.model";
 
 export type AppearanceOption = {
     id: string;
     name: string;
     color?: string;
+    layers?: Record<string, string>;
 };
 
-export type AppearanceCatalog = Record<keyof CharacterAppearance, AppearanceOption[]>;
+export type AppearanceCatalog = {
+    options: Record<AppearanceField, AppearanceOption[]>;
+    salonFields: AppearanceField[];
+};
