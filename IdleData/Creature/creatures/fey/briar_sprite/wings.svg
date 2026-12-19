@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -56 60 56" width="60" height="56">
+    <g transform="translate(-29 -53) scale(0.9)">
+        <path d="M30 28 Q10 14 4 22 Q2 34 22 36 Q28 34 30 30Z" fill="#c4e6f2" opacity="0.85" stroke="#5f9db8" stroke-width="1.6" stroke-linejoin="round" />
+        <path d="M34 28 Q54 14 60 22 Q62 34 42 36 Q36 34 34 30Z" fill="#c4e6f2" opacity="0.85" stroke="#5f9db8" stroke-width="1.6" stroke-linejoin="round" />
+        <path d="M28 30 Q16 24 8 24 M28 33 Q18 32 10 29 M36 30 Q48 24 56 24 M36 33 Q46 32 54 29" stroke="#8cc3d8" stroke-width="1" fill="none" />
+    </g>
+</svg>

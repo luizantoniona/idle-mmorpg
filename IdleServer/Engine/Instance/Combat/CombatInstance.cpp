@@ -98,7 +98,8 @@ Json::Value CombatInstance::combatToJson() const {
         Json::Value creatureJson;
         creatureJson[ "name" ] = creature->name();
         creatureJson[ "id" ] = creature->combatId();
-        creatureJson[ "icon" ] = creature->icon();
+        creatureJson[ "size" ] = creature->size();
+        creatureJson[ "art" ] = creature->art().toJson();
         creatureJson[ "combat" ] = creature->combat().toJson();
         creatureJson[ "vitals" ] = creature->vitals().toJson();
         creaturesJson.append( creatureJson );

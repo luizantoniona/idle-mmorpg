@@ -4,11 +4,12 @@ namespace Domain {
 
 Creature::Creature() :
     _id( "" ),
-    _type( "" ),
+    _race( "" ),
+    _size( "" ),
     _name( "" ),
     _description( "" ),
-    _icon( "" ),
     _experience( 0 ),
+    _art(),
     _vitals(),
     _loot(),
     // --- Runtime Data
@@ -24,12 +25,20 @@ void Creature::setId( const std::string& id ) {
     _id = id;
 }
 
-std::string Creature::type() const {
-    return _type;
+std::string Creature::race() const {
+    return _race;
 }
 
-void Creature::setType( const std::string& type ) {
-    _type = type;
+void Creature::setRace( const std::string& race ) {
+    _race = race;
+}
+
+std::string Creature::size() const {
+    return _size;
+}
+
+void Creature::setSize( const std::string& size ) {
+    _size = size;
 }
 
 std::string Creature::name() const {
@@ -48,12 +57,12 @@ void Creature::setDescription( const std::string& description ) {
     _description = description;
 }
 
-std::string Creature::icon() const {
-    return _icon;
+CreatureArt& Creature::art() {
+    return _art;
 }
 
-void Creature::setIcon( const std::string& icon ) {
-    _icon = icon;
+const CreatureArt& Creature::art() const {
+    return _art;
 }
 
 int Creature::experience() const {

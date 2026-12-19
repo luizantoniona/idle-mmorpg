@@ -2,12 +2,14 @@
     <svg class="field" appSceneViewport preserveAspectRatio="xMidYMax slice" role="img"
         aria-label="Battle between the party and the creatures">
         @for (creature of creatures; track creature.key) {
-        <ellipse [attr.cx]="creature.x" [attr.cy]="creature.y + 2" rx="52" ry="9" fill="#000000" opacity="0.4" />
+        <ellipse [attr.cx]="creature.x" [attr.cy]="creature.y + 2" [attr.rx]="creature.artBox!.shadowRadiusX" [attr.ry]="creature.artBox!.shadowRadiusY" fill="#000000" opacity="0.4" />
         <g [attr.transform]="'translate(' + creature.x + ' ' + creature.y + ')'">
             <g app-combat-actor facing="left" [attacking]="isAttacking(creature)" [hurt]="isHurt(creature)" [dead]="creature.health <= 0">
-                <foreignObject x="-70" y="-130" width="140" height="130">
+                <foreignObject [attr.x]="creature.artBox!.x" [attr.y]="creature.artBox!.y" [attr.width]="creature.artBox!.width" [attr.height]="creature.artBox!.height">
                     <div class="creature-art">
-                        <app-image [src]="creature.icon!" [alt]="creature.name"></app-image>
+                        @for (layer of creature.art!.layers; track layer.id) {
+                        <app-image class="creature-layer" [src]="layer.image" [alt]="layer.id" width="100%" height="100%"></app-image>
+                        }
                     </div>
                 </foreignObject>
             </g>

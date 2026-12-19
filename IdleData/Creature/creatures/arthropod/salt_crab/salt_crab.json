@@ -1,0 +1,30 @@
+{
+    "id": "salt_crab",
+    "name": "Salt Crab",
+    "description": "A crab with a salt-crusted shell that scuttles along the Saltmere docks.",
+    "size": "small",
+    "art": {
+        "viewBox": [ -30, -32, 60, 32 ],
+        "layers": [
+            { "id": "legs", "file": "legs.svg" },
+            { "id": "body", "file": "body.svg" },
+            { "id": "left_claw", "file": "left_claw.svg" },
+            { "id": "right_claw", "file": "right_claw.svg" },
+            { "id": "eyes", "file": "eyes.svg" }
+        ]
+    },
+    "experience": 8,
+    "vitals": {
+        "health": 14,
+        "mana": 3,
+        "stamina": 6
+    },
+    "combat": {
+        "attack": 4.0,
+        "defense": 6.0,
+        "speed": 2.0
+    },
+    "loot": [
+        { "id": "fish_saltfin", "chance": 0.2, "minAmount": 1, "maxAmount": 1 }
+    ]
+}

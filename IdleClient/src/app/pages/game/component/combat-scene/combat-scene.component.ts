@@ -3,7 +3,7 @@ import { Component, EventEmitter, Input, OnChanges, OnDestroy, Output, SimpleCha
 import { ImageComponent } from "../../../../component/ui";
 import { CombatActorComponent, HeroFigureComponent, SceneViewportDirective, SpellComponent } from "../../../../component/game";
 
-import { Character, CharacterAppearance, Combat, CombatInstance, Spell } from "../../../../model";
+import { Character, CharacterAppearance, Combat, CombatInstance, Creature, CreatureArt, Spell } from "../../../../model";
 
 import { WebsocketService } from "../../../../service";
 
@@ -22,8 +22,18 @@ type Fighter = {
     attackPercent: number;
     attackCounter: number;
     own: boolean;
-    icon?: string;
+    art?: CreatureArt;
+    artBox?: ArtBox;
     appearance?: CharacterAppearance;
+};
+
+type ArtBox = {
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+    shadowRadiusX: number;
+    shadowRadiusY: number;
 };
 
 type FighterVitals = {
@@ -51,6 +61,10 @@ type Formation = {
 };
 
 const FEET_Y = 716;
+const ART_SCALE = 1.5;
+const TAG_CLEARANCE = 81;
+const SHADOW_WIDTH_RATIO = 0.4;
+const SHADOW_FLATNESS = 0.18;
 const ROW_GAP = 56;
 const POPUP_GAP = 6;
 const POPUP_LIFETIME_MS = 1500;
@@ -231,15 +245,33 @@ export class CombatSceneComponent implements OnChanges, OnDestroy {
             appearance: member.appearance,
         }));
 
-        this.creatures = this.combat.creatures.map((creature, index) => ({
-            ...this.fighter(`creature-${creature.id}`, creature.name, creature.vitals, creature.combat, index, CREATURE_FORMATION, false),
-            icon: creature.icon,
-        }));
+        this.creatures = this.combat.creatures.map((creature, index) => this.creatureFighter(creature, index));
 
         this.fighters = [...this.party, ...this.creatures];
         this.fighters.forEach(fighter => this.showHealthChange(fighter));
         this.fighters.forEach(fighter => this.detectAttack(fighter));
         this.lastState = this.state;
+    }
+
+    private creatureFighter(creature: Creature, index: number): Fighter {
+        const fighter = this.fighter(`creature-${creature.id}`, creature.name, creature.vitals, creature.combat, index, CREATURE_FORMATION, false);
+        const [viewBoxX, viewBoxY, viewBoxWidth, viewBoxHeight] = creature.art.viewBox;
+        const shadowRadiusX = viewBoxWidth * ART_SCALE * SHADOW_WIDTH_RATIO;
+        const artBox: ArtBox = {
+            x: viewBoxX * ART_SCALE,
+            y: viewBoxY * ART_SCALE,
+            width: viewBoxWidth * ART_SCALE,
+            height: viewBoxHeight * ART_SCALE,
+            shadowRadiusX,
+            shadowRadiusY: shadowRadiusX * SHADOW_FLATNESS,
+        };
+
+        return {
+            ...fighter,
+            art: creature.art,
+            artBox,
+            tagY: fighter.y - Math.max(CREATURE_FORMATION.tagOffset, artBox.height + TAG_CLEARANCE),
+        };
     }
 
     private showLobbyParty(): void {

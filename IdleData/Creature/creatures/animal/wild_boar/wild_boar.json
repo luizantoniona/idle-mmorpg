@@ -1,0 +1,30 @@
+{
+    "id": "wild_boar",
+    "name": "Wild Boar",
+    "description": "A tusked boar that has grown bolder since the lantern dimmed.",
+    "size": "medium",
+    "art": {
+        "viewBox": [ -50, -58, 100, 58 ],
+        "layers": [
+            { "id": "tail", "file": "tail.svg" },
+            { "id": "back_legs", "file": "back_legs.svg" },
+            { "id": "body", "file": "body.svg" },
+            { "id": "front_legs", "file": "front_legs.svg" },
+            { "id": "head", "file": "head.svg" }
+        ]
+    },
+    "experience": 6,
+    "vitals": {
+        "health": 14,
+        "mana": 3,
+        "stamina": 6
+    },
+    "combat": {
+        "attack": 3.0,
+        "defense": 3.0,
+        "speed": 2.0
+    },
+    "loot": [
+        { "id": "food_meat", "chance": 0.3, "minAmount": 1, "maxAmount": 1 }
+    ]
+}

@@ -1,25 +1,30 @@
 {
-    "types": [
+    "races": [
         {
-            "type": "beast",
+            "race": "animal",
             "creatures": [
                 "field_rat",
                 "carrion_crow",
                 "wild_boar",
                 "wolf_pup",
-                "mire_toad",
+                "mire_toad"
+            ]
+        },
+        {
+            "race": "arthropod",
+            "creatures": [
                 "quarry_beetle",
                 "salt_crab"
             ]
         },
         {
-            "type": "fey",
+            "race": "fey",
             "creatures": [
                 "briar_sprite"
             ]
         },
         {
-            "type": "humanoid",
+            "race": "humanoid",
             "creatures": [
                 "roadside_bandit"
             ]

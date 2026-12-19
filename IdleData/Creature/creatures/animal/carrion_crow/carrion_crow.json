@@ -1,0 +1,29 @@
+{
+    "id": "carrion_crow",
+    "name": "Carrion Crow",
+    "description": "A glossy crow that pecks at the village fields and anyone who comes near.",
+    "size": "small",
+    "art": {
+        "viewBox": [ -28, -44, 56, 44 ],
+        "layers": [
+            { "id": "far_wing", "file": "far_wing.svg" },
+            { "id": "tail", "file": "tail.svg" },
+            { "id": "legs", "file": "legs.svg" },
+            { "id": "body", "file": "body.svg" },
+            { "id": "near_wing", "file": "near_wing.svg" },
+            { "id": "head", "file": "head.svg" }
+        ]
+    },
+    "experience": 3,
+    "vitals": {
+        "health": 6,
+        "mana": 3,
+        "stamina": 4
+    },
+    "combat": {
+        "attack": 2.0,
+        "defense": 1.0,
+        "speed": 1.4
+    },
+    "loot": []
+}

@@ -1,0 +1,27 @@
+{
+    "id": "mire_toad",
+    "name": "Mire Toad",
+    "description": "A fat toad that lurks in the reeds of Mirror Pond.",
+    "size": "tiny",
+    "art": {
+        "viewBox": [ -16, -16, 32, 16 ],
+        "layers": [
+            { "id": "back_leg", "file": "back_leg.svg" },
+            { "id": "body", "file": "body.svg" },
+            { "id": "front_leg", "file": "front_leg.svg" },
+            { "id": "head", "file": "head.svg" }
+        ]
+    },
+    "experience": 4,
+    "vitals": {
+        "health": 8,
+        "mana": 3,
+        "stamina": 4
+    },
+    "combat": {
+        "attack": 2.0,
+        "defense": 2.0,
+        "speed": 1.8
+    },
+    "loot": []
+}

@@ -1,6 +1,7 @@
 #include "CreatureFactory.h"
 
 #include <iostream>
+#include <set>
 
 #include <Domain/Currency/CurrencyHelper.h>
 #include <Engine/Manager/Item/ItemManager.h>
@@ -18,19 +19,19 @@ std::unordered_map<std::string, std::unique_ptr<Domain::Creature>> CreatureFacto
 
     Json::Value creaturesConfig = Helper::JsonHelper::loadJsonFile( creaturesPath + "creatures.json" );
 
-    for ( const auto& typeEntry : creaturesConfig[ "types" ] ) {
+    for ( const auto& raceEntry : creaturesConfig[ "races" ] ) {
 
-        std::string type = typeEntry[ "type" ].asString();
-        std::string typeDir = creaturesPath + "creatures/" + type + "/";
+        std::string race = raceEntry[ "race" ].asString();
+        std::string raceDir = creaturesPath + "creatures/" + race + "/";
 
-        for ( const auto& creatureId : typeEntry[ "creatures" ] ) {
+        for ( const auto& creatureId : raceEntry[ "creatures" ] ) {
             std::string id = creatureId.asString();
-            std::string path = typeDir + id + ".json";
+            std::string path = raceDir + id + "/" + id + ".json";
 
-            std::unique_ptr<Domain::Creature> creature = createCreature( path );
+            std::unique_ptr<Domain::Creature> creature = createCreature( id, path );
             if ( creature ) {
                 creature->setId( id );
-                creature->setType( type );
+                creature->setRace( race );
                 creatures[ id ] = std::move( creature );
 
             } else {
@@ -44,19 +45,28 @@ std::unordered_map<std::string, std::unique_ptr<Domain::Creature>> CreatureFacto
     return creatures;
 }
 
-std::unique_ptr<Domain::Creature> CreatureFactory::createCreature( const std::string& creaturePath ) {
+std::unique_ptr<Domain::Creature> CreatureFactory::createCreature( const std::string& id, const std::string& creaturePath ) {
     std::cout << "CreatureFactory::createCreature: " << creaturePath << std::endl;
 
     Json::Value creatureJson = Helper::JsonHelper::loadJsonFile( creaturePath );
 
     auto creature = std::make_unique<Domain::Creature>();
+    creature->setId( id );
     creature->setName( creatureJson[ "name" ].asString() );
     creature->setDescription( creatureJson[ "description" ].asString() );
     creature->setExperience( creatureJson[ "experience" ].asInt() );
 
-    creature->setIcon( creatureJson[ "icon" ].asString() );
+    creature->setSize( creatureJson[ "size" ].asString() );
+    if ( !isValidSize( creature->size() ) ) {
+        std::cerr << "CreatureFactory::createCreature [INVALID SIZE] '" << creature->size() << "' in " << creaturePath << std::endl;
+        return nullptr;
+    }
+
     std::string baseDir = creaturePath.substr( 0, creaturePath.find_last_of( '/' ) + 1 );
-    Commons::Singleton<Manager::ServerImageManager>::instance().loadImage( creature->icon(), baseDir + creature->icon() );
+    if ( !createArt( *creature, creatureJson[ "art" ], baseDir ) ) {
+        std::cerr << "CreatureFactory::createCreature [INVALID ART] in " << creaturePath << std::endl;
+        return nullptr;
+    }
 
     // --- Creature Vital ---
     const Json::Value& vitalsJson = creatureJson[ "vitals" ];
@@ -101,6 +111,46 @@ std::unique_ptr<Domain::Creature> CreatureFactory::createCreature( const std::st
     }
 
     return creature;
+}
+
+bool CreatureFactory::createArt( Domain::Creature& creature, const Json::Value& artJson, const std::string& baseDir ) {
+    const Json::Value& viewBoxJson = artJson[ "viewBox" ];
+    const Json::Value& layersJson = artJson[ "layers" ];
+
+    if ( !viewBoxJson.isArray() || viewBoxJson.size() != 4 || !layersJson.isArray() || layersJson.empty() ) {
+        return false;
+    }
+
+    for ( const auto& value : viewBoxJson ) {
+        if ( !value.isNumeric() ) {
+            return false;
+        }
+    }
+
+    creature.art().setViewBox( viewBoxJson[ 0 ].asDouble(), viewBoxJson[ 1 ].asDouble(), viewBoxJson[ 2 ].asDouble(), viewBoxJson[ 3 ].asDouble() );
+
+    auto& imageManager = Commons::Singleton<Manager::ServerImageManager>::instance();
+
+    for ( const auto& layerJson : layersJson ) {
+        const std::string layerId = layerJson[ "id" ].asString();
+        const std::string file = layerJson[ "file" ].asString();
+        const std::string idImage = "creature-" + creature.id() + "-" + layerId;
+
+        if ( layerId.empty() || !imageManager.loadImage( idImage, baseDir + file ) ) {
+            std::cerr << "CreatureFactory::createArt [MISSING ART] layer '" << layerId << "' file '" << file << "'" << std::endl;
+            return false;
+        }
+
+        creature.art().addLayer( Domain::CreatureArtLayer( layerId, idImage ) );
+    }
+
+    return true;
+}
+
+bool CreatureFactory::isValidSize( const std::string& size ) {
+    static const std::set<std::string> SIZES = { "tiny", "small", "medium", "large", "huge" };
+
+    return SIZES.count( size ) > 0;
 }
 
 } // namespace Manager

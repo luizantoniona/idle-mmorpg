@@ -4,6 +4,7 @@
 #include <string>
 #include <vector>
 
+#include "CreatureArt.h"
 #include "CreatureLoot.h"
 #include "CreatureVitals.h"
 
@@ -18,8 +19,11 @@ public:
     std::string id() const;
     void setId( const std::string& id );
 
-    std::string type() const;
-    void setType( const std::string& type );
+    std::string race() const;
+    void setRace( const std::string& race );
+
+    std::string size() const;
+    void setSize( const std::string& size );
 
     std::string name() const;
     void setName( const std::string& name );
@@ -27,8 +31,8 @@ public:
     std::string description() const;
     void setDescription( const std::string& description );
 
-    std::string icon() const;
-    void setIcon( const std::string& icon );
+    CreatureArt& art();
+    const CreatureArt& art() const;
 
     int experience() const;
     void setExperience( int experience );
@@ -49,12 +53,13 @@ public:
 
 private:
     std::string _id;
-    std::string _type;
+    std::string _race;
+    std::string _size;
     std::string _name;
     std::string _description;
-    std::string _icon;
     int _experience;
 
+    CreatureArt _art;
     CreatureVitals _vitals;
     std::vector<CreatureLoot> _loot;
 

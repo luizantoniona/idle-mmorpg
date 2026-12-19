@@ -24,6 +24,8 @@ export { CurrencyType } from "./currency/currency.model";
 export type { Currency } from "./currency/currency.model";
 
 export type { Creature } from "./creature/creature.model";
+export type { CreatureArt } from "./creature/creature-art.model";
+export type { CreatureArtLayer } from "./creature/creature-art-layer.model";
 export type { CreatureCombat } from "./creature/creature-combat.model";
 export type { CreatureVitals } from "./creature/creature-vitals.model";
 
