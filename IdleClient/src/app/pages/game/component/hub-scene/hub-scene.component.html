@@ -47,16 +47,18 @@
     @for (marker of battle ? [] : markers; track marker.hotspot.id) {
     <foreignObject class="hotspot-box" [attr.x]="markerX(marker)" [attr.y]="marker.y" [attr.width]="hotspotWidth"
         [attr.height]="hotspotHeight">
-        <button type="button" class="hotspot" [class.anchored]="marker.anchored"
-            [class.danger]="marker.hotspot.tone === 'danger'"
-            [class.active]="marker.hotspot.active"
-            [attr.aria-label]="marker.hotspot.label + ', ' + marker.hotspot.caption" (click)="select(marker.hotspot)">
-            <span class="marker">
-                <span class="pulse"></span>
-                <span class="dot"></span>
-            </span>
-            <span class="label">{{ marker.hotspot.label }} <strong>{{ marker.hotspot.caption }}</strong></span>
-        </button>
+        <div class="hotspot-slot" [class.anchored]="marker.anchored">
+            <button type="button" class="hotspot"
+                [class.danger]="marker.hotspot.tone === 'danger'"
+                [class.active]="marker.hotspot.active"
+                [attr.aria-label]="marker.hotspot.label + ', ' + marker.hotspot.caption" (click)="select(marker.hotspot)">
+                <span class="marker">
+                    <span class="pulse"></span>
+                    <span class="dot"></span>
+                </span>
+                <span class="label">{{ marker.hotspot.label }} <strong>{{ marker.hotspot.caption }}</strong></span>
+            </button>
+        </div>
     </foreignObject>
     }
 </svg>
