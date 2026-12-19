@@ -3,12 +3,12 @@
 
     @if (backgroundSrc) {
     <g class="background">
-        <image x="0" y="0" preserveAspectRatio="none" [attr.href]="backgroundSrc"
-            [attr.width]="sceneWidth" [attr.height]="sceneHeight" />
         <image preserveAspectRatio="none" [attr.href]="backgroundSrc" [attr.width]="sceneWidth"
             [attr.height]="sceneHeight" [attr.transform]="'scale(-1 1)'" />
         <image preserveAspectRatio="none" [attr.href]="backgroundSrc" [attr.width]="sceneWidth"
             [attr.height]="sceneHeight" [attr.transform]="'translate(' + sceneWidth * 2 + ' 0) scale(-1 1)'" />
+        <image x="-1" y="0" preserveAspectRatio="none" [attr.href]="backgroundSrc"
+            [attr.width]="sceneWidth + 2" [attr.height]="sceneHeight" />
     </g>
     }
 
