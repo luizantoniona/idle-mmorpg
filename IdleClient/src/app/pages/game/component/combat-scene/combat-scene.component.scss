@@ -162,6 +162,76 @@ $edge: 24px;
     }
 }
 
+.rooms {
+    position: absolute;
+    top: 120px;
+    right: $edge;
+    bottom: 116px;
+    width: 340px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    color: var(--color-text);
+    background-color: var(--color-overlay);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    overflow: hidden;
+}
+
+.rooms-title {
+    flex: none;
+    padding: 10px 14px;
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--color-action);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.room-list {
+    flex: 1;
+    min-height: 0;
+    margin: 0;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow-y: auto;
+    list-style: none;
+}
+
+.room {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    background-color: var(--color-surface-raised);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+}
+
+.room-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.room-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.room-members,
+.rooms-hint {
+    font-size: 13px;
+    color: var(--color-text-muted);
+}
+
 .bar {
     position: absolute;
     left: $edge;

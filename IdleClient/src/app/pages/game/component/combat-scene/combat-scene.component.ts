@@ -3,7 +3,7 @@ import { Component, EventEmitter, Input, OnChanges, OnDestroy, Output, SimpleCha
 import { ImageComponent } from "../../../../component/ui";
 import { CombatActorComponent, HeroFigureComponent, SceneViewportDirective, SpellComponent } from "../../../../component/game";
 
-import { Character, CharacterAppearance, Combat, Spell } from "../../../../model";
+import { Character, CharacterAppearance, Combat, CombatInstance, Spell } from "../../../../model";
 
 import { WebsocketService } from "../../../../service";
 
@@ -64,7 +64,11 @@ const RUNNING = 'RUNNING';
 const PARTY_FORMATION: Formation = { originX: 250, step: 170, perRow: 3, tagOffset: 281 };
 const CREATURE_FORMATION: Formation = { originX: 840, step: 150, perRow: 3, tagOffset: 211 };
 
-/** Battle drawn over the hub scene: party on the left, creatures on the right and the action bar below. */
+/**
+ * Battle drawn over the hub scene: party on the left, creatures on the right and the action bar below.
+ * In `lobby` mode (no room joined yet) only the player's own character is drawn, and the open rooms of
+ * the stage are listed on the right to join one or create a new one.
+ */
 @Component({
     selector: "app-combat-scene",
     templateUrl: "./combat-scene.component.html",
@@ -81,7 +85,12 @@ const CREATURE_FORMATION: Formation = { originX: 840, step: 150, perRow: 3, tagO
 export class CombatSceneComponent implements OnChanges, OnDestroy {
     @Input() character!: Character;
     @Input() combat: Combat | null = null;
+    @Input() lobby = false;
+    /** Open rooms of the stage, listed in the lobby. */
+    @Input() rooms: CombatInstance[] = [];
     @Output() spellCast = new EventEmitter<Spell>();
+    /** Emits when the player leaves the lobby without joining a room. */
+    @Output() lobbyClosed = new EventEmitter<void>();
 
     party: Fighter[] = [];
     creatures: Fighter[] = [];
@@ -98,7 +107,7 @@ export class CombatSceneComponent implements OnChanges, OnDestroy {
     private nextPopupId = 0;
 
     ngOnChanges(changes: SimpleChanges): void {
-        if (changes['combat']) {
+        if (changes['combat'] || (this.lobby && (changes['lobby'] || changes['character']))) {
             this.updateFighters();
         }
     }
@@ -142,7 +151,15 @@ export class CombatSceneComponent implements OnChanges, OnDestroy {
         return !!this.character?.combat?.autoRepeat;
     }
 
+    get inRoom(): boolean {
+        return !!this.combat && !!this.character?.combat?.inCombat;
+    }
+
     get headline(): string {
+        if (this.lobby && !this.inRoom) {
+            return 'Choose a room';
+        }
+
         if (this.waiting) {
             return 'Waiting for the party';
         }
@@ -155,6 +172,10 @@ export class CombatSceneComponent implements OnChanges, OnDestroy {
     }
 
     get chip(): string {
+        if (this.lobby && !this.inRoom) {
+            return 'LOBBY';
+        }
+
         if (this.waiting) {
             return 'READY CHECK';
         }
@@ -176,6 +197,14 @@ export class CombatSceneComponent implements OnChanges, OnDestroy {
         return this.ownMana >= spell.manaCost;
     }
 
+    onCreateRoom(): void {
+        this.websocketService.send({ type: 'COMBAT_ROOM_CREATE', payload: {} });
+    }
+
+    onJoinRoom(roomId: string): void {
+        this.websocketService.send({ type: 'COMBAT_ROOM_ENTER', payload: { roomId } });
+    }
+
     onReady(): void {
         this.websocketService.send({ type: 'COMBAT_ROOM_READY', payload: { ready: !this.ready } });
     }
@@ -190,12 +219,7 @@ export class CombatSceneComponent implements OnChanges, OnDestroy {
 
     private updateFighters(): void {
         if (!this.combat) {
-            this.party = [];
-            this.creatures = [];
-            this.fighters = [];
-            this.lastHealth.clear();
-            this.lastAttackCounter.clear();
-            this.lastState = '';
+            this.showLobbyParty();
             return;
         }
 
@@ -216,6 +240,22 @@ export class CombatSceneComponent implements OnChanges, OnDestroy {
         this.fighters.forEach(fighter => this.showHealthChange(fighter));
         this.fighters.forEach(fighter => this.detectAttack(fighter));
         this.lastState = this.state;
+    }
+
+    private showLobbyParty(): void {
+        const own: Fighter[] = this.lobby ? [{
+            ...this.fighter(
+                `character-${this.character.idCharacter}`, this.character.name, this.character.vitals, this.character.combat, 0, PARTY_FORMATION, true
+            ),
+            appearance: this.character.appearance,
+        }] : [];
+
+        this.party = own;
+        this.creatures = [];
+        this.fighters = own;
+        this.lastHealth.clear();
+        this.lastAttackCounter.clear();
+        this.lastState = '';
     }
 
     /** The attack counter goes back to zero when the blow lands; it only counts with the round running in both frames, otherwise a round restart would look like an attack. */

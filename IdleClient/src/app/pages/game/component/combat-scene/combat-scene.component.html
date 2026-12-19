@@ -57,6 +57,26 @@
             [class.defeat]="finished && !won">{{ chip }}</span>
     </header>
 
+    @if (lobby && !inRoom) {
+    <aside class="rooms" aria-label="Open combat rooms">
+        <header class="rooms-title">Open rooms</header>
+
+        <ul class="room-list">
+            @for (room of rooms; track room.id) {
+            <li class="room">
+                <div class="room-info">
+                    <strong class="room-name">{{ room.name }}</strong>
+                    <span class="room-members">{{ room.characters }} in the room</span>
+                </div>
+                <button type="button" class="action primary" (click)="onJoinRoom(room.id)">Join</button>
+            </li>
+            } @empty {
+            <li class="rooms-hint">No open rooms. Create one to start a fight.</li>
+            }
+        </ul>
+    </aside>
+    }
+
     <footer class="bar">
         <button type="button" class="toggle" role="switch" [attr.aria-checked]="autoRepeat" (click)="onAutoRepeat()">
             <span class="switch" [class.on]="autoRepeat"><span class="knob"></span></span>
@@ -70,10 +90,15 @@
         </div>
 
         <div class="actions">
+            @if (lobby && !inRoom) {
+            <button type="button" class="action primary" (click)="onCreateRoom()">Create room</button>
+            <button type="button" class="action danger" (click)="lobbyClosed.emit()">Leave</button>
+            } @else {
             @if (waiting) {
             <button type="button" class="action primary" (click)="onReady()">{{ ready ? 'Not ready' : 'Ready' }}</button>
             }
             <button type="button" class="action danger" (click)="onLeave()">Leave room</button>
+            }
         </div>
     </footer>
 </div>

@@ -1,11 +1,12 @@
 <div class="game-layout">
-    <app-hub-scene [hotspots]="hotspots" [activity]="activity" [battle]="inCombat"
+    <app-hub-scene [hotspots]="hotspots" [activity]="activity" [battle]="inCombat || screen === 'combat'"
         [background]="hub?.scene?.background ?? null" [hero]="hub?.scene?.hero ?? null"
         [appearance]="character?.appearance ?? null"
         (hotspotSelected)="onHotspotSelected($event)"></app-hub-scene>
 
-    @if (inCombat) {
-    <app-combat-scene [character]="character!" [combat]="combat" (spellCast)="onSpellCast($event)"></app-combat-scene>
+    @if (inCombat || screen === 'combat') {
+    <app-combat-scene [character]="character!" [combat]="combat" [lobby]="screen === 'combat'" [rooms]="combatRooms"
+        (spellCast)="onSpellCast($event)" (lobbyClosed)="closeScreen()"></app-combat-scene>
 
     } @else {
     <header class="hud">
@@ -25,7 +26,7 @@
         (leave)="leave()"></app-dock>
     }
 
-    <app-screen [title]="screenTitle" [visible]="screen !== null" (closed)="closeScreen()">
+    <app-screen [title]="screenTitle" [visible]="screen !== null && screen !== 'combat'" (closed)="closeScreen()">
         @switch (screen) {
         @case ('hero') {
         <app-hero-panel class="hero" [character]="character!"></app-hero-panel>
@@ -46,9 +47,6 @@
         @case ('shop') {
         <app-shop-panel class="fill" [character]="character!" [merchant]="merchant"
             (bought)="onItemBought($event)" (sold)="onItemSold($event)"></app-shop-panel>
-        }
-        @case ('combat') {
-        <app-combat-rooms-panel class="fill" [character]="character!" [rooms]="combatRooms"></app-combat-rooms-panel>
         }
         }
     </app-screen>

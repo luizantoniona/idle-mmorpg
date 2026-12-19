@@ -4,7 +4,7 @@ import { Subscription } from "rxjs";
 
 import {
     ActionChoicePopup, CharacterDataPanel, CharacterEquipmentPanel, CharacterInventoryPanel,
-    CharacterSkillsPanel, CharacterSpellsPanel, CombatRoomsPanel, CombatSceneComponent, DockComponent, HeroPanel,
+    CharacterSkillsPanel, CharacterSpellsPanel, CombatSceneComponent, DockComponent, HeroPanel,
     HubPanel, HubSceneComponent, OptionsPanel, SalonPanel, ShopPanel, StagePanel, WalletComponent
 } from "./component";
 import type { SceneActivity, SceneHotspot } from "./component";
@@ -31,7 +31,6 @@ import { GameScreen, SCREEN_TITLES } from "./game-screen";
         CharacterInventoryPanel,
         CharacterSkillsPanel,
         CharacterSpellsPanel,
-        CombatRoomsPanel,
         CombatSceneComponent,
         DockComponent,
         HeroPanel,
@@ -165,6 +164,9 @@ export class GamePage implements OnInit, OnDestroy {
                 if (data.payload?.combat) {
                     if (this.hasJoinedCombat(data.payload.combat)) {
                         this.screen = null;
+                    }
+                    if (!data.payload.combat.inCombat) {
+                        this.combat = null;
                     }
                     this.character = {
                         ...this.character!,
