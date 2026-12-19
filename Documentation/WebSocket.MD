@@ -93,7 +93,7 @@ The client sends events to the server to perform actions or request changes:
   "payload": {
     "id": 1,
     "name": "Zeldar",
-    "appearance": { "body": "slim", "skinTone": "fair", "hair": "short", "hairColor": "black" },
+    "appearance": { "body": "slim", "skinTone": "fair", "face": "oval", "ears": "small", "nose": "small", "eyes": "round", "eyeColor": "blue", "mouth": "smile", "hair": "short", "hairColor": "black", "beard": "none" },
     "equipment": { /* ... */ },
     "inventory": [ /* ... */ ],
     "vitals": { "health": 100, "mana": 50, "stamina": 80 },
@@ -107,7 +107,7 @@ The client sends events to the server to perform actions or request changes:
 {
   "type": "CHARACTER_APPEARANCE",
   "payload": {
-    "appearance": { "body": "slim", "skinTone": "fair", "hair": "short", "hairColor": "black" },
+    "appearance": { "body": "slim", "skinTone": "fair", "face": "oval", "ears": "small", "nose": "small", "eyes": "round", "eyeColor": "blue", "mouth": "smile", "hair": "short", "hairColor": "black", "beard": "none" },
     "editCost": { "type": "CURRENCY_BASE", "amount": 100 }
   }
 }
@@ -199,16 +199,16 @@ An empty `item` unequips the slot.
 }
 ```
 
-- **CHARACTER_APPEARANCE_SET** – change the appearance for the price in `CHARACTER_APPEARANCE`. All four ids are required and must exist in the `GET /appearance` catalog:
+- **CHARACTER_APPEARANCE_SET** – change the appearance for the price in `CHARACTER_APPEARANCE`. All eleven ids are required (the whole appearance, not only what changes) and must exist in the `GET /appearance` catalog:
 ```json
 {
   "type": "CHARACTER_APPEARANCE_SET",
   "payload": {
-    "appearance": { "body": "sturdy", "skinTone": "tan", "hair": "long", "hairColor": "red" }
+    "appearance": { "body": "slim", "skinTone": "fair", "face": "oval", "ears": "small", "nose": "small", "eyes": "round", "eyeColor": "blue", "mouth": "smile", "hair": "long", "hairColor": "red", "beard": "short" }
   }
 }
 ```
-The server ignores the message (no error message is sent) unless the character is in a hub with a `SALON` hotspot, the ids are valid, the appearance differs from the current one and the character can pay. On success it charges the price, sends `CHARACTER_WALLET` and `CHARACTER_APPEARANCE`, and the new look shows up in `COMBAT` from the next tick.
+The salon only changes the fields listed in `salonFields` of the catalog (hair, hair color and beard); every other field must keep its current id. The server ignores the message (no error message is sent) unless the character is in a hub with a `SALON` hotspot, the ids are valid, only salon fields differ from the current appearance, something did change and the character can pay. On success it charges the price, sends `CHARACTER_WALLET` and `CHARACTER_APPEARANCE`, and the new look shows up in `COMBAT` from the next tick.
 
 - **MERCHANT_OPEN** – ask for the stock of a merchant. `hotspot` is the id of a `MERCHANT` hotspot of the current hub; the server answers with `MERCHANT` (and ignores the message if the hub has no such merchant):
 ```json

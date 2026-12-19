@@ -114,8 +114,15 @@ Response:
   "appearance": {
     "body": "slim",
     "skinTone": "fair",
+    "face": "oval",
+    "ears": "small",
+    "nose": "small",
+    "eyes": "round",
+    "eyeColor": "blue",
+    "mouth": "smile",
     "hair": "short",
-    "hairColor": "black"
+    "hairColor": "black",
+    "beard": "none"
   }
 }
 ```
@@ -155,14 +162,27 @@ created with. The first option of each field is the default.
 **Success Response** *(200 OK)*:
 ```json
 {
-  "body": [ { "id": "slim", "name": "Slim" } ],
-  "skinTone": [ { "id": "fair", "name": "Fair", "color": "#f3d9c2" } ],
-  "hair": [ { "id": "short", "name": "Short" } ],
-  "hairColor": [ { "id": "black", "name": "Black", "color": "#1f1b1c" } ]
+  "options": {
+    "body": [ { "id": "slim", "name": "Slim", "layers": { "legs": "appearance-body-slim-legs", "torso": "appearance-body-slim-torso", "arms": "appearance-body-slim-arms" } } ],
+    "skinTone": [ { "id": "fair", "name": "Fair", "color": "#f3d9c2" } ],
+    "face": [ { "id": "oval", "name": "Oval", "layers": { "face": "appearance-face-oval-face" } } ],
+    "ears": [ ... ],
+    "nose": [ ... ],
+    "eyes": [ ... ],
+    "eyeColor": [ { "id": "blue", "name": "Blue", "color": "#3f7fbf" } ],
+    "mouth": [ ... ],
+    "hair": [ { "id": "bald", "name": "Bald" } ],
+    "hairColor": [ { "id": "black", "name": "Black", "color": "#1f1b1c" } ],
+    "beard": [ { "id": "none", "name": "None" } ]
+  },
+  "salonFields": [ "hair", "hairColor", "beard" ]
 }
 ```
 
-`color` (`#rrggbb`) is present only on the palette fields (`skinTone`, `hairColor`).
+- `color` (`#rrggbb`) is present only on the palette fields (`skinTone`, `eyeColor`, `hairColor`).
+- `layers` is present on the shape fields (`body`, `face`, `ears`, `nose`, `eyes`, `mouth`, `hair`, `beard`) and maps a layer name to an image id, served by `GET /image/{id}` as SVG. An option with no layers (`bald`, `none`) draws nothing. The layer names are `legs`/`torso`/`arms` (`body`), `back`/`front` (`hair`) and a single layer named after the field for the others.
+- The client stacks the layers (back hair, body, ears, face, nose, eyes, mouth, beard, front hair) and tints them: in the SVG, `data-fill` and `data-stroke` mark what takes the skin (`skin`, `skin-shade`), hair (`hair`, `hair-shade`; the beard uses the hair color) or eye (`eye`) color.
+- `salonFields` lists the fields the salon can change after creation.
 
 Errors: *401 Unauthorized* when the session is invalid.
 
@@ -249,7 +269,7 @@ Response:
   {
     "id": 1,
     "name": "Zeldar",
-    "appearance": { "body": "slim", "skinTone": "fair", "hair": "short", "hairColor": "black" },
+    "appearance": { "body": "slim", "skinTone": "fair", "face": "oval", "ears": "small", "nose": "small", "eyes": "round", "eyeColor": "blue", "mouth": "smile", "hair": "short", "hairColor": "black", "beard": "none" },
     ...
   }
 ]
