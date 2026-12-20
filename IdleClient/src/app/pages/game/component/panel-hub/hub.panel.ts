@@ -18,7 +18,6 @@ const BADGES_PER_ROW = 4;
 const BADGES_OFFSET_Y = 52;
 const LABEL_OFFSET_Y = 44;
 
-const DEFAULT_PLANE: MapRect = { x: 0, y: 0, width: 1000, height: 600 };
 const PLANE_MARGIN = 90;
 const LOCATE_ZOOM = 2.2;
 
@@ -59,6 +58,7 @@ export class HubPanel implements OnChanges {
 
     selectedId: string | null = null;
 
+    private located = false;
     private websocketService = inject(WebsocketService);
     private currencyService = inject(CurrencyService);
 
@@ -68,6 +68,11 @@ export class HubPanel implements OnChanges {
 
     ngOnChanges(): void {
         this.camera.setBounds(this.planeBounds());
+
+        if (!this.located && this.current) {
+            this.located = true;
+            this.locate();
+        }
     }
 
     zoomIn(): void {
@@ -94,7 +99,7 @@ export class HubPanel implements OnChanges {
 
         return (Object.keys(FEATURE_ICONS) as HotspotType[])
             .filter(type => present.has(type))
-            .map(type => FEATURE_ICONS[type]!);
+            .map(type => FEATURE_ICONS[type]);
     }
 
     get current(): WorldMapHub | null {
@@ -169,18 +174,19 @@ export class HubPanel implements OnChanges {
         });
     }
 
-    /** The default plane, grown to take in every hub (with room for its badges and name) when the world outgrows it. */
+    /** The plane the server declares, grown to take in every hub (with room for its badges and name) at the edges. */
     private planeBounds(): MapRect {
         const hubs = this.worldMap?.hubs ?? [];
+        const plane: MapRect = { x: 0, y: 0, width: this.worldMap?.width ?? 0, height: this.worldMap?.height ?? 0 };
 
         if (!hubs.length) {
-            return DEFAULT_PLANE;
+            return plane;
         }
 
-        const minX = Math.min(DEFAULT_PLANE.x, ...hubs.map(hub => hub.x - PLANE_MARGIN));
-        const minY = Math.min(DEFAULT_PLANE.y, ...hubs.map(hub => hub.y - PLANE_MARGIN));
-        const maxX = Math.max(DEFAULT_PLANE.x + DEFAULT_PLANE.width, ...hubs.map(hub => hub.x + PLANE_MARGIN));
-        const maxY = Math.max(DEFAULT_PLANE.y + DEFAULT_PLANE.height, ...hubs.map(hub => hub.y + PLANE_MARGIN));
+        const minX = Math.min(plane.x, ...hubs.map(hub => hub.x - PLANE_MARGIN));
+        const minY = Math.min(plane.y, ...hubs.map(hub => hub.y - PLANE_MARGIN));
+        const maxX = Math.max(plane.x + plane.width, ...hubs.map(hub => hub.x + PLANE_MARGIN));
+        const maxY = Math.max(plane.y + plane.height, ...hubs.map(hub => hub.y + PLANE_MARGIN));
 
         return { x: minX, y: minY, width: maxX - minX, height: maxY - minY };
     }

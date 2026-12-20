@@ -1,4 +1,6 @@
-export type GameScreen = "hero" | "skills" | "bag" | "map" | "combat" | "salon" | "shop";
+import type { HotspotScreen } from "../../model";
+
+export type GameScreen = HotspotScreen | "skills";
 
 export type DockScreen = {
     id: GameScreen;

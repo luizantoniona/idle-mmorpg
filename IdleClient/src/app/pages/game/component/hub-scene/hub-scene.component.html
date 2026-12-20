@@ -1,15 +1,24 @@
 <svg class="scene" appSceneViewport preserveAspectRatio="xMidYMax slice" role="img" aria-label="Hub scene">
     <rect class="ground" [attr.x]="-sceneWidth" [attr.width]="sceneWidth * 3" [attr.height]="sceneHeight" />
 
-    @if (backgroundSrc) {
-    <g class="background">
-        <image preserveAspectRatio="none" [attr.href]="backgroundSrc" [attr.width]="sceneWidth"
-            [attr.height]="sceneHeight" [attr.transform]="'scale(-1 1)'" />
-        <image preserveAspectRatio="none" [attr.href]="backgroundSrc" [attr.width]="sceneWidth"
-            [attr.height]="sceneHeight" [attr.transform]="'translate(' + sceneWidth * 2 + ' 0) scale(-1 1)'" />
-        <image x="-1" y="0" preserveAspectRatio="none" [attr.href]="backgroundSrc"
-            [attr.width]="sceneWidth + 2" [attr.height]="sceneHeight" />
-    </g>
+    <ng-template #backdropLayer let-layer>
+        <g class="backdrop" [style.transform]="'translateX(' + parallaxOffset(layer) + 'px)'">
+            @if (layer.mirrored) {
+            <image preserveAspectRatio="none" [attr.href]="layer.box.src" [attr.width]="sceneWidth"
+                [attr.height]="sceneHeight" [attr.transform]="'scale(-1 1)'" />
+            <image preserveAspectRatio="none" [attr.href]="layer.box.src" [attr.width]="sceneWidth"
+                [attr.height]="sceneHeight" [attr.transform]="'translate(' + sceneWidth * 2 + ' 0) scale(-1 1)'" />
+            <image x="-1" y="0" preserveAspectRatio="none" [attr.href]="layer.box.src"
+                [attr.width]="sceneWidth + 2" [attr.height]="sceneHeight" />
+            } @else {
+            <image preserveAspectRatio="none" [attr.href]="layer.box.src" [attr.x]="layer.box.x"
+                [attr.y]="layer.box.y" [attr.width]="layer.box.width" [attr.height]="layer.box.height" />
+            }
+        </g>
+    </ng-template>
+
+    @for (layer of backLayers; track layer.key) {
+    <ng-container *ngTemplateOutlet="backdropLayer; context: { $implicit: layer }"></ng-container>
     }
 
     @for (layer of layers; track layer.key) {
@@ -28,6 +37,10 @@
     <g app-hero-figure [attr.transform]="'translate(' + heroPoint.x + ' ' + heroPoint.y + ') scale(1.5)'"
         [appearance]="appearance"></g>
     }
+    }
+
+    @for (layer of frontLayers; track layer.key) {
+    <ng-container *ngTemplateOutlet="backdropLayer; context: { $implicit: layer }"></ng-container>
     }
 
     @if (activity && !battle) {
@@ -53,11 +66,19 @@
                 [class.danger]="marker.hotspot.tone === 'danger'"
                 [class.active]="marker.hotspot.active"
                 [attr.aria-label]="marker.hotspot.label + ', ' + marker.hotspot.caption" (click)="select(marker.hotspot)">
-                <span class="marker">
-                    <span class="pulse"></span>
-                    <span class="dot"></span>
+                <span class="plate">
+                    <span class="badge">
+                        <span class="pulse"></span>
+                        <svg class="badge-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path [attr.d]="marker.icon" />
+                        </svg>
+                    </span>
+                    <span class="text">
+                        <span class="name">{{ marker.hotspot.label }}</span>
+                        <span class="caption">{{ marker.hotspot.caption }}</span>
+                    </span>
                 </span>
-                <span class="label">{{ marker.hotspot.label }} <strong>{{ marker.hotspot.caption }}</strong></span>
+                <span class="stem"></span>
             </button>
         </div>
     </foreignObject>

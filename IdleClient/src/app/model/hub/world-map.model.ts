@@ -42,6 +42,8 @@ export type WorldMapLink = {
 };
 
 export type WorldMap = {
+    width: number;
+    height: number;
     hubs: WorldMapHub[];
     links: WorldMapLink[];
 };

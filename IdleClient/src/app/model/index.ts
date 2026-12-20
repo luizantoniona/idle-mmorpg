@@ -29,8 +29,10 @@ export type { CreatureArtLayer } from "./creature/creature-art-layer.model";
 export type { CreatureCombat } from "./creature/creature-combat.model";
 export type { CreatureVitals } from "./creature/creature-vitals.model";
 
-export { HotspotType } from "./hub/hub.model";
-export type { Hub, HubHotspot, HubScene } from "./hub/hub.model";
+export { HotspotType, actionTypeOf } from "./hub/hub.model";
+export type {
+    ActivityHotspot, Hub, HubHotspot, HubScene, HubSceneLayer, HotspotScreen, MerchantHotspot, SalonHotspot, ScreenHotspot
+} from "./hub/hub.model";
 export type { Merchant, MerchantStockEntry } from "./hub/merchant-stock.model";
 export type {
     HubCost, HubRequirement, WorldMap, WorldMapHub, WorldMapLink, WorldMapUnlock

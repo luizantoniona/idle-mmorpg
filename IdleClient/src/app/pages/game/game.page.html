@@ -1,6 +1,6 @@
 <div class="game-layout">
     <app-hub-scene [hotspots]="hotspots" [activity]="activity" [battle]="inCombat || screen === 'combat'"
-        [background]="hub?.scene?.background ?? null" [hero]="hub?.scene?.hero ?? null"
+        [backdrop]="hub?.scene?.layers ?? []" [hero]="hub?.scene?.hero ?? null"
         [appearance]="character?.appearance ?? null"
         (hotspotSelected)="onHotspotSelected($event)" (activityStopped)="onIdleSelected()"></app-hub-scene>
 

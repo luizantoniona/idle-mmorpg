@@ -15,9 +15,18 @@
     fill: var(--color-surface-sunken);
 }
 
-.background,
+.backdrop,
 .building {
     animation: scene-fade-in 0.4s ease-out;
+}
+
+.backdrop {
+    transition: transform 0.4s ease-out;
+
+    @media (prefers-reduced-motion: reduce) {
+        transform: none !important;
+        transition: none;
+    }
 }
 
 .building {
@@ -142,11 +151,12 @@
 }
 
 .hotspot {
+    --hotspot-color: var(--color-accent);
+
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 6px;
-    padding: 6px;
+    padding: 4px;
     color: var(--color-text);
     background: none;
     border: 0;
@@ -154,65 +164,95 @@
     cursor: pointer;
     pointer-events: auto;
 
+    &.danger {
+        --hotspot-color: var(--color-negative);
+    }
+
+    &.active {
+        --hotspot-color: var(--color-action);
+    }
+
     &:focus-visible {
-        outline: 2px solid var(--color-accent);
+        outline: 2px solid var(--hotspot-color);
         outline-offset: 2px;
     }
 
-    &:hover .label {
-        border-color: var(--color-accent);
+    &:hover .plate,
+    &:focus-visible .plate {
+        border-color: var(--hotspot-color);
+        transform: translateY(-2px);
     }
 }
 
-.marker {
-    position: relative;
-    width: 20px;
-    height: 20px;
-}
-
-.pulse,
-.dot {
-    position: absolute;
-    border-radius: 50%;
-}
-
-.pulse {
-    inset: 0;
-    border: 2px solid var(--color-accent);
-    animation: hotspot-pulse 2.2s ease-out infinite;
-}
-
-.dot {
-    inset: 6px;
-    background-color: var(--color-accent);
-}
-
-.danger {
-    .pulse {
-        border-color: var(--color-negative);
-    }
-
-    .dot {
-        background-color: var(--color-negative);
-    }
-}
-
-.label {
-    padding: 5px 12px;
+.plate {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 14px 5px 5px;
     white-space: nowrap;
-    font-size: 13px;
-    font-weight: 600;
     background-color: var(--color-overlay);
     border: 1px solid var(--color-border);
     border-radius: 999px;
-
-    strong {
-        color: var(--color-action);
-    }
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.35);
+    transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
-.active .label {
-    border-color: var(--color-action);
+.badge {
+    position: relative;
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    color: var(--hotspot-color);
+    background-color: var(--color-surface-sunken);
+    border: 2px solid var(--hotspot-color);
+    border-radius: 50%;
+}
+
+.badge-icon {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.pulse {
+    position: absolute;
+    inset: -2px;
+    border: 2px solid var(--hotspot-color);
+    border-radius: 50%;
+    animation: hotspot-pulse 2.2s ease-out infinite;
+}
+
+.text {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    line-height: 1.15;
+}
+
+.name {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.caption {
+    color: var(--hotspot-color);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.stem {
+    width: 2px;
+    height: 12px;
+    background: linear-gradient(to bottom, var(--hotspot-color), transparent);
 }
 
 @keyframes scene-fade-in {

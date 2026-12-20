@@ -12,8 +12,8 @@ import type { SceneActivity, SceneHotspot } from "./component";
 import { ScreenComponent } from "../../component/ui";
 
 import {
-    Action, ActionOption, ActionType, AppearanceEdit, Character, CharacterAppearance, CharacterSkillTree, Combat,
-    CombatInstance, HotspotType, Hub, HubCost, HubHotspot, Merchant, Spell, Stage, WorldMap
+    Action, ActionOption, ActionType, ActivityHotspot, AppearanceEdit, Character, CharacterAppearance, CharacterSkillTree, Combat,
+    CombatInstance, HotspotType, Hub, HubCost, Merchant, MerchantHotspot, Spell, Stage, WorldMap, actionTypeOf
 } from "../../model";
 
 import { WebsocketService } from "../../service";
@@ -58,7 +58,7 @@ export class GamePage implements OnInit, OnDestroy {
     screen: GameScreen | null = null;
     choosingAction: Action | null = null;
     appearanceEditCost: HubCost | null = null;
-    merchantHotspot: HubHotspot | null = null;
+    merchantHotspot: MerchantHotspot | null = null;
     merchant: Merchant | null = null;
 
     connectionStatus = 'Desconectado';
@@ -325,16 +325,18 @@ export class GamePage implements OnInit, OnDestroy {
 
         return (this.hub?.hotspots ?? [])
             .map(definition => {
-                const available = !fighting && (definition.actionType === undefined || !!this.availableAction(definition.actionType));
+                const actionType = actionTypeOf(definition);
+                const available = !fighting && (actionType === null || !!this.availableAction(actionType));
 
                 return {
                     id: definition.id,
+                    type: definition.type,
                     label: definition.label,
                     caption: definition.caption,
                     x: definition.x,
                     y: definition.y,
                     tone: definition.tone,
-                    active: available && definition.actionType !== undefined && definition.actionType === currentType,
+                    active: available && actionType !== null && actionType === currentType,
                     available,
                     art: definition.art,
                     scale: definition.scale ?? 1,
@@ -374,20 +376,28 @@ export class GamePage implements OnInit, OnDestroy {
     }
 
     onHotspotSelected(id: string): void {
-        const definition: HubHotspot | undefined = this.hub?.hotspots.find(candidate => candidate.id === id);
+        const definition = this.hub?.hotspots.find(candidate => candidate.id === id);
         if (!definition) {
             return;
         }
 
-        if (definition.screen) {
-            this.selectMerchant(definition);
-            this.openScreen(definition.screen as GameScreen);
-            return;
-        }
+        switch (definition.type) {
+            case HotspotType.TRAIN:
+            case HotspotType.MINING:
+            case HotspotType.WOODCUTTING:
+            case HotspotType.FISHING:
+            case HotspotType.HERBALISM:
+                this.startActivity(definition);
+                break;
 
-        const action = definition.actionType === undefined ? undefined : this.availableAction(definition.actionType);
-        if (action) {
-            this.onActionPicked(action);
+            case HotspotType.MERCHANT:
+                this.selectMerchant(definition);
+                this.openScreen(definition.screen);
+                break;
+
+            default:
+                this.openScreen(definition.screen);
+                break;
         }
     }
 
@@ -437,11 +447,15 @@ export class GamePage implements OnInit, OnDestroy {
         });
     }
 
-    private selectMerchant(definition: HubHotspot): void {
-        if (definition.type !== HotspotType.MERCHANT) {
-            return;
-        }
+    private startActivity(definition: ActivityHotspot): void {
+        const action = this.availableAction(definition.actionType);
 
+        if (action) {
+            this.onActionPicked(action);
+        }
+    }
+
+    private selectMerchant(definition: MerchantHotspot): void {
         this.merchantHotspot = definition;
         this.merchant = null;
 

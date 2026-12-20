@@ -15,22 +15,68 @@ export const HotspotType = {
 
 export type HotspotType = typeof HotspotType[keyof typeof HotspotType];
 
-export type HubHotspot = {
+/** Screens a hotspot can open, as sent by the server in `screen`. */
+export type HotspotScreen = "combat" | "map" | "hero" | "bag" | "salon" | "shop";
+
+type HubHotspotBase = {
     id: string;
-    type: HotspotType;
     label: string;
     caption: string;
     x: number;
     y: number;
     tone: "action" | "danger";
-    actionType?: number;
-    screen?: string;
     art?: string;
     scale?: number;
 };
 
+/** Starts an action of the hub (`ActivityHotspot` on the server). */
+export type ActivityHotspot = HubHotspotBase & {
+    type: typeof HotspotType.TRAIN | typeof HotspotType.MINING | typeof HotspotType.WOODCUTTING | typeof HotspotType.FISHING | typeof HotspotType.HERBALISM;
+    actionType: number;
+};
+
+/** Opens a fixed screen (`ScreenHotspot` on the server). */
+export type ScreenHotspot = HubHotspotBase & {
+    type: typeof HotspotType.COMBAT | typeof HotspotType.MAP | typeof HotspotType.HERO | typeof HotspotType.BAG;
+    screen: HotspotScreen;
+};
+
+/** Opens the appearance editor (`SalonHotspot` on the server). */
+export type SalonHotspot = HubHotspotBase & {
+    type: typeof HotspotType.SALON;
+    screen: "salon";
+};
+
+/** Opens a shop (`MerchantHotspot` on the server). */
+export type MerchantHotspot = HubHotspotBase & {
+    type: typeof HotspotType.MERCHANT;
+    screen: "shop";
+};
+
+export type HubHotspot = ActivityHotspot | ScreenHotspot | SalonHotspot | MerchantHotspot;
+
+/** The action type a hotspot starts, or `null` for the hotspots that open a screen. */
+export function actionTypeOf(hotspot: HubHotspot): number | null {
+    switch (hotspot.type) {
+        case HotspotType.TRAIN:
+        case HotspotType.MINING:
+        case HotspotType.WOODCUTTING:
+        case HotspotType.FISHING:
+        case HotspotType.HERBALISM:
+            return hotspot.actionType;
+        default:
+            return null;
+    }
+}
+
+export type HubSceneLayer = {
+    image: string;
+    parallax: number;
+    front: boolean;
+};
+
 export type HubScene = {
-    background?: string;
+    layers?: HubSceneLayer[];
     hero?: { x: number; y: number };
 };
 
