@@ -1,6 +1,55 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="125" viewBox="0 0 128 125">
-    <g transform="translate(-586 -531)">
-        <path d="M590 656 V570 Q650 500 710 570 V656Z" fill="#241c18" stroke="#d4af37" stroke-width="4" />
-        <path d="M606 656 V578 Q650 530 694 578 V656Z" fill="#0b0e10" />
+    <style>
+        .flame { animation: flame 1.3s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+        .flame.late { animation-duration: 1s; }
+        @keyframes flame { to { transform: scale(0.85, 0.7); opacity: 0.85; } }
+        .halo { animation: halo 2s ease-in-out infinite alternate; }
+        @keyframes halo { to { opacity: 0.2; } }
+        @media (prefers-reduced-motion: reduce) { * { animation: none; } }
+    </style>
+    <ellipse cx="64" cy="121" rx="62" ry="4" fill="#c9b184" stroke="#8a7a52" stroke-width="1.5" opacity="0.85" />
+    <path d="M6 122 V52 Q6 40 18 40 H110 Q122 40 122 52 V122Z" fill="#8a8a92" stroke="#3a3a42" stroke-width="2.5" stroke-linejoin="round" />
+    <g stroke="#5f5f68" stroke-width="1.5" opacity="0.9">
+        <path d="M6 62 H122 M6 82 H122 M6 102 H122" />
+        <path d="M30 40 V62 M70 40 V62 M100 40 V62 M18 62 V82 M52 62 V82 M88 62 V82 M114 62 V82 M30 82 V102 M70 82 V102 M104 82 V102 M18 102 V122 M52 102 V122 M92 102 V122" />
+    </g>
+    <path d="M2 44 V30 H18 V38 H30 V30 H46 V38 H58 V30 H70 V38 H82 V30 H98 V38 H110 V30 H126 V44Z" fill="#a0a0a8" stroke="#3a3a42" stroke-width="2.5" stroke-linejoin="round" />
+    <path d="M28 122 V74 Q28 40 64 40 Q100 40 100 74 V122Z" fill="#a0a0a8" stroke="#3a3a42" stroke-width="2.5" stroke-linejoin="round" />
+    <path d="M36 122 V76 Q36 48 64 48 Q92 48 92 76 V122Z" fill="#0b0e10" stroke="#d4af37" stroke-width="3.5" stroke-linejoin="round" />
+    <path d="M42 122 V78 Q42 54 64 54 Q86 54 86 78 V122Z" fill="#05070a" />
+    <g stroke="#6a7078" stroke-width="2.5" stroke-linecap="round">
+        <path d="M48 58 V92 M56 55 V92 M64 54 V92 M72 55 V92 M80 58 V92" />
+        <path d="M44 76 H84" />
+    </g>
+    <g fill="#e8903a">
+        <circle cx="56" cy="108" r="2.6" />
+        <circle cx="72" cy="108" r="2.6" />
+    </g>
+    <path d="M58 40 H70 L68 52 H60Z" fill="#c9b184" stroke="#3a3a42" stroke-width="2" stroke-linejoin="round" />
+    <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <path d="M50 8 L78 36 M78 8 L50 36" stroke="#d4af37" stroke-width="3.5" />
+        <path d="M50 8 L78 36 M78 8 L50 36" stroke="#e8e0b0" stroke-width="1.2" />
+        <path d="M46 30 L54 22 M82 30 L74 22" stroke="#8a6a22" stroke-width="3" />
+        <circle cx="64" cy="22" r="4" fill="#c8402a" stroke="#7a2418" stroke-width="1.5" />
+    </g>
+    <g>
+        <path d="M15 62 V92" stroke="#4a3220" stroke-width="3.5" stroke-linecap="round" />
+        <path d="M10 62 H20" stroke="#4a3220" stroke-width="3" stroke-linecap="round" />
+        <circle class="halo" cx="15" cy="54" r="12" fill="#ffd25a" opacity="0.4" />
+        <path class="flame" d="M15 44 Q9 52 11 58 Q13 62 15 62 Q17 62 19 58 Q21 52 15 44Z" fill="#ff8a2a" />
+        <path class="flame late" d="M15 50 Q12 55 13 59 Q14 61 15 61 Q16 61 17 59 Q18 55 15 50Z" fill="#ffd25a" />
+    </g>
+    <g>
+        <path d="M113 62 V92" stroke="#4a3220" stroke-width="3.5" stroke-linecap="round" />
+        <path d="M108 62 H118" stroke="#4a3220" stroke-width="3" stroke-linecap="round" />
+        <circle class="halo" cx="113" cy="54" r="12" fill="#ffd25a" opacity="0.4" />
+        <path class="flame late" d="M113 44 Q107 52 109 58 Q111 62 113 62 Q115 62 117 58 Q119 52 113 44Z" fill="#ff8a2a" />
+        <path class="flame" d="M113 50 Q110 55 111 59 Q112 61 113 61 Q114 61 115 59 Q116 55 113 50Z" fill="#ffd25a" />
+    </g>
+    <g>
+        <path d="M24 76 V104 L30 98 L36 104 V76Z" fill="#c8402a" stroke="#7a2418" stroke-width="1.5" stroke-linejoin="round" />
+        <path d="M30 82 L34 88 L30 94 L26 88Z" fill="#d4af37" />
+        <path d="M92 76 V104 L98 98 L104 104 V76Z" fill="#c8402a" stroke="#7a2418" stroke-width="1.5" stroke-linejoin="round" />
+        <path d="M98 82 L102 88 L98 94 L94 88Z" fill="#d4af37" />
     </g>
 </svg>

@@ -1,26 +1,79 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="180" height="80" viewBox="0 0 180 80">
-    <rect x="4" y="52" width="172" height="28" rx="6" fill="#4a3426" stroke="#2a1d16" stroke-width="2" />
-    <g stroke="#4f8a3d" stroke-width="3" stroke-linecap="round">
-        <path d="M24 52 V30" />
-        <path d="M54 52 V24" />
-        <path d="M84 52 V32" />
-        <path d="M114 52 V22" />
-        <path d="M144 52 V30" />
-        <path d="M160 52 V36" />
+    <style>
+        .sway { animation: sway 3s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+        .sway.slow { animation-duration: 4s; }
+        @keyframes sway { to { transform: rotate(3deg); } }
+        @media (prefers-reduced-motion: reduce) { * { animation: none; } }
+    </style>
+    <ellipse cx="90" cy="77" rx="86" ry="4" fill="#1c2a14" opacity="0.3" />
+    <rect x="4" y="50" width="172" height="28" rx="5" fill="#4a3426" stroke="#2a1d16" stroke-width="2.5" />
+    <path d="M4 58 H176 M4 68 H176" stroke="#3a2a1c" stroke-width="1.5" opacity="0.8" />
+    <path d="M30 50 V78 M60 50 V78 M90 50 V78 M120 50 V78 M150 50 V78" stroke="#2a1d16" stroke-width="1.5" opacity="0.6" />
+    <g stroke="#3a7a32" stroke-width="3" stroke-linecap="round" fill="none">
+        <path d="M24 52 V30 M54 52 V24 M84 52 V32 M114 52 V22 M144 52 V30 M162 52 V36" />
     </g>
-    <g fill="#8fa8e8" stroke="#4c5fa8" stroke-width="1.5">
-        <circle cx="24" cy="26" r="8" />
-        <circle cx="84" cy="28" r="8" />
-        <circle cx="144" cy="26" r="8" />
+    <g class="sway">
+        <g fill="#5fa04a" stroke="#2f6a28" stroke-width="1.2">
+            <path d="M24 46 Q8 46 6 34 Q20 34 24 46Z" />
+            <path d="M24 40 Q40 40 42 28 Q28 28 24 40Z" />
+            <path d="M84 46 Q100 46 102 36 Q88 36 84 46Z" />
+            <path d="M84 42 Q68 42 66 32 Q80 32 84 42Z" />
+        </g>
     </g>
-    <g fill="#f2d98a" stroke="#a8863a" stroke-width="1.5">
-        <circle cx="54" cy="20" r="7" />
-        <circle cx="114" cy="18" r="7" />
-        <circle cx="160" cy="32" r="6" />
+    <g class="sway slow">
+        <g fill="#6cb856" stroke="#2f6a28" stroke-width="1.2">
+            <path d="M54 44 Q38 44 36 32 Q50 32 54 44Z" />
+            <path d="M54 38 Q70 38 72 26 Q58 26 54 38Z" />
+            <path d="M114 44 Q130 44 132 32 Q118 32 114 44Z" />
+            <path d="M114 36 Q98 34 96 24 Q110 24 114 36Z" />
+            <path d="M144 46 Q160 46 162 36 Q148 36 144 46Z" />
+        </g>
     </g>
-    <g fill="#5fa04a">
-        <path d="M24 46 Q10 44 8 34 Q20 36 24 46Z" />
-        <path d="M84 46 Q98 44 100 36 Q88 36 84 46Z" />
-        <path d="M114 46 Q128 42 130 32 Q118 34 114 46Z" />
+    <g>
+        <g fill="#8fa8e8" stroke="#4c5fa8" stroke-width="1.2">
+            <circle cx="24" cy="20" r="4.5" />
+            <circle cx="30" cy="25" r="4.5" />
+            <circle cx="18" cy="25" r="4.5" />
+            <circle cx="84" cy="22" r="4.5" />
+            <circle cx="90" cy="27" r="4.5" />
+            <circle cx="78" cy="27" r="4.5" />
+            <circle cx="144" cy="20" r="4.5" />
+            <circle cx="150" cy="25" r="4.5" />
+            <circle cx="138" cy="25" r="4.5" />
+        </g>
+        <g fill="#ffd25a" stroke="#a8863a" stroke-width="1">
+            <circle cx="24" cy="24" r="2.5" />
+            <circle cx="84" cy="26" r="2.5" />
+            <circle cx="144" cy="24" r="2.5" />
+        </g>
+    </g>
+    <g>
+        <g fill="#f4efe2" stroke="#a8a290" stroke-width="1.2">
+            <circle cx="54" cy="12" r="3.6" />
+            <circle cx="60" cy="16" r="3.6" />
+            <circle cx="48" cy="16" r="3.6" />
+            <circle cx="54" cy="19" r="3.6" />
+            <circle cx="114" cy="10" r="3.6" />
+            <circle cx="120" cy="14" r="3.6" />
+            <circle cx="108" cy="14" r="3.6" />
+            <circle cx="114" cy="17" r="3.6" />
+        </g>
+        <g fill="#f2b84a">
+            <circle cx="54" cy="16" r="2" />
+            <circle cx="114" cy="14" r="2" />
+        </g>
+    </g>
+    <g fill="#a46ad0" stroke="#6a3a90" stroke-width="1">
+        <path d="M160 36 V20 M156 34 L160 26 L164 34" stroke="#6a3a90" stroke-width="1.5" fill="none" stroke-linecap="round" />
+        <ellipse cx="160" cy="22" rx="3" ry="6" />
+    </g>
+    <g>
+        <path d="M8 72 Q8 62 18 62 Q28 62 28 72Z" fill="#c8a06a" stroke="#7a5a2a" stroke-width="1.5" />
+        <path d="M10 66 H26" stroke="#7a5a2a" stroke-width="1" />
+        <path d="M13 63 Q14 56 18 54 M20 62 Q22 56 25 56" stroke="#5fa04a" stroke-width="2" fill="none" stroke-linecap="round" />
+    </g>
+    <g>
+        <path d="M168 72 L172 62 H178 L176 72Z" fill="#7a8a9a" stroke="#3a4654" stroke-width="1.2" stroke-linejoin="round" />
+        <path d="M168 66 L162 62" stroke="#3a4654" stroke-width="2" stroke-linecap="round" />
     </g>
 </svg>
