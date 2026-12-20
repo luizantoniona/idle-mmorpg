@@ -1,8 +1,8 @@
 <div class="game-layout">
-    <app-hub-scene [hotspots]="hotspots" [activity]="activity" [battle]="inCombat || screen === 'combat'"
+    <app-hub-scene [hotspots]="hotspots" [battle]="inCombat || screen === 'combat'"
         [backdrop]="hub?.scene?.layers ?? []" [hero]="hub?.scene?.hero ?? null"
         [appearance]="character?.appearance ?? null"
-        (hotspotSelected)="onHotspotSelected($event)" (activityStopped)="onIdleSelected()"></app-hub-scene>
+        (hotspotSelected)="onHotspotSelected($event)"></app-hub-scene>
 
     @if (inCombat || screen === 'combat') {
     <app-combat-scene [character]="character!" [combat]="combat" [lobby]="screen === 'combat'" [rooms]="combatRooms"
@@ -12,7 +12,11 @@
     <header class="hud">
         <app-stage-panel [character]="character!" [stage]="stage!" [hub]="hub"></app-stage-panel>
 
-        <app-character-data-panel class="vitals" [character]="character!"></app-character-data-panel>
+        <div class="status">
+            <app-character-data-panel [character]="character!"></app-character-data-panel>
+
+            <app-activity-bar [activity]="activity" (stopped)="onIdleSelected()"></app-activity-bar>
+        </div>
 
         <div class="account">
             <app-wallet [wallet]="character!.wallet"></app-wallet>

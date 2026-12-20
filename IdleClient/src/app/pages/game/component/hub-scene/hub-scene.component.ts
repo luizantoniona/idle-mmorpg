@@ -26,12 +26,6 @@ export type SceneHotspot = {
     scale: number;
 };
 
-/** Action in progress, shown as a progress bar over the character. */
-export type SceneActivity = {
-    label: string;
-    percent: number;
-};
-
 /** Position of the hero's feet in drawing coordinates. */
 export type ScenePoint = {
     x: number;
@@ -79,7 +73,7 @@ const DEFAULT_HERO: ScenePoint = { x: 400, y: 698 };
 
 /**
  * Hub scene drawn in a 1280 x 900 SVG: the backdrop layers, buildings and hero
- * ordered by their base, the front layers, markers and the current action bar. The art comes from the server
+ * ordered by their base, the front layers and the markers. The art comes from the server
  * through image ids (`backdrop` and the points' `art`). Each layer is centered on the scene and aligned to its floor,
  * so it can be wider than the scene; it shifts with the pointer by its `parallax`. A layer no wider than the scene
  * is mirrored to the sides, like the single background used to be.
@@ -97,14 +91,11 @@ const DEFAULT_HERO: ScenePoint = { x: 400, y: 698 };
 
 export class HubSceneComponent implements OnChanges {
     @Input() hotspots: SceneHotspot[] = [];
-    @Input() activity: SceneActivity | null = null;
     @Input() battle = false;
     @Input() appearance: CharacterAppearance | null = null;
     @Input() backdrop: HubSceneLayer[] = [];
     @Input() hero: ScenePoint | null = null;
     @Output() hotspotSelected = new EventEmitter<string>();
-    /** Emits when the player stops the current activity from its progress bar. */
-    @Output() activityStopped = new EventEmitter<void>();
 
     readonly sceneWidth = SCENE_WIDTH;
     readonly sceneHeight = SCENE_HEIGHT;

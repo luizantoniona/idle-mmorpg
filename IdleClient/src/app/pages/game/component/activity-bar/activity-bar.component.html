@@ -1,0 +1,18 @@
+@if (activity) {
+<div class="activity">
+    <div class="activity-text">
+        <span class="activity-label">{{ activity.label }}</span>
+        <strong>{{ activity.percent }}%</strong>
+        <button type="button" class="activity-stop" title="Stop and rest" aria-label="Stop the current activity"
+            (click)="stopped.emit()">
+            <svg class="stop-icon" viewBox="0 0 12 12" aria-hidden="true">
+                <rect x="1.5" y="1.5" width="9" height="9" rx="2" />
+            </svg>
+            <span>Stop</span>
+        </button>
+    </div>
+    <div class="activity-track">
+        <div class="activity-fill" [style.width.%]="activity.percent"></div>
+    </div>
+</div>
+}

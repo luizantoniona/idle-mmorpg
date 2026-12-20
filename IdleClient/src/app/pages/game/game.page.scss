@@ -25,7 +25,10 @@ $hub-card-width: 330px;
     }
 }
 
-.vitals {
+.status {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
     width: 100%;
     max-width: 520px;
     justify-self: center;

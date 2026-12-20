@@ -55,21 +55,6 @@
     <ng-container *ngTemplateOutlet="backdropLayer; context: { $implicit: layer }"></ng-container>
     }
 
-    @if (activity && !battle) {
-    <foreignObject x="290" y="408" width="220" height="64">
-        <div class="activity">
-            <div class="activity-text">
-                <span class="activity-label">{{ activity.label }}</span>
-                <strong>{{ activity.percent }}%</strong>
-                <button type="button" class="activity-stop" title="Stop and rest" (click)="activityStopped.emit()">Stop</button>
-            </div>
-            <div class="activity-track">
-                <div class="activity-fill" [style.width.%]="activity.percent"></div>
-            </div>
-        </div>
-    </foreignObject>
-    }
-
     @for (marker of battle ? [] : markers; track marker.hotspot.id) {
     <foreignObject class="hotspot-box" [attr.x]="markerX(marker)" [attr.y]="marker.y" [attr.width]="hotspotWidth"
         [attr.height]="hotspotHeight">

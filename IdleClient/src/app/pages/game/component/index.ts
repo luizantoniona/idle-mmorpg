@@ -1,4 +1,6 @@
 export { ActionChoicePopup } from "./action-choice/action-choice.popup";
+export { ActivityBarComponent } from "./activity-bar/activity-bar.component";
+export type { ActivityProgress } from "./activity-bar/activity-bar.component";
 export { CharacterDataPanel } from "./panel-character-data/character-data.panel";
 export { CharacterEquipmentPanel } from "./panel-character-equipment/character-equipment.panel";
 export { CharacterInventoryPanel } from "./panel-character-inventory/character-inventory.panel";
@@ -9,7 +11,7 @@ export { HeroPanel } from "./panel-hero/hero.panel";
 export { HotbarComponent } from "./hotbar/hotbar.component";
 export { HubPanel } from './panel-hub/hub.panel';
 export { HubSceneComponent } from "./hub-scene/hub-scene.component";
-export type { SceneActivity, SceneHotspot } from "./hub-scene/hub-scene.component";
+export type { SceneHotspot } from "./hub-scene/hub-scene.component";
 export { OptionsPanel } from "./panel-options/options.panel";
 export { SalonPanel } from "./panel-salon/salon.panel";
 export { ShopPanel } from "./panel-shop/shop.panel";

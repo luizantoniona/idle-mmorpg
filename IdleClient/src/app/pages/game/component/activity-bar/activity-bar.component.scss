@@ -1,0 +1,93 @@
+.activity {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px 16px;
+    color: var(--color-text);
+    background-color: var(--color-overlay);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    font-size: 13px;
+}
+
+.activity-text {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    strong {
+        color: var(--color-info);
+    }
+}
+
+.activity-label {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.activity-stop {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 28px;
+    padding: 4px 12px 4px 10px;
+    color: var(--color-negative);
+    background-color: color-mix(in srgb, var(--color-negative) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-negative) 55%, transparent);
+    border-radius: 999px;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+
+    &:hover,
+    &:focus-visible {
+        color: var(--color-bg);
+        background-color: var(--color-negative);
+        border-color: var(--color-negative);
+        outline: none;
+    }
+
+    &:focus-visible {
+        box-shadow: 0 0 0 2px var(--color-overlay), 0 0 0 4px var(--color-negative);
+    }
+
+    &:active {
+        transform: scale(0.94);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+
+        &:active {
+            transform: none;
+        }
+    }
+}
+
+.stop-icon {
+    width: 10px;
+    height: 10px;
+    fill: currentColor;
+}
+
+.activity-track {
+    height: 6px;
+    overflow: hidden;
+    background-color: var(--color-surface-sunken);
+    border-radius: 4px;
+}
+
+.activity-fill {
+    height: 100%;
+    background-color: var(--color-info);
+    transition: width 0.2s linear;
+}

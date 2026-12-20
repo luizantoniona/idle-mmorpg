@@ -3,11 +3,11 @@ import { Router } from "@angular/router";
 import { Subscription } from "rxjs";
 
 import {
-    ActionChoicePopup, CharacterDataPanel, CharacterEquipmentPanel, CharacterInventoryPanel,
+    ActionChoicePopup, ActivityBarComponent, CharacterDataPanel, CharacterEquipmentPanel, CharacterInventoryPanel,
     CharacterSkillsPanel, CombatSceneComponent, DockComponent, HeroPanel,
     HubPanel, HubSceneComponent, OptionsPanel, SalonPanel, ShopPanel, StagePanel, WalletComponent
 } from "./component";
-import type { SceneActivity, SceneHotspot } from "./component";
+import type { ActivityProgress, SceneHotspot } from "./component";
 
 import { ScreenComponent } from "../../component/ui";
 
@@ -26,6 +26,7 @@ import { GameScreen, SCREEN_TITLES } from "./game-screen";
     styleUrls: ["./game.page.scss"],
     imports: [
         ActionChoicePopup,
+        ActivityBarComponent,
         CharacterDataPanel,
         CharacterEquipmentPanel,
         CharacterInventoryPanel,
@@ -49,7 +50,7 @@ export class GamePage implements OnInit, OnDestroy {
     private websocketService = inject(WebsocketService);
 
     hotspots: SceneHotspot[] = [];
-    activity: SceneActivity | null = null;
+    activity: ActivityProgress | null = null;
     stage: Stage | null = null;
     worldMap: WorldMap | null = null;
     skillTrees: CharacterSkillTree[] = [];
@@ -345,7 +346,7 @@ export class GamePage implements OnInit, OnDestroy {
             .filter(hotspot => hotspot.available || !!hotspot.art);
     }
 
-    private buildActivity(): SceneActivity | null {
+    private buildActivity(): ActivityProgress | null {
         const actions = this.character?.actions;
 
         if (!actions?.currentAction || actions.currentAction.type === ActionType.IDLE || this.character?.combat?.inCombat) {
