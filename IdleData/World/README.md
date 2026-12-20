@@ -7,9 +7,11 @@ hubs are linked by routes.
 
 ## Structure
 
-- `world.json` – `{ "hubs": [ "dawnwick", "hollow_wood", ... ] }`. Only the
-  hubs listed here are loaded; a hub folder that is not listed stays on disk
-  unused. The starting hub is `characters.start.hub` in
+- `world.json` – `{ "map": { "width": 1500, "height": 1500 }, "hubs": [ "dawnwick",
+  "hollow_wood", ... ] }`. `map` is the size of the map plane (integers from 100
+  to 10000; each world, later each region, sets its own) and bounds the hub `map`
+  positions. Only the hubs listed here are loaded; a hub folder that is not
+  listed stays on disk unused. The starting hub is `characters.start.hub` in
   `Configuration/configuration.json`.
 - `hubs/<id>/hub.json` – one folder per hub; the folder name must be the hub
   `id`.
@@ -24,7 +26,13 @@ hubs are linked by routes.
     "description": "A quiet village at the edge of the Great Beacon's light.",
     "map": { "x": 300, "y": 320 },
     "scene": {
-        "background": "backgrounds/dawnwick.svg",
+        "layers": [
+            { "file": "art/sky.svg", "parallax": 0.1 },
+            { "file": "art/far.svg", "parallax": 0.25 },
+            { "file": "art/mid.svg", "parallax": 0.5 },
+            { "file": "art/ground.svg" },
+            { "file": "art/front.svg", "parallax": -0.8, "front": true }
+        ],
         "hero": { "x": 400, "y": 698 },
         "hotspots": [
             { "id": "training", "type": "TRAIN", "label": "Training Yard", "caption": "Train", "x": 213, "y": 656, "tone": "action", "art": "buildings/training_yard.svg", "scale": 1 },
@@ -45,8 +53,8 @@ hubs are linked by routes.
 
 - `id` – stable identifier (it will be stored in player saves).
 - `name`, `description` – presentation.
-- `map` – the position of the hub on the world map, integers `x` in `0..1000`
-  and `y` in `0..600`. Without it the hub is drawn in the center and the server
+- `map` – the position of the hub on the world map, integers `x` in
+  `0..map.width` and `y` in `0..map.height` of `world.json`. Without it the hub is drawn in the center and the server
   logs it at boot.
 - `scene.hotspots` – the clickable points drawn over the hub scene. Each has an
   `id` (unique in the hub), a `type` (see below), `label`, `caption`, a position
@@ -89,10 +97,25 @@ of that hub can sell back at the marked-up price.
 An activity hotspot only appears while the character has that action, so the
 hub must list the matching action in `actions`. A new type needs server code
 (`HotspotType`, `HotspotHelper`).
-- `scene.background` – optional SVG under `art/backgrounds/<name>.svg`.
+- `scene.layers` – optional list (at most 8) of backdrop layers, drawn **back to front**.
+  Each entry has `file` (SVG under the hub's own `art/<name>.svg`), `parallax` (optional,
+  `-1` to `1`, default `0`) and `front` (optional, default `false`). A `front` layer is drawn
+  over the buildings and the hero, the others behind them. `parallax` is how far the layer
+  shifts with the pointer (up to 60 units at `1`): positive layers (sky, far hills) follow the
+  pointer a little and feel distant, `0` stays put (put the ground the buildings stand on there,
+  or they drift off their spot), negative layers (foreground grass) go against the pointer and
+  feel close.
+  A layer is placed **centered on the scene and aligned to its floor** (the bottom edge), so it
+  may be wider than `1280`: the scene camera shows up to about 1700 units of width, more on
+  ultrawide screens, so make backdrop layers `2000 x 900` and keep the middle `1280` as the
+  playable area. A layer `1280` wide or less is mirrored to both sides instead (the old
+  single-background behavior), which repeats its shapes. The old `scene.background` is no
+  longer read (logged as obsolete).
 - `scene.hero` – optional `x`/`y` where the hero's feet stand (default
   `400, 698`).
-- Hotspot `art` – optional SVG under `art/buildings/<name>.svg`, and `scale`
+- Hotspot `art` – optional SVG, either shared (`buildings/<name>.svg`, in the world's
+  `buildings/` folder, used by many hubs) or only for this hub (`art/<name>.svg`, in the
+  hub's own folder), and `scale`
   (default `1`, from `0.25` to `4`). With `art`, `x`/`y` is the
   **bottom-center** of the building; without it, the center of the marker.
   The building is drawn with the `width` x `height` of the SVG root, times
@@ -100,14 +123,19 @@ hub must list the matching action in `actions`. A new type needs server code
 
 ### Hub art
 
-Art files live in the shared library `art/` (one file can serve many hubs).
-Names are `snake_case` (`a-z`, `0-9`, `_`) with the `.svg` extension; the
-server publishes them as images `bg-<name>` and `bld-<name>`. An invalid art
+Art lives in two places. **Backdrop layers** (and any building only that hub uses) sit in
+the hub's own folder, `hubs/<hub>/art/`, next to its `hub.json` and `stages/`, so a hub is
+self-contained. **Shared buildings** (one file serving many hubs, like the arena gate or the
+signpost) sit in `buildings/` at the world root. A backdrop layer can only come from the hub's
+own `art/`. Names are `snake_case` (`a-z`, `0-9`, `_`) with the `.svg` extension; the
+server publishes them as images `bg-<hub>-<name>` (layer), `bld-<hub>-<name>` (hub's own
+building) and `bld-<name>` (shared building). An invalid art
 is dropped and the hub loads without it (logged at boot): missing file, not an
 `.svg`, `<script`, `<foreignObject`, `data:` or an external `href`, `scale` out
 of range, `x`/`y` outside `0..1280` x `0..900`. It only warns about a root
 without `width`/`height`/`viewBox`, `<text` or `<image`, and about size above
-the budget (background 60 KB, building 8 KB, whole hub 120 KB).
+the budget (each backdrop layer 60 KB, building 8 KB, whole hub 120 KB, layers included).
+A parallax outside `-1..1` or an invalid layer entry is skipped.
 - `actions` – the actions available in this hub and their options (schema in
   `Action/README.md`). A hub without `actions` offers none.
 - `stages` – stage files of the hub, relative to the hub folder and written

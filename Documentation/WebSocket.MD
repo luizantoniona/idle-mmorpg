@@ -318,12 +318,14 @@ Each character is in one hub (a city) and has its own stage progress per hub. Hu
 
 Server → Client:
 
-- **HUB** – the current hub: `{ "hub": { "id", "name", "description", "scene", "hotspots" } }`. Sent on entering the world and after travelling. `scene` is optional and may hold `background` (an image id such as `bg-main_city`) and `hero` (`{ "x", "y" }`, where the hero's feet stand). Each hotspot is a clickable point of the hub scene: `{ "id", "type", "label", "caption", "x", "y", "tone" }`. `type` is one of `TRAIN`, `MINING`, `WOODCUTTING`, `FISHING`, `HERBALISM` (activities), `COMBAT`, `MAP`, `HERO` or `BAG` (screens). The server also derives from it either `actionType` (an action type; show the hotspot only while the character has that action) or `screen` (`combat`, `map`, `hero` or `bag`). A hotspot may also carry `art` (an image id such as `bld-copper_mine`) and `scale`; then `x`/`y` is the bottom-center of that building in the 1280 x 900 scene, otherwise it is the center of the marker. Image ids are fetched with `GET /image/{id}` and are SVG files.
+- **HUB** – the current hub: `{ "hub": { "id", "name", "description", "scene", "hotspots" } }`. Sent on entering the world and after travelling. `scene` is optional and may hold `layers` (the backdrop, back to front: `[ { "image", "parallax", "front" } ]`, each `image` an id such as `bg-dawnwick_sky`; `front` layers are drawn over the buildings and the hero, `parallax` from `-1` to `1` is how far the layer follows the pointer) and `hero` (`{ "x", "y" }`, where the hero's feet stand). Each hotspot is a clickable point of the hub scene: `{ "id", "type", "label", "caption", "x", "y", "tone" }`. `type` is one of `TRAIN`, `MINING`, `WOODCUTTING`, `FISHING`, `HERBALISM` (activities), `COMBAT`, `MAP`, `HERO` or `BAG` (screens). The server also derives from it either `actionType` (an action type; show the hotspot only while the character has that action) or `screen` (`combat`, `map`, `hero` or `bag`). A hotspot may also carry `art` (an image id such as `bld-copper_mine`) and `scale`; then `x`/`y` is the bottom-center of that building in the 1280 x 900 scene, otherwise it is the center of the marker. Image ids are fetched with `GET /image/{id}` and are SVG files.
 - **WORLD_MAP** – the hubs the character has discovered (unlocked, or linked to an unlocked hub) and the links between them. Each hub has `completed`: the character has finished every stage the hub has *now* (it turns `false` again if a stage is added later). Sent on entering the world, after travelling or unlocking, and as the answer to `WORLD_MAP_GET`:
 ```json
 {
   "type": "WORLD_MAP",
   "payload": {
+    "width": 1500,
+    "height": 1500,
     "hubs": [
       {
         "id": "lantern_crossroads",
@@ -348,7 +350,7 @@ Server → Client:
 }
 ```
 
-`x`/`y` are positions in a 1000 x 600 plane. `current` marks the character's hub; `adjacent` tells whether the hub is linked to it (only linked hubs can be unlocked or travelled to). `features` lists the hotspot types of the hub worth showing on the map, to draw icons: the activities (`TRAIN`, `MINING`, `WOODCUTTING`, `FISHING`, `HERBALISM`, `COMBAT`), `SALON` and `MERCHANT`, once each. `unlock` is present only while the hub is locked; `requires[].met` tells whether that stage is already completed.
+`width` and `height` are the size of the map plane (it differs per world), and `x`/`y` are positions inside it. `current` marks the character's hub; `adjacent` tells whether the hub is linked to it (only linked hubs can be unlocked or travelled to). `features` lists the hotspot types of the hub worth showing on the map, to draw icons: the activities (`TRAIN`, `MINING`, `WOODCUTTING`, `FISHING`, `HERBALISM`, `COMBAT`), `SALON` and `MERCHANT`, once each. `unlock` is present only while the hub is locked; `requires[].met` tells whether that stage is already completed.
 
 Client → Server:
 
