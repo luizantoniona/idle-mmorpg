@@ -1,0 +1,35 @@
+{
+    "id": "port_bay",
+    "name": "Port Bay",
+    "description": "A great harbour on the north-eastern coast, and the only place where ships leave for other lands. Captains here pay well for anyone who can face what waits beyond the light.",
+    "unlock": {
+        "minLevel": 10,
+        "requires": [
+            { "hub": "lumenhold", "stage": 2 }
+        ],
+        "cost": [
+            { "type": "CURRENCY_BASE", "amount": 100 }
+        ]
+    },
+    "map": { "x": 1462, "y": 332 },
+    "scene": {
+        "hero": { "x": 400, "y": 698 },
+        "hotspots": [
+            { "id": "docks", "type": "FISHING", "label": "Deep Water Docks", "caption": "Fish", "x": 300, "y": 656, "tone": "action", "art": "buildings/fishing_dock.svg", "scale": 1.3 },
+            { "id": "quay", "type": "COMBAT", "label": "Quayside Brawl", "caption": "Combat", "x": 720, "y": 656, "tone": "danger", "art": "art/quay_brawl.svg", "scale": 1 },
+            { "id": "signpost", "type": "MAP", "label": "Harbour Signpost", "caption": "Travel", "x": 1020, "y": 656, "tone": "action", "art": "buildings/signpost.svg", "scale": 1.1 }
+        ]
+    },
+    "actions": [
+        {
+            "id": "FISHING",
+            "options": [
+                { "minSkillLevel": 0, "duration": 8, "experience": 3, "item": "fish_saltfin", "description": "Fish the deep water" }
+            ]
+        }
+    ],
+    "stages": [
+        "stages/1",
+        "stages/2"
+    ]
+}

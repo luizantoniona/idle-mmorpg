@@ -1,0 +1,27 @@
+{
+    "id": "serpent_lair",
+    "name": "Serpent's Lair",
+    "description": "The crossing to the next land. A marsh road runs along the cliffs to a sea cave, and whatever coils inside decides who may sail on.",
+    "unlock": {
+        "minLevel": 15,
+        "requires": [
+            { "hub": "port_bay", "stage": 2 }
+        ],
+        "cost": [
+            { "type": "CURRENCY_BASE", "amount": 150 }
+        ]
+    },
+    "map": { "x": 1741, "y": 35 },
+    "scene": {
+        "hero": { "x": 400, "y": 698 },
+        "hotspots": [
+            { "id": "road", "type": "COMBAT", "label": "Marsh Road", "caption": "Combat", "x": 640, "y": 656, "tone": "danger", "art": "art/marsh_arch.svg", "scale": 1 },
+            { "id": "signpost", "type": "MAP", "label": "Cliff Signpost", "caption": "Travel", "x": 1020, "y": 656, "tone": "action", "art": "buildings/signpost.svg", "scale": 1.0 }
+        ]
+    },
+    "stages": [
+        "stages/1",
+        "stages/2",
+        "stages/3"
+    ]
+}

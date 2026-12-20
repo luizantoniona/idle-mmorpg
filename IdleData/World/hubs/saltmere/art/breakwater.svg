@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="180" viewBox="0 0 280 180">
+    <style>
+        .claw { animation: claw 2.6s ease-in-out infinite alternate; }
+        @keyframes claw { to { transform: rotate(-6deg); } }
+        @media (prefers-reduced-motion: reduce) { * { animation: none; } }
+    </style>
+    <path d="M8 180 Q16 124 60 100 Q100 60 140 56 Q190 62 220 104 Q262 128 272 180Z" fill="#8a96a0" stroke="#4a5660" stroke-width="3.5" stroke-linejoin="round" />
+    <g fill="#a4b0ba" stroke="#4a5660" stroke-width="2">
+        <path d="M22 176 Q28 146 58 138 Q72 160 68 178Z" />
+        <path d="M208 178 Q210 148 236 134 Q256 150 254 178Z" />
+        <path d="M88 84 Q110 66 136 72 Q126 94 100 98Z" />
+        <path d="M164 80 Q190 70 206 94 Q188 106 164 98Z" />
+    </g>
+    <g fill="#dfe4e0">
+        <circle cx="40" cy="156" r="3" />
+        <circle cx="48" cy="166" r="2.4" />
+        <circle cx="232" cy="150" r="3" />
+        <circle cx="100" cy="88" r="2.4" />
+        <circle cx="182" cy="92" r="2.4" />
+    </g>
+    <path d="M92 180 V120 Q140 52 188 120 V180Z" fill="#0b0e10" stroke="#d4af37" stroke-width="4.5" stroke-linejoin="round" />
+    <path d="M102 180 V126 Q140 70 178 126 V180Z" fill="#05070a" />
+    <g class="claw" style="transform-origin: 110px 150px">
+        <path d="M108 160 Q96 140 100 124 Q108 128 112 140 Q116 128 124 130 Q122 148 120 160Z" fill="#e0603a" stroke="#7a2a18" stroke-width="2" />
+    </g>
+    <g class="claw" style="transform-origin: 170px 150px">
+        <path d="M172 160 Q184 140 180 124 Q172 128 168 140 Q164 128 156 130 Q158 148 160 160Z" fill="#e0603a" stroke="#7a2a18" stroke-width="2" />
+    </g>
+    <g fill="#ffd25a">
+        <circle cx="132" cy="162" r="2.6" />
+        <circle cx="148" cy="162" r="2.6" />
+    </g>
+    <g fill="#e0603a">
+        <ellipse cx="22" cy="178" rx="12" ry="5" />
+        <ellipse cx="258" cy="178" rx="12" ry="5" />
+    </g>
+</svg>

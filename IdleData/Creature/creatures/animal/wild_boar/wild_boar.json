@@ -1,7 +1,7 @@
 {
     "id": "wild_boar",
     "name": "Wild Boar",
-    "description": "A tusked boar that has grown bolder since the lantern dimmed.",
+    "description": "A tusked boar that raids the fields around Dawnwick.",
     "size": "medium",
     "art": {
         "viewBox": [ -50, -58, 100, 58 ],

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="180" viewBox="0 0 260 180">
+    <style>
+        .lamp { animation: lamp 2.2s ease-in-out infinite alternate; }
+        @keyframes lamp { to { opacity: 0.5; } }
+        @media (prefers-reduced-motion: reduce) { * { animation: none; } }
+    </style>
+    <path d="M4 180 Q10 112 56 88 Q92 30 130 28 Q170 30 204 88 Q250 112 256 180Z" fill="#6e655a" stroke="#453e35" stroke-width="3" stroke-linejoin="round" />
+    <g fill="#857b6e" stroke="#453e35" stroke-width="2">
+        <path d="M22 172 Q28 138 58 128 Q72 150 68 174Z" />
+        <path d="M196 174 Q198 142 224 128 Q244 146 240 174Z" />
+        <path d="M88 64 Q108 46 132 52 Q124 76 98 80Z" />
+        <path d="M156 60 Q182 52 196 76 Q180 90 156 82Z" />
+    </g>
+    <g fill="#b9742f">
+        <circle cx="46" cy="150" r="3" />
+        <circle cx="214" cy="104" r="3" />
+        <circle cx="104" cy="70" r="2.5" />
+        <circle cx="176" cy="74" r="2.5" />
+    </g>
+    <path d="M84 180 V100 Q130 40 176 100 V180Z" fill="#0b0e10" stroke="#d4af37" stroke-width="4" stroke-linejoin="round" />
+    <path d="M94 180 V108 Q130 58 166 108 V180Z" fill="#05070a" />
+    <rect x="76" y="92" width="108" height="12" rx="2" fill="#7a4f2e" stroke="#3a2418" stroke-width="2" />
+    <rect x="80" y="96" width="12" height="84" fill="#8a5a36" stroke="#3a2418" stroke-width="2" />
+    <rect x="168" y="96" width="12" height="84" fill="#8a5a36" stroke="#3a2418" stroke-width="2" />
+    <path d="M130 104 V114" stroke="#3a2a1a" stroke-width="2" />
+    <circle class="lamp" cx="130" cy="124" r="14" fill="#ffd25a" opacity="0.3" />
+    <rect x="124" y="114" width="12" height="14" rx="2" fill="#ffd25a" stroke="#3a2a1a" stroke-width="2" />
+    <path d="M110 180 L118 150 M150 180 L142 150" stroke="#8a8f96" stroke-width="3" />
+    <path d="M112 164 H148 M115 174 H145" stroke="#8a8f96" stroke-width="2" />
+    <g fill="#e8903a">
+        <circle cx="122" cy="146" r="2.6" />
+        <circle cx="138" cy="146" r="2.6" />
+    </g>
+    <g>
+        <path d="M188 176 L192 150 H234 L238 176Z" fill="#5a5f66" stroke="#2e3236" stroke-width="2" stroke-linejoin="round" />
+        <g fill="#b9742f" stroke="#7a4a1a" stroke-width="1.5">
+            <circle cx="202" cy="148" r="6" />
+            <circle cx="216" cy="146" r="7" />
+            <circle cx="228" cy="149" r="5" />
+        </g>
+        <circle cx="198" cy="178" r="4" fill="#2e3236" />
+        <circle cx="230" cy="178" r="4" fill="#2e3236" />
+    </g>
+</svg>

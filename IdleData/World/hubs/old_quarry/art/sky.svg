@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="900" viewBox="0 0 2000 900">
+    <style>
+        .cloud { animation: cloud 80s ease-in-out infinite alternate; }
+        .bird { animation: bird 18s ease-in-out infinite alternate; }
+        @keyframes cloud { to { transform: translateX(110px); } }
+        @keyframes bird { to { transform: translate(-150px, -16px); } }
+        @media (prefers-reduced-motion: reduce) { * { animation: none; } }
+    </style>
+    <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#6aa6dc" />
+            <stop offset="0.5" stop-color="#b6d4ec" />
+            <stop offset="0.85" stop-color="#eef0e6" />
+            <stop offset="1" stop-color="#fbf0d4" />
+        </linearGradient>
+        <radialGradient id="sun">
+            <stop offset="0" stop-color="#ffffff" />
+            <stop offset="0.25" stop-color="#fffbe6" stop-opacity="0.8" />
+            <stop offset="1" stop-color="#fffbe6" stop-opacity="0" />
+        </radialGradient>
+    </defs>
+
+    <rect width="2000" height="900" fill="url(#sky)" />
+    <circle cx="1180" cy="170" r="330" fill="url(#sun)" />
+
+    <g class="cloud" fill="#ffffff" opacity="0.6">
+        <ellipse cx="420" cy="200" rx="150" ry="14" />
+        <ellipse cx="540" cy="186" rx="80" ry="10" />
+        <ellipse cx="1500" cy="260" rx="170" ry="12" />
+        <ellipse cx="1620" cy="246" rx="86" ry="9" />
+    </g>
+    <g fill="#ffffff" opacity="0.35">
+        <ellipse cx="900" cy="420" rx="240" ry="9" />
+        <ellipse cx="200" cy="450" rx="160" ry="8" />
+    </g>
+
+    <g class="bird" stroke="#4a5568" stroke-width="2" fill="none">
+        <path d="M1500 130 q8 -8 16 0 q8 -8 16 0" />
+        <path d="M1546 150 q6 -6 12 0 q6 -6 12 0" />
+    </g>
+</svg>

@@ -1,0 +1,12 @@
+{
+    "level": 1,
+    "creatures": [
+        { "id": "quarry_beetle", "amount": 3 }
+    ],
+    "objectives": [
+        { "type": "KILL", "target": "quarry_beetle", "amount": 12 }
+    ],
+    "rewards": [
+        { "type": "CURRENCY_BASE", "amount": 50 }
+    ]
+}

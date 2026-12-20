@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="900" viewBox="0 0 2000 900">
+    <style>
+        .beam { animation: beam 7s ease-in-out infinite alternate; }
+        .fog { animation: fog 40s ease-in-out infinite alternate; }
+        .fog-slow { animation: fog 60s ease-in-out infinite alternate; }
+        .ripple { animation: ripple 5s ease-in-out infinite alternate; }
+        @keyframes beam { to { opacity: 0.25; } }
+        @keyframes fog { to { transform: translateX(140px); } }
+        @keyframes ripple { to { opacity: 0.15; } }
+        @media (prefers-reduced-motion: reduce) { * { animation: none; } }
+    </style>
+    <defs>
+        <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#a8dce0" />
+            <stop offset="1" stop-color="#4a9ab0" />
+        </linearGradient>
+        <linearGradient id="light" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0" stop-color="#fff6d0" stop-opacity="0.7" />
+            <stop offset="1" stop-color="#fff3b0" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#eef0ee" stop-opacity="0.9" />
+            <stop offset="1" stop-color="#eef0ee" stop-opacity="0" />
+        </linearGradient>
+    </defs>
+
+    <g transform="translate(360 0)">
+        <rect x="-360" y="430" width="2000" height="230" fill="url(#sea)" />
+
+        <path fill="#a4b4c2" opacity="0.8" d="M-360 432 Q-240 400 -120 428 T200 430 L260 424 Q330 410 420 430 T700 432 T1100 428 T1400 426 Q1500 404 1640 430 V446 H-360Z" />
+        <path fill="#8ea2b4" opacity="0.7" d="M820 436 Q900 408 980 436Z" />
+
+        <path class="beam" d="M1218 470 L1208 20 H1234 L1224 470Z" fill="url(#light)" opacity="0.5" />
+
+        <g fill="#f4f6f4">
+            <path d="M330 440 L330 404 L352 438Z" />
+            <path d="M360 440 L360 410 L376 438Z" />
+            <rect x="326" y="438" width="52" height="5" />
+            <path d="M880 442 L880 416 L898 440Z" />
+            <rect x="874" y="440" width="34" height="4" />
+            <path d="M1380 438 L1380 400 L1404 436Z" />
+            <rect x="1374" y="436" width="46" height="5" />
+        </g>
+
+        <g class="ripple" stroke="#ffffff" stroke-width="2" fill="none" opacity="0.5">
+            <path d="M60 480 q30 -6 60 0 q30 6 60 0" />
+            <path d="M520 520 q40 -8 80 0 q40 8 80 0" />
+            <path d="M1020 500 q36 -7 72 0 q36 7 72 0" />
+            <path d="M1380 540 q40 -8 80 0 q40 8 80 0" />
+            <path d="M260 560 q36 -7 72 0 q36 7 72 0" />
+        </g>
+
+        <g class="fog" fill="#f4f6f4" opacity="0.7">
+            <ellipse cx="100" cy="470" rx="320" ry="26" />
+            <ellipse cx="900" cy="462" rx="380" ry="22" />
+            <ellipse cx="1500" cy="474" rx="300" ry="26" />
+        </g>
+        <g class="fog-slow" fill="#f4f6f4" opacity="0.5">
+            <ellipse cx="500" cy="500" rx="340" ry="30" />
+            <ellipse cx="1220" cy="510" rx="320" ry="28" />
+        </g>
+        <rect x="-360" y="430" width="2000" height="80" fill="url(#haze)" opacity="0.6" />
+    </g>
+</svg>

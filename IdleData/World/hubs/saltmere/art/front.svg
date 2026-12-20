@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="900" viewBox="0 0 2000 900">
+    <style>
+        .fog { animation: fog 30s ease-in-out infinite alternate; }
+        .fog-slow { animation: fog 46s ease-in-out infinite alternate; }
+        .sway { animation: sway 5s ease-in-out infinite alternate; transform-origin: 0 0; }
+        @keyframes fog { to { transform: translateX(160px); opacity: 0.2; } }
+        @keyframes sway { to { transform: rotate(2.5deg); } }
+        @media (prefers-reduced-motion: reduce) { * { animation: none; } }
+    </style>
+    <g transform="translate(360 0)">
+        <g>
+            <g fill="#2f6a38" stroke="#1f4a28" stroke-width="2.5" stroke-linejoin="round">
+                <path d="M-340 -10 Q-250 20 -150 120 Q-220 70 -300 70 Q-250 110 -230 180 Q-300 100 -340 90Z" />
+                <path d="M-340 -10 Q-230 -20 -90 40 Q-170 30 -240 20 Q-170 60 -150 100 Q-230 40 -340 30Z" />
+            </g>
+            <g fill="#4a9a4a">
+                <path d="M-330 0 Q-250 26 -196 100 Q-250 56 -310 50Z" opacity="0.8" />
+            </g>
+            <g fill="#2f6a38" stroke="#1f4a28" stroke-width="2.5" stroke-linejoin="round">
+                <path d="M1640 -10 Q1550 20 1450 120 Q1520 70 1600 70 Q1550 110 1530 180 Q1600 100 1640 90Z" />
+                <path d="M1640 -10 Q1530 -20 1390 40 Q1470 30 1540 20 Q1470 60 1450 100 Q1530 40 1640 30Z" />
+            </g>
+            <g fill="#6a4a2a" stroke="#3a2a18" stroke-width="2">
+                <circle cx="-300" cy="40" r="16" />
+                <circle cx="-270" cy="56" r="15" />
+                <circle cx="1600" cy="40" r="16" />
+                <circle cx="1568" cy="58" r="15" />
+            </g>
+        </g>
+        <g>
+            <path d="M-330 900 V560 M-190 900 V584" stroke="#4a3a2c" stroke-width="12" stroke-linecap="round" />
+            <g class="sway">
+                <path d="M-330 566 Q-262 640 -190 590 V720 Q-262 780 -330 724Z" fill="none" stroke="#2f3a44" stroke-width="3" />
+                <path d="M-330 600 Q-262 670 -190 624 M-330 640 Q-262 710 -190 662 M-330 680 Q-262 750 -190 700 M-310 570 V740 M-286 580 V752 M-262 592 V762 M-238 596 V756 M-214 592 V734" stroke="#2f3a44" stroke-width="2" fill="none" opacity="0.8" />
+                <g fill="#aebcc8">
+                    <ellipse cx="-290" cy="660" rx="4" ry="9" />
+                    <ellipse cx="-246" cy="700" rx="4" ry="9" />
+                </g>
+            </g>
+        </g>
+
+        <g>
+            <rect x="1360" y="810" width="56" height="48" rx="3" fill="#8a6a44" stroke="#3a2a1c" stroke-width="2.5" />
+            <path d="M1360 826 H1416 M1388 810 V858" stroke="#5a4028" stroke-width="2" />
+            <rect x="1424" y="824" width="44" height="34" rx="3" fill="#7a5a3a" stroke="#3a2a1c" stroke-width="2.5" />
+            <path d="M1496 858 V780 H1514 V858Z" fill="#4a5a68" stroke="#1f2a34" stroke-width="2.5" />
+            <path d="M1496 800 H1514 M1496 824 H1514" stroke="#1f2a34" stroke-width="2.5" />
+            <circle cx="1560" cy="842" r="22" fill="none" stroke="#6b5a48" stroke-width="7" />
+            <circle cx="1560" cy="842" r="12" fill="none" stroke="#6b5a48" stroke-width="6" />
+            <path d="M1490 780 q14 -10 28 0 M1552 818 q10 -10 20 0" stroke="#f4f6f4" stroke-width="5" fill="none" stroke-linecap="round" />
+            <path d="M1500 780 q-8 -6 -2 -14 q8 -2 14 4 l12 -2 q-10 8 -24 12Z" fill="#f4f6f4" stroke="#8a96a0" stroke-width="1.5" />
+            <circle cx="1504" cy="772" r="1.6" fill="#2a2a2a" />
+            <path d="M1496 774 l-8 2 l8 3Z" fill="#e8a83a" />
+        </g>
+
+        <g class="fog" fill="#f4f6f4" opacity="0.28">
+            <ellipse cx="200" cy="820" rx="300" ry="30" />
+            <ellipse cx="1000" cy="860" rx="360" ry="30" />
+        </g>
+        <g class="fog-slow" fill="#f4f6f4" opacity="0.2">
+            <ellipse cx="600" cy="790" rx="320" ry="26" />
+            <ellipse cx="1360" cy="800" rx="280" ry="26" />
+        </g>
+    </g>
+</svg>

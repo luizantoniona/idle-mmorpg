@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="900" viewBox="0 0 2000 900">
+    <style>
+        .beam { animation: beam 7s ease-in-out infinite alternate; }
+        @keyframes beam { to { opacity: 0.2; } }
+        @media (prefers-reduced-motion: reduce) { * { animation: none; } }
+    </style>
+    <defs>
+        <linearGradient id="light" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0" stop-color="#fff3b0" stop-opacity="0.7" />
+            <stop offset="1" stop-color="#fff3b0" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f7b878" stop-opacity="0" />
+            <stop offset="1" stop-color="#f7b878" stop-opacity="0.5" />
+        </linearGradient>
+    </defs>
+
+    <g transform="translate(360 0)">
+        <path fill="#9a8fa0" opacity="0.75" d="M-360 500 q55 -75 110 0 q50 -60 100 0 q60 -85 120 0 q45 -55 90 0 q55 -70 110 0 q65 -90 130 0 q50 -60 100 0 q55 -75 110 0 q60 -80 120 0 q45 -55 90 0 q55 -70 110 0 q50 -65 100 0 q60 -85 120 0 q55 -70 110 0 q50 -60 100 0 q60 -80 120 0 q55 -75 110 0 q45 -55 90 0 q60 -80 120 0 V620 H-360Z" />
+
+        <path class="beam" d="M1148 540 L1134 0 H1166 L1152 540Z" fill="url(#light)" opacity="0.5" />
+
+        <path fill="#6f7f86" opacity="0.85" d="M-400 540 q60 -80 120 0 q45 -55 90 0 q55 -75 110 0 q50 -65 100 0 q65 -85 130 0 q55 -60 110 0 q50 -70 100 0 q60 -85 120 0 q45 -55 90 0 q55 -75 110 0 q50 -60 100 0 q60 -80 120 0 q55 -65 110 0 q50 -70 100 0 q60 -85 120 0 q45 -55 90 0 q55 -70 110 0 q60 -80 120 0 V640 H-400Z" />
+        <path fill="#4f6a66" d="M-330 580 q55 -75 110 0 q50 -60 100 0 q60 -80 120 0 q45 -50 90 0 q55 -70 110 0 q65 -85 130 0 q50 -55 100 0 q55 -70 110 0 q60 -75 120 0 q45 -50 90 0 q55 -65 110 0 q50 -60 100 0 q60 -80 120 0 q55 -65 110 0 q50 -55 100 0 q60 -75 120 0 q55 -70 110 0 q45 -50 90 0 V660 H-330Z" />
+
+        <rect x="-360" y="470" width="2000" height="190" fill="url(#haze)" />
+    </g>
+</svg>

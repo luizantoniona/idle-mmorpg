@@ -4,7 +4,7 @@
         {
             "id": "fish_trout",
             "name": "Pond Trout",
-            "description": "A silver trout from Mirror Pond. Good eating once cooked.",
+            "description": "A silver trout from a clear pool. Good eating once cooked.",
             "icon": "fish_trout.svg",
             "price": 2
         },

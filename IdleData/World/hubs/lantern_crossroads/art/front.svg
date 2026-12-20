@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="900" viewBox="0 0 2000 900">
+    <style>
+        .fly { animation: fly 8s ease-in-out infinite alternate; }
+        .fly-slow { animation: fly 13s ease-in-out infinite alternate; }
+        @keyframes fly { to { transform: translate(44px, -30px); opacity: 0.25; } }
+        @media (prefers-reduced-motion: reduce) { * { animation: none; } }
+    </style>
+    <g transform="translate(360 0)">
+        <g>
+            <path d="M-340 900 V640 L-326 610 L-308 640 V900Z" fill="#10141e" />
+            <path d="M-290 900 Q-286 800 -270 770 Q-258 820 -250 780 Q-236 830 -224 790 Q-214 850 -200 900Z" fill="#16262c" />
+            <path d="M-170 900 Q-160 840 -146 810 Q-138 850 -126 820 Q-114 864 -100 900Z" fill="#16262c" />
+        </g>
+        <g>
+            <path d="M1420 840 H1640 M1420 872 H1640" stroke="#1c1824" stroke-width="8" />
+            <path d="M1450 900 V820 M1520 900 V818 M1590 900 V820" stroke="#1c1824" stroke-width="12" />
+            <path d="M1380 900 Q1384 830 1404 800 Q1416 846 1426 814 Q1440 860 1452 900Z" fill="#16262c" />
+        </g>
+        <g fill="#16262c">
+            <path d="M200 900 Q210 860 224 836 Q230 868 242 844 Q254 878 266 900Z" />
+            <path d="M980 900 Q992 856 1006 832 Q1012 866 1024 842 Q1036 880 1048 900Z" />
+        </g>
+
+        <g fill="#fff2a0">
+            <circle class="fly" cx="60" cy="760" r="3" />
+            <circle class="fly-slow" cx="420" cy="800" r="3.4" />
+            <circle class="fly" cx="760" cy="760" r="3" />
+            <circle class="fly-slow" cx="1160" cy="790" r="3.2" />
+            <circle class="fly" cx="1380" cy="740" r="3" />
+            <circle class="fly-slow" cx="-120" cy="780" r="3" />
+            <circle class="fly" cx="620" cy="840" r="2.6" />
+        </g>
+    </g>
+</svg>

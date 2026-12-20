@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="900" viewBox="0 0 2000 900">
+    <style>
+        .sheen { animation: sheen 6s ease-in-out infinite alternate; }
+        @keyframes sheen { to { opacity: 0.25; } }
+        @media (prefers-reduced-motion: reduce) { * { animation: none; } }
+    </style>
+    <defs>
+        <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#bfb28f" />
+            <stop offset="0.18" stop-color="#d2c6a4" />
+            <stop offset="1" stop-color="#eadfc2" />
+        </linearGradient>
+        <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#eef0ee" stop-opacity="0.25" />
+            <stop offset="0.4" stop-color="#eef0ee" stop-opacity="0" />
+            <stop offset="1" stop-color="#6a5a3a" stop-opacity="0.18" />
+        </linearGradient>
+        <g id="shell">
+            <path d="M0 0 q8 -10 16 0 q-8 6 -16 0Z" fill="#f4ece0" stroke="#c8b898" stroke-width="1.5" />
+            <path d="M8 -8 V0 M3 -6 L6 0 M13 -6 L10 0" stroke="#c8b898" stroke-width="1" />
+        </g>
+        <g id="star">
+            <path d="M0 -12 L3 -4 L12 -4 L5 2 L8 11 L0 5 L-8 11 L-5 2 L-12 -4 L-3 -4Z" fill="#e0703a" stroke="#a84a22" stroke-width="1.5" stroke-linejoin="round" />
+        </g>
+        <g id="weed">
+            <path d="M0 0 q-10 -8 -4 -18 q8 -8 2 -18 M0 0 q8 -10 14 -8 q6 6 4 14" stroke="#4a6a3a" stroke-width="3.5" fill="none" stroke-linecap="round" />
+        </g>
+    </defs>
+
+    <g transform="translate(360 0)">
+        <path d="M-360 656 Q640 640 1640 656 V900H-360Z" fill="url(#sand)" />
+        <path d="M-360 656 Q640 640 1640 656 V900H-360Z" fill="url(#shade)" />
+        <path d="M-360 656 Q640 640 1640 656" fill="none" stroke="#a89c80" stroke-width="3" opacity="0.7" />
+
+        <g class="sheen" fill="#c8d6e0" opacity="0.5">
+            <ellipse cx="300" cy="668" rx="280" ry="7" />
+            <ellipse cx="1000" cy="666" rx="360" ry="7" />
+            <ellipse cx="1500" cy="670" rx="200" ry="6" />
+        </g>
+
+        <path d="M-360 680 Q-100 672 220 684 Q640 694 1000 684 Q1300 676 1640 690 V736 Q1300 722 1000 730 Q640 740 220 730 Q-100 718 -360 728Z" fill="#8a7358" />
+        <path d="M-360 680 Q-100 672 220 684 Q640 694 1000 684 Q1300 676 1640 690" fill="none" stroke="#b09a78" stroke-width="3" />
+        <g stroke="#5f4c38" stroke-width="2" opacity="0.8" fill="none">
+            <path d="M-360 702 Q-100 694 220 706 Q640 716 1000 706 Q1300 698 1640 712" />
+            <path d="M-300 680 V728 M-200 678 V726 M-100 676 V724 M0 678 V726 M100 680 V728 M200 684 V730 M300 686 V732 M400 688 V734 M500 690 V736 M600 692 V738 M700 692 V738 M800 690 V736 M900 688 V734 M1000 684 V730 M1100 682 V728 M1200 680 V726 M1300 680 V726 M1400 682 V728 M1500 686 V732 M1600 690 V736" />
+        </g>
+        <g fill="#4a3a28">
+            <rect x="-240" y="726" width="10" height="16" />
+            <rect x="260" y="730" width="10" height="16" />
+            <rect x="760" y="738" width="10" height="16" />
+            <rect x="1260" y="724" width="10" height="16" />
+        </g>
+
+        <g transform="translate(340 0)">
+            <path d="M-330 800 Q-330 754 -240 750 Q-140 754 -140 800Z" fill="#4a6a8a" stroke="#1f3040" stroke-width="3" />
+            <path d="M-330 800 H-140" stroke="#1f3040" stroke-width="3" />
+            <path d="M-320 784 H-150" stroke="#7aa0c0" stroke-width="3" opacity="0.7" />
+            <path d="M-240 750 V800" stroke="#1f3040" stroke-width="2" opacity="0.5" />
+            <path d="M-90 870 Q-90 832 -20 828 Q50 832 50 870Z" fill="#8a4a3a" stroke="#3a1f18" stroke-width="3" />
+            <path d="M-90 870 H50" stroke="#3a1f18" stroke-width="3" />
+            <path d="M-80 858 H40" stroke="#c88a6a" stroke-width="3" opacity="0.7" />
+        </g>
+
+        <g stroke="#a89c80" stroke-width="2" fill="none" opacity="0.6">
+            <path d="M-300 830 q40 -8 80 0 M200 790 q40 -8 80 0 M520 780 q40 -8 80 0 M900 800 q40 -8 80 0 M1260 780 q40 -8 80 0 M1440 840 q40 -8 80 0 M640 860 q40 -8 80 0" />
+        </g>
+        <g fill="#b0a484" opacity="0.7">
+            <ellipse cx="420" cy="790" rx="7" ry="3" />
+            <ellipse cx="438" cy="798" rx="7" ry="3" />
+            <ellipse cx="456" cy="790" rx="7" ry="3" />
+            <ellipse cx="474" cy="798" rx="7" ry="3" />
+            <ellipse cx="1160" cy="840" rx="7" ry="3" />
+            <ellipse cx="1178" cy="848" rx="7" ry="3" />
+            <ellipse cx="1196" cy="840" rx="7" ry="3" />
+        </g>
+
+        <g>
+            <ellipse cx="780" cy="810" rx="70" ry="12" fill="#7a9aae" opacity="0.8" />
+            <ellipse cx="780" cy="810" rx="70" ry="12" fill="none" stroke="#a89c80" stroke-width="2" />
+            <ellipse cx="1360" cy="780" rx="50" ry="9" fill="#7a9aae" opacity="0.8" />
+            <ellipse cx="1360" cy="780" rx="50" ry="9" fill="none" stroke="#a89c80" stroke-width="2" />
+            <path d="M750 806 q12 -4 24 0 M1344 778 q10 -3 20 0" stroke="#ffffff" stroke-width="2" fill="none" opacity="0.7" />
+        </g>
+
+        <g>
+            <path d="M1060 850 Q1140 832 1260 846 L1264 858 Q1140 846 1062 864Z" fill="#7a6048" stroke="#3a2a1c" stroke-width="2.5" stroke-linejoin="round" />
+            <ellipse cx="1262" cy="852" rx="6" ry="9" fill="#a08460" />
+            <path d="M1100 846 l-14 -18 M1160 842 l10 -16" stroke="#7a6048" stroke-width="4" stroke-linecap="round" />
+            <path d="M-30 764 Q40 752 120 760 L122 770 Q40 764 -28 776Z" fill="#8a7050" stroke="#3a2a1c" stroke-width="2" />
+        </g>
+
+        <g>
+            <g fill="#6a4a2a" stroke="#3a2a18" stroke-width="2">
+                <circle cx="-120" cy="840" r="12" />
+                <circle cx="470" cy="850" r="12" />
+                <circle cx="900" cy="760" r="12" />
+                <circle cx="1240" cy="880" r="12" />
+                <circle cx="1450" cy="790" r="12" />
+                <circle cx="260" cy="760" r="12" />
+            </g>
+            <g fill="#3a2a18">
+                <circle cx="-124" cy="837" r="1.8" />
+                <circle cx="-117" cy="837" r="1.8" />
+                <circle cx="-120" cy="844" r="1.8" />
+                <circle cx="466" cy="847" r="1.8" />
+                <circle cx="473" cy="847" r="1.8" />
+                <circle cx="470" cy="854" r="1.8" />
+                <circle cx="896" cy="757" r="1.8" />
+                <circle cx="903" cy="757" r="1.8" />
+                <circle cx="900" cy="764" r="1.8" />
+                <circle cx="1236" cy="877" r="1.8" />
+                <circle cx="1243" cy="877" r="1.8" />
+                <circle cx="1240" cy="884" r="1.8" />
+                <circle cx="1446" cy="787" r="1.8" />
+                <circle cx="1453" cy="787" r="1.8" />
+                <circle cx="1450" cy="794" r="1.8" />
+                <circle cx="256" cy="757" r="1.8" />
+                <circle cx="263" cy="757" r="1.8" />
+                <circle cx="260" cy="764" r="1.8" />
+            </g>
+            <path d="M1020 860 L1020 800 M980 800 Q1020 770 1060 800Z" stroke="#6b5a48" stroke-width="4" fill="#d84a4a" />
+            <path d="M994 790 Q1020 776 1046 790" stroke="#f4ece0" stroke-width="5" fill="none" />
+            <g fill="#e06a4a" stroke="#8a3a22" stroke-width="2">
+                <ellipse cx="690" cy="880" rx="16" ry="10" />
+                <ellipse cx="1300" cy="820" rx="14" ry="9" />
+            </g>
+            <path d="M676 872 l-8 -10 M704 872 l8 -10 M682 886 l-8 8 M698 886 l8 8 M1288 813 l-8 -9 M1312 813 l8 -9" stroke="#8a3a22" stroke-width="3" stroke-linecap="round" />
+            <use href="#shell" x="560" y="760" />
+            <use href="#shell" x="940" y="850" />
+            <use href="#shell" x="150" y="840" />
+            <use href="#shell" x="1400" y="800" />
+            <use href="#star" x="820" y="770" />
+            <use href="#star" x="400" y="850" />
+            <use href="#star" x="1500" y="870" transform="scale(0.8)" />
+            <use href="#weed" x="720" y="780" />
+            <use href="#weed" x="1020" y="760" />
+            <use href="#weed" x="340" y="780" />
+            <use href="#weed" x="1330" y="840" />
+        </g>
+
+        <g>
+            <path d="M600 880 q-6 -16 -2 -28 M606 880 q4 -14 12 -22 M614 880 q10 -10 20 -14" stroke="#8a9a5a" stroke-width="3.5" fill="none" stroke-linecap="round" />
+            <path d="M1560 760 q-6 -16 -2 -28 M1566 760 q4 -14 12 -22 M1574 760 q10 -10 20 -14" stroke="#8a9a5a" stroke-width="3.5" fill="none" stroke-linecap="round" />
+        </g>
+
+        <g>
+            <path d="M980 770 q22 -12 40 0 q-2 14 -20 16 q-22 -2 -20 -16Z" fill="none" stroke="#6b5a48" stroke-width="6" />
+            <path d="M990 774 q10 -8 20 0" fill="none" stroke="#6b5a48" stroke-width="4" />
+        </g>
+    </g>
+</svg>

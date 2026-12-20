@@ -6,7 +6,7 @@
     ],
     "objectives": [
         { "type": "KILL", "target": "carrion_crow", "amount": 6 },
-        { "type": "COLLECT", "target": "fish_trout", "amount": 4 },
+        { "type": "COLLECT", "target": "ore_stone", "amount": 4 },
         { "type": "COLLECT", "target": "herb_bellflower", "amount": 4 }
     ],
     "rewards": [

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="900" viewBox="0 0 2000 900">
+    <style>
+        .beam { animation: beam 6s ease-in-out infinite alternate; }
+        @keyframes beam { to { opacity: 0.4; } }
+        @media (prefers-reduced-motion: reduce) { * { animation: none; } }
+    </style>
+    <defs>
+        <linearGradient id="light" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0" stop-color="#fff6c4" stop-opacity="0.95" />
+            <stop offset="0.7" stop-color="#fff3b0" stop-opacity="0.45" />
+            <stop offset="1" stop-color="#fff3b0" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="-360" y1="0" x2="120" y2="0">
+            <stop offset="0" stop-color="#5f7a8a" stop-opacity="0.9" />
+            <stop offset="1" stop-color="#5f7a8a" stop-opacity="0" />
+        </linearGradient>
+        <radialGradient id="glow">
+            <stop offset="0" stop-color="#fff3b0" stop-opacity="0.85" />
+            <stop offset="1" stop-color="#fff3b0" stop-opacity="0" />
+        </radialGradient>
+    </defs>
+
+    <g transform="translate(360 0)">
+        <path fill="#b3bfdc" opacity="0.7" d="M-360 430 L-250 360 L-150 410 L-40 340 L90 420 L230 380 L420 430 L560 370 L720 420 L880 350 L1020 410 L1160 360 L1300 420 L1450 350 L1640 420 V560 H-360Z" />
+
+        <path class="beam" d="M1108 470 L1086 0 H1174 L1152 470Z" fill="url(#light)" opacity="0.8" />
+        <path class="beam" d="M1122 470 L1116 0 H1144 L1138 470Z" fill="#fffbe0" opacity="0.55" />
+        <ellipse cx="1130" cy="450" rx="200" ry="70" fill="url(#glow)" />
+
+        <path fill="#8d9fc4" d="M-360 440 Q-180 410 0 470 Q160 420 300 462 T620 450 T940 470 T1280 440 T1640 470 V620 H-360Z" />
+        <path fill="#8d9fc4" d="M960 480 Q1130 448 1300 480 V560 H960Z" />
+
+        <g fill="url(#fade)">
+            <path d="M-360 478 L-330 450 L-300 472 L-270 442 L-236 470 L-200 446 L-170 472 L-134 450 L-100 474 L-60 456 L-30 480 L40 486 L120 496 V520 H-360Z" />
+            <path d="M-300 456 L-290 432 L-280 456Z M-210 454 L-198 424 L-186 454Z M-120 458 L-110 434 L-100 458Z" fill="#4e6a7c" opacity="0.8" />
+        </g>
+
+        <g fill="#6f7fa6">
+            <rect x="1040" y="430" width="30" height="40" />
+            <rect x="1064" y="418" width="22" height="52" />
+            <rect x="1090" y="404" width="22" height="66" />
+            <path d="M1086 404 L1101 384 L1116 404Z" />
+            <rect x="1114" y="368" width="32" height="102" />
+            <path d="M1110 368 L1130 328 L1150 368Z" />
+            <rect x="1150" y="402" width="22" height="68" />
+            <rect x="1172" y="416" width="24" height="54" />
+            <rect x="1196" y="430" width="34" height="40" />
+            <rect x="1020" y="446" width="22" height="24" />
+            <rect x="1230" y="444" width="28" height="26" />
+            <path d="M1040 430 L1052 418 L1064 430Z M1196 430 L1213 416 L1230 430Z" />
+        </g>
+        <circle cx="1130" cy="346" r="9" fill="#fff6c4" />
+        <g fill="#fff3b0" opacity="0.85">
+            <rect x="1122" y="390" width="4" height="7" />
+            <rect x="1134" y="390" width="4" height="7" />
+            <rect x="1122" y="412" width="4" height="7" />
+            <rect x="1134" y="412" width="4" height="7" />
+            <rect x="1156" y="422" width="4" height="6" />
+            <rect x="1098" y="424" width="4" height="6" />
+        </g>
+
+        <g fill="#7889b0">
+            <path d="M740 470 L760 420 L780 470Z" />
+            <path d="M770 472 L794 410 L818 472Z" />
+            <path d="M1400 470 L1424 414 L1448 470Z" />
+            <path d="M1430 472 L1452 424 L1474 472Z" />
+        </g>
+    </g>
+</svg>

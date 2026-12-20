@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="900" viewBox="0 0 2000 900">
+    <style>
+        .cloud { animation: cloud 60s ease-in-out infinite alternate; }
+        .cloud-slow { animation: cloud 84s ease-in-out infinite alternate; }
+        .bird { animation: bird 14s ease-in-out infinite alternate; }
+        @keyframes cloud { to { transform: translateX(150px); } }
+        @keyframes bird { to { transform: translate(180px, -30px); } }
+        @media (prefers-reduced-motion: reduce) { * { animation: none; } }
+    </style>
+    <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#4a6eaa" />
+            <stop offset="0.5" stop-color="#f1b98a" />
+            <stop offset="0.8" stop-color="#ffe2a8" />
+        </linearGradient>
+        <radialGradient id="sun">
+            <stop offset="0" stop-color="#fff0c0" />
+            <stop offset="1" stop-color="#fff0c0" stop-opacity="0" />
+        </radialGradient>
+    </defs>
+
+    <rect width="2000" height="900" fill="url(#sky)" />
+    <circle cx="1560" cy="500" r="340" fill="url(#sun)" />
+
+    <g fill="#fff4e0" opacity="0.5">
+        <g class="cloud">
+            <ellipse cx="580" cy="170" rx="120" ry="22" />
+            <ellipse cx="670" cy="154" rx="70" ry="18" />
+            <ellipse cx="60" cy="250" rx="90" ry="16" />
+        </g>
+        <g class="cloud-slow">
+            <ellipse cx="1180" cy="120" rx="140" ry="24" />
+            <ellipse cx="1280" cy="104" rx="76" ry="18" />
+            <ellipse cx="1760" cy="210" rx="110" ry="18" />
+            <ellipse cx="1840" cy="196" rx="60" ry="14" />
+        </g>
+    </g>
+    <g fill="#fff4e0" opacity="0.3">
+        <ellipse cx="900" cy="300" rx="160" ry="12" />
+        <ellipse cx="320" cy="330" rx="120" ry="10" />
+    </g>
+
+    <g class="bird" stroke="#3a4a6a" stroke-width="2" fill="none">
+        <path d="M660 250 q8 -8 16 0 q8 -8 16 0" />
+        <path d="M710 270 q6 -6 12 0 q6 -6 12 0" />
+        <path d="M1500 200 q8 -8 16 0 q8 -8 16 0" />
+    </g>
+</svg>

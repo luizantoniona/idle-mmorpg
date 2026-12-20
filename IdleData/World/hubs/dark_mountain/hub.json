@@ -1,0 +1,27 @@
+{
+    "id": "dark_mountain",
+    "name": "Dark Mountain",
+    "description": "The pass over the southern peaks, where the Great Beacon's light gives out. The way over is long, and the thing that guards the summit decides who crosses.",
+    "unlock": {
+        "minLevel": 15,
+        "requires": [
+            { "hub": "ironvale", "stage": 2 }
+        ],
+        "cost": [
+            { "type": "CURRENCY_BASE", "amount": 150 }
+        ]
+    },
+    "map": { "x": 1400, "y": 1140 },
+    "scene": {
+        "hero": { "x": 400, "y": 698 },
+        "hotspots": [
+            { "id": "pass", "type": "COMBAT", "label": "Mountain Pass", "caption": "Combat", "x": 640, "y": 656, "tone": "danger", "art": "art/mountain_pass.svg", "scale": 1 },
+            { "id": "signpost", "type": "MAP", "label": "Pass Signpost", "caption": "Travel", "x": 1020, "y": 656, "tone": "action", "art": "buildings/signpost.svg", "scale": 1.0 }
+        ]
+    },
+    "stages": [
+        "stages/1",
+        "stages/2",
+        "stages/3"
+    ]
+}

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="900" viewBox="0 0 2000 900">
+    <style>
+        .petal { animation: petal 11s ease-in-out infinite alternate; }
+        .petal-slow { animation: petal 16s ease-in-out infinite alternate; }
+        .sway { animation: sway 5s ease-in-out infinite alternate; transform-origin: 0 0; }
+        @keyframes petal { to { transform: translate(60px, 40px) rotate(40deg); opacity: 0.3; } }
+        @keyframes sway { to { transform: rotate(4deg); } }
+        @media (prefers-reduced-motion: reduce) { * { animation: none; } }
+    </style>
+    <defs>
+        <g id="stalk">
+            <path d="M0 0 Q4 -50 0 -96" stroke="#4f8a3f" stroke-width="5" fill="none" stroke-linecap="round" />
+            <path d="M0 -40 q-18 -12 -34 -6 M0 -58 q16 -12 32 -8" stroke="#5f9a46" stroke-width="4" fill="none" stroke-linecap="round" />
+            <path d="M-12 -96 q12 -30 24 0 q-12 10 -24 0Z" fill="#6f9fe6" />
+            <path d="M-6 -102 q6 -10 12 0" stroke="#d6e6ff" stroke-width="2.5" fill="none" />
+            <path d="M-5 -86 q5 -24 10 -4" stroke="#4a78c8" stroke-width="2" fill="none" />
+        </g>
+    </defs>
+
+    <g transform="translate(360 0)">
+        <g>
+            <g class="sway"><use href="#stalk" x="-300" y="900" /></g>
+            <g class="sway"><use href="#stalk" x="-260" y="908" transform="scale(1.2)" /></g>
+            <g class="sway"><use href="#stalk" x="-210" y="900" /></g>
+            <g class="sway"><use href="#stalk" x="-150" y="912" transform="scale(0.9)" /></g>
+        </g>
+        <g>
+            <g class="sway"><use href="#stalk" x="1360" y="900" /></g>
+            <g class="sway"><use href="#stalk" x="1420" y="906" transform="scale(1.2)" /></g>
+            <g class="sway"><use href="#stalk" x="1520" y="900" /></g>
+            <g class="sway"><use href="#stalk" x="1580" y="912" transform="scale(0.9)" /></g>
+        </g>
+
+        <g fill="#3f7a35" stroke="#2a5424" stroke-width="1.4" stroke-linejoin="round">
+            <path d="M-330 900 Q-320 850 -300 818 Q-292 858 -280 826 Q-266 866 -250 834 Q-236 874 -214 842 Q-210 884 -190 900Z" />
+            <path d="M1320 900 Q1330 856 1346 824 Q1352 866 1366 834 Q1380 876 1396 900Z" />
+            <path d="M1560 900 Q1574 852 1594 820 Q1600 864 1618 828 Q1630 876 1640 900Z" />
+        </g>
+
+        <g fill="#cfe4ff" opacity="0.85">
+            <path class="petal" d="M60 200 q8 -6 14 2 q-6 8 -14 -2Z" />
+            <path class="petal-slow" d="M440 120 q8 -6 14 2 q-6 8 -14 -2Z" />
+            <path class="petal" d="M820 260 q8 -6 14 2 q-6 8 -14 -2Z" />
+            <path class="petal-slow" d="M1180 160 q8 -6 14 2 q-6 8 -14 -2Z" />
+            <path class="petal" d="M1500 300 q8 -6 14 2 q-6 8 -14 -2Z" />
+            <path class="petal-slow" d="M-120 320 q8 -6 14 2 q-6 8 -14 -2Z" />
+            <path class="petal" d="M300 420 q8 -6 14 2 q-6 8 -14 -2Z" />
+            <path class="petal-slow" d="M980 400 q8 -6 14 2 q-6 8 -14 -2Z" />
+        </g>
+    </g>
+</svg>

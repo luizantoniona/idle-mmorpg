@@ -1,0 +1,12 @@
+{
+    "level": 1,
+    "creatures": [
+        { "id": "mire_toad", "amount": 4 }
+    ],
+    "objectives": [
+        { "type": "KILL", "target": "mire_toad", "amount": 20 }
+    ],
+    "rewards": [
+        { "type": "CURRENCY_BASE", "amount": 80 }
+    ]
+}

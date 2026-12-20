@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="190" viewBox="0 0 240 190">
+    <style>
+        .eye { animation: eye 3s ease-in-out infinite alternate; }
+        @keyframes eye { to { opacity: 0.3; } }
+        @media (prefers-reduced-motion: reduce) { * { animation: none; } }
+    </style>
+    <path d="M14 190 Q6 120 40 80 Q70 20 120 16 Q170 20 200 80 Q234 120 226 190Z" fill="#2c5a3a" stroke="#183a26" stroke-width="3" stroke-linejoin="round" />
+    <path d="M40 190 Q36 130 60 96 Q84 52 120 48 Q156 52 180 96 Q204 130 200 190Z" fill="#3f7a45" />
+    <path d="M20 150 Q50 120 40 90 M44 170 Q80 130 70 100 M220 150 Q190 120 200 90 M196 170 Q160 130 170 100 M100 40 Q120 20 140 40" stroke="#5a2f48" stroke-width="4" fill="none" stroke-linecap="round" />
+    <path d="M70 188 V100 Q120 24 170 100 V188Z" fill="#0b0e10" stroke="#d4af37" stroke-width="4" stroke-linejoin="round" />
+    <path d="M80 188 V108 Q120 40 160 108 V188Z" fill="#05070a" />
+    <g class="eye" fill="#d8f060">
+        <circle cx="104" cy="150" r="3.4" />
+        <circle cx="118" cy="152" r="3.4" />
+        <circle cx="136" cy="160" r="3" />
+    </g>
+    <g fill="#8a3a68">
+        <path d="M30 70 l6 -12 l6 12 l-6 4Z" />
+        <path d="M196 74 l6 -12 l6 12 l-6 4Z" />
+        <path d="M60 40 l5 -10 l5 10 l-5 3Z" />
+        <path d="M168 40 l5 -10 l5 10 l-5 3Z" />
+        <path d="M112 14 l5 -10 l5 10 l-5 3Z" />
+    </g>
+    <g fill="#6f9fe6">
+        <circle cx="46" cy="130" r="4" />
+        <circle cx="194" cy="136" r="4" />
+        <circle cx="30" cy="170" r="3.4" />
+        <circle cx="210" cy="172" r="3.4" />
+    </g>
+</svg>

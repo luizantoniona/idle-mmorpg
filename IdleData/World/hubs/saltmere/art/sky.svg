@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="900" viewBox="0 0 2000 900">
+    <style>
+        .cloud { animation: cloud 80s ease-in-out infinite alternate; }
+        .gull { animation: gull 17s ease-in-out infinite alternate; }
+        .gull-slow { animation: gull 24s ease-in-out infinite alternate; }
+        @keyframes cloud { to { transform: translateX(130px); } }
+        @keyframes gull { to { transform: translate(210px, -34px); } }
+        @media (prefers-reduced-motion: reduce) { * { animation: none; } }
+    </style>
+    <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#78a8d0" />
+            <stop offset="0.5" stop-color="#b4d4e8" />
+            <stop offset="0.8" stop-color="#e6f0ee" />
+            <stop offset="1" stop-color="#faf0d8" />
+        </linearGradient>
+        <radialGradient id="sun">
+            <stop offset="0" stop-color="#fffaf0" stop-opacity="0.9" />
+            <stop offset="0.4" stop-color="#fff3d8" stop-opacity="0.4" />
+            <stop offset="1" stop-color="#fff3d8" stop-opacity="0" />
+        </radialGradient>
+    </defs>
+
+    <rect width="2000" height="900" fill="url(#sky)" />
+    <circle cx="1560" cy="430" r="340" fill="url(#sun)" />
+
+    <g class="cloud" fill="#ffffff" opacity="0.55">
+        <ellipse cx="460" cy="190" rx="200" ry="18" />
+        <ellipse cx="620" cy="170" rx="110" ry="14" />
+        <ellipse cx="1180" cy="120" rx="220" ry="20" />
+        <ellipse cx="1760" cy="230" rx="160" ry="16" />
+    </g>
+    <g fill="#ffffff" opacity="0.4">
+        <ellipse cx="300" cy="330" rx="240" ry="12" />
+        <ellipse cx="1000" cy="300" rx="260" ry="11" />
+        <ellipse cx="1500" cy="360" rx="200" ry="10" />
+    </g>
+
+    <g stroke="#5a6a7a" stroke-width="2" fill="none" stroke-linecap="round">
+        <path class="gull" d="M560 250 q9 -10 18 0 q9 -10 18 0" />
+        <path class="gull" d="M620 272 q7 -8 14 0 q7 -8 14 0" />
+        <path class="gull-slow" d="M980 210 q9 -10 18 0 q9 -10 18 0" />
+        <path class="gull-slow" d="M1040 232 q6 -7 12 0 q6 -7 12 0" />
+    </g>
+</svg>

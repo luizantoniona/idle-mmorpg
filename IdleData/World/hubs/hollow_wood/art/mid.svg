@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="900" viewBox="0 0 2000 900">
+    <style>
+        .ray { animation: ray 8s ease-in-out infinite alternate; }
+        .ray-slow { animation: ray 12s ease-in-out infinite alternate; }
+        .mote { animation: mote 9s ease-in-out infinite alternate; }
+        .mote-slow { animation: mote 13s ease-in-out infinite alternate; }
+        @keyframes ray { to { opacity: 0.35; } }
+        @keyframes mote { to { transform: translate(34px, -28px); opacity: 0.2; } }
+        @media (prefers-reduced-motion: reduce) { * { animation: none; } }
+    </style>
+    <defs>
+        <linearGradient id="ray" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffd98a" stop-opacity="0.55" />
+            <stop offset="1" stop-color="#ffd98a" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f7c890" stop-opacity="0" />
+            <stop offset="1" stop-color="#f7c890" stop-opacity="0.4" />
+        </linearGradient>
+        <g id="fern">
+            <path d="M0 0 Q-30 -30 -54 -22 M0 0 Q-18 -40 -34 -50 M0 0 Q4 -46 2 -62 M0 0 Q22 -40 38 -48 M0 0 Q30 -28 56 -20" stroke="#3f7a45" stroke-width="5" stroke-linecap="round" fill="none" />
+            <path d="M0 0 Q-24 -22 -40 -16 M0 0 Q18 -26 34 -20" stroke="#5a9a52" stroke-width="3" stroke-linecap="round" fill="none" />
+        </g>
+    </defs>
+
+    <g transform="translate(360 0)">
+        <g fill="#4a5a44" opacity="0.85">
+            <path d="M262 660 L268 140 H300 L306 660Z" />
+            <path d="M458 660 L462 120 H490 L494 660Z" />
+            <path d="M862 660 L866 130 H898 L902 660Z" />
+            <path d="M1022 660 L1026 140 H1050 L1054 660Z" />
+        </g>
+        <g stroke="#e0a05a" stroke-width="3" opacity="0.35" fill="none">
+            <path d="M262 660 L268 140 M458 660 L462 120 M862 660 L866 130 M1022 660 L1026 140" />
+        </g>
+
+        <g class="ray" fill="url(#ray)">
+            <path d="M110 0 L190 0 L520 700 L380 700Z" />
+            <path d="M620 0 L690 0 L990 700 L870 700Z" />
+        </g>
+        <g class="ray-slow" fill="url(#ray)">
+            <path d="M380 0 L440 0 L760 700 L650 700Z" />
+            <path d="M-120 0 L-60 0 L180 700 L90 700Z" />
+        </g>
+
+        <path d="M-70 700 Q-40 640 -50 560 L-46 0 H92 L96 560 Q104 640 140 700Z" fill="#30261c" />
+        <path d="M-46 0 V560 Q-50 640 -66 690" stroke="#d99a52" stroke-width="7" fill="none" opacity="0.6" />
+        <path d="M10 40 V620 M40 60 V600 M70 30 V640" stroke="#241b14" stroke-width="3" opacity="0.8" fill="none" />
+        <ellipse cx="38" cy="420" rx="14" ry="22" fill="#14100c" />
+        <path d="M1280 700 Q1310 640 1300 560 L1304 0 H1440 L1444 560 Q1450 640 1490 700Z" fill="#2c2318" />
+        <path d="M1304 0 V560 Q1298 640 1284 690" stroke="#d99a52" stroke-width="6" fill="none" opacity="0.4" />
+        <path d="M1340 40 V620 M1372 60 V600 M1408 30 V640" stroke="#211910" stroke-width="3" opacity="0.8" fill="none" />
+
+        <g fill="#183326">
+            <ellipse cx="-300" cy="60" rx="230" ry="140" />
+            <ellipse cx="-70" cy="90" rx="210" ry="125" />
+            <ellipse cx="170" cy="70" rx="200" ry="115" />
+            <ellipse cx="420" cy="92" rx="210" ry="105" />
+            <ellipse cx="660" cy="60" rx="210" ry="105" />
+            <ellipse cx="870" cy="82" rx="150" ry="88" />
+            <ellipse cx="1400" cy="70" rx="220" ry="115" />
+            <ellipse cx="1620" cy="90" rx="210" ry="135" />
+        </g>
+        <g fill="#26543a">
+            <ellipse cx="-250" cy="130" rx="170" ry="70" />
+            <ellipse cx="-20" cy="156" rx="160" ry="62" />
+            <ellipse cx="240" cy="138" rx="170" ry="64" />
+            <ellipse cx="500" cy="150" rx="160" ry="60" />
+            <ellipse cx="730" cy="128" rx="150" ry="56" />
+            <ellipse cx="920" cy="134" rx="110" ry="50" />
+            <ellipse cx="1360" cy="140" rx="150" ry="64" />
+            <ellipse cx="1560" cy="156" rx="150" ry="66" />
+        </g>
+        <g fill="#4d7d48" opacity="0.75">
+            <ellipse cx="-340" cy="170" rx="90" ry="30" />
+            <ellipse cx="-110" cy="196" rx="86" ry="28" />
+            <ellipse cx="130" cy="184" rx="90" ry="28" />
+            <ellipse cx="380" cy="190" rx="86" ry="26" />
+            <ellipse cx="620" cy="170" rx="80" ry="26" />
+            <ellipse cx="840" cy="176" rx="64" ry="22" />
+        </g>
+        <g stroke="#2a5a3c" stroke-width="3" fill="none" opacity="0.9">
+            <path d="M960 120 Q956 190 966 250" />
+            <path d="M980 112 Q976 170 984 210" />
+            <path d="M1310 130 Q1316 200 1306 260" />
+            <path d="M1290 124 Q1292 180 1286 220" />
+            <path d="M560 160 Q556 230 566 290" />
+        </g>
+
+        <g>
+            <use href="#fern" x="-190" y="672" />
+            <use href="#fern" x="170" y="668" />
+            <use href="#fern" x="600" y="664" />
+            <use href="#fern" x="1180" y="668" />
+            <use href="#fern" x="1560" y="672" />
+        </g>
+
+        <g fill="#fff0b0">
+            <circle class="mote" cx="220" cy="540" r="2.6" />
+            <circle class="mote-slow" cx="560" cy="500" r="2.2" />
+            <circle class="mote" cx="820" cy="560" r="2.4" />
+            <circle class="mote-slow" cx="1100" cy="520" r="2" />
+        </g>
+
+        <rect x="-360" y="520" width="2000" height="180" fill="url(#mist)" />
+    </g>
+</svg>

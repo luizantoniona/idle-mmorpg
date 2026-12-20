@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="900" viewBox="0 0 2000 900">
+    <style>
+        .star { animation: twinkle 4s ease-in-out infinite alternate; }
+        .star-slow { animation: twinkle 6s ease-in-out infinite alternate; }
+        .cloud { animation: cloud 90s ease-in-out infinite alternate; }
+        @keyframes twinkle { to { opacity: 0.25; } }
+        @keyframes cloud { to { transform: translateX(120px); } }
+        @media (prefers-reduced-motion: reduce) { * { animation: none; } }
+    </style>
+    <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#0e1838" />
+            <stop offset="0.4" stop-color="#27407a" />
+            <stop offset="0.7" stop-color="#7a5a8c" />
+            <stop offset="0.9" stop-color="#e88c6c" />
+            <stop offset="1" stop-color="#f6b878" />
+        </linearGradient>
+        <radialGradient id="moon">
+            <stop offset="0" stop-color="#fff6d8" stop-opacity="0.5" />
+            <stop offset="1" stop-color="#fff6d8" stop-opacity="0" />
+        </radialGradient>
+    </defs>
+
+    <rect width="2000" height="900" fill="url(#sky)" />
+
+    <g fill="#ffffff">
+        <circle class="star" cx="240" cy="90" r="1.8" />
+        <circle class="star-slow" cx="520" cy="150" r="1.5" />
+        <circle class="star" cx="760" cy="60" r="2" />
+        <circle class="star-slow" cx="980" cy="130" r="1.6" />
+        <circle class="star" cx="1260" cy="80" r="1.8" />
+        <circle class="star-slow" cx="1580" cy="140" r="1.5" />
+        <circle class="star" cx="1820" cy="70" r="2" />
+        <circle class="star-slow" cx="380" cy="250" r="1.4" />
+        <circle class="star" cx="1120" cy="260" r="1.4" />
+        <circle class="star-slow" cx="1700" cy="290" r="1.4" />
+        <circle class="star" cx="130" cy="200" r="1.6" />
+    </g>
+
+    <circle cx="420" cy="170" r="90" fill="url(#moon)" />
+    <circle cx="420" cy="170" r="22" fill="#fff6d8" />
+    <circle cx="430" cy="164" r="19" fill="#27407a" />
+
+    <g class="cloud" fill="#5a4a7a" opacity="0.6">
+        <ellipse cx="800" cy="400" rx="220" ry="14" />
+        <ellipse cx="1500" cy="350" rx="200" ry="12" />
+        <ellipse cx="300" cy="470" rx="160" ry="10" />
+    </g>
+    <g fill="#c8789a" opacity="0.4">
+        <ellipse cx="1100" cy="520" rx="260" ry="10" />
+        <ellipse cx="520" cy="560" rx="200" ry="9" />
+    </g>
+</svg>

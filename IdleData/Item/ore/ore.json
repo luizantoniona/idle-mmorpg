@@ -2,6 +2,13 @@
     "id": "ORE",
     "items": [
         {
+            "id": "ore_stone",
+            "name": "Stone",
+            "description": "A rough chunk of quarry stone. Used for building and smelting.",
+            "icon": "ore_stone.svg",
+            "price": 1
+        },
+        {
             "id": "ore_copper",
             "name": "Copper Ore",
             "description": "A soft reddish ore mined from rocks. Used for creating ingots.",

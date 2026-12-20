@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="900" viewBox="0 0 2000 900">
+    <style>
+        .smoke { animation: smoke 6s ease-in-out infinite alternate; }
+        .sway { animation: sway 5s ease-in-out infinite alternate; transform-origin: 0 0; }
+        @keyframes sway { to { transform: rotate(3deg); } }
+        .bob { animation: bob 4s ease-in-out infinite alternate; }
+        .bob-slow { animation: bob 6s ease-in-out infinite alternate; }
+        .wave { animation: wave 5s ease-in-out infinite alternate; }
+        .wave-slow { animation: wave 8s ease-in-out infinite alternate; }
+        .fog { animation: fog 50s ease-in-out infinite alternate; }
+        @keyframes smoke { to { transform: translate(12px, -16px); opacity: 0.1; } }
+        @keyframes bob { to { transform: translateY(5px); } }
+        @keyframes wave { to { transform: translateY(7px); opacity: 0.55; } }
+        @keyframes fog { to { transform: translateX(120px); } }
+        @media (prefers-reduced-motion: reduce) { * { animation: none; } }
+    </style>
+    <defs>
+        <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#eef0ee" stop-opacity="0" />
+            <stop offset="1" stop-color="#eef0ee" stop-opacity="0.45" />
+        </linearGradient>
+        <linearGradient id="wet" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#a89c80" />
+            <stop offset="1" stop-color="#d4c8a6" />
+        </linearGradient>
+        <g id="sh1">
+            <rect x="0" y="-52" width="74" height="52" fill="#e4e0d4" />
+            <path d="M-8 -52 L37 -90 L82 -52Z" fill="#5f6f80" />
+            <rect x="56" y="-86" width="8" height="22" fill="#7a6a5a" />
+            <rect x="30" y="-24" width="14" height="24" fill="#4a6a8a" />
+            <rect x="10" y="-40" width="12" height="12" fill="#f0d890" />
+            <rect x="52" y="-40" width="12" height="12" fill="#cfd8e0" />
+        </g>
+        <g id="sh2">
+            <rect x="0" y="-40" width="96" height="40" fill="#d8d4c4" />
+            <path d="M-8 -40 L16 -70 H80 L104 -40Z" fill="#6a7888" />
+            <rect x="14" y="-24" width="12" height="24" fill="#8a5a3a" />
+            <rect x="44" y="-30" width="12" height="12" fill="#f0d890" />
+            <rect x="70" y="-30" width="12" height="12" fill="#cfd8e0" />
+        </g>
+        <g id="rack">
+            <path d="M0 0 V-60 M70 0 V-60 M0 -50 H70" stroke="#6b5a48" stroke-width="5" />
+            <g fill="#aebcc8">
+                <ellipse cx="14" cy="-34" rx="5" ry="12" />
+                <ellipse cx="30" cy="-32" rx="5" ry="12" />
+                <ellipse cx="46" cy="-34" rx="5" ry="12" />
+                <ellipse cx="60" cy="-32" rx="5" ry="12" />
+            </g>
+        </g>
+        <g id="reed">
+            <path d="M0 0 Q-4 -22 -8 -34 M0 0 Q2 -26 4 -40 M0 0 Q8 -20 16 -30" stroke="#8a9a5a" stroke-width="3" fill="none" stroke-linecap="round" />
+        </g>
+        <g id="frond">
+            <path d="M0 0 Q30 -38 88 -22 Q60 -18 38 -4 Q64 0 76 18 Q40 6 0 8Z" fill="#3f8a3f" stroke="#276a2c" stroke-width="2" stroke-linejoin="round" />
+            <path d="M4 2 Q40 -14 84 -18" stroke="#6aba5a" stroke-width="2" fill="none" />
+        </g>
+        <g id="palm">
+            <path d="M0 0 Q18 -70 6 -130 Q0 -170 22 -214 L32 -212 Q12 -168 18 -130 Q30 -66 14 0Z" fill="#8a6a44" stroke="#4a3622" stroke-width="2" stroke-linejoin="round" />
+            <path d="M6 -30 H18 M8 -60 H21 M7 -90 H20 M5 -120 H17 M8 -150 H19 M14 -180 H25" stroke="#5a4028" stroke-width="2" />
+            <g transform="translate(27 -214)">
+                <g class="sway">
+                    <use href="#frond" transform="rotate(-176)" />
+                    <use href="#frond" transform="rotate(-140)" />
+                    <use href="#frond" transform="rotate(-104)" />
+                    <use href="#frond" transform="rotate(-70)" />
+                    <use href="#frond" transform="rotate(-34)" />
+                    <use href="#frond" transform="rotate(-2)" />
+                    <use href="#frond" transform="rotate(30)" />
+                    <use href="#frond" transform="rotate(66)" />
+                </g>
+                <g fill="#6a4a2a" stroke="#3a2a18" stroke-width="1.5">
+                    <circle cx="-8" cy="8" r="7" />
+                    <circle cx="6" cy="10" r="7" />
+                    <circle cx="-1" cy="19" r="7" />
+                </g>
+            </g>
+        </g>
+    </defs>
+
+    <g transform="translate(360 0)">
+        <g class="bob">
+            <path d="M440 560 Q460 586 520 590 H620 Q680 586 700 560Z" fill="#4a5a6a" />
+            <path d="M440 560 H700" stroke="#2a3a4a" stroke-width="3" />
+            <path d="M570 560 V470" stroke="#5a4a3a" stroke-width="5" />
+            <path d="M574 476 L574 548 L630 548Z" fill="#e8e4d8" opacity="0.9" />
+        </g>
+        <g class="bob-slow">
+            <path d="M960 586 Q974 606 1014 608 H1080 Q1120 606 1134 586Z" fill="#5a4a3a" />
+            <path d="M960 586 H1134" stroke="#2a2018" stroke-width="3" />
+            <path d="M1040 586 V516" stroke="#5a4a3a" stroke-width="4" />
+        </g>
+
+        <g>
+            <path d="M-360 612 Q-250 590 -120 606 Q-40 592 60 612 V640 H-360Z" fill="#9ab070" />
+            <path d="M1250 612 Q1360 588 1480 606 Q1560 592 1640 610 V640 H1250Z" fill="#9ab070" />
+            <path d="M-360 612 Q-250 590 -120 606 Q-40 592 60 612" fill="none" stroke="#b8cc88" stroke-width="3" />
+            <path d="M1250 612 Q1360 588 1480 606 Q1560 592 1640 610" fill="none" stroke="#b8cc88" stroke-width="3" />
+        </g>
+
+        <g>
+            <use href="#sh1" x="-330" y="606" />
+            <use href="#sh2" x="-240" y="606" />
+            <use href="#sh1" x="-124" y="606" />
+            <use href="#sh2" x="1350" y="606" />
+            <use href="#sh1" x="1462" y="606" />
+            <use href="#sh1" x="1552" y="606" />
+            <use href="#rack" x="-30" y="610" />
+        </g>
+        <g class="smoke" fill="#dfe4e8" opacity="0.6">
+            <circle cx="-248" cy="506" r="5" />
+            <circle cx="-242" cy="492" r="4" />
+            <circle cx="1492" cy="496" r="5" />
+        </g>
+
+        <g transform="translate(1210 652)">
+            <path d="M-6 0 V-84 M126 0 V-84" stroke="#5a4a3a" stroke-width="6" />
+            <path d="M-16 -84 L136 -84 L120 -116 L0 -116Z" fill="#4a7aa8" />
+            <path d="M8 -84 L18 -116 M30 -84 L38 -116 M54 -84 L58 -116 M78 -84 L80 -116 M102 -84 L102 -116" stroke="#e8e4d8" stroke-width="9" />
+            <rect x="0" y="-32" width="120" height="32" fill="#6a5a4a" stroke="#2a2018" stroke-width="2" />
+            <g>
+                <path d="M8 -36 Q30 -52 50 -36 Z" fill="#aebcc8" stroke="#6f8090" stroke-width="2" />
+                <path d="M54 -36 Q76 -52 96 -36 Z" fill="#aebcc8" stroke="#6f8090" stroke-width="2" />
+                <circle cx="106" cy="-42" r="8" fill="#d8704a" />
+            </g>
+            <path d="M20 -84 V-66 M60 -84 V-72 M100 -84 V-64" stroke="#6b5a48" stroke-width="2" />
+            <ellipse cx="20" cy="-60" rx="4" ry="9" fill="#aebcc8" />
+            <ellipse cx="60" cy="-66" rx="4" ry="9" fill="#aebcc8" />
+            <ellipse cx="100" cy="-58" rx="4" ry="9" fill="#aebcc8" />
+        </g>
+
+        <path d="M-360 604 Q-200 594 -40 606 T280 604 T600 608 T920 602 T1240 608 T1640 602 V656 H-360Z" fill="url(#wet)" />
+        <path d="M-360 604 Q-200 594 -40 606 T280 604 T600 608 T920 602 T1240 608 T1640 602" fill="none" stroke="#f4f6f4" stroke-width="5" opacity="0.9" />
+        <g class="wave" fill="none" stroke="#f4f6f4" stroke-width="3" opacity="0.8">
+            <path d="M-300 594 q60 -8 120 0 q60 8 120 0 M60 596 q60 -8 120 0 q60 8 120 0 M420 592 q60 -8 120 0 q60 8 120 0 M780 596 q60 -8 120 0 q60 8 120 0 M1140 592 q60 -8 120 0 q60 8 120 0 M1500 596 q60 -8 120 0" />
+        </g>
+        <g class="wave-slow" fill="none" stroke="#f4f6f4" stroke-width="2.5" opacity="0.6">
+            <path d="M-180 582 q50 -7 100 0 q50 7 100 0 M240 580 q50 -7 100 0 q50 7 100 0 M660 584 q50 -7 100 0 q50 7 100 0 M1080 580 q50 -7 100 0 q50 7 100 0 M1400 584 q50 -7 100 0" />
+        </g>
+        <g>
+            <use href="#reed" x="-210" y="640" />
+            <use href="#reed" x="-170" y="644" />
+            <use href="#reed" x="30" y="640" />
+            <use href="#reed" x="1310" y="642" />
+            <use href="#reed" x="1350" y="646" />
+            <use href="#reed" x="1590" y="640" />
+        </g>
+
+        <g>
+            <path d="M-46 590 Q40 648 126 590" fill="none" stroke="#6b5a48" stroke-width="3" />
+            <path d="M-44 592 Q40 652 124 592 Q40 628 -44 592Z" fill="#d86a4a" stroke="#8a3a2a" stroke-width="2" />
+            <path d="M-20 602 Q40 638 100 602" stroke="#f4e8d0" stroke-width="3" fill="none" />
+            <use href="#palm" transform="translate(-60 668) scale(1.05)" />
+            <use href="#palm" transform="translate(150 662) scale(-0.95 0.95)" />
+            <use href="#palm" transform="translate(1410 670) scale(1)" />
+            <use href="#palm" transform="translate(1590 664) scale(-1.1 1.1)" />
+            <use href="#palm" transform="translate(-300 672) scale(0.8)" />
+        </g>
+
+        <g class="fog" fill="#f4f6f4" opacity="0.5">
+            <ellipse cx="200" cy="600" rx="300" ry="20" />
+            <ellipse cx="1000" cy="596" rx="360" ry="18" />
+        </g>
+        <rect x="-360" y="560" width="2000" height="140" fill="url(#mist)" />
+    </g>
+</svg>

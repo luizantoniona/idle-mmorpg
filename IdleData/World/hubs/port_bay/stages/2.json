@@ -1,0 +1,14 @@
+{
+    "level": 2,
+    "creatures": [
+        { "id": "roadside_bandit", "amount": 2 },
+        { "id": "salt_crab", "amount": 2 }
+    ],
+    "objectives": [
+        { "type": "KILL", "target": "roadside_bandit", "amount": 10 },
+        { "type": "COLLECT", "target": "fish_saltfin", "amount": 8 }
+    ],
+    "rewards": [
+        { "type": "CURRENCY_BASE", "amount": 70 }
+    ]
+}

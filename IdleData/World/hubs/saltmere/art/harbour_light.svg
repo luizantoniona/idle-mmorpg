@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="130" height="250" viewBox="0 0 130 250">
+    <style>
+        .glow { animation: glow 2.4s ease-in-out infinite alternate; }
+        @keyframes glow { to { opacity: 0.45; } }
+        @media (prefers-reduced-motion: reduce) { * { animation: none; } }
+    </style>
+    <defs>
+        <radialGradient id="lamp">
+            <stop offset="0" stop-color="#ffe08a" stop-opacity="0.8" />
+            <stop offset="1" stop-color="#ffe08a" stop-opacity="0" />
+        </radialGradient>
+    </defs>
+    <path d="M6 250 Q14 232 34 226 H96 Q116 232 124 250Z" fill="#7a8894" stroke="#3a4650" stroke-width="3" stroke-linejoin="round" />
+    <path d="M38 228 L46 76 H84 L92 228Z" fill="#eceae0" stroke="#5a6670" stroke-width="3" stroke-linejoin="round" />
+    <path d="M41 190 L43 150 H87 L89 190Z" fill="#c8503a" />
+    <path d="M44 126 L45.6 100 H84.4 L86 126Z" fill="#c8503a" />
+    <rect x="58" y="196" width="14" height="32" rx="2" fill="#4a3a2c" />
+    <rect x="52" y="140" width="10" height="14" fill="#8aa8c0" />
+    <rect x="52" y="108" width="10" height="14" fill="#8aa8c0" />
+    <path d="M30 76 H100" stroke="#3a4650" stroke-width="6" stroke-linecap="round" />
+    <rect x="46" y="44" width="38" height="32" fill="#3a4650" />
+    <rect x="50" y="48" width="30" height="24" fill="#ffe08a" />
+    <path d="M52 50 V70 M65 48 V72 M78 50 V70" stroke="#3a4650" stroke-width="2" />
+    <path d="M40 44 L65 18 L90 44Z" fill="#c8503a" stroke="#3a4650" stroke-width="2.5" stroke-linejoin="round" />
+    <path d="M65 18 V6" stroke="#3a4650" stroke-width="3" />
+    <circle class="glow" cx="65" cy="60" r="56" fill="url(#lamp)" />
+    <g fill="#8a96a0">
+        <ellipse cx="22" cy="246" rx="14" ry="5" />
+        <ellipse cx="110" cy="246" rx="14" ry="5" />
+    </g>
+</svg>

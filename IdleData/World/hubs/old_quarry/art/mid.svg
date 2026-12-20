@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="900" viewBox="0 0 2000 900">
+    <style>
+        .glyph { animation: glyph 5s ease-in-out infinite alternate; }
+        @keyframes glyph { to { opacity: 0.25; } }
+        @media (prefers-reduced-motion: reduce) { * { animation: none; } }
+    </style>
+    <defs>
+        <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#e8f0e0" stop-opacity="0" />
+            <stop offset="1" stop-color="#e8f0e0" stop-opacity="0.4" />
+        </linearGradient>
+        <radialGradient id="rune">
+            <stop offset="0" stop-color="#8fc0f0" stop-opacity="0.55" />
+            <stop offset="1" stop-color="#8fc0f0" stop-opacity="0" />
+        </radialGradient>
+    </defs>
+
+    <g transform="translate(360 0)">
+        <path fill="#a89c88" d="M-360 660 V400 L-260 372 L-180 392 L-60 350 L40 380 L130 340 L260 372 L380 330 L520 360 L640 320 L780 350 L900 330 L1040 366 L1160 340 L1300 372 L1420 350 L1520 384 L1640 360 V660Z" />
+        <path d="M-360 400 L-260 372 L-180 392 L-60 350 L40 380 L130 340 L260 372 L380 330 L520 360 L640 320 L780 350 L900 330 L1040 366 L1160 340 L1300 372 L1420 350 L1520 384 L1640 360" fill="none" stroke="#e0d0aa" stroke-width="5" stroke-linejoin="round" />
+
+        <g fill="#8f8676">
+            <path d="M-120 430 H170 V580 H-120Z" />
+            <path d="M270 410 H520 V600 H270Z" />
+            <path d="M640 390 H880 V610 H640Z" />
+            <path d="M980 420 H1240 V590 H980Z" />
+            <path d="M1330 440 H1560 V590 H1330Z" />
+        </g>
+        <g fill="#cfc7b0">
+            <rect x="-120" y="424" width="290" height="8" />
+            <rect x="270" y="404" width="250" height="8" />
+            <rect x="640" y="384" width="240" height="8" />
+            <rect x="980" y="414" width="260" height="8" />
+            <rect x="1330" y="434" width="230" height="8" />
+        </g>
+        <g stroke="#7f6e54" stroke-width="3" opacity="0.45" fill="none">
+            <path d="M-80 440 V570 M-30 440 V570 M20 440 V570 M70 440 V570 M120 440 V570" />
+            <path d="M300 420 V590 M350 420 V590 M400 420 V590 M450 420 V590 M490 420 V590" />
+            <path d="M670 400 V600 M720 400 V600 M780 400 V600 M830 400 V600" />
+            <path d="M1010 430 V580 M1060 430 V580 M1110 430 V580 M1160 430 V580 M1210 430 V580" />
+            <path d="M1360 450 V580 M1410 450 V580 M1460 450 V580 M1510 450 V580" />
+        </g>
+        <g stroke="#8f7d62" stroke-width="2.5" opacity="0.6" fill="none">
+            <path d="M-360 470 H-130 M-360 520 H-110 M1570 480 H1640 M1570 540 H1640 M-360 590 H1640" />
+        </g>
+        <g fill="#5f9a8a" opacity="0.85">
+            <path d="M296 470 l30 6 l-4 14 l-30 -6Z" />
+            <path d="M330 510 l26 4 l-3 12 l-26 -4Z" />
+            <path d="M420 480 l24 4 l-3 10 l-24 -4Z" />
+        </g>
+
+        <g transform="translate(-210 0)">
+            <path d="M-60 650 V430 M130 650 V430 M-60 520 H130 M-60 600 H130 M-60 430 H130 M-60 520 L130 430 M-60 600 L130 520" stroke="#8a6a44" stroke-width="7" fill="none" />
+            <path d="M-60 650 V430 M-60 430 H130" stroke="#5a4028" stroke-width="2" fill="none" opacity="0.5" />
+        </g>
+
+        <g>
+            <path d="M1070 650 V360" stroke="#6b4a32" stroke-width="12" />
+            <path d="M1070 372 L960 430" stroke="#6b4a32" stroke-width="9" />
+            <path d="M1070 372 L1130 392" stroke="#6b4a32" stroke-width="8" />
+            <path d="M1050 650 L1070 590 L1090 650Z" fill="#4a4a52" />
+            <rect x="1040" y="614" width="60" height="38" fill="#6b5a48" />
+            <path d="M966 430 V500" stroke="#4a4a52" stroke-width="3" stroke-dasharray="6 5" />
+            <path d="M958 500 q8 14 16 0" stroke="#4a4a52" stroke-width="4" fill="none" />
+            <circle cx="1070" cy="372" r="8" fill="#4a4a52" />
+        </g>
+
+        <g>
+            <path d="M880 654 L890 618 H946 L956 654Z" fill="#6b5a48" stroke="#3a2e22" stroke-width="2.5" stroke-linejoin="round" />
+            <path d="M884 630 H952" stroke="#4a3a2c" stroke-width="3" />
+            <circle cx="900" cy="656" r="9" fill="#3a2e22" />
+            <circle cx="938" cy="656" r="9" fill="#3a2e22" />
+            <path d="M900 618 q10 -16 24 -6 q12 -10 22 6Z" fill="#8a7d6c" />
+        </g>
+
+        <g transform="translate(110 656)">
+            <path d="M-76 0 V-96 Q-76 -178 0 -178 Q76 -178 76 -96 V0Z" fill="#8f7d62" stroke="#5f4e38" stroke-width="3" />
+            <path d="M-56 0 V-92 Q-56 -158 0 -158 Q56 -158 56 -92 V0Z" fill="#2b3340" stroke="#1a2028" stroke-width="3" />
+            <ellipse cx="0" cy="-92" rx="54" ry="66" fill="url(#rune)" />
+            <g class="glyph" stroke="#8fc0f0" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.8">
+                <circle cx="0" cy="-92" r="22" />
+                <path d="M0 -118 V-66 M-22 -92 H22 M-15 -107 L15 -77 M15 -107 L-15 -77" />
+                <path d="M-40 -60 V-30 M40 -60 V-30 M-30 -140 q30 -12 60 0" />
+            </g>
+            <path d="M-70 -34 L66 -134 M70 -34 L-66 -134" stroke="#7a5a38" stroke-width="12" stroke-linecap="round" />
+            <path d="M-70 -34 L66 -134 M70 -34 L-66 -134" stroke="#4a3220" stroke-width="3" stroke-linecap="round" />
+            <path d="M-76 -60 H76 M-76 -116 H76" stroke="#4a4a52" stroke-width="7" />
+            <g fill="#3a3a42">
+                <circle cx="-60" cy="-60" r="4" />
+                <circle cx="0" cy="-60" r="4" />
+                <circle cx="60" cy="-60" r="4" />
+                <circle cx="-60" cy="-116" r="4" />
+                <circle cx="60" cy="-116" r="4" />
+            </g>
+            <path d="M-96 0 Q-90 -24 -60 -26 Q-40 -44 -10 -24 Q14 -40 40 -24 Q78 -30 92 0Z" fill="#a8977a" stroke="#6f6048" stroke-width="2" />
+            <path d="M-30 -26 l8 -8 l10 6Z M24 -26 l8 -10 l8 8Z" fill="#8f7d62" />
+        </g>
+
+        <g>
+            <path d="M-360 640 Q-300 616 -240 632 Q-160 604 -90 630 Q-10 612 70 634 Q160 606 240 632 Q330 612 420 634 Q520 608 620 634 Q720 612 820 634 Q930 606 1040 632 Q1140 612 1240 634 Q1340 608 1440 632 Q1540 614 1640 636 V670 H-360Z" fill="#7fae55" />
+            <path d="M-360 640 Q-300 616 -240 632 Q-160 604 -90 630 Q-10 612 70 634 Q160 606 240 632 Q330 612 420 634 Q520 608 620 634 Q720 612 820 634 Q930 606 1040 632 Q1140 612 1240 634 Q1340 608 1440 632 Q1540 614 1640 636" fill="none" stroke="#a8d078" stroke-width="3" />
+            <g fill="#5f8f46">
+                <circle cx="-210" cy="640" r="18" />
+                <circle cx="-186" cy="646" r="13" />
+                <circle cx="260" cy="640" r="16" />
+                <circle cx="284" cy="646" r="12" />
+                <circle cx="860" cy="642" r="18" />
+                <circle cx="1250" cy="640" r="16" />
+                <circle cx="1274" cy="646" r="12" />
+                <circle cx="1480" cy="642" r="18" />
+            </g>
+            <g fill="#f4e08a">
+                <circle cx="-120" cy="640" r="2.6" />
+                <circle cx="560" cy="636" r="2.6" />
+                <circle cx="1100" cy="638" r="2.6" />
+            </g>
+        </g>
+
+        <rect x="-360" y="560" width="2000" height="140" fill="url(#mist)" />
+    </g>
+</svg>

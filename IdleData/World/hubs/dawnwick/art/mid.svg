@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="900" viewBox="0 0 2000 900">
+    <style>
+        .smoke { animation: smoke 5s ease-in-out infinite alternate; }
+        .blades { animation: spin 48s linear infinite; transform-origin: 0 0; }
+        @keyframes smoke { to { transform: translate(12px, -16px); opacity: 0.1; } }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        @media (prefers-reduced-motion: reduce) { * { animation: none; } }
+    </style>
+    <defs>
+        <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffe8c8" stop-opacity="0" />
+            <stop offset="1" stop-color="#ffe8c8" stop-opacity="0.5" />
+        </linearGradient>
+        <g id="h1">
+            <rect x="0" y="-34" width="56" height="34" fill="#e9d9b8" />
+            <path d="M-6 -34 L28 -64 L62 -34Z" fill="#b5533a" />
+            <rect x="44" y="-62" width="7" height="16" fill="#9a5a40" />
+            <rect x="22" y="-16" width="10" height="16" fill="#6b4a32" />
+            <rect x="8" y="-27" width="8" height="8" fill="#f5d98a" />
+            <rect x="40" y="-27" width="8" height="8" fill="#f5d98a" />
+        </g>
+        <g id="h2">
+            <rect x="0" y="-54" width="48" height="54" fill="#efe3c8" />
+            <path d="M0 -36 H48 M24 -54 V0" stroke="#7a5638" stroke-width="2.5" />
+            <path d="M-6 -54 L24 -88 L54 -54Z" fill="#a84a34" />
+            <rect x="19" y="-18" width="10" height="18" fill="#6b4a32" />
+            <rect x="6" y="-48" width="8" height="9" fill="#f5d98a" />
+            <rect x="34" y="-48" width="8" height="9" fill="#f5d98a" />
+            <rect x="6" y="-28" width="8" height="8" fill="#f5d98a" />
+            <rect x="36" y="-92" width="7" height="22" fill="#9a5a40" />
+        </g>
+        <g id="h3">
+            <rect x="0" y="-28" width="76" height="28" fill="#dfcba0" />
+            <path d="M-6 -28 L8 -52 H68 L82 -28Z" fill="#c0663f" />
+            <rect x="14" y="-16" width="9" height="16" fill="#6b4a32" />
+            <rect x="34" y="-20" width="8" height="8" fill="#f5d98a" />
+            <rect x="54" y="-20" width="8" height="8" fill="#f5d98a" />
+        </g>
+        <g id="silo">
+            <rect x="0" y="-52" width="44" height="52" fill="#e3d3ae" />
+            <path d="M0 -38 H44 M0 -24 H44 M0 -10 H44" stroke="#c9b68a" stroke-width="1.5" />
+            <path d="M-7 -52 L22 -90 L51 -52Z" fill="#8f4b3a" />
+            <path d="M14 0 V-16 Q22 -24 30 -16 V0Z" fill="#6b4a32" />
+        </g>
+        <g id="tower">
+            <rect x="0" y="-96" width="42" height="96" fill="#dccaa6" />
+            <path d="M0 -70 H42 M0 -40 H42" stroke="#c4b087" stroke-width="1.5" />
+            <path d="M-6 -96 L21 -138 L48 -96Z" fill="#7a4a3a" />
+            <path d="M13 -86 V-64 Q21 -72 29 -64 V-86 Q21 -94 13 -86Z" fill="#4a3a30" />
+            <circle cx="21" cy="-72" r="4" fill="#d9b04a" />
+            <path d="M21 -138 V-156 L36 -150 L21 -144" fill="#c0392b" stroke="#6b4a32" stroke-width="1.5" />
+            <rect x="16" y="-26" width="10" height="26" fill="#6b4a32" />
+        </g>
+        <g id="tree">
+            <rect x="-3" y="-20" width="6" height="20" fill="#5a3d28" />
+            <circle cx="0" cy="-34" r="18" fill="#4d8a3f" />
+            <circle cx="-10" cy="-26" r="12" fill="#5a9a49" />
+        </g>
+        <g id="stack">
+            <path d="M0 0 Q4 -26 24 -30 Q44 -26 48 0Z" fill="#d9b857" />
+            <path d="M8 -6 Q24 -14 40 -6 M14 -16 Q24 -22 34 -16" stroke="#b8963a" stroke-width="1.5" fill="none" />
+        </g>
+    </defs>
+
+    <g transform="translate(360 0)">
+        <path fill="#9bbd6e" d="M-360 556 Q-100 520 200 556 T700 552 T1280 542 T1640 556 V700 H-360Z" />
+
+        <g>
+            <path fill="#d8b24a" d="M-360 580 Q-250 566 -150 580 L-80 650 H-360Z" />
+            <path d="M-340 600 L-100 600 M-340 620 L-110 620 M-340 640 L-120 640" stroke="#b8923a" stroke-width="2" />
+            <use href="#stack" x="-300" y="640" />
+            <use href="#stack" x="-230" y="646" />
+            <path fill="#d8b24a" d="M1560 580 Q1620 566 1640 576 V650 H1470Z" />
+            <path d="M1500 604 H1640 M1490 624 H1640 M1480 642 H1640" stroke="#b8923a" stroke-width="2" />
+            <use href="#stack" x="1540" y="640" />
+        </g>
+
+        <g>
+            <path d="M1380 650 L1394 570 H1442 L1456 650Z" fill="#e8dcc0" />
+            <path d="M1386 570 L1418 540 L1450 570Z" fill="#8f4b3a" />
+            <rect x="1408" y="618" width="20" height="32" fill="#6b4a32" />
+            <g transform="translate(1418 586)">
+                <g class="blades">
+                    <rect x="-3" y="-78" width="6" height="156" fill="#6b4a32" />
+                    <rect x="-78" y="-3" width="156" height="6" fill="#6b4a32" />
+                    <rect x="4" y="-76" width="20" height="30" fill="#f0e2c4" opacity="0.9" />
+                    <rect x="-24" y="46" width="20" height="30" fill="#f0e2c4" opacity="0.9" />
+                    <rect x="46" y="4" width="30" height="20" fill="#f0e2c4" opacity="0.9" />
+                    <rect x="-76" y="-24" width="30" height="20" fill="#f0e2c4" opacity="0.9" />
+                </g>
+                <circle r="6" fill="#4a3a30" />
+            </g>
+        </g>
+
+        <g>
+            <path d="M-250 650 V612 H-232 V620 H-216 V612 H-198 V620 H-182 V612 H-164 V620 H-148 V612 H-130 V620 H-114 V612 H-96 V650Z" fill="#cdbd9d" />
+            <path d="M-250 634 H-96" stroke="#b5a47e" stroke-width="1.5" />
+            <rect x="-118" y="566" width="56" height="84" fill="#d3c2a0" />
+            <path d="M-124 566 H-56 V574 H-66 V566 H-78 V574 H-90 V566 H-102 V574 H-114 V566Z" fill="#c4b38e" />
+            <path d="M-124 566 L-90 534 L-56 566Z" fill="#7a4a3a" />
+            <rect x="-96" y="604" width="12" height="46" fill="#4a3a30" />
+        </g>
+
+        <g>
+            <use href="#h1" x="-30" y="612" />
+            <use href="#h3" x="40" y="612" />
+            <use href="#h2" x="140" y="612" />
+            <use href="#h1" x="215" y="612" />
+            <use href="#h3" x="290" y="612" />
+            <use href="#h2" x="395" y="612" />
+            <use href="#h1" x="470" y="612" />
+            <use href="#tower" x="560" y="620" />
+            <use href="#h2" x="650" y="612" />
+            <use href="#h1" x="730" y="612" />
+            <use href="#h3" x="805" y="612" />
+            <use href="#h2" x="900" y="612" />
+            <use href="#h1" x="970" y="612" />
+            <use href="#silo" x="1050" y="618" />
+            <use href="#silo" x="1108" y="618" />
+            <use href="#h3" x="1180" y="612" />
+            <use href="#h1" x="1275" y="612" />
+        </g>
+
+        <g class="smoke" fill="#eadfd2" opacity="0.5">
+            <circle cx="187" cy="520" r="5" />
+            <circle cx="193" cy="506" r="4" />
+            <circle cx="697" cy="520" r="5" />
+            <circle cx="703" cy="506" r="4" />
+            <circle cx="942" cy="520" r="5" />
+        </g>
+
+        <g>
+            <use href="#tree" x="268" y="626" />
+            <use href="#tree" x="870" y="628" />
+            <use href="#tree" x="1240" y="626" />
+            <use href="#tree" x="-130" y="640" />
+        </g>
+
+        <g>
+            <use href="#h3" x="-110" y="640" />
+            <use href="#h2" x="20" y="642" />
+            <use href="#h1" x="345" y="640" />
+            <use href="#h2" x="515" y="644" />
+            <use href="#h3" x="740" y="642" />
+            <use href="#h1" x="1060" y="644" />
+            <use href="#h2" x="1190" y="642" />
+        </g>
+
+        <rect x="-360" y="570" width="2000" height="130" fill="url(#mist)" />
+    </g>
+</svg>

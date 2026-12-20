@@ -1,0 +1,12 @@
+{
+    "level": 3,
+    "creatures": [
+        { "id": "roadside_bandit", "amount": 3 }
+    ],
+    "objectives": [
+        { "type": "KILL", "target": "roadside_bandit", "amount": 20 }
+    ],
+    "rewards": [
+        { "type": "CURRENCY_BASE", "amount": 150 }
+    ]
+}

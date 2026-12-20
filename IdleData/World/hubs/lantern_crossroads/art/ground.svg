@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="900" viewBox="0 0 2000 900">
+    <defs>
+        <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#3a5a58" />
+            <stop offset="1" stop-color="#26403e" />
+        </linearGradient>
+        <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#7a6c78" />
+            <stop offset="1" stop-color="#4e4458" />
+        </linearGradient>
+        <radialGradient id="pool">
+            <stop offset="0" stop-color="#ffd27a" stop-opacity="0.55" />
+            <stop offset="1" stop-color="#ffd27a" stop-opacity="0" />
+        </radialGradient>
+    </defs>
+
+    <g transform="translate(360 0)">
+        <path d="M-360 656 Q640 636 1640 656 V900H-360Z" fill="url(#grass)" />
+        <path d="M-360 656 Q640 636 1640 656" fill="none" stroke="#8a9a7a" stroke-width="2.5" opacity="0.7" />
+
+        <path d="M-360 690 Q300 660 760 668 Q1200 676 1640 700 V790 Q1200 770 760 780 Q300 774 -360 810Z" fill="url(#road)" />
+        <path d="M560 900 Q620 800 700 760 Q760 730 790 668 L860 668 Q850 740 900 780 Q980 840 1020 900Z" fill="url(#road)" />
+        <path d="M1080 700 Q1260 680 1400 664 L1440 664 Q1300 690 1180 720Z" fill="#7a6c78" opacity="0.8" />
+
+        <g fill="none" stroke="#3a3040" stroke-width="3" opacity="0.7">
+            <path d="M-360 730 Q300 704 760 712 Q1200 720 1640 744" />
+            <path d="M-360 762 Q300 740 760 748 Q1200 756 1640 780" />
+            <path d="M640 900 Q690 810 760 770 M740 900 Q780 830 830 790" />
+        </g>
+
+        <ellipse cx="470" cy="730" rx="190" ry="26" fill="url(#pool)" />
+        <ellipse cx="1050" cy="730" rx="190" ry="26" fill="url(#pool)" />
+        <ellipse cx="120" cy="720" rx="150" ry="20" fill="url(#pool)" opacity="0.7" />
+        <ellipse cx="350" cy="716" rx="110" ry="16" fill="url(#pool)" opacity="0.7" />
+
+        <g>
+            <rect x="840" y="706" width="40" height="24" fill="#7a5a3a" stroke="#2a2018" stroke-width="2" />
+            <path d="M840 718 H880 M860 706 V730" stroke="#4a3a28" stroke-width="2" />
+            <rect x="890" y="716" width="30" height="20" fill="#8a6a44" stroke="#2a2018" stroke-width="2" transform="rotate(14 905 726)" />
+            <ellipse cx="800" cy="742" rx="26" ry="10" fill="#c8a868" opacity="0.8" />
+            <ellipse cx="930" cy="748" rx="16" ry="7" fill="#c8a868" opacity="0.7" />
+            <path d="M960 720 q14 -26 28 0 q-14 8 -28 0Z" fill="#8a3a4a" />
+        </g>
+        <g fill="#6a6a78" stroke="#3a3a48" stroke-width="2">
+            <path d="M1260 800 l18 -14 l24 6 l6 14 l-20 8Z" />
+            <path d="M-80 830 l14 -10 l18 4 l4 12 l-14 6Z" />
+        </g>
+        <g fill="#90a07a" opacity="0.8">
+            <path d="M200 690 q6 -14 12 0 q-6 6 -12 0Z" />
+            <path d="M1350 690 q6 -14 12 0 q-6 6 -12 0Z" />
+            <path d="M-200 700 q6 -14 12 0 q-6 6 -12 0Z" />
+        </g>
+    </g>
+</svg>

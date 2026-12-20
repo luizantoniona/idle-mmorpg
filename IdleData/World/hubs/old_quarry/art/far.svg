@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="900" viewBox="0 0 2000 900">
+    <style>
+        .beam { animation: beam 8s ease-in-out infinite alternate; }
+        @keyframes beam { to { opacity: 0.1; } }
+        @media (prefers-reduced-motion: reduce) { * { animation: none; } }
+    </style>
+    <defs>
+        <linearGradient id="light" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0" stop-color="#ffffff" stop-opacity="0.6" />
+            <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#e8f0e8" stop-opacity="0" />
+            <stop offset="1" stop-color="#e8f0e8" stop-opacity="0.6" />
+        </linearGradient>
+    </defs>
+
+    <g transform="translate(360 0)">
+        <path fill="#c8d2e2" d="M-360 520 L-280 360 L-210 430 L-120 260 L-30 410 L60 320 L150 440 L260 230 L350 400 L440 330 L540 450 L650 290 L760 420 L860 250 L960 400 L1060 310 L1170 440 L1280 270 L1390 410 L1500 330 L1640 440 V620 H-360Z" />
+        <g fill="#e6ecf4">
+            <path d="M-120 260 L-150 320 L-120 308 L-96 326Z" />
+            <path d="M260 230 L228 296 L258 284 L284 304Z" />
+            <path d="M860 250 L830 308 L858 298 L884 316Z" />
+            <path d="M1280 270 L1252 322 L1278 312 L1302 328Z" />
+        </g>
+
+        <path class="beam" d="M1210 480 L1198 0 H1224 L1212 480Z" fill="url(#light)" opacity="0.4" />
+
+        <path fill="#a6b2c6" d="M-360 560 L-250 430 L-170 490 L-60 380 L40 480 L140 410 L250 500 L360 370 L470 490 L560 430 L680 520 L790 400 L900 500 L1010 420 L1120 510 L1240 390 L1350 490 L1460 420 L1560 500 L1640 450 V640 H-360Z" />
+        <path d="M-60 380 L-30 450 M360 370 L390 450 M790 400 L820 470 M1240 390 L1270 460" stroke="#8a97ad" stroke-width="6" fill="none" />
+
+        <path fill="#8793a8" d="M-360 600 L-240 500 L-140 560 L-30 480 L90 570 L200 510 L330 580 L450 490 L580 580 L700 520 L820 590 L940 500 L1070 580 L1180 510 L1300 590 L1430 520 L1540 580 L1640 540 V660 H-360Z" />
+        <path d="M-30 480 L0 550 M450 490 L480 560 M940 500 L970 570 M1430 520 L1460 580" stroke="#6f7c92" stroke-width="5" fill="none" />
+
+        <rect x="-360" y="480" width="2000" height="180" fill="url(#haze)" />
+    </g>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="180" viewBox="0 0 260 180">
+    <style>
+        .glow { animation: glow 2.6s ease-in-out infinite alternate; }
+        @keyframes glow { to { opacity: 0.55; } }
+        @media (prefers-reduced-motion: reduce) { * { animation: none; } }
+    </style>
+    <ellipse cx="130" cy="176" rx="124" ry="6" fill="#2a1d12" opacity="0.35" />
+    <path d="M30 180 V84 H230 V180Z" fill="#8a5a36" stroke="#4a2f1c" stroke-width="3" stroke-linejoin="round" />
+    <path d="M52 84 V180 M74 84 V180 M186 84 V180 M208 84 V180" stroke="#5e3b22" stroke-width="2" opacity="0.7" />
+    <path d="M14 90 L62 30 H198 L246 90Z" fill="#5a3a2a" stroke="#3a2418" stroke-width="3" stroke-linejoin="round" />
+    <path d="M30 78 L66 38 M230 78 L194 38" stroke="#7a5238" stroke-width="3" opacity="0.7" fill="none" />
+    <rect x="114" y="46" width="32" height="26" rx="2" fill="#0b0e10" stroke="#d4af37" stroke-width="3" />
+    <path d="M130 46 V72 M114 59 H146" stroke="#d4af37" stroke-width="2" opacity="0.8" />
+    <path d="M92 180 V116 Q130 90 168 116 V180Z" fill="#0b0e10" stroke="#d4af37" stroke-width="4" stroke-linejoin="round" />
+    <path d="M100 180 V122 Q130 100 160 122 V180Z" fill="#05070a" />
+    <path d="M92 180 L168 120 M168 180 L92 120" stroke="#6b4328" stroke-width="3" opacity="0.55" />
+    <g fill="#e8903a">
+        <circle cx="120" cy="156" r="3" />
+        <circle cx="140" cy="156" r="3" />
+    </g>
+    <g>
+        <rect x="40" y="150" width="34" height="26" rx="3" fill="#d9b24a" stroke="#8a6a22" stroke-width="2" />
+        <path d="M44 158 H70 M44 166 H70" stroke="#a8842e" stroke-width="2" />
+        <rect x="48" y="130" width="30" height="22" rx="3" fill="#e2bc55" stroke="#8a6a22" stroke-width="2" />
+        <path d="M52 138 H74 M52 145 H74" stroke="#a8842e" stroke-width="2" />
+    </g>
+    <g>
+        <path d="M200 176 V122" stroke="#8a6a3a" stroke-width="4" stroke-linecap="round" />
+        <path d="M190 128 Q190 118 194 114 M200 128 V112 M210 128 Q210 118 206 114" stroke="#b8bec6" stroke-width="2.5" fill="none" stroke-linecap="round" />
+        <path d="M190 128 H210" stroke="#b8bec6" stroke-width="2.5" />
+    </g>
+    <g>
+        <path d="M80 112 V96" stroke="#3a2a1a" stroke-width="2" />
+        <circle class="glow" cx="80" cy="120" r="10" fill="#ffd25a" opacity="0.35" />
+        <rect x="75" y="112" width="10" height="13" rx="2" fill="#ffd25a" stroke="#3a2a1a" stroke-width="2" />
+    </g>
+    <g fill="#c8b07a">
+        <path d="M22 178 q8 -6 16 0Z" />
+        <path d="M222 178 q8 -6 16 0Z" />
+    </g>
+</svg>

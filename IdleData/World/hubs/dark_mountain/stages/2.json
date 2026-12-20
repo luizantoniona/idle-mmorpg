@@ -1,0 +1,14 @@
+{
+    "level": 2,
+    "creatures": [
+        { "id": "quarry_beetle", "amount": 3 },
+        { "id": "wolf_pup", "amount": 2 }
+    ],
+    "objectives": [
+        { "type": "KILL", "target": "wolf_pup", "amount": 16 },
+        { "type": "KILL", "target": "quarry_beetle", "amount": 14 }
+    ],
+    "rewards": [
+        { "type": "CURRENCY_BASE", "amount": 100 }
+    ]
+}

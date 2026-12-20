@@ -1,19 +1,25 @@
 {
     "id": "lantern_crossroads",
     "name": "Lantern Crossroads",
-    "description": "Where the Dawnwick track meets the Beacon Road. Two lantern posts still burn here, and the way to Saltmere starts at the signpost.",
+    "description": "Where the roads of the region meet: the Dawnwick track, the road to Saltmere and the Beacon Road to Lumenhold. Caravans pass here at dusk, only two of the old guard's lantern posts still burn, and desperate men lie in wait at the bends.",
     "unlock": {
         "requires": [
             { "hub": "dawnwick", "stage": 6 }
         ]
     },
-    "map": { "x": 520, "y": 310 },
+    "map": { "x": 818, "y": 629 },
     "scene": {
-        "background": "backgrounds/lantern_crossroads.svg",
+        "layers": [
+            { "file": "art/sky.svg", "parallax": 0.1 },
+            { "file": "art/far.svg", "parallax": 0.25 },
+            { "file": "art/mid.svg", "parallax": 0.5 },
+            { "file": "art/ground.svg" },
+            { "file": "art/front.svg", "parallax": -0.8, "front": true }
+        ],
         "hero": { "x": 400, "y": 698 },
         "hotspots": [
-            { "id": "ambush", "type": "COMBAT", "label": "Roadside Ambush", "caption": "Combat", "x": 420, "y": 656, "tone": "danger", "art": "buildings/arena_gate.svg", "scale": 0.9 },
-            { "id": "signpost", "type": "MAP", "label": "Beacon Road Signpost", "caption": "Travel", "x": 800, "y": 656, "tone": "action", "art": "buildings/signpost.svg", "scale": 1.2 }
+            { "id": "ambush", "type": "COMBAT", "label": "Roadside Ambush", "caption": "Combat", "x": 620, "y": 656, "tone": "danger", "art": "art/ambush.svg", "scale": 1 },
+            { "id": "signpost", "type": "MAP", "label": "Beacon Road Signpost", "caption": "Travel", "x": 870, "y": 656, "tone": "action", "art": "buildings/signpost.svg", "scale": 1.2 }
         ]
     },
     "stages": [

@@ -1,14 +1,20 @@
 {
     "id": "old_quarry",
     "name": "Old Quarry",
-    "description": "The abandoned quarry above Dawnwick. Copper still shows in the cut faces, and beetles have made the rubble their home.",
-    "map": { "x": 440, "y": 470 },
+    "description": "The abandoned quarry in the foothills south of Dawnwick, at the first reach of the southern mountains. Plain stone and a little copper still show in the cut faces. The miners left after they opened a passage that should have stayed shut and sealed it again, and beetles have made the rubble their home.",
+    "map": { "x": 467, "y": 931 },
     "scene": {
-        "background": "backgrounds/old_quarry.svg",
+        "layers": [
+            { "file": "art/sky.svg", "parallax": 0.1 },
+            { "file": "art/far.svg", "parallax": 0.25 },
+            { "file": "art/mid.svg", "parallax": 0.5 },
+            { "file": "art/ground.svg" },
+            { "file": "art/front.svg", "parallax": -0.8, "front": true }
+        ],
         "hero": { "x": 400, "y": 698 },
         "hotspots": [
-            { "id": "mine", "type": "MINING", "label": "Copper Seam", "caption": "Mine", "x": 330, "y": 656, "tone": "action", "art": "buildings/copper_mine.svg", "scale": 1.4 },
-            { "id": "rubble", "type": "COMBAT", "label": "Beetle Rubble", "caption": "Combat", "x": 720, "y": 656, "tone": "danger", "art": "buildings/arena_gate.svg", "scale": 0.8 },
+            { "id": "mine", "type": "MINING", "label": "Stone Face", "caption": "Mine", "x": 330, "y": 656, "tone": "action", "art": "art/stone_face.svg", "scale": 1.2 },
+            { "id": "rubble", "type": "COMBAT", "label": "Beetle Rubble", "caption": "Combat", "x": 720, "y": 656, "tone": "danger", "art": "art/rubble.svg", "scale": 1 },
             { "id": "signpost", "type": "MAP", "label": "Quarry Path", "caption": "Travel", "x": 1020, "y": 656, "tone": "action", "art": "buildings/signpost.svg", "scale": 0.9 }
         ]
     },
@@ -16,8 +22,8 @@
         {
             "id": "MINING",
             "options": [
-                { "minSkillLevel": 0, "duration": 5, "experience": 1, "item": "ore_copper", "description": "Mine copper ore" },
-                { "minSkillLevel": 5, "duration": 15, "experience": 2, "item": "ore_iron", "description": "Mine iron ore" }
+                { "minSkillLevel": 0, "duration": 5, "experience": 1, "item": "ore_stone", "description": "Break loose stone" },
+                { "minSkillLevel": 1, "duration": 5, "experience": 1, "item": "ore_copper", "description": "Mine copper ore" }
             ]
         }
     ],

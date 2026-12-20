@@ -1,14 +1,20 @@
 {
     "id": "hollow_wood",
     "name": "Hollow Wood",
-    "description": "The old wood behind Dawnwick, where the village gets its timber. Wolf pups roam the undergrowth.",
-    "map": { "x": 140, "y": 200 },
+    "description": "The old wood on the western edge of the light, where Dawnwick gets its timber. Giant hollow trees shelter wolf pups in their trunks.",
+    "map": { "x": 409, "y": 524 },
     "scene": {
-        "background": "backgrounds/hollow_wood.svg",
+        "layers": [
+            { "file": "art/sky.svg", "parallax": 0.1 },
+            { "file": "art/far.svg", "parallax": 0.25 },
+            { "file": "art/mid.svg", "parallax": 0.5 },
+            { "file": "art/ground.svg" },
+            { "file": "art/front.svg", "parallax": -0.8, "front": true }
+        ],
         "hero": { "x": 400, "y": 698 },
         "hotspots": [
             { "id": "camp", "type": "WOODCUTTING", "label": "Woodcutter's Camp", "caption": "Chop", "x": 360, "y": 656, "tone": "action", "art": "buildings/lumber_camp.svg", "scale": 1.2 },
-            { "id": "den", "type": "COMBAT", "label": "Wolf Den", "caption": "Combat", "x": 720, "y": 656, "tone": "danger", "art": "buildings/arena_gate.svg", "scale": 0.8 },
+            { "id": "den", "type": "COMBAT", "label": "Hollow Den", "caption": "Combat", "x": 720, "y": 656, "tone": "danger", "art": "art/den_tree.svg", "scale": 1 },
             { "id": "signpost", "type": "MAP", "label": "Wood Path", "caption": "Travel", "x": 1000, "y": 656, "tone": "action", "art": "buildings/signpost.svg", "scale": 0.9 }
         ]
     },

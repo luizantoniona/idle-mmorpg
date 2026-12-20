@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="900" viewBox="0 0 2000 900">
+    <defs>
+        <pattern id="cobbles" width="44" height="22" patternUnits="userSpaceOnUse">
+            <rect width="44" height="22" fill="#b09c74" />
+            <g fill="#cbbb95" stroke="#9a8660" stroke-width="1.2">
+                <rect x="2" y="2" width="18" height="8" rx="3" />
+                <rect x="24" y="2" width="16" height="8" rx="3" />
+                <rect x="-9" y="13" width="18" height="7" rx="3" />
+                <rect x="13" y="13" width="18" height="7" rx="3" />
+                <rect x="35" y="13" width="18" height="7" rx="3" />
+            </g>
+        </pattern>
+        <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffe9b8" stop-opacity="0.35" />
+            <stop offset="0.5" stop-color="#ffe9b8" stop-opacity="0" />
+            <stop offset="1" stop-color="#3a2a18" stop-opacity="0.32" />
+        </linearGradient>
+    </defs>
+
+    <g transform="translate(360 0)">
+        <path d="M-360 656 Q640 632 1640 656 V900H-360Z" fill="#6d9a4a" />
+        <path d="M-360 702 Q640 678 1640 702 M-360 760 Q640 736 1640 760 M-360 826 Q640 802 1640 826" stroke="#5c8840" stroke-width="2" fill="none" />
+
+        <path d="M-40 658 Q640 640 1320 658 L1700 900 H-420Z" fill="#a8946c" />
+        <path d="M-26 660 Q640 644 1306 660 L1670 900 H-390Z" fill="url(#cobbles)" />
+        <path d="M-26 660 Q640 644 1306 660 L1670 900 H-390Z" fill="url(#shade)" />
+        <path d="M-40 658 Q640 640 1320 658" fill="none" stroke="#efe0b0" stroke-width="3" />
+
+        <g fill="none" stroke="#9a8660" stroke-width="2" opacity="0.7">
+            <path d="M420 900 Q470 800 540 724 L590 672" />
+            <path d="M520 900 Q550 810 600 728 L640 672" />
+        </g>
+
+        <g fill="#8aa860">
+            <path d="M-150 676 q10 -14 20 0 q10 -10 18 0 q-14 8 -38 0Z" />
+            <path d="M1420 678 q10 -14 20 0 q10 -10 18 0 q-14 8 -38 0Z" />
+            <path d="M-70 760 q10 -14 20 0 q10 -10 18 0 q-14 8 -38 0Z" />
+            <path d="M1530 770 q10 -14 20 0 q10 -10 18 0 q-14 8 -38 0Z" />
+        </g>
+        <g fill="#f4e08a">
+            <circle cx="-190" cy="740" r="3" />
+            <circle cx="-300" cy="800" r="3" />
+            <circle cx="1560" cy="740" r="3" />
+            <circle cx="1620" cy="830" r="3" />
+        </g>
+        <g fill="#8b8f9a" opacity="0.85">
+            <ellipse cx="260" cy="760" rx="12" ry="5" />
+            <ellipse cx="1030" cy="790" rx="14" ry="6" />
+            <ellipse cx="1050" cy="794" rx="8" ry="4" />
+        </g>
+    </g>
+</svg>

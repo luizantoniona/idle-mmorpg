@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="900" viewBox="0 0 2000 900">
+    <defs>
+        <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#8dba5e" />
+            <stop offset="1" stop-color="#5f8f46" />
+        </linearGradient>
+        <linearGradient id="glare" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fffbe6" stop-opacity="0.3" />
+            <stop offset="0.5" stop-color="#fffbe6" stop-opacity="0" />
+            <stop offset="1" stop-color="#1a2a10" stop-opacity="0.2" />
+        </linearGradient>
+        <linearGradient id="dirt" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#a8946c" />
+            <stop offset="1" stop-color="#85734f" />
+        </linearGradient>
+    </defs>
+
+    <g transform="translate(360 0)">
+        <path d="M-360 656 Q640 640 1640 656 V900H-360Z" fill="url(#grass)" />
+        <path d="M-360 656 Q640 640 1640 656 V900H-360Z" fill="url(#glare)" />
+        <path d="M-360 656 Q640 640 1640 656" fill="none" stroke="#c4e08a" stroke-width="3" />
+        <path d="M-360 770 Q640 754 1640 770 M-360 830 Q640 814 1640 830" stroke="#528c3c" stroke-width="2" fill="none" opacity="0.6" />
+
+        <path d="M-360 690 Q300 672 760 680 Q1200 688 1640 704 V752 Q1200 738 760 744 Q300 740 -360 762Z" fill="url(#dirt)" />
+        <path d="M-360 690 Q300 672 760 680 Q1200 688 1640 704" fill="none" stroke="#c8b48a" stroke-width="2.5" opacity="0.7" />
+
+        <g>
+            <path d="M-360 708 H1640" stroke="#4a3e2e" stroke-width="6" />
+            <path d="M-360 728 H1640" stroke="#4a3e2e" stroke-width="6" />
+            <path d="M-360 708 H1640 M-360 728 H1640" stroke="#b8b0a0" stroke-width="2" opacity="0.7" />
+            <g fill="#5a4030">
+                <rect x="-340" y="702" width="10" height="32" />
+                <rect x="-270" y="702" width="10" height="32" />
+                <rect x="-200" y="702" width="10" height="32" />
+                <rect x="-130" y="702" width="10" height="32" />
+                <rect x="-60" y="702" width="10" height="32" />
+                <rect x="10" y="702" width="10" height="32" />
+                <rect x="80" y="702" width="10" height="32" />
+                <rect x="150" y="702" width="10" height="32" />
+                <rect x="220" y="702" width="10" height="32" />
+                <rect x="290" y="702" width="10" height="32" />
+                <rect x="360" y="702" width="10" height="32" />
+                <rect x="430" y="702" width="10" height="32" />
+                <rect x="500" y="702" width="10" height="32" />
+                <rect x="570" y="702" width="10" height="32" />
+                <rect x="640" y="702" width="10" height="32" />
+                <rect x="710" y="702" width="10" height="32" />
+                <rect x="780" y="702" width="10" height="32" />
+                <rect x="850" y="702" width="10" height="32" />
+                <rect x="920" y="702" width="10" height="32" />
+                <rect x="990" y="702" width="10" height="32" />
+                <rect x="1060" y="702" width="10" height="32" />
+                <rect x="1130" y="702" width="10" height="32" />
+                <rect x="1200" y="702" width="10" height="32" />
+                <rect x="1270" y="702" width="10" height="32" />
+                <rect x="1340" y="702" width="10" height="32" />
+                <rect x="1410" y="702" width="10" height="32" />
+                <rect x="1480" y="702" width="10" height="32" />
+                <rect x="1550" y="702" width="10" height="32" />
+                <rect x="1620" y="702" width="10" height="32" />
+            </g>
+            <path d="M556 702 L596 734 M590 706 L612 736" stroke="#a8946c" stroke-width="10" />
+            <path d="M552 706 l10 -8 M608 730 l8 8" stroke="#4a3e2e" stroke-width="5" />
+        </g>
+
+        <g fill="#8d8478" stroke="#5f584d" stroke-width="2">
+            <path d="M40 790 l22 -14 l26 8 l8 18 l-20 10 l-30 -4Z" />
+            <path d="M1090 800 l18 -12 l24 6 l6 16 l-18 8 l-26 -4Z" />
+            <path d="M780 856 l14 -10 l18 4 l4 12 l-14 6Z" />
+            <path d="M-130 836 l16 -10 l20 6 l4 14 l-16 6Z" />
+        </g>
+        <g fill="#aaa294">
+            <ellipse cx="260" cy="778" rx="12" ry="5" />
+            <ellipse cx="420" cy="846" rx="9" ry="4" />
+            <ellipse cx="960" cy="786" rx="11" ry="5" />
+            <ellipse cx="1320" cy="840" rx="10" ry="4" />
+        </g>
+
+        <g stroke="#3f7a35" stroke-width="3.5" fill="none" stroke-linecap="round">
+            <path d="M320 810 q-6 -16 -2 -28 M326 810 q4 -14 12 -22 M334 810 q10 -10 20 -14" />
+            <path d="M1200 790 q-6 -16 -2 -28 M1206 790 q4 -14 12 -22 M1214 790 q10 -10 20 -14" />
+            <path d="M-60 860 q-6 -16 -2 -28 M-54 860 q4 -14 12 -22 M-46 860 q10 -10 20 -14" />
+            <path d="M620 880 q-6 -16 -2 -28 M626 880 q4 -14 12 -22" />
+            <path d="M1480 850 q-6 -16 -2 -28 M1486 850 q4 -14 12 -22" />
+        </g>
+        <g>
+            <circle cx="150" cy="800" r="3" fill="#f4e08a" />
+            <circle cx="520" cy="860" r="3" fill="#f4e08a" />
+            <circle cx="900" cy="820" r="3" fill="#ffffff" />
+            <circle cx="1420" cy="800" r="3" fill="#f4e08a" />
+            <circle cx="-200" cy="820" r="3" fill="#ffffff" />
+            <circle cx="1060" cy="870" r="3" fill="#f4e08a" />
+        </g>
+    </g>
+</svg>

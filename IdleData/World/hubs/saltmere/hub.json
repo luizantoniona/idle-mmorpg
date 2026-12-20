@@ -1,7 +1,7 @@
 {
     "id": "saltmere",
     "name": "Saltmere",
-    "description": "A harbour town on the western coast and the first large settlement beyond Dawnwick. Its relay beacon is dark, and the fishing fleet stays in port.",
+    "description": "A fishing town on the northern coast, the first place to learn the sea. Its small boats never stray far, because the water beyond the light is not safe, and crabs crowd the breakwater and the harbour stones.",
     "unlock": {
         "minLevel": 5,
         "requires": [
@@ -11,15 +11,21 @@
             { "type": "CURRENCY_BASE", "amount": 30 }
         ]
     },
-    "map": { "x": 720, "y": 250 },
+    "map": { "x": 740, "y": 328 },
     "scene": {
-        "background": "backgrounds/saltmere.svg",
+        "layers": [
+            { "file": "art/sky.svg", "parallax": 0.1 },
+            { "file": "art/far.svg", "parallax": 0.25 },
+            { "file": "art/mid.svg", "parallax": 0.5 },
+            { "file": "art/ground.svg" },
+            { "file": "art/front.svg", "parallax": -0.8, "front": true }
+        ],
         "hero": { "x": 400, "y": 698 },
         "hotspots": [
             { "id": "docks", "type": "FISHING", "label": "Saltmere Docks", "caption": "Fish", "x": 330, "y": 656, "tone": "action", "art": "buildings/fishing_dock.svg", "scale": 1.2 },
             { "id": "training", "type": "TRAIN", "label": "Harbour Guard Yard", "caption": "Train", "x": 650, "y": 656, "tone": "action", "art": "buildings/training_yard.svg", "scale": 0.8 },
-            { "id": "breakwater", "type": "COMBAT", "label": "Breakwater", "caption": "Combat", "x": 900, "y": 656, "tone": "danger", "art": "buildings/arena_gate.svg", "scale": 0.9 },
-            { "id": "beacon", "type": "MAP", "label": "Saltmere Beacon", "caption": "Travel", "x": 1120, "y": 656, "tone": "action", "art": "buildings/beacon_tower.svg", "scale": 0.6 }
+            { "id": "breakwater", "type": "COMBAT", "label": "Breakwater", "caption": "Combat", "x": 900, "y": 656, "tone": "danger", "art": "art/breakwater.svg", "scale": 1 },
+            { "id": "beacon", "type": "MAP", "label": "Harbour Light", "caption": "Travel", "x": 1110, "y": 656, "tone": "action", "art": "art/harbour_light.svg", "scale": 1 }
         ]
     },
     "actions": [

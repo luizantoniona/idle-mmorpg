@@ -1,0 +1,36 @@
+{
+    "id": "lumenhold",
+    "name": "Lumenhold",
+    "description": "The capital of the region and the seat of the Great Beacon. Heavy cargo moves through its markets, and every road in the light ends at its gates.",
+    "unlock": {
+        "minLevel": 6,
+        "requires": [
+            { "hub": "lantern_crossroads", "stage": 2 }
+        ],
+        "cost": [
+            { "type": "CURRENCY_BASE", "amount": 50 }
+        ]
+    },
+    "map": { "x": 1158, "y": 681 },
+    "scene": {
+        "hero": { "x": 400, "y": 698 },
+        "hotspots": [
+            { "id": "training", "type": "TRAIN", "label": "Beacon Guard Yard", "caption": "Train", "x": 240, "y": 656, "tone": "action", "art": "buildings/training_yard.svg" },
+            { "id": "market", "type": "MERCHANT", "label": "Heavy Goods Market", "caption": "Shop", "x": 520, "y": 656, "tone": "action", "stock": [ "sword_rusty", "shield_wooden", "armor_padded", "food_cheese", "food_meat" ] },
+            { "id": "gate", "type": "COMBAT", "label": "City Gate Patrol", "caption": "Combat", "x": 800, "y": 656, "tone": "danger", "art": "art/gate_patrol.svg", "scale": 1 },
+            { "id": "signpost", "type": "MAP", "label": "Beacon Roads", "caption": "Travel", "x": 1040, "y": 656, "tone": "action", "art": "buildings/signpost.svg", "scale": 1.1 }
+        ]
+    },
+    "actions": [
+        {
+            "id": "TRAIN",
+            "options": [
+                { "minSkillLevel": 0, "duration": 2, "experience": 3, "description": "Beacon guard drills" }
+            ]
+        }
+    ],
+    "stages": [
+        "stages/1",
+        "stages/2"
+    ]
+}

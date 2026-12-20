@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="190" viewBox="0 0 260 190">
+    <defs>
+        <linearGradient id="cleft" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#27456a" />
+            <stop offset="0.55" stop-color="#0d1a2a" />
+            <stop offset="1" stop-color="#05070a" />
+        </linearGradient>
+    </defs>
+    <style>
+        .mist { animation: mist 4s ease-in-out infinite alternate; }
+        @keyframes mist { to { transform: translateX(10px); opacity: 0.35; } }
+        @media (prefers-reduced-motion: reduce) { * { animation: none; } }
+    </style>
+    <path d="M0 190 V64 L22 24 L40 62 L68 8 L92 70 L106 40 L112 190Z" fill="#3b4048" stroke="#1d2024" stroke-width="3" stroke-linejoin="round" />
+    <path d="M260 190 V64 L238 24 L220 62 L192 8 L168 70 L154 40 L148 190Z" fill="#3b4048" stroke="#1d2024" stroke-width="3" stroke-linejoin="round" />
+    <path d="M52 30 L68 8 L80 42 L68 36Z M14 36 L22 24 L30 40 L22 38Z M208 30 L192 8 L180 42 L192 36Z M246 36 L238 24 L230 40 L238 38Z" fill="#e4edf5" stroke="#9fb4c8" stroke-width="2" stroke-linejoin="round" />
+    <path d="M68 8 L74 70 M192 8 L186 70" stroke="#2a3038" stroke-width="3" opacity="0.7" fill="none" />
+    <path d="M96 190 V96 Q130 28 164 96 V190Z" fill="url(#cleft)" stroke="#d4af37" stroke-width="4" stroke-linejoin="round" />
+    <g class="mist" fill="#9fc0e0" opacity="0.5">
+        <ellipse cx="124" cy="150" rx="26" ry="6" />
+        <ellipse cx="140" cy="168" rx="22" ry="5" />
+    </g>
+    <g fill="#8ad0ff">
+        <circle cx="120" cy="140" r="2.8" />
+        <circle cx="140" cy="140" r="2.8" />
+    </g>
+    <g>
+        <path d="M30 190 Q36 170 56 166 Q70 176 68 190Z" fill="#4a5058" stroke="#1d2024" stroke-width="2" />
+        <path d="M36 176 Q46 168 58 170" stroke="#e4edf5" stroke-width="4" fill="none" stroke-linecap="round" />
+    </g>
+    <g>
+        <ellipse cx="206" cy="186" rx="16" ry="5" fill="#4a5058" stroke="#1d2024" stroke-width="2" />
+        <ellipse cx="206" cy="178" rx="11" ry="4.5" fill="#566068" stroke="#1d2024" stroke-width="2" />
+        <ellipse cx="206" cy="171" rx="7" ry="3.5" fill="#626c76" stroke="#1d2024" stroke-width="2" />
+        <path d="M206 168 V150" stroke="#8a6a3a" stroke-width="2.5" />
+        <path d="M206 150 L222 155 L206 160Z" fill="#c8402a" stroke="#7a2418" stroke-width="1.5" stroke-linejoin="round" />
+    </g>
+</svg>

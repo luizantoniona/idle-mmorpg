@@ -1,7 +1,7 @@
 {
     "id": "mire_toad",
     "name": "Mire Toad",
-    "description": "A fat toad that lurks in the reeds of Mirror Pond.",
+    "description": "A fat toad that lurks in the reeds of the marshes.",
     "size": "tiny",
     "art": {
         "viewBox": [ -16, -16, 32, 16 ],

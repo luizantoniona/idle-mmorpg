@@ -1,0 +1,35 @@
+{
+    "id": "ironvale",
+    "name": "Ironvale",
+    "description": "A mining city carved into the south-eastern mountains. Its forges never go cold, and the only road to the Dark Mountain pass starts at its gates.",
+    "unlock": {
+        "minLevel": 10,
+        "requires": [
+            { "hub": "lumenhold", "stage": 2 }
+        ],
+        "cost": [
+            { "type": "CURRENCY_BASE", "amount": 100 }
+        ]
+    },
+    "map": { "x": 1445, "y": 940 },
+    "scene": {
+        "hero": { "x": 400, "y": 698 },
+        "hotspots": [
+            { "id": "mine", "type": "MINING", "label": "Iron Seam", "caption": "Mine", "x": 300, "y": 656, "tone": "action", "art": "buildings/copper_mine.svg", "scale": 1.4 },
+            { "id": "rubble", "type": "COMBAT", "label": "Deep Tunnels", "caption": "Combat", "x": 720, "y": 656, "tone": "danger", "art": "art/deep_tunnels.svg", "scale": 1 },
+            { "id": "signpost", "type": "MAP", "label": "Mountain Signpost", "caption": "Travel", "x": 1020, "y": 656, "tone": "action", "art": "buildings/signpost.svg", "scale": 1.1 }
+        ]
+    },
+    "actions": [
+        {
+            "id": "MINING",
+            "options": [
+                { "minSkillLevel": 0, "duration": 15, "experience": 3, "item": "ore_iron", "description": "Mine iron ore" }
+            ]
+        }
+    ],
+    "stages": [
+        "stages/1",
+        "stages/2"
+    ]
+}

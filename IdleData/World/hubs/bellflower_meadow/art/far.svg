@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="900" viewBox="0 0 2000 900">
+    <style>
+        .beam { animation: beam 7s ease-in-out infinite alternate; }
+        .smoke { animation: smoke 6s ease-in-out infinite alternate; }
+        @keyframes beam { to { opacity: 0.3; } }
+        @keyframes smoke { to { transform: translate(10px, -14px); opacity: 0.1; } }
+        @media (prefers-reduced-motion: reduce) { * { animation: none; } }
+    </style>
+    <defs>
+        <linearGradient id="light" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0" stop-color="#fff6c4" stop-opacity="0.8" />
+            <stop offset="1" stop-color="#fff3b0" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fff2d0" stop-opacity="0" />
+            <stop offset="1" stop-color="#fff2d0" stop-opacity="0.55" />
+        </linearGradient>
+    </defs>
+
+    <g transform="translate(360 0)">
+        <path fill="#c4d6ec" opacity="0.75" d="M-360 440 L-250 380 L-140 420 L-30 360 L100 430 L240 390 L430 440 L570 380 L730 430 L890 370 L1030 420 L1170 372 L1310 430 L1460 370 L1640 430 V560 H-360Z" />
+
+        <path class="beam" d="M1184 480 L1176 0 H1204 L1196 480Z" fill="url(#light)" opacity="0.6" />
+
+        <path fill="#a9c7d8" d="M-360 470 Q-180 440 0 490 Q160 446 300 484 T620 474 T940 490 T1280 462 T1640 490 V620 H-360Z" />
+
+        <g fill="#8fa9b8" transform="translate(330 0)">
+            <rect x="760" y="462" width="22" height="24" />
+            <path d="M756 462 L771 448 L786 462Z" fill="#7c97a8" />
+            <rect x="790" y="458" width="26" height="28" />
+            <path d="M786 458 L803 442 L820 458Z" fill="#7c97a8" />
+            <rect x="824" y="466" width="20" height="20" />
+            <rect x="850" y="454" width="16" height="32" />
+            <path d="M846 454 L858 436 L870 454Z" fill="#7c97a8" />
+            <rect x="872" y="468" width="22" height="18" />
+        </g>
+        <g class="smoke" fill="#dfe6ee" opacity="0.6" transform="translate(330 0)">
+            <circle cx="806" cy="428" r="5" />
+            <circle cx="810" cy="414" r="4" />
+        </g>
+
+        <rect x="-360" y="500" width="2000" height="140" fill="url(#haze)" />
+    </g>
+</svg>

@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="900" viewBox="0 0 2000 900">
+    <style>
+        @media (prefers-reduced-motion: reduce) { * { animation: none; } }
+    </style>
+    <defs>
+        <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fff2d0" stop-opacity="0" />
+            <stop offset="1" stop-color="#fff2d0" stop-opacity="0.5" />
+        </linearGradient>
+        <g id="bell">
+            <path d="M0 0 Q3 -14 0 -26" stroke="#4f8a3f" stroke-width="2" fill="none" />
+            <path d="M-6 -26 q6 -14 12 0 q-6 5 -12 0Z" fill="#6f9fe6" />
+            <path d="M-3 -29 q3 -5 6 0" stroke="#d6e6ff" stroke-width="1.5" fill="none" />
+        </g>
+        <g id="tuft">
+            <use href="#bell" x="0" y="0" />
+            <use href="#bell" x="9" y="3" transform="scale(0.8)" />
+            <use href="#bell" x="-9" y="2" transform="scale(0.9)" />
+        </g>
+        <g id="tree">
+            <rect x="-3" y="-30" width="6" height="30" fill="#6b5a44" />
+            <circle cx="0" cy="-48" r="24" fill="#6fa84f" />
+            <circle cx="-12" cy="-38" r="16" fill="#86bc5e" />
+            <circle cx="12" cy="-40" r="14" fill="#5f9a46" />
+        </g>
+    </defs>
+
+    <g transform="translate(360 0)">
+        <path fill="#b8dc86" d="M-360 556 Q-100 512 200 556 Q420 520 640 552 T1100 546 T1640 556 V700 H-360Z" />
+        <path fill="#9fcf6c" d="M-360 600 Q-100 574 260 596 Q520 576 800 600 T1280 590 T1640 600 V700 H-360Z" />
+
+        <g fill="#6f9fe6" opacity="0.9">
+            <circle cx="40" cy="580" r="2.6" />
+            <circle cx="96" cy="590" r="2.4" />
+            <circle cx="180" cy="574" r="2.6" />
+            <circle cx="260" cy="592" r="2.4" />
+            <circle cx="360" cy="580" r="2.6" />
+            <circle cx="470" cy="596" r="2.4" />
+            <circle cx="860" cy="584" r="2.6" />
+            <circle cx="960" cy="596" r="2.4" />
+            <circle cx="1060" cy="578" r="2.6" />
+            <circle cx="1160" cy="592" r="2.4" />
+            <circle cx="1260" cy="580" r="2.6" />
+            <circle cx="-120" cy="590" r="2.6" />
+            <circle cx="-220" cy="578" r="2.4" />
+            <circle cx="1400" cy="590" r="2.6" />
+        </g>
+        <g fill="#ffffff" opacity="0.9">
+            <circle cx="70" cy="598" r="2" />
+            <circle cx="320" cy="588" r="2" />
+            <circle cx="900" cy="602" r="2" />
+            <circle cx="1120" cy="588" r="2" />
+            <circle cx="-170" cy="598" r="2" />
+        </g>
+
+        <use href="#tree" x="214" y="610" />
+        <use href="#tree" x="940" y="606" />
+        <use href="#tree" x="1250" y="610" />
+        <use href="#tree" x="-190" y="616" />
+
+        <g transform="translate(-980 0)">
+            <path d="M770 646 V608 M810 646 V610 M850 646 V608 M890 646 V610 M930 646 V608" stroke="#8a6a44" stroke-width="6" />
+            <path d="M762 620 H938 M762 634 H938" stroke="#a07c52" stroke-width="4" />
+        </g>
+
+        <g transform="translate(-470 0)">
+            <path d="M520 650 L590 576 L660 650Z" fill="#f2e6c8" />
+            <path d="M590 576 L560 650 M590 576 L620 650" stroke="#7aa8d8" stroke-width="7" />
+            <path d="M520 650 L590 576 L660 650" fill="none" stroke="#8a6a44" stroke-width="3" />
+            <path d="M556 650 Q590 610 624 650Z" fill="#3a2c20" />
+            <path d="M590 576 V560" stroke="#8a6a44" stroke-width="3" />
+            <path d="M590 560 L606 566 L590 572Z" fill="#6fa84f" />
+            <path d="M440 640 H498 V650 H440Z" fill="#8a6a44" />
+            <rect x="446" y="628" width="10" height="12" rx="3" fill="#7fb8d8" />
+            <rect x="462" y="624" width="10" height="16" rx="3" fill="#c8a8e0" />
+            <rect x="478" y="630" width="10" height="10" rx="3" fill="#f0c860" />
+            <path d="M512 640 V604 M668 604 V640" stroke="#8a6a44" stroke-width="4" />
+            <path d="M512 606 Q590 626 668 606" stroke="#a07c52" stroke-width="2.5" fill="none" />
+            <g fill="#6fa84f">
+                <path d="M536 614 l-4 14 l8 0Z" />
+                <path d="M556 619 l-4 14 l8 0Z" />
+                <path d="M578 622 l-4 14 l8 0Z" />
+                <path d="M602 622 l-4 14 l8 0Z" />
+                <path d="M624 619 l-4 14 l8 0Z" />
+                <path d="M644 614 l-4 14 l8 0Z" />
+            </g>
+            <g fill="#6f9fe6">
+                <circle cx="546" cy="633" r="3.2" />
+                <circle cx="590" cy="636" r="3.2" />
+                <circle cx="634" cy="633" r="3.2" />
+            </g>
+        </g>
+
+        <g>
+            <use href="#tuft" x="-60" y="640" />
+            <use href="#tuft" x="300" y="636" />
+            <use href="#tuft" x="470" y="642" />
+            <use href="#tuft" x="1010" y="640" />
+            <use href="#tuft" x="1190" y="636" />
+            <use href="#tuft" x="1380" y="642" />
+        </g>
+
+        <rect x="-360" y="560" width="2000" height="140" fill="url(#mist)" />
+    </g>
+</svg>

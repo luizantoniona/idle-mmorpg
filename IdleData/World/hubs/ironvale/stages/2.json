@@ -1,0 +1,14 @@
+{
+    "level": 2,
+    "creatures": [
+        { "id": "quarry_beetle", "amount": 3 },
+        { "id": "roadside_bandit", "amount": 1 }
+    ],
+    "objectives": [
+        { "type": "KILL", "target": "quarry_beetle", "amount": 14 },
+        { "type": "COLLECT", "target": "ore_iron", "amount": 8 }
+    ],
+    "rewards": [
+        { "type": "CURRENCY_BASE", "amount": 70 }
+    ]
+}

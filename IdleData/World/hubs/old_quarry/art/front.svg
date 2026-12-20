@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="900" viewBox="0 0 2000 900">
+    <g transform="translate(360 0)">
+        <g>
+            <path d="M-340 900 V620 L-324 596 L-306 622 V900Z" fill="#6b4a32" />
+            <path d="M-250 900 V660 L-236 640 L-222 662 V900Z" fill="#5f422c" />
+            <path d="M-330 720 L-230 690 M-330 790 L-230 760" stroke="#8a6a44" stroke-width="9" />
+            <rect x="-200" y="826" width="120" height="40" rx="4" fill="#7a6246" stroke="#3a2e22" stroke-width="3" />
+            <path d="M-200 826 L-176 790 H-104 L-80 826" fill="none" stroke="#3a2e22" stroke-width="3" />
+            <circle cx="-150" cy="872" r="26" fill="#5a4630" stroke="#2a2018" stroke-width="3" />
+            <circle cx="-150" cy="872" r="5" fill="#2a2018" />
+            <path d="M-150 848 V896 M-174 872 H-126 M-167 855 L-133 889 M-167 889 L-133 855" stroke="#2a2018" stroke-width="2.5" />
+            <path d="M-80 842 L-30 858 M-84 856 L-38 874" stroke="#6b4a32" stroke-width="6" />
+        </g>
+
+        <g>
+            <path d="M1380 900 Q1368 810 1410 760 Q1450 730 1500 760 Q1550 800 1540 900Z" fill="#8d8478" stroke="#5f584d" stroke-width="3" stroke-linejoin="round" />
+            <path d="M1410 780 Q1440 760 1470 776 M1430 820 Q1470 800 1500 826" stroke="#aaa294" stroke-width="4" fill="none" />
+            <path d="M1560 900 Q1560 850 1590 830 Q1620 820 1640 850 V900Z" fill="#7d7468" stroke="#5f584d" stroke-width="3" stroke-linejoin="round" />
+        </g>
+
+        <g stroke="#3f7a35" stroke-width="4" fill="none" stroke-linecap="round">
+            <path d="M1330 900 q-8 -26 -2 -44 M1338 900 q6 -22 18 -34 M1346 900 q14 -16 28 -22 M1322 900 q-14 -18 -26 -22" />
+            <path d="M-20 900 q-8 -26 -2 -44 M-12 900 q6 -22 18 -34 M-4 900 q14 -16 28 -22 M-28 900 q-14 -18 -26 -22" />
+            <path d="M700 900 q-8 -22 -2 -38 M708 900 q6 -18 16 -28" />
+        </g>
+        <g fill="#f4e08a">
+            <circle cx="1356" cy="860" r="3.4" />
+            <circle cx="-10" cy="862" r="3.4" />
+        </g>
+        <g fill="#ffffff">
+            <circle cx="1328" cy="854" r="3" />
+            <circle cx="-24" cy="856" r="3" />
+        </g>
+    </g>
+</svg>

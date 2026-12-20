@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="900" viewBox="0 0 2000 900">
+    <defs>
+        <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#4f6034" />
+            <stop offset="1" stop-color="#2f3a22" />
+        </linearGradient>
+        <radialGradient id="patch">
+            <stop offset="0" stop-color="#ffd98a" stop-opacity="0.5" />
+            <stop offset="1" stop-color="#ffd98a" stop-opacity="0" />
+        </radialGradient>
+    </defs>
+
+    <g transform="translate(360 0)">
+        <path d="M-360 656 Q640 632 1640 656 V900H-360Z" fill="url(#floor)" />
+        <path d="M-360 656 Q640 632 1640 656" fill="none" stroke="#8aa04a" stroke-width="3" />
+        <path d="M-360 702 Q640 678 1640 702 M-360 756 Q640 732 1640 756 M-360 818 Q640 794 1640 818" stroke="#2a3520" stroke-width="2" fill="none" />
+
+        <path d="M560 900 Q600 800 640 740 Q690 690 700 664 H760 Q750 700 770 750 Q820 820 860 900Z" fill="#8a6a42" />
+        <path d="M600 900 Q634 806 672 750 Q712 704 722 668 H742 Q736 706 756 756 Q800 826 826 900Z" fill="#a07a4c" opacity="0.7" />
+
+        <ellipse cx="300" cy="730" rx="190" ry="26" fill="url(#patch)" />
+        <ellipse cx="1000" cy="760" rx="210" ry="28" fill="url(#patch)" />
+        <ellipse cx="640" cy="840" rx="160" ry="22" fill="url(#patch)" />
+
+        <g fill="#c8703a" opacity="0.85">
+            <path d="M120 720 q8 -10 16 0 q-8 8 -16 0Z" />
+            <path d="M420 770 q8 -10 16 0 q-8 8 -16 0Z" />
+            <path d="M1040 724 q8 -10 16 0 q-8 8 -16 0Z" />
+            <path d="M1220 800 q8 -10 16 0 q-8 8 -16 0Z" />
+            <path d="M-120 790 q8 -10 16 0 q-8 8 -16 0Z" />
+            <path d="M880 850 q8 -10 16 0 q-8 8 -16 0Z" />
+            <path d="M200 850 q8 -10 16 0 q-8 8 -16 0Z" />
+        </g>
+        <g fill="#d99a3a" opacity="0.8">
+            <path d="M300 740 q8 -10 16 0 q-8 8 -16 0Z" />
+            <path d="M960 790 q8 -10 16 0 q-8 8 -16 0Z" />
+            <path d="M1400 830 q8 -10 16 0 q-8 8 -16 0Z" />
+        </g>
+
+        <g fill="none" stroke="#3a2a1c" stroke-width="9" stroke-linecap="round">
+            <path d="M610 664 Q570 690 520 700 Q480 704 440 724" />
+            <path d="M830 664 Q870 690 930 696 Q980 700 1020 722" />
+        </g>
+
+        <g>
+            <path d="M1180 770 H1380 Q1396 770 1396 786 Q1396 802 1380 802 H1180 Q1166 802 1166 786 Q1166 770 1180 770Z" fill="#4a3626" stroke="#2a1d14" stroke-width="2.5" />
+            <ellipse cx="1382" cy="786" rx="10" ry="16" fill="#7a5a3a" />
+            <path d="M1190 776 Q1260 770 1340 776" stroke="#6a8a4a" stroke-width="5" fill="none" />
+        </g>
+
+        <g>
+            <path d="M40 760 q40 -34 80 0 q-40 8 -80 0Z" fill="#6a6f66" />
+            <path d="M40 760 q40 -34 80 0" fill="none" stroke="#8aa04a" stroke-width="5" />
+        </g>
+
+        <g>
+            <rect x="476" y="748" width="5" height="12" fill="#e8dcc0" />
+            <path d="M468 750 q10 -16 20 0Z" fill="#c8402a" />
+            <rect x="494" y="754" width="4" height="9" fill="#e8dcc0" />
+            <path d="M488 756 q8 -12 16 0Z" fill="#c8402a" />
+        </g>
+    </g>
+</svg>

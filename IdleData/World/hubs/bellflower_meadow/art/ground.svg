@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="900" viewBox="0 0 2000 900">
+    <style>
+        .glint { animation: glint 4s ease-in-out infinite alternate; }
+        @keyframes glint { to { opacity: 0.2; } }
+        @media (prefers-reduced-motion: reduce) { * { animation: none; } }
+    </style>
+    <defs>
+        <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#8cc063" />
+            <stop offset="1" stop-color="#5f9a46" />
+        </linearGradient>
+        <radialGradient id="patch">
+            <stop offset="0" stop-color="#fff2b0" stop-opacity="0.55" />
+            <stop offset="1" stop-color="#fff2b0" stop-opacity="0" />
+        </radialGradient>
+        <g id="bell">
+            <path d="M0 0 Q3 -16 0 -30" stroke="#4f8a3f" stroke-width="2.5" fill="none" />
+            <path d="M-7 -30 q7 -16 14 0 q-7 6 -14 0Z" fill="#6f9fe6" />
+            <path d="M-4 -34 q4 -6 8 0" stroke="#d6e6ff" stroke-width="1.8" fill="none" />
+        </g>
+    </defs>
+
+    <g transform="translate(360 0)">
+        <path d="M-360 656 Q640 632 1640 656 V900H-360Z" fill="url(#grass)" />
+        <path d="M-360 656 Q640 632 1640 656" fill="none" stroke="#c4e08a" stroke-width="3" />
+        <path d="M-360 706 Q640 682 1640 706 M-360 760 Q640 736 1640 760 M-360 822 Q640 798 1640 822" stroke="#528c3c" stroke-width="2" fill="none" />
+
+        <path d="M520 900 Q580 800 650 744 Q700 700 726 664 H766 Q752 704 776 752 Q830 826 880 900Z" fill="#c9b080" opacity="0.9" />
+        <path d="M566 900 Q618 810 676 758 Q722 712 744 668 H756 Q748 710 770 760 Q820 830 850 900Z" fill="#dcc794" opacity="0.7" />
+
+        <ellipse cx="260" cy="736" rx="210" ry="26" fill="url(#patch)" />
+        <ellipse cx="1060" cy="770" rx="230" ry="28" fill="url(#patch)" />
+        <ellipse cx="640" cy="850" rx="180" ry="22" fill="url(#patch)" />
+
+        <g>
+            <use href="#bell" x="-250" y="720" />
+            <use href="#bell" x="-232" y="728" />
+            <use href="#bell" x="-212" y="722" />
+            <use href="#bell" x="60" y="760" />
+            <use href="#bell" x="78" y="768" />
+            <use href="#bell" x="420" y="800" />
+            <use href="#bell" x="440" y="806" />
+            <use href="#bell" x="458" y="798" />
+            <use href="#bell" x="900" y="740" />
+            <use href="#bell" x="920" y="748" />
+            <use href="#bell" x="1180" y="790" />
+            <use href="#bell" x="1198" y="798" />
+            <use href="#bell" x="1216" y="792" />
+            <use href="#bell" x="1480" y="760" />
+            <use href="#bell" x="1500" y="768" />
+        </g>
+
+        <g class="glint" fill="#ffffff">
+            <circle cx="140" cy="700" r="2.4" />
+            <circle cx="560" cy="780" r="2.4" />
+            <circle cx="980" cy="720" r="2.4" />
+            <circle cx="1320" cy="810" r="2.4" />
+            <circle cx="-110" cy="770" r="2.4" />
+            <circle cx="780" cy="860" r="2.4" />
+        </g>
+        <g fill="#fff4a8">
+            <circle cx="220" cy="830" r="3" />
+            <circle cx="700" cy="720" r="3" />
+            <circle cx="1100" cy="850" r="3" />
+            <circle cx="-300" cy="850" r="3" />
+        </g>
+        <g fill="#8b8f9a" opacity="0.8">
+            <ellipse cx="320" cy="860" rx="14" ry="6" />
+            <ellipse cx="1360" cy="720" rx="12" ry="5" />
+        </g>
+    </g>
+</svg>
