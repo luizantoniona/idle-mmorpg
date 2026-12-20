@@ -11,6 +11,7 @@
 #include "HubCost.h"
 #include "HubHotspot.h"
 #include "HubRequirement.h"
+#include "HubSceneLayer.h"
 
 namespace Domain {
 
@@ -55,11 +56,11 @@ public:
     const std::vector<Action>& actions() const;
     void setActions( const std::vector<Action>& actions );
 
-    const std::vector<HubHotspot>& hotspots() const;
-    void setHotspots( const std::vector<HubHotspot>& hotspots );
+    const std::vector<std::unique_ptr<HubHotspot>>& hotspots() const;
+    void setHotspots( std::vector<std::unique_ptr<HubHotspot>> hotspots );
 
-    std::string background() const;
-    void setBackground( const std::string& background );
+    const std::vector<HubSceneLayer>& sceneLayers() const;
+    void setSceneLayers( const std::vector<HubSceneLayer>& sceneLayers );
 
     bool hasHero() const;
     int heroX() const;
@@ -69,13 +70,13 @@ public:
 private:
     std::vector<std::unique_ptr<Stage>> _stages;
     std::vector<Action> _actions;
-    std::vector<HubHotspot> _hotspots;
+    std::vector<std::unique_ptr<HubHotspot>> _hotspots;
+    std::vector<HubSceneLayer> _sceneLayers;
     std::vector<HubCost> _unlockCosts;
     std::vector<HubRequirement> _unlockRequirements;
     std::string _id;
     std::string _name;
     std::string _description;
-    std::string _background;
     int _unlockMinLevel;
     int _heroX;
     int _heroY;

@@ -1,6 +1,7 @@
 #include "Hub.h"
 
 #include <algorithm>
+#include <utility>
 
 namespace Domain {
 
@@ -8,12 +9,12 @@ Hub::Hub() :
     _stages(),
     _actions(),
     _hotspots(),
+    _sceneLayers(),
     _unlockCosts(),
     _unlockRequirements(),
     _id( "" ),
     _name( "" ),
     _description( "" ),
-    _background( "" ),
     _unlockMinLevel( 1 ),
     _heroX( 0 ),
     _heroY( 0 ),
@@ -140,20 +141,20 @@ void Hub::setActions( const std::vector<Action>& actions ) {
     _actions = actions;
 }
 
-const std::vector<HubHotspot>& Hub::hotspots() const {
+const std::vector<std::unique_ptr<HubHotspot>>& Hub::hotspots() const {
     return _hotspots;
 }
 
-void Hub::setHotspots( const std::vector<HubHotspot>& hotspots ) {
-    _hotspots = hotspots;
+void Hub::setHotspots( std::vector<std::unique_ptr<HubHotspot>> hotspots ) {
+    _hotspots = std::move( hotspots );
 }
 
-std::string Hub::background() const {
-    return _background;
+const std::vector<HubSceneLayer>& Hub::sceneLayers() const {
+    return _sceneLayers;
 }
 
-void Hub::setBackground( const std::string& background ) {
-    _background = background;
+void Hub::setSceneLayers( const std::vector<HubSceneLayer>& sceneLayers ) {
+    _sceneLayers = sceneLayers;
 }
 
 bool Hub::hasHero() const {

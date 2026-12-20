@@ -1,5 +1,6 @@
 #include "WorldInstance.h"
 
+#include <algorithm>
 #include <exception>
 #include <iostream>
 
@@ -12,13 +13,9 @@
 namespace {
 
 bool hasHotspot( const Domain::Hub& hub, const Domain::HotspotType type ) {
-    for ( const auto& hotspot : hub.hotspots() ) {
-        if ( hotspot.type() == type ) {
-            return true;
-        }
-    }
-
-    return false;
+    return std::any_of( hub.hotspots().begin(), hub.hotspots().end(), [ type ]( const auto& hotspot ) {
+        return hotspot->type() == type;
+    } );
 }
 
 } // namespace
@@ -463,12 +460,14 @@ void WorldInstance::sendHubMessages( CharacterInstance* characterInstance ) {
     hubJson[ "name" ] = currentHub->name();
     hubJson[ "description" ] = currentHub->description();
 
-    if ( !currentHub->background().empty() || currentHub->hasHero() ) {
+    if ( !currentHub->sceneLayers().empty() || currentHub->hasHero() ) {
         Json::Value sceneJson;
 
-        if ( !currentHub->background().empty() ) {
-            sceneJson[ "background" ] = currentHub->background();
+        Json::Value layersJson( Json::arrayValue );
+        for ( const auto& layer : currentHub->sceneLayers() ) {
+            layersJson.append( layer.toJson() );
         }
+        sceneJson[ "layers" ] = layersJson;
 
         if ( currentHub->hasHero() ) {
             sceneJson[ "hero" ][ "x" ] = currentHub->heroX();
@@ -481,7 +480,7 @@ void WorldInstance::sendHubMessages( CharacterInstance* characterInstance ) {
     hubJson[ "hotspots" ] = Json::Value( Json::arrayValue );
 
     for ( const auto& hotspot : currentHub->hotspots() ) {
-        hubJson[ "hotspots" ].append( hotspot.toJson() );
+        hubJson[ "hotspots" ].append( hotspot->toJson() );
     }
 
     Json::Value hubPayload;
@@ -540,6 +539,8 @@ void WorldInstance::sendWorldMap( CharacterInstance* characterInstance ) {
     }
 
     Json::Value payload;
+    payload[ "width" ] = _world->mapWidth();
+    payload[ "height" ] = _world->mapHeight();
     payload[ "hubs" ] = hubsJson;
     payload[ "links" ] = linksJson;
     characterInstance->sendMessage( MessageSenderType::WORLD_MAP, payload );
@@ -550,11 +551,11 @@ Json::Value WorldInstance::featuresJson( const Domain::Hub& hub ) const {
     std::set<std::string> seen;
 
     for ( const auto& hotspot : hub.hotspots() ) {
-        if ( !Domain::HotspotHelper::isMapFeature( hotspot.type() ) ) {
+        if ( hotspot->mapPresence() == Domain::MapPresenceEnum::NONE ) {
             continue;
         }
 
-        const std::string type = Domain::HotspotHelper::typeToString( hotspot.type() );
+        const std::string type = Domain::HotspotHelper::typeToString( hotspot->type() );
 
         if ( seen.insert( type ).second ) {
             features.append( type );

@@ -5,7 +5,9 @@ namespace Domain {
 World::World() :
     _hubs(),
     _routes(),
-    _startingHub( "" ) {
+    _startingHub( "" ),
+    _mapWidth( 0 ),
+    _mapHeight( 0 ) {
 }
 
 std::vector<std::unique_ptr<Hub>>& World::hubs() {
@@ -69,6 +71,19 @@ std::vector<std::string> World::neighbors( const std::string& idHub ) const {
     }
 
     return neighborIds;
+}
+
+int World::mapWidth() const {
+    return _mapWidth;
+}
+
+int World::mapHeight() const {
+    return _mapHeight;
+}
+
+void World::setMapSize( int width, int height ) {
+    _mapWidth = width;
+    _mapHeight = height;
 }
 
 } // namespace Domain

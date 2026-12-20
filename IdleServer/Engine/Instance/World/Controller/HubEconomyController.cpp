@@ -13,10 +13,10 @@
 
 namespace {
 
-const Domain::HubHotspot* merchantById( const Domain::Hub& hub, const std::string& idHotspot ) {
+const Domain::MerchantHotspot* merchantById( const Domain::Hub& hub, const std::string& idHotspot ) {
     for ( const auto& hotspot : hub.hotspots() ) {
-        if ( hotspot.type() == Domain::HotspotType::MERCHANT && hotspot.id() == idHotspot ) {
-            return &hotspot;
+        if ( hotspot->id() == idHotspot ) {
+            return dynamic_cast<const Domain::MerchantHotspot*>( hotspot.get() );
         }
     }
 
@@ -24,13 +24,9 @@ const Domain::HubHotspot* merchantById( const Domain::Hub& hub, const std::strin
 }
 
 bool hasMerchant( const Domain::Hub& hub ) {
-    for ( const auto& hotspot : hub.hotspots() ) {
-        if ( hotspot.type() == Domain::HotspotType::MERCHANT ) {
-            return true;
-        }
-    }
-
-    return false;
+    return std::any_of( hub.hotspots().begin(), hub.hotspots().end(), []( const auto& hotspot ) {
+        return hotspot->type() == Domain::HotspotType::MERCHANT;
+    } );
 }
 
 std::string baseCurrencyKey() {
@@ -66,7 +62,7 @@ void HubEconomyController::depositCosts( const std::string& idHub, const std::ve
 
 void HubEconomyController::openMerchant( CharacterInstance* characterInstance, const Json::Value& payload ) {
     const Domain::Hub* hub = _world->hubById( characterInstance->character().idHub() );
-    const Domain::HubHotspot* merchant = hub ? merchantById( *hub, payload[ "hotspot" ].asString() ) : nullptr;
+    const Domain::MerchantHotspot* merchant = hub ? merchantById( *hub, payload[ "hotspot" ].asString() ) : nullptr;
 
     if ( merchant ) {
         sendMerchant( characterInstance, *hub, *merchant );
@@ -75,7 +71,7 @@ void HubEconomyController::openMerchant( CharacterInstance* characterInstance, c
 
 void HubEconomyController::buyItem( CharacterInstance* characterInstance, const Json::Value& payload ) {
     const Domain::Hub* hub = _world->hubById( characterInstance->character().idHub() );
-    const Domain::HubHotspot* merchant = hub ? merchantById( *hub, payload[ "hotspot" ].asString() ) : nullptr;
+    const Domain::MerchantHotspot* merchant = hub ? merchantById( *hub, payload[ "hotspot" ].asString() ) : nullptr;
     const std::string idItem = payload[ "item" ].asString();
     const int amount = payload[ "amount" ].asInt();
 
@@ -130,7 +126,7 @@ void HubEconomyController::buyItem( CharacterInstance* characterInstance, const 
 
 void HubEconomyController::sellItem( CharacterInstance* characterInstance, const Json::Value& payload ) {
     const Domain::Hub* hub = _world->hubById( characterInstance->character().idHub() );
-    const Domain::HubHotspot* merchant = hub ? merchantById( *hub, payload[ "hotspot" ].asString() ) : nullptr;
+    const Domain::MerchantHotspot* merchant = hub ? merchantById( *hub, payload[ "hotspot" ].asString() ) : nullptr;
     const std::string idItem = payload[ "item" ].asString();
     const int amount = payload[ "amount" ].asInt();
 
@@ -232,7 +228,7 @@ int HubEconomyController::buyPrice( const Domain::Item& item ) const {
     return static_cast<int>( ( std::min )( rounded, static_cast<long long>( ( std::numeric_limits<int>::max )() ) ) );
 }
 
-Json::Value HubEconomyController::merchantJson( const Domain::Hub& hub, const Domain::HubHotspot& merchant ) const {
+Json::Value HubEconomyController::merchantJson( const Domain::Hub& hub, const Domain::MerchantHotspot& merchant ) const {
     const auto& itemManager = Commons::Singleton<Manager::ItemManager>::instance();
 
     Json::Value stockJson( Json::arrayValue );
@@ -278,7 +274,7 @@ Json::Value HubEconomyController::merchantJson( const Domain::Hub& hub, const Do
     return json;
 }
 
-void HubEconomyController::sendMerchant( CharacterInstance* characterInstance, const Domain::Hub& hub, const Domain::HubHotspot& merchant ) const {
+void HubEconomyController::sendMerchant( CharacterInstance* characterInstance, const Domain::Hub& hub, const Domain::MerchantHotspot& merchant ) const {
     characterInstance->sendMessage( MessageSenderType::MERCHANT, merchantJson( hub, merchant ) );
 }
 

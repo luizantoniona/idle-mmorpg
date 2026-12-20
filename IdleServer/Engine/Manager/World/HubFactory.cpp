@@ -6,7 +6,11 @@
 #include <iostream>
 
 #include <Domain/Action/ActionHelper.h>
+#include <Domain/World/ActivityHotspot.h>
 #include <Domain/World/HotspotHelper.h>
+#include <Domain/World/MerchantHotspot.h>
+#include <Domain/World/SalonHotspot.h>
+#include <Domain/World/ScreenHotspot.h>
 #include <Engine/Manager/Action/ActionFactory.h>
 #include <Engine/Manager/Item/ItemManager.h>
 #include <Engine/Manager/Server/ServerConfigurationManager.h>
@@ -22,16 +26,16 @@ namespace {
 
 constexpr int SCENE_WIDTH = 1280;
 constexpr int SCENE_HEIGHT = 900;
-constexpr int MAP_WIDTH = 1000;
-constexpr int MAP_HEIGHT = 600;
 constexpr double MIN_ART_SCALE = 0.25;
 constexpr double MAX_ART_SCALE = 4.0;
+constexpr double MAX_LAYER_PARALLAX = 1.0;
+constexpr std::size_t MAX_SCENE_LAYERS = 8;
 constexpr std::size_t BACKGROUND_BUDGET_BYTES = 60 * 1024;
 constexpr std::size_t BUILDING_BUDGET_BYTES = 8 * 1024;
 constexpr std::size_t HUB_BUDGET_BYTES = 120 * 1024;
 
-const char* const BACKGROUND_FOLDER = "backgrounds";
-const char* const BUILDING_FOLDER = "buildings";
+const char* const HUB_ART_FOLDER = "art";
+const char* const SHARED_BUILDING_FOLDER = "buildings";
 const char* const BACKGROUND_TYPE = "bg";
 const char* const BUILDING_TYPE = "bld";
 const char* const ART_EXTENSION = ".svg";
@@ -51,7 +55,7 @@ bool isArtName( const std::string& name ) {
 
 } // namespace
 
-std::unique_ptr<Domain::Hub> HubFactory::createHub( const std::string& worldPath, const std::string& idHub ) {
+std::unique_ptr<Domain::Hub> HubFactory::createHub( const std::string& worldPath, const std::string& idHub, int mapWidth, int mapHeight ) {
     const std::string hubPath = worldPath + "hubs/" + idHub + "/";
 
     std::cout << "HubFactory::createHub Creating Hub: " << hubPath << std::endl;
@@ -116,7 +120,7 @@ std::unique_ptr<Domain::Hub> HubFactory::createHub( const std::string& worldPath
         }
     }
 
-    createMapPosition( hubJson[ "map" ], *hub );
+    createMapPosition( hubJson[ "map" ], mapWidth, mapHeight, *hub );
 
     hub->setActions( ActionFactory::createHubActions( hubJson[ "actions" ], hubPath + "hub.json" ) );
 
@@ -146,11 +150,11 @@ std::unique_ptr<Domain::Hub> HubFactory::createHub( const std::string& worldPath
     return hub;
 }
 
-void HubFactory::createMapPosition( const Json::Value& mapJson, Domain::Hub& hub ) {
-    const bool valid = mapJson.isObject() && mapJson[ "x" ].isInt() && mapJson[ "y" ].isInt() && mapJson[ "x" ].asInt() >= 0 && mapJson[ "x" ].asInt() <= MAP_WIDTH && mapJson[ "y" ].asInt() >= 0 && mapJson[ "y" ].asInt() <= MAP_HEIGHT;
+void HubFactory::createMapPosition( const Json::Value& mapJson, int mapWidth, int mapHeight, Domain::Hub& hub ) {
+    const bool valid = mapJson.isObject() && mapJson[ "x" ].isInt() && mapJson[ "y" ].isInt() && mapJson[ "x" ].asInt() >= 0 && mapJson[ "x" ].asInt() <= mapWidth && mapJson[ "y" ].asInt() >= 0 && mapJson[ "y" ].asInt() <= mapHeight;
 
     if ( !valid ) {
-        std::cerr << "HubFactory::createMapPosition [INVALID OR MISSING MAP POSITION] hub " << hub.id() << " (needs integer x in 0.." << MAP_WIDTH << " and y in 0.." << MAP_HEIGHT << "); using the center" << std::endl;
+        std::cerr << "HubFactory::createMapPosition [INVALID OR MISSING MAP POSITION] hub " << hub.id() << " (needs integer x in 0.." << mapWidth << " and y in 0.." << mapHeight << "); using the center" << std::endl;
         return;
     }
 
@@ -161,12 +165,10 @@ void HubFactory::createScene( const std::string& worldPath, const Json::Value& s
     std::size_t hubArtBytes = 0;
 
     if ( sceneJson.isMember( "background" ) ) {
-        if ( sceneJson[ "background" ].isString() ) {
-            hub.setBackground( loadArt( worldPath, BACKGROUND_FOLDER, BACKGROUND_TYPE, sceneJson[ "background" ].asString(), hub.id(), hubArtBytes ) );
-        } else {
-            std::cerr << "HubFactory::createScene [INVALID BACKGROUND] hub " << hub.id() << " (must be a path string)" << std::endl;
-        }
+        std::cerr << "HubFactory::createScene [OBSOLETE BACKGROUND] hub " << hub.id() << " (use scene.layers, a list of { file, parallax, front })" << std::endl;
     }
+
+    hub.setSceneLayers( createSceneLayers( worldPath, sceneJson[ "layers" ], hub, hubArtBytes ) );
 
     if ( sceneJson.isMember( "hero" ) ) {
         const Json::Value& heroJson = sceneJson[ "hero" ];
@@ -186,30 +188,74 @@ void HubFactory::createScene( const std::string& worldPath, const Json::Value& s
     }
 }
 
-std::string HubFactory::loadArt( const std::string& worldPath, const std::string& folder, const std::string& imageType, const std::string& artPath, const std::string& hubId, std::size_t& hubArtBytes ) {
-    const std::string prefix = folder + "/";
+std::vector<Domain::HubSceneLayer> HubFactory::createSceneLayers( const std::string& worldPath, const Json::Value& layersJson, const Domain::Hub& hub, std::size_t& hubArtBytes ) {
+    std::vector<Domain::HubSceneLayer> layers;
+
+    if ( layersJson.isNull() ) {
+        return layers;
+    }
+
+    if ( !layersJson.isArray() || layersJson.size() > MAX_SCENE_LAYERS ) {
+        std::cerr << "HubFactory::createSceneLayers [INVALID LAYERS] hub " << hub.id() << " (must be a list of at most " << MAX_SCENE_LAYERS << " entries)" << std::endl;
+        return layers;
+    }
+
+    for ( const Json::Value& layerJson : layersJson ) {
+        const bool validFile = layerJson.isObject() && layerJson[ "file" ].isString();
+        const bool validParallax = !layerJson.isMember( "parallax" ) || layerJson[ "parallax" ].isNumeric();
+        const bool validFront = !layerJson.isMember( "front" ) || layerJson[ "front" ].isBool();
+
+        if ( !validFile || !validParallax || !validFront ) {
+            std::cerr << "HubFactory::createSceneLayers [INVALID LAYER] hub " << hub.id() << " (needs a file string, an optional numeric parallax and an optional boolean front)" << std::endl;
+            continue;
+        }
+
+        const double parallax = layerJson.get( "parallax", 0.0 ).asDouble();
+
+        if ( parallax < -MAX_LAYER_PARALLAX || parallax > MAX_LAYER_PARALLAX ) {
+            std::cerr << "HubFactory::createSceneLayers [PARALLAX OUT OF RANGE] " << parallax << " in hub " << hub.id() << " (allowed -" << MAX_LAYER_PARALLAX << ".." << MAX_LAYER_PARALLAX << ")" << std::endl;
+            continue;
+        }
+
+        const std::string image = loadArt( worldPath, hub, true, layerJson[ "file" ].asString(), hubArtBytes );
+
+        if ( image.empty() ) {
+            continue;
+        }
+
+        layers.push_back( Domain::HubSceneLayer( image, parallax, layerJson.get( "front", false ).asBool() ) );
+    }
+
+    return layers;
+}
+
+std::string HubFactory::loadArt( const std::string& worldPath, const Domain::Hub& hub, bool background, const std::string& artPath, std::size_t& hubArtBytes ) {
+    const std::string hubPrefix = std::string( HUB_ART_FOLDER ) + "/";
+    const std::string sharedPrefix = std::string( SHARED_BUILDING_FOLDER ) + "/";
     const std::string extension = ART_EXTENSION;
 
-    const bool inFolder = artPath.compare( 0, prefix.size(), prefix ) == 0;
+    const bool inHubFolder = artPath.compare( 0, hubPrefix.size(), hubPrefix ) == 0;
+    const bool inSharedFolder = !background && artPath.compare( 0, sharedPrefix.size(), sharedPrefix ) == 0;
     const bool isSvg = artPath.size() > extension.size() && artPath.compare( artPath.size() - extension.size(), extension.size(), extension ) == 0;
 
-    if ( !inFolder || !isSvg ) {
-        std::cerr << "HubFactory::loadArt [NOT AN SVG IN " << folder << "] '" << artPath << "' in hub " << hubId << " (expected " << prefix << "<name>" << extension << ")" << std::endl;
+    if ( ( !inHubFolder && !inSharedFolder ) || !isSvg ) {
+        std::cerr << "HubFactory::loadArt [NOT AN SVG IN AN ART FOLDER] '" << artPath << "' in hub " << hub.id() << " (expected " << hubPrefix << "<name>" << extension << ( background ? "" : " or " + sharedPrefix + "<name>" + extension ) << ")" << std::endl;
         return "";
     }
 
+    const std::string prefix = inHubFolder ? hubPrefix : sharedPrefix;
     const std::string name = artPath.substr( prefix.size(), artPath.size() - prefix.size() - extension.size() );
 
     if ( !isArtName( name ) ) {
-        std::cerr << "HubFactory::loadArt [INVALID ART NAME] '" << name << "' in hub " << hubId << " (only a-z, 0-9 and _)" << std::endl;
+        std::cerr << "HubFactory::loadArt [INVALID ART NAME] '" << name << "' in hub " << hub.id() << " (only a-z, 0-9 and _)" << std::endl;
         return "";
     }
 
-    const std::string filePath = worldPath + "art/" + artPath;
+    const std::string filePath = inHubFolder ? worldPath + "hubs/" + hub.id() + "/" + artPath : worldPath + artPath;
     std::ifstream file( filePath, std::ios::binary );
 
     if ( !file.is_open() ) {
-        std::cerr << "HubFactory::loadArt [ART NOT FOUND] " << filePath << " in hub " << hubId << std::endl;
+        std::cerr << "HubFactory::loadArt [ART NOT FOUND] " << filePath << " in hub " << hub.id() << std::endl;
         return "";
     }
 
@@ -237,13 +283,13 @@ std::string HubFactory::loadArt( const std::string& worldPath, const std::string
         std::cerr << "HubFactory::loadArt [SVG ROOT WITHOUT SIZE] " << filePath << " (needs width, height and viewBox)" << std::endl;
     }
 
-    const std::size_t budget = folder == BACKGROUND_FOLDER ? BACKGROUND_BUDGET_BYTES : BUILDING_BUDGET_BYTES;
+    const std::size_t budget = background ? BACKGROUND_BUDGET_BYTES : BUILDING_BUDGET_BYTES;
 
     if ( content.size() > budget ) {
         std::cerr << "HubFactory::loadArt [SVG TOO BIG] " << filePath << " has " << content.size() << " bytes (budget " << budget << ")" << std::endl;
     }
 
-    const std::string imageId = imageType + "-" + name;
+    const std::string imageId = ( background ? BACKGROUND_TYPE : BUILDING_TYPE ) + std::string( inHubFolder ? "-" + hub.id() + "-" : "-" ) + name;
 
     if ( !Commons::Singleton<Manager::ServerImageManager>::instance().loadImage( imageId, filePath ) ) {
         return "";
@@ -254,7 +300,7 @@ std::string HubFactory::loadArt( const std::string& worldPath, const std::string
     return imageId;
 }
 
-std::vector<std::string> HubFactory::createStock( const Json::Value& stockJson, const Domain::HubHotspot& hotspot, const Domain::Hub& hub ) {
+std::vector<std::string> HubFactory::createStock( const Json::Value& stockJson, const Domain::MerchantHotspot& hotspot, const Domain::Hub& hub ) {
     std::vector<std::string> stock;
     const auto& itemManager = Commons::Singleton<Manager::ItemManager>::instance();
 
@@ -282,80 +328,107 @@ std::vector<std::string> HubFactory::createStock( const Json::Value& stockJson, 
     return stock;
 }
 
-std::vector<Domain::HubHotspot> HubFactory::createHotspots( const std::string& worldPath, const Json::Value& sceneJson, const Domain::Hub& hub, std::size_t& hubArtBytes ) {
-    std::vector<Domain::HubHotspot> hotspots;
+std::unique_ptr<Domain::HubHotspot> HubFactory::createHotspot( Domain::HotspotType type ) {
+    switch ( type ) {
+    case Domain::HotspotType::TRAIN:
+    case Domain::HotspotType::MINING:
+    case Domain::HotspotType::WOODCUTTING:
+    case Domain::HotspotType::FISHING:
+    case Domain::HotspotType::HERBALISM:
+        return std::make_unique<Domain::ActivityHotspot>( type );
+    case Domain::HotspotType::COMBAT:
+    case Domain::HotspotType::MAP:
+    case Domain::HotspotType::HERO:
+    case Domain::HotspotType::BAG:
+        return std::make_unique<Domain::ScreenHotspot>( type );
+    case Domain::HotspotType::SALON:
+        return std::make_unique<Domain::SalonHotspot>();
+    case Domain::HotspotType::MERCHANT:
+        return std::make_unique<Domain::MerchantHotspot>();
+    default:
+        return nullptr;
+    }
+}
+
+void HubFactory::createHotspotArt( const std::string& worldPath, const Json::Value& hotspotJson, const Domain::Hub& hub, Domain::HubHotspot& hotspot, std::size_t& hubArtBytes ) {
+    const bool insideScene = hotspot.x() >= 0 && hotspot.x() <= SCENE_WIDTH && hotspot.y() >= 0 && hotspot.y() <= SCENE_HEIGHT;
+    const Json::Value& scaleJson = hotspotJson.get( "scale", 1.0 );
+    const bool validScale = scaleJson.isNumeric() && scaleJson.asDouble() >= MIN_ART_SCALE && scaleJson.asDouble() <= MAX_ART_SCALE;
+
+    if ( !hotspotJson[ "art" ].isString() ) {
+        std::cerr << "HubFactory::createHotspotArt [INVALID ART] hotspot " << hotspot.id() << " of hub " << hub.id() << " (must be a path string)" << std::endl;
+    } else if ( !insideScene ) {
+        std::cerr << "HubFactory::createHotspotArt [ART OUT OF SCENE] hotspot " << hotspot.id() << " of hub " << hub.id() << " (x in 0.." << SCENE_WIDTH << ", y in 0.." << SCENE_HEIGHT << ")" << std::endl;
+    } else if ( !validScale ) {
+        std::cerr << "HubFactory::createHotspotArt [INVALID SCALE] hotspot " << hotspot.id() << " of hub " << hub.id() << " (must be " << MIN_ART_SCALE << ".." << MAX_ART_SCALE << ")" << std::endl;
+    } else {
+        hotspot.setArt( loadArt( worldPath, hub, false, hotspotJson[ "art" ].asString(), hubArtBytes ) );
+        hotspot.setScale( scaleJson.asDouble() );
+    }
+}
+
+void HubFactory::checkHotspotAction( const Domain::HubHotspot& hotspot, const Domain::Hub& hub ) {
+    if ( hotspot.actionType() == Domain::ActionType::UNKNOWN ) {
+        return;
+    }
+
+    for ( const auto& action : hub.actions() ) {
+        if ( action.type() == hotspot.actionType() ) {
+            return;
+        }
+    }
+
+    std::cerr << "HubFactory::checkHotspotAction [ACTION NOT IN HUB] " << Domain::HotspotHelper::typeToString( hotspot.type() ) << " in hotspot " << hotspot.id() << " of hub " << hub.id() << std::endl;
+}
+
+std::vector<std::unique_ptr<Domain::HubHotspot>> HubFactory::createHotspots( const std::string& worldPath, const Json::Value& sceneJson, const Domain::Hub& hub, std::size_t& hubArtBytes ) {
+    std::vector<std::unique_ptr<Domain::HubHotspot>> hotspots;
     bool hasCombatHotspot = false;
 
     for ( const Json::Value& hotspotJson : sceneJson[ "hotspots" ] ) {
-        Domain::HubHotspot hotspot;
-        hotspot.setId( hotspotJson[ "id" ].asString() );
-        hotspot.setLabel( hotspotJson[ "label" ].asString() );
-        hotspot.setCaption( hotspotJson[ "caption" ].asString() );
-        hotspot.setTone( hotspotJson.get( "tone", "action" ).asString() );
-        hotspot.setX( hotspotJson[ "x" ].asInt() );
-        hotspot.setY( hotspotJson[ "y" ].asInt() );
-
+        const std::string idHotspot = hotspotJson[ "id" ].asString();
         const Domain::HotspotType hotspotType = Domain::HotspotHelper::stringToType( hotspotJson[ "type" ].asString() );
+        std::unique_ptr<Domain::HubHotspot> hotspot = idHotspot.empty() ? nullptr : createHotspot( hotspotType );
 
-        if ( hotspot.id().empty() || hotspotType == Domain::HotspotType::UNKNOWN ) {
-            std::cerr << "HubFactory::createHotspots [INVALID HOTSPOT] '" << hotspot.id() << "' in hub " << hub.id() << " (needs an id and a known type, got '" << hotspotJson[ "type" ].asString() << "')" << std::endl;
+        if ( !hotspot ) {
+            std::cerr << "HubFactory::createHotspots [INVALID HOTSPOT] '" << idHotspot << "' in hub " << hub.id() << " (needs an id and a known type, got '" << hotspotJson[ "type" ].asString() << "')" << std::endl;
             continue;
         }
 
-        hotspot.setType( hotspotType );
+        hotspot->setId( idHotspot );
+        hotspot->setLabel( hotspotJson[ "label" ].asString() );
+        hotspot->setCaption( hotspotJson[ "caption" ].asString() );
+        hotspot->setTone( hotspotJson.get( "tone", "action" ).asString() );
+        hotspot->setX( hotspotJson[ "x" ].asInt() );
+        hotspot->setY( hotspotJson[ "y" ].asInt() );
 
-        if ( hotspot.tone() != "action" && hotspot.tone() != "danger" ) {
-            std::cerr << "HubFactory::createHotspots [UNKNOWN TONE] " << hotspot.tone() << " in hotspot " << hotspot.id() << " of hub " << hub.id() << std::endl;
+        if ( hotspot->tone() != "action" && hotspot->tone() != "danger" ) {
+            std::cerr << "HubFactory::createHotspots [UNKNOWN TONE] " << hotspot->tone() << " in hotspot " << hotspot->id() << " of hub " << hub.id() << std::endl;
             continue;
         }
 
-        bool duplicated = false;
-
-        for ( const auto& existing : hotspots ) {
-            duplicated = duplicated || existing.id() == hotspot.id();
-        }
+        const bool duplicated = std::any_of( hotspots.begin(), hotspots.end(), [ & ]( const auto& existing ) {
+            return existing->id() == idHotspot;
+        } );
 
         if ( duplicated ) {
-            std::cerr << "HubFactory::createHotspots [DUPLICATE HOTSPOT] " << hotspot.id() << " in hub " << hub.id() << std::endl;
+            std::cerr << "HubFactory::createHotspots [DUPLICATE HOTSPOT] " << idHotspot << " in hub " << hub.id() << std::endl;
             continue;
         }
 
         hasCombatHotspot = hasCombatHotspot || hotspotType == Domain::HotspotType::COMBAT;
 
-        if ( hotspot.actionType() != Domain::ActionType::UNKNOWN ) {
-            bool inHub = false;
-
-            for ( const auto& action : hub.actions() ) {
-                inHub = inHub || action.type() == hotspot.actionType();
-            }
-
-            if ( !inHub ) {
-                std::cerr << "HubFactory::createHotspots [ACTION NOT IN HUB] " << hotspotJson[ "type" ].asString() << " in hotspot " << hotspot.id() << " of hub " << hub.id() << std::endl;
-            }
-        }
+        checkHotspotAction( *hotspot, hub );
 
         if ( hotspotJson.isMember( "art" ) ) {
-            const bool insideScene = hotspot.x() >= 0 && hotspot.x() <= SCENE_WIDTH && hotspot.y() >= 0 && hotspot.y() <= SCENE_HEIGHT;
-            const Json::Value& scaleJson = hotspotJson.get( "scale", 1.0 );
-            const bool validScale = scaleJson.isNumeric() && scaleJson.asDouble() >= MIN_ART_SCALE && scaleJson.asDouble() <= MAX_ART_SCALE;
-
-            if ( !hotspotJson[ "art" ].isString() ) {
-                std::cerr << "HubFactory::createHotspots [INVALID ART] hotspot " << hotspot.id() << " of hub " << hub.id() << " (must be a path string)" << std::endl;
-            } else if ( !insideScene ) {
-                std::cerr << "HubFactory::createHotspots [ART OUT OF SCENE] hotspot " << hotspot.id() << " of hub " << hub.id() << " (x in 0.." << SCENE_WIDTH << ", y in 0.." << SCENE_HEIGHT << ")" << std::endl;
-            } else if ( !validScale ) {
-                std::cerr << "HubFactory::createHotspots [INVALID SCALE] hotspot " << hotspot.id() << " of hub " << hub.id() << " (must be " << MIN_ART_SCALE << ".." << MAX_ART_SCALE << ")" << std::endl;
-            } else {
-                hotspot.setArt( loadArt( worldPath, BUILDING_FOLDER, BUILDING_TYPE, hotspotJson[ "art" ].asString(), hub.id(), hubArtBytes ) );
-                hotspot.setScale( scaleJson.asDouble() );
-            }
+            createHotspotArt( worldPath, hotspotJson, hub, *hotspot, hubArtBytes );
         }
 
-        if ( hotspotType == Domain::HotspotType::MERCHANT ) {
-            hotspot.setStock( createStock( hotspotJson[ "stock" ], hotspot, hub ) );
+        if ( auto* merchant = dynamic_cast<Domain::MerchantHotspot*>( hotspot.get() ) ) {
+            merchant->setStock( createStock( hotspotJson[ "stock" ], *merchant, hub ) );
         }
 
-        hotspots.push_back( hotspot );
+        hotspots.push_back( std::move( hotspot ) );
     }
 
     if ( !hasCombatHotspot ) {

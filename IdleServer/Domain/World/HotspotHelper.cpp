@@ -39,48 +39,4 @@ std::string HotspotHelper::typeToString( HotspotType type ) {
     return it != HOTSPOT_TYPE_TABLE.end() ? std::string( it->first ) : "";
 }
 
-ActionType HotspotHelper::actionType( HotspotType type ) {
-    switch ( type ) {
-    case HotspotType::TRAIN:
-        return ActionType::TRAIN;
-    case HotspotType::MINING:
-        return ActionType::MINING;
-    case HotspotType::WOODCUTTING:
-        return ActionType::WOODCUTTING;
-    case HotspotType::FISHING:
-        return ActionType::FISHING;
-    case HotspotType::HERBALISM:
-        return ActionType::HERBALISM;
-    default:
-        return ActionType::UNKNOWN;
-    }
-}
-
-std::string HotspotHelper::screen( HotspotType type ) {
-    switch ( type ) {
-    case HotspotType::COMBAT:
-        return "combat";
-    case HotspotType::MAP:
-        return "map";
-    case HotspotType::HERO:
-        return "hero";
-    case HotspotType::BAG:
-        return "bag";
-    case HotspotType::SALON:
-        return "salon";
-    case HotspotType::MERCHANT:
-        return "shop";
-    default:
-        return "";
-    }
-}
-
-bool HotspotHelper::isActivity( HotspotType type ) {
-    return type != HotspotType::MAP && type != HotspotType::HERO && type != HotspotType::BAG && type != HotspotType::SALON && type != HotspotType::MERCHANT && type != HotspotType::UNKNOWN;
-}
-
-bool HotspotHelper::isMapFeature( HotspotType type ) {
-    return isActivity( type ) || type == HotspotType::SALON || type == HotspotType::MERCHANT;
-}
-
 } // namespace Domain

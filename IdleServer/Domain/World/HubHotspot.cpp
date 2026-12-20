@@ -1,20 +1,17 @@
 #include "HubHotspot.h"
 
-#include <algorithm>
-
 #include "HotspotHelper.h"
 
 namespace Domain {
 
-HubHotspot::HubHotspot() :
+HubHotspot::HubHotspot( HotspotType type ) :
     _id( "" ),
     _label( "" ),
     _caption( "" ),
     _tone( "action" ),
     _art( "" ),
-    _stock(),
-    _type( HotspotType::UNKNOWN ),
     _scale( 1.0 ),
+    _type( type ),
     _x( 0 ),
     _y( 0 ) {
 }
@@ -43,6 +40,14 @@ Json::Value HubHotspot::toJson() const {
     }
 
     return values;
+}
+
+ActionType HubHotspot::actionType() const {
+    return ActionType::UNKNOWN;
+}
+
+std::string HubHotspot::screen() const {
+    return "";
 }
 
 std::string HubHotspot::id() const {
@@ -87,30 +92,6 @@ void HubHotspot::setArt( const std::string& art ) {
 
 HotspotType HubHotspot::type() const {
     return _type;
-}
-
-void HubHotspot::setType( HotspotType type ) {
-    _type = type;
-}
-
-ActionType HubHotspot::actionType() const {
-    return HotspotHelper::actionType( _type );
-}
-
-std::string HubHotspot::screen() const {
-    return HotspotHelper::screen( _type );
-}
-
-const std::vector<std::string>& HubHotspot::stock() const {
-    return _stock;
-}
-
-void HubHotspot::setStock( const std::vector<std::string>& stock ) {
-    _stock = stock;
-}
-
-bool HubHotspot::sells( const std::string& idItem ) const {
-    return std::find( _stock.begin(), _stock.end(), idItem ) != _stock.end();
 }
 
 double HubHotspot::scale() const {

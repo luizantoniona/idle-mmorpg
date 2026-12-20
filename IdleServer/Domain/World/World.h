@@ -27,10 +27,16 @@ public:
     bool connected( const std::string& idHubA, const std::string& idHubB ) const;
     std::vector<std::string> neighbors( const std::string& idHub ) const;
 
+    int mapWidth() const;
+    int mapHeight() const;
+    void setMapSize( int width, int height );
+
 private:
     std::vector<std::unique_ptr<Hub>> _hubs;
     std::vector<std::pair<std::string, std::string>> _routes;
     std::string _startingHub;
+    int _mapWidth;
+    int _mapHeight;
 };
 
 } // namespace Domain

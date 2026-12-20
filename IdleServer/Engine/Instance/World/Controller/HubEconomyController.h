@@ -9,9 +9,9 @@
 
 #include <Domain/Item/Item.h>
 #include <Domain/World/HubCost.h>
-#include <Domain/World/HubHotspot.h>
 #include <Domain/World/HubStock.h>
 #include <Domain/World/HubTreasury.h>
+#include <Domain/World/MerchantHotspot.h>
 #include <Domain/World/World.h>
 #include <Engine/Instance/Character/CharacterInstance.h>
 
@@ -33,8 +33,8 @@ private:
     void seedTreasuries();
 
     int buyPrice( const Domain::Item& item ) const;
-    Json::Value merchantJson( const Domain::Hub& hub, const Domain::HubHotspot& merchant ) const;
-    void sendMerchant( CharacterInstance* characterInstance, const Domain::Hub& hub, const Domain::HubHotspot& merchant ) const;
+    Json::Value merchantJson( const Domain::Hub& hub, const Domain::MerchantHotspot& merchant ) const;
+    void sendMerchant( CharacterInstance* characterInstance, const Domain::Hub& hub, const Domain::MerchantHotspot& merchant ) const;
 
 private:
     Domain::World* _world;

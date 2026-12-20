@@ -2,21 +2,26 @@
 #define HUBHOTSPOT_H
 
 #include <string>
-#include <vector>
 
 #include <json/json.h>
 
 #include <Domain/Action/ActionType.h>
 
 #include "HotspotType.h"
+#include "MapPresenceEnum.h"
 
 namespace Domain {
 
 class HubHotspot {
 public:
-    HubHotspot();
+    explicit HubHotspot( HotspotType type );
+    virtual ~HubHotspot() = default;
 
     Json::Value toJson() const;
+
+    virtual ActionType actionType() const;
+    virtual std::string screen() const;
+    virtual MapPresenceEnum mapPresence() const = 0;
 
     std::string id() const;
     void setId( const std::string& id );
@@ -34,14 +39,6 @@ public:
     void setArt( const std::string& art );
 
     HotspotType type() const;
-    void setType( HotspotType type );
-
-    ActionType actionType() const;
-    std::string screen() const;
-
-    const std::vector<std::string>& stock() const;
-    void setStock( const std::vector<std::string>& stock );
-    bool sells( const std::string& idItem ) const;
 
     double scale() const;
     void setScale( double scale );
@@ -58,9 +55,8 @@ private:
     std::string _caption;
     std::string _tone;
     std::string _art;
-    std::vector<std::string> _stock;
-    HotspotType _type;
     double _scale;
+    HotspotType _type;
     int _x;
     int _y;
 };

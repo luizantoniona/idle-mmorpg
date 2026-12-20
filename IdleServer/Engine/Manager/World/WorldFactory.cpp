@@ -13,6 +13,14 @@
 
 namespace Manager {
 
+namespace {
+
+constexpr int MIN_MAP_SIZE = 100;
+constexpr int MAX_MAP_SIZE = 10000;
+constexpr int FALLBACK_MAP_SIZE = 1000;
+
+} // namespace
+
 std::unique_ptr<Domain::World> WorldFactory::createWorld( const std::string& mapPath ) {
     std::cout << "WorldFactory::createWorld" << std::endl;
 
@@ -25,6 +33,15 @@ std::unique_ptr<Domain::World> WorldFactory::createWorld( const std::string& map
         return nullptr;
     }
 
+    const Json::Value& mapJson = worldJson[ "map" ];
+    const bool validMap = mapJson.isObject() && mapJson[ "width" ].isInt() && mapJson[ "height" ].isInt() && mapJson[ "width" ].asInt() >= MIN_MAP_SIZE && mapJson[ "width" ].asInt() <= MAX_MAP_SIZE && mapJson[ "height" ].asInt() >= MIN_MAP_SIZE && mapJson[ "height" ].asInt() <= MAX_MAP_SIZE;
+
+    if ( !validMap ) {
+        std::cerr << "WorldFactory::createWorld [INVALID OR MISSING MAP SIZE] world.json needs map.width and map.height as integers in " << MIN_MAP_SIZE << ".." << MAX_MAP_SIZE << "; using " << FALLBACK_MAP_SIZE << " x " << FALLBACK_MAP_SIZE << std::endl;
+    }
+
+    world->setMapSize( validMap ? mapJson[ "width" ].asInt() : FALLBACK_MAP_SIZE, validMap ? mapJson[ "height" ].asInt() : FALLBACK_MAP_SIZE );
+
     for ( const Json::Value& hubEntry : worldJson[ "hubs" ] ) {
         const std::string idHub = hubEntry.asString();
 
@@ -33,7 +50,7 @@ std::unique_ptr<Domain::World> WorldFactory::createWorld( const std::string& map
             continue;
         }
 
-        auto hub = HubFactory::createHub( mapPath, idHub );
+        auto hub = HubFactory::createHub( mapPath, idHub, world->mapWidth(), world->mapHeight() );
 
         if ( !hub ) {
             std::cerr << "WorldFactory::createWorld failed to load hub: " << idHub << std::endl;
