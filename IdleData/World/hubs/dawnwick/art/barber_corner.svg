@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="150" viewBox="0 0 160 150">
+    <defs>
+        <pattern id="stripes" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+            <rect width="14" height="14" fill="#f4efe2" />
+            <rect width="7" height="14" fill="#c8402a" />
+        </pattern>
+    </defs>
+    <style>
+        .glow { animation: glow 3s ease-in-out infinite alternate; }
+        @keyframes glow { to { opacity: 0.5; } }
+        @media (prefers-reduced-motion: reduce) { * { animation: none; } }
+    </style>
+    <ellipse cx="80" cy="147" rx="76" ry="4" fill="#2a1d12" opacity="0.35" />
+    <path d="M10 148 V58 H150 V148Z" fill="#c9b08a" stroke="#6a4a2a" stroke-width="3" stroke-linejoin="round" />
+    <path d="M10 124 H150" stroke="#a88e68" stroke-width="2" opacity="0.7" />
+    <path d="M2 64 L80 14 L158 64Z" fill="#4a5f7a" stroke="#27364a" stroke-width="3" stroke-linejoin="round" />
+    <path d="M22 56 H138 M40 44 H120 M56 32 H104" stroke="#617a98" stroke-width="2" opacity="0.8" />
+    <g>
+        <circle cx="80" cy="42" r="12" fill="#f4efe2" stroke="#d4af37" stroke-width="3" />
+        <path d="M74 36 L86 48 M86 36 L74 48" stroke="#4a5f7a" stroke-width="2.5" stroke-linecap="round" />
+        <circle cx="73" cy="49" r="3" fill="none" stroke="#4a5f7a" stroke-width="2" />
+        <circle cx="87" cy="49" r="3" fill="none" stroke="#4a5f7a" stroke-width="2" />
+    </g>
+    <rect x="22" y="76" width="58" height="52" rx="2" fill="#2a1c12" stroke="#d4af37" stroke-width="4" />
+    <rect x="26" y="80" width="50" height="44" fill="#ffd25a" opacity="0.2" class="glow" />
+    <g>
+        <ellipse cx="62" cy="98" rx="9" ry="14" fill="#cfe0e8" stroke="#8aa0ac" stroke-width="2" />
+        <ellipse cx="62" cy="98" rx="5" ry="10" fill="#eaf4f8" opacity="0.7" />
+        <path d="M32 124 V108 H50 V124" fill="#8a2a22" stroke="#4a1410" stroke-width="2" stroke-linejoin="round" />
+        <path d="M30 108 V96 Q30 92 36 92 H48" fill="none" stroke="#8a2a22" stroke-width="4" stroke-linecap="round" />
+        <path d="M34 124 V132 M48 124 V132" stroke="#4a1410" stroke-width="3" />
+    </g>
+    <path d="M96 148 V102 Q96 86 112 86 Q128 86 128 102 V148Z" fill="#0b0e10" stroke="#d4af37" stroke-width="4" stroke-linejoin="round" />
+    <path d="M102 148 V104 Q102 92 112 92 Q122 92 122 104 V148Z" fill="#05070a" />
+    <circle cx="121" cy="124" r="2" fill="#d4af37" />
+    <g>
+        <rect x="138" y="70" width="12" height="62" rx="3" fill="url(#stripes)" stroke="#4a3a2a" stroke-width="2" />
+        <ellipse cx="144" cy="68" rx="8" ry="4" fill="#d4af37" stroke="#8a6a22" stroke-width="1.5" />
+        <ellipse cx="144" cy="134" rx="8" ry="4" fill="#d4af37" stroke="#8a6a22" stroke-width="1.5" />
+        <circle cx="144" cy="62" r="3.5" fill="#d4af37" stroke="#8a6a22" stroke-width="1.5" />
+    </g>
+</svg>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="170" viewBox="0 0 200 170">
+    <style>
+        .glow { animation: glow 2.8s ease-in-out infinite alternate; }
+        @keyframes glow { to { opacity: 0.55; } }
+        @media (prefers-reduced-motion: reduce) { * { animation: none; } }
+    </style>
+    <ellipse cx="100" cy="166" rx="96" ry="5" fill="#2a1d12" opacity="0.35" />
+    <path d="M14 168 V70 H186 V168Z" fill="#a07a4e" stroke="#5a3a1a" stroke-width="3" stroke-linejoin="round" />
+    <path d="M40 70 V168 M66 70 V168 M134 70 V168 M160 70 V168" stroke="#7e5c36" stroke-width="2" opacity="0.7" />
+    <path d="M4 76 L40 26 H160 L196 76Z" fill="#8a3a2a" stroke="#4a1e14" stroke-width="3" stroke-linejoin="round" />
+    <path d="M24 66 H176 M34 54 H166 M46 42 H154" stroke="#a84a36" stroke-width="2" opacity="0.8" />
+    <g>
+        <rect x="68" y="36" width="64" height="26" rx="3" fill="#5a3a2a" stroke="#d4af37" stroke-width="3" />
+        <circle cx="100" cy="49" r="8" fill="#d4af37" stroke="#8a6a22" stroke-width="2" />
+        <circle cx="100" cy="49" r="4" fill="none" stroke="#8a6a22" stroke-width="1.5" />
+    </g>
+    <rect x="28" y="96" width="144" height="72" rx="2" fill="#2a1c12" stroke="#d4af37" stroke-width="4" stroke-linejoin="round" />
+    <rect x="32" y="100" width="136" height="64" fill="#ffd25a" opacity="0.18" class="glow" />
+    <g stroke="#7a5230" stroke-width="3">
+        <path d="M34 118 H166" />
+        <path d="M34 140 H166" />
+    </g>
+    <g>
+        <path d="M44 118 V104 M44 104 L50 110" stroke="#9aa2aa" stroke-width="3" stroke-linecap="round" fill="none" />
+        <rect x="60" y="106" width="8" height="12" rx="2" fill="#4a8a5a" stroke="#2a5a38" stroke-width="1.5" />
+        <rect x="72" y="108" width="8" height="10" rx="2" fill="#c8402a" stroke="#7a2418" stroke-width="1.5" />
+        <path d="M114 118 L130 118 L122 106Z" fill="#ffd25a" stroke="#a8842e" stroke-width="1.5" stroke-linejoin="round" />
+        <circle cx="124" cy="114" r="1.5" fill="#a8842e" />
+        <path d="M140 118 Q140 105 152 105 Q164 105 164 118Z" fill="#c8a06a" stroke="#7a5a2a" stroke-width="1.5" />
+    </g>
+    <path d="M18 80 H182 L176 98 Q170 106 164 98 Q158 106 152 98 Q146 106 140 98 Q134 106 128 98 Q122 106 116 98 Q110 106 104 98 Q98 106 92 98 Q86 106 80 98 Q74 106 68 98 Q62 106 56 98 Q50 106 44 98 Q38 106 32 98 L24 98Z" fill="#c8402a" stroke="#7a2418" stroke-width="2" stroke-linejoin="round" />
+    <g fill="#f0e6c8">
+        <path d="M32 80 H44 L46 100 H34Z" />
+        <path d="M56 80 H68 L68 100 H58Z" />
+        <path d="M80 80 H92 L92 100 H82Z" />
+        <path d="M104 80 H116 L116 100 H104Z" />
+        <path d="M128 80 H140 L140 100 H128Z" />
+        <path d="M152 80 H164 L162 100 H150Z" />
+    </g>
+    <rect x="22" y="146" width="156" height="22" rx="2" fill="#7a5230" stroke="#3a2418" stroke-width="2" />
+    <path d="M22 154 H178" stroke="#5a3a1a" stroke-width="2" opacity="0.7" />
+    <g>
+        <ellipse cx="46" cy="146" rx="13" ry="7" fill="#d8c8a0" stroke="#8a7a4a" stroke-width="2" />
+        <path d="M40 142 Q46 137 52 142" fill="none" stroke="#8a7a4a" stroke-width="1.5" />
+        <rect x="74" y="136" width="14" height="10" rx="2" fill="#a8743e" stroke="#5a3a1a" stroke-width="2" />
+        <circle cx="140" cy="144" r="4" fill="#d4af37" stroke="#8a6a22" stroke-width="1.5" />
+        <circle cx="150" cy="145" r="4" fill="#d4af37" stroke="#8a6a22" stroke-width="1.5" />
+        <circle cx="145" cy="139" r="4" fill="#d4af37" stroke="#8a6a22" stroke-width="1.5" />
+    </g>
+    <g>
+        <path d="M100 98 V108" stroke="#3a2a1a" stroke-width="2" />
+        <circle class="glow" cx="100" cy="114" r="11" fill="#ffd25a" opacity="0.35" />
+        <rect x="95" y="108" width="10" height="12" rx="2" fill="#ffd25a" stroke="#3a2a1a" stroke-width="2" />
+    </g>
+</svg>

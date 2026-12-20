@@ -16,7 +16,7 @@
         "hero": { "x": 400, "y": 698 },
         "hotspots": [
             { "id": "training", "type": "TRAIN", "label": "Beacon Guard Yard", "caption": "Train", "x": 240, "y": 656, "tone": "action", "art": "buildings/training_yard.svg" },
-            { "id": "market", "type": "MERCHANT", "label": "Heavy Goods Market", "caption": "Shop", "x": 520, "y": 656, "tone": "action", "stock": [ "sword_rusty", "shield_wooden", "armor_padded", "food_cheese", "food_meat" ] },
+            { "id": "market", "type": "MERCHANT", "label": "Heavy Goods Market", "caption": "Shop", "x": 520, "y": 656, "tone": "action", "art": "art/heavy_goods_market.svg", "scale": 1, "stock": [ "sword_rusty", "shield_wooden", "armor_padded", "food_cheese", "food_meat" ] },
             { "id": "gate", "type": "COMBAT", "label": "City Gate Patrol", "caption": "Combat", "x": 800, "y": 656, "tone": "danger", "art": "art/gate_patrol.svg", "scale": 1 },
             { "id": "signpost", "type": "MAP", "label": "Beacon Roads", "caption": "Travel", "x": 1040, "y": 656, "tone": "action", "art": "buildings/signpost.svg", "scale": 1.1 }
         ]
