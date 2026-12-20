@@ -21,20 +21,32 @@
     <ng-container *ngTemplateOutlet="backdropLayer; context: { $implicit: layer }"></ng-container>
     }
 
+    @for (pad of battle ? [] : pads; track pad.id) {
+    <g class="pad" [class.active]="pad.active" [class.danger]="pad.tone === 'danger'"
+        [class.hovered]="hoveredId === pad.id" role="button" tabindex="0"
+        [attr.aria-label]="pad.label + ', ' + pad.caption" (click)="select(pad)"
+        (keydown.enter)="select(pad)" (keydown.space)="select(pad); $event.preventDefault()"
+        (mouseenter)="hover(pad.id)" (mouseleave)="unhover()" (focus)="hover(pad.id)" (blur)="unhover()">
+        <ellipse [attr.cx]="pad.x" [attr.cy]="pad.y" [attr.rx]="padRadiusX" [attr.ry]="padRadiusY" />
+    </g>
+    }
+
     @for (layer of layers; track layer.key) {
     @if (layer.hotspot; as hotspot) {
     <g class="building" [class.available]="hotspot.available" [class.active]="hotspot.active"
-        [class.danger]="hotspot.tone === 'danger'" [attr.role]="hotspot.available ? 'button' : null"
+        [class.danger]="hotspot.tone === 'danger'" [class.hovered]="hoveredId === hotspot.id"
+        [attr.role]="hotspot.available ? 'button' : null"
         [attr.tabindex]="hotspot.available ? 0 : null"
         [attr.aria-label]="hotspot.available ? hotspot.label + ', ' + hotspot.caption : null"
         (click)="select(hotspot)" (keydown.enter)="select(hotspot)"
-        (keydown.space)="select(hotspot); $event.preventDefault()">
+        (keydown.space)="select(hotspot); $event.preventDefault()"
+        (mouseenter)="hover(hotspot.id)" (mouseleave)="unhover()" (focus)="hover(hotspot.id)" (blur)="unhover()">
         <image [attr.href]="layer.box!.src" [attr.x]="layer.box!.x" [attr.y]="layer.box!.y"
             [attr.width]="layer.box!.width" [attr.height]="layer.box!.height" />
     </g>
 
     } @else if (!battle) {
-    <g app-hero-figure [attr.transform]="'translate(' + heroPoint.x + ' ' + heroPoint.y + ') scale(1.5)'"
+    <g class="hero" app-hero-figure [attr.transform]="'translate(' + heroPoint.x + ' ' + heroPoint.y + ') scale(1.5)'"
         [appearance]="appearance"></g>
     }
     }
@@ -61,11 +73,14 @@
     @for (marker of battle ? [] : markers; track marker.hotspot.id) {
     <foreignObject class="hotspot-box" [attr.x]="markerX(marker)" [attr.y]="marker.y" [attr.width]="hotspotWidth"
         [attr.height]="hotspotHeight">
-        <div class="hotspot-slot" [class.anchored]="marker.anchored">
+        <div class="hotspot-slot">
             <button type="button" class="hotspot"
                 [class.danger]="marker.hotspot.tone === 'danger'"
                 [class.active]="marker.hotspot.active"
-                [attr.aria-label]="marker.hotspot.label + ', ' + marker.hotspot.caption" (click)="select(marker.hotspot)">
+                [class.hovered]="hoveredId === marker.hotspot.id"
+                [attr.aria-label]="marker.hotspot.label + ', ' + marker.hotspot.caption" (click)="select(marker.hotspot)"
+                (mouseenter)="hover(marker.hotspot.id)" (mouseleave)="unhover()" (focus)="hover(marker.hotspot.id)"
+                (blur)="unhover()">
                 <span class="plate">
                     <span class="badge">
                         <span class="pulse"></span>

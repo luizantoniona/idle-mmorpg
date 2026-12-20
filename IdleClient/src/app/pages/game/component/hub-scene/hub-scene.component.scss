@@ -46,7 +46,8 @@
         }
 
         &:hover image,
-        &:focus-visible image {
+        &:focus-visible image,
+        &.hovered image {
             filter: brightness(1.2) drop-shadow(0 0 10px var(--color-accent));
         }
 
@@ -55,13 +56,53 @@
         }
 
         &.danger:hover image,
-        &.danger:focus-visible image {
+        &.danger:focus-visible image,
+        &.danger.hovered image {
             filter: brightness(1.2) drop-shadow(0 0 12px var(--color-negative));
         }
 
         &.active image {
             animation: building-glow 1.6s ease-in-out infinite alternate;
         }
+    }
+
+    &:focus {
+        outline: none;
+    }
+}
+
+.hero {
+    pointer-events: none;
+}
+
+.pad {
+    --pad-color: var(--color-accent);
+
+    cursor: pointer;
+
+    &.danger {
+        --pad-color: var(--color-negative);
+    }
+
+    &.active {
+        --pad-color: var(--color-action);
+    }
+
+    ellipse {
+        fill: var(--pad-color);
+        fill-opacity: 0.12;
+        stroke: var(--pad-color);
+        stroke-width: 2;
+        stroke-dasharray: 8 6;
+        stroke-opacity: 0.7;
+        transition: fill-opacity 0.2s ease, stroke-opacity 0.2s ease;
+    }
+
+    &:hover ellipse,
+    &:focus-visible ellipse,
+    &.hovered ellipse {
+        fill-opacity: 0.3;
+        stroke-opacity: 1;
     }
 
     &:focus {
@@ -142,12 +183,8 @@
     height: 100%;
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: flex-end;
     pointer-events: none;
-
-    &.anchored {
-        align-items: flex-end;
-    }
 }
 
 .hotspot {
@@ -178,7 +215,8 @@
     }
 
     &:hover .plate,
-    &:focus-visible .plate {
+    &:focus-visible .plate,
+    &.hovered .plate {
         border-color: var(--hotspot-color);
         transform: translateY(-2px);
     }
@@ -287,6 +325,7 @@
     .background,
     .building,
     .building image,
+    .pad ellipse,
     .pulse {
         animation: none;
     }

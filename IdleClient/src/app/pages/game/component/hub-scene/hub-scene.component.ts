@@ -58,7 +58,6 @@ type SceneMarker = {
     icon: string;
     x: number;
     y: number;
-    anchored: boolean;
 };
 
 type BackdropLayer = {
@@ -74,6 +73,8 @@ const LEGACY_LAYER_WIDTH = SCENE_WIDTH;
 const HOTSPOT_WIDTH = 280;
 const HOTSPOT_HEIGHT = 90;
 const MARKER_GAP = 12;
+const PAD_RADIUS_X = 78;
+const PAD_RADIUS_Y = 18;
 const DEFAULT_HERO: ScenePoint = { x: 400, y: 698 };
 
 /**
@@ -109,12 +110,16 @@ export class HubSceneComponent implements OnChanges {
     readonly sceneHeight = SCENE_HEIGHT;
     readonly hotspotWidth = HOTSPOT_WIDTH;
     readonly hotspotHeight = HOTSPOT_HEIGHT;
+    readonly padRadiusX = PAD_RADIUS_X;
+    readonly padRadiusY = PAD_RADIUS_Y;
 
     backLayers: BackdropLayer[] = [];
     frontLayers: BackdropLayer[] = [];
     pointerShift = 0;
     layers: SceneLayer[] = [];
     markers: SceneMarker[] = [];
+    pads: SceneHotspot[] = [];
+    hoveredId: string | null = null;
 
     private imageCache = inject(ImageCacheService);
     private backdropLoad = 0;
@@ -143,6 +148,15 @@ export class HubSceneComponent implements OnChanges {
         if (hotspot.available) {
             this.hotspotSelected.emit(hotspot.id);
         }
+    }
+
+    /** Marks the hotspot as pointed at, so its building, ground pad and marker highlight together. */
+    hover(id: string): void {
+        this.hoveredId = id;
+    }
+
+    unhover(): void {
+        this.hoveredId = null;
     }
 
     /** Tracks the pointer across the window, so the shift also works while a screen or the battle covers the scene. */
@@ -217,6 +231,11 @@ export class HubSceneComponent implements OnChanges {
         this.markers = this.hotspots
             .filter(hotspot => hotspot.available && this.isReadyToMark(hotspot))
             .map(hotspot => this.marker(hotspot));
+        this.pads = this.hotspots.filter(hotspot => hotspot.available && this.isReadyToMark(hotspot) && !this.hasDrawnArt(hotspot));
+    }
+
+    private hasDrawnArt(hotspot: SceneHotspot): boolean {
+        return !!hotspot.art && this.images.has(hotspot.art);
     }
 
     private buildingLayer(hotspot: SceneHotspot): SceneLayer {
@@ -238,12 +257,13 @@ export class HubSceneComponent implements OnChanges {
 
     private marker(hotspot: SceneHotspot): SceneMarker {
         const image = hotspot.art ? this.images.get(hotspot.art) : undefined;
-        const icon = FEATURE_ICONS[hotspot.type].path;
+        const buildingHeight = image ? image.height * hotspot.scale : PAD_RADIUS_Y;
 
-        if (!image) {
-            return { hotspot, icon, x: hotspot.x, y: hotspot.y - HOTSPOT_HEIGHT / 2, anchored: false };
-        }
-
-        return { hotspot, icon, x: hotspot.x, y: hotspot.y - image.height * hotspot.scale - MARKER_GAP - HOTSPOT_HEIGHT, anchored: true };
+        return {
+            hotspot,
+            icon: FEATURE_ICONS[hotspot.type].path,
+            x: hotspot.x,
+            y: hotspot.y - buildingHeight - MARKER_GAP - HOTSPOT_HEIGHT,
+        };
     }
 }
