@@ -36,20 +36,21 @@ An action only exists in a hub that lists it in its `hub.json` (see
     {
         "id": "MINING",
         "options": [
-            { "minSkillLevel": 0, "duration": 5, "experience": 1, "item": "ore_copper", "description": "Mine copper ore" }
+            { "id": "mine_copper", "minSkillLevel": 0, "duration": 5, "experience": 1, "item": "ore_copper", "description": "Mine copper ore" }
         ]
     }
 ]
 ```
 
+- `id` – the option's identifier inside the action, sent by the client to
+  start it. Required, unique per action; an option without it, or repeating
+  one, is skipped and logged at boot.
 - `minSkillLevel` – level the character needs to run the option. Gathering
   actions use the skill of the same name (`MINING`, `WOODCUTTING`, `FISHING`,
   `HERBALISM`); actions with no skill of their own (`TRAIN`) use the
-  character level. It is also the option's identifier inside the
-  action, so it must be unique per action. New characters start at level 0
-  (skills too), so a hub where they can arrive from the start needs an option
-  with `minSkillLevel` `0`; otherwise the action is hidden and its hotspot
-  cannot be clicked.
+  character level. The server sends **every** option of the hub, and the
+  client shows the ones above the character's level as locked, so the player
+  sees what comes next. Options may share a `minSkillLevel`.
 - `duration` – **seconds** one cycle takes (decimals allowed).
 - `experience` – experience granted per completed cycle.
 - `item` *(optional)* – item id the action produces.

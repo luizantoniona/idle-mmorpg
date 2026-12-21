@@ -146,6 +146,24 @@ The client sends events to the server to perform actions or request changes:
 }
 ```
 
+- **CHARACTER_ACTIONS** – the actions of the current hub and the running one. Each entry of `availableActions` is `{ "type", "description", "skillLevel", "art", "options", "selectedOption" }`: `skillLevel` is the character's level in the skill the action uses (the character level for `TRAIN`), `art` is the image id of the action's banner, and `options` lists **every** option of the hub, including the ones the character cannot run yet (those with `minSkillLevel` above `skillLevel`). An option is `{ "id", "minSkillLevel", "duration", "experience", "description", "item" }`, where `id` is unique inside its action and `item`, when the option produces one, is `{ "id", "name", "icon" }` (`icon` is an image id). `currentAction` has the same shape with its `selectedOption`; `counter`/`duration` give the progress of the running cycle.
+```json
+{
+  "type": "CHARACTER_ACTIONS",
+  "payload": {
+    "availableActions": [
+      {
+        "type": 3, "description": "Mine for minerals ore", "skillLevel": 0, "art": "action-mining.svg",
+        "options": [
+          { "id": "break_stone", "minSkillLevel": 0, "duration": 5, "experience": 1, "description": "Break loose stone", "item": { "id": "ore_stone", "name": "Stone", "icon": "ore_stone.svg" } },
+          { "id": "mine_copper", "minSkillLevel": 1, "duration": 5, "experience": 1, "description": "Mine copper ore", "item": { "id": "ore_copper", "name": "Copper ore", "icon": "ore_copper.svg" } }
+        ]
+      }
+    ]
+  }
+}
+```
+
 - **COMBAT** – current combat state when inside a room. Each entry of `creatures` carries `id`, `name`, `size`, `combat`, `vitals` and `art`:
 ```json
 {
@@ -165,13 +183,13 @@ The client sends events to the server to perform actions or request changes:
 
 ### Client → Server
 
-- **CHARACTER_ACTION_UPDATE** – request to start or change an action:
+- **CHARACTER_ACTION_UPDATE** – request to start or change an action. `option` is the `id` of one of the options of that action in `CHARACTER_ACTIONS`; the server ignores the request when the option does not exist or the character's `skillLevel` is below its `minSkillLevel`. The `idle` option of the `IDLE` action stops whatever is running:
 ```json
 {
   "type": "CHARACTER_ACTION_SET",
   "payload": {
     "type": 3,
-    "minSkillLevel": 0
+    "option": "mine_copper"
   }
 }
 ```

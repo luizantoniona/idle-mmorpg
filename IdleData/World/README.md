@@ -43,7 +43,7 @@ hubs are linked by routes.
         {
             "id": "TRAIN",
             "options": [
-                { "minSkillLevel": 1, "duration": 2, "experience": 1, "description": "Village training" }
+                { "id": "village_training", "minSkillLevel": 1, "duration": 2, "experience": 1, "description": "Village training" }
             ]
         }
     ],
