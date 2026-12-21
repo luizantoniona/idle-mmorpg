@@ -3,7 +3,7 @@ import { Router } from "@angular/router";
 import { Subscription } from "rxjs";
 
 import {
-    ActionChoicePopup, ActivityBarComponent, CharacterDataPanel, CharacterEquipmentPanel, CharacterInventoryPanel,
+    ActivityBarComponent, ActivityPanel, CharacterDataPanel, CharacterEquipmentPanel, CharacterInventoryPanel,
     CharacterSkillsPanel, CombatSceneComponent, DockComponent, HeroPanel,
     HubPanel, HubSceneComponent, OptionsPanel, SalonPanel, ShopPanel, StagePanel, WalletComponent
 } from "./component";
@@ -25,8 +25,8 @@ import { GameScreen, SCREEN_TITLES } from "./game-screen";
     templateUrl: "./game.page.html",
     styleUrls: ["./game.page.scss"],
     imports: [
-        ActionChoicePopup,
         ActivityBarComponent,
+        ActivityPanel,
         CharacterDataPanel,
         CharacterEquipmentPanel,
         CharacterInventoryPanel,
@@ -57,9 +57,9 @@ export class GamePage implements OnInit, OnDestroy {
     combat: Combat | null = null;
     combatRooms: CombatInstance[] = [];
     screen: GameScreen | null = null;
-    choosingAction: Action | null = null;
     appearanceEditCost: HubCost | null = null;
     merchantHotspot: MerchantHotspot | null = null;
+    activityHotspot: ActivityHotspot | null = null;
     merchant: Merchant | null = null;
 
     connectionStatus = 'Desconectado';
@@ -317,7 +317,25 @@ export class GamePage implements OnInit, OnDestroy {
             return this.merchantHotspot.label;
         }
 
+        if (this.activityHotspot && this.screen === this.activityHotspot.screen) {
+            return this.activityHotspot.label;
+        }
+
         return this.screen ? SCREEN_TITLES[this.screen] : '';
+    }
+
+    get activityAction(): Action | null {
+        return this.activityHotspot ? this.availableAction(this.activityHotspot.actionType) ?? null : null;
+    }
+
+    get runningLevel(): number | null {
+        const current = this.character?.actions?.currentAction;
+
+        if (!this.activityHotspot || current?.type !== this.activityHotspot.actionType) {
+            return null;
+        }
+
+        return current.selectedOption?.minSkillLevel ?? null;
     }
 
     private buildHotspots(): SceneHotspot[] {
@@ -388,7 +406,8 @@ export class GamePage implements OnInit, OnDestroy {
             case HotspotType.WOODCUTTING:
             case HotspotType.FISHING:
             case HotspotType.HERBALISM:
-                this.startActivity(definition);
+                this.activityHotspot = definition;
+                this.openScreen(definition.screen);
                 break;
 
             case HotspotType.MERCHANT:
@@ -409,20 +428,11 @@ export class GamePage implements OnInit, OnDestroy {
         });
     }
 
-    onActionPicked(action: Action): void {
-        const options = action.options ?? [];
+    onActivityStarted(option: ActionOption): void {
+        const action = this.activityAction;
 
-        if (options.length === 1) {
-            this.startAction(action, options[0]);
-
-        } else if (options.length > 1) {
-            this.choosingAction = action;
-        }
-    }
-
-    onOptionChosen(option: ActionOption): void {
-        if (this.choosingAction) {
-            this.startAction(this.choosingAction, option);
+        if (action) {
+            this.startAction(action, option);
         }
     }
 
@@ -446,14 +456,6 @@ export class GamePage implements OnInit, OnDestroy {
             type: 'CHARACTER_CAST_SPELL',
             payload: { id: spell.id },
         });
-    }
-
-    private startActivity(definition: ActivityHotspot): void {
-        const action = this.availableAction(definition.actionType);
-
-        if (action) {
-            this.onActionPicked(action);
-        }
     }
 
     private selectMerchant(definition: MerchantHotspot): void {
@@ -491,8 +493,6 @@ export class GamePage implements OnInit, OnDestroy {
             type: 'CHARACTER_ACTION_SET',
             payload: { type: action.type, minSkillLevel: option.minSkillLevel },
         });
-
-        this.choosingAction = null;
     }
 
     private hasJoinedCombat(incoming: { inCombat: boolean }): boolean {

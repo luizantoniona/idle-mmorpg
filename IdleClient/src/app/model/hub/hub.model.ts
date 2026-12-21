@@ -15,8 +15,11 @@ export const HotspotType = {
 
 export type HotspotType = typeof HotspotType[keyof typeof HotspotType];
 
+/** Screens of the activity hotspots, one for each kind of action. */
+export type ActivityScreen = "training" | "mining" | "woodcutting" | "fishing" | "herbalism";
+
 /** Screens a hotspot can open, as sent by the server in `screen`. */
-export type HotspotScreen = "combat" | "map" | "hero" | "bag" | "salon" | "shop";
+export type HotspotScreen = ActivityScreen | "combat" | "map" | "hero" | "bag" | "salon" | "shop";
 
 type HubHotspotBase = {
     id: string;
@@ -27,12 +30,14 @@ type HubHotspotBase = {
     tone: "action" | "danger";
     art?: string;
     scale?: number;
+    screenArt?: string;
 };
 
-/** Starts an action of the hub (`ActivityHotspot` on the server). */
+/** Opens the screen of an action of the hub (`ActivityHotspot` on the server). */
 export type ActivityHotspot = HubHotspotBase & {
     type: typeof HotspotType.TRAIN | typeof HotspotType.MINING | typeof HotspotType.WOODCUTTING | typeof HotspotType.FISHING | typeof HotspotType.HERBALISM;
     actionType: number;
+    screen: ActivityScreen;
 };
 
 /** Opens a fixed screen (`ScreenHotspot` on the server). */

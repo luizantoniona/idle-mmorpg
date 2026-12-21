@@ -1,4 +1,4 @@
-export { ActionChoicePopup } from "./action-choice/action-choice.popup";
+export { ActivityPanel } from "./panel-activity/activity.panel";
 export { ActivityBarComponent } from "./activity-bar/activity-bar.component";
 export type { ActivityProgress } from "./activity-bar/activity-bar.component";
 export { CharacterDataPanel } from "./panel-character-data/character-data.panel";

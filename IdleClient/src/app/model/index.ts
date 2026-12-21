@@ -31,7 +31,7 @@ export type { CreatureVitals } from "./creature/creature-vitals.model";
 
 export { HotspotType, actionTypeOf } from "./hub/hub.model";
 export type {
-    ActivityHotspot, Hub, HubHotspot, HubScene, HubSceneLayer, HotspotScreen, MerchantHotspot, SalonHotspot, ScreenHotspot
+    ActivityHotspot, ActivityScreen, Hub, HubHotspot, HubScene, HubSceneLayer, HotspotScreen, MerchantHotspot, SalonHotspot, ScreenHotspot
 } from "./hub/hub.model";
 export type { Merchant, MerchantStockEntry } from "./hub/merchant-stock.model";
 export type {

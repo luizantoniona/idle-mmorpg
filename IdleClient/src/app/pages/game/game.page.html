@@ -49,12 +49,16 @@
             (confirmed)="onAppearanceConfirmed($event)"></app-salon-panel>
         }
         @case ('shop') {
-        <app-shop-panel class="fill" [character]="character!" [merchant]="merchant"
+        <app-shop-panel class="fill" [character]="character!" [merchant]="merchant" [art]="merchantHotspot?.screenArt ?? null"
             (bought)="onItemBought($event)" (sold)="onItemSold($event)"></app-shop-panel>
         }
         }
-    </app-screen>
 
-    <app-action-choice-popup [action]="choosingAction" (chosen)="onOptionChosen($event)"
-        (closed)="choosingAction = null"></app-action-choice-popup>
+        @if (activityHotspot && screen === activityHotspot.screen) {
+        <app-activity-panel class="fill" [action]="activityAction" [art]="activityHotspot.screenArt ?? activityAction?.art ?? null"
+            [runningLevel]="runningLevel"
+            [percent]="activity?.percent ?? 0" (started)="onActivityStarted($event)"
+            (stopped)="onIdleSelected()"></app-activity-panel>
+        }
+    </app-screen>
 </div>

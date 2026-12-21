@@ -1,0 +1,38 @@
+@if (action) {
+<div class="panel">
+    @if (art) {
+    <app-image class="banner" [src]="art" [alt]="action.description"></app-image>
+    }
+
+    <p class="summary">{{ action.description }}</p>
+
+    <ul class="options">
+        @for (option of action.options; track option.minSkillLevel) {
+        <li class="option" [class.running]="isRunning(option)">
+            @if (isRunning(option)) {
+            <div class="progress" [style.width.%]="percent"></div>
+            }
+
+            <div class="details">
+                <strong class="name">{{ option.description }}</strong>
+                <span class="meta">
+                    <span class="chip">Level {{ option.minSkillLevel }}+</span>
+                    <span class="chip">{{ durationText(option) }}</span>
+                    <span class="chip">{{ option.experience }} XP</span>
+                </span>
+            </div>
+
+            @if (isRunning(option)) {
+            <span class="percent">{{ percent }}%</span>
+            <app-button type="button" text="Stop" [compact]="true" (clickEvent)="stopped.emit()"></app-button>
+            } @else {
+            <app-button type="button" text="Start" [compact]="true" (clickEvent)="started.emit(option)"></app-button>
+            }
+        </li>
+        }
+    </ul>
+</div>
+
+} @else {
+<p class="empty">Nothing to do here yet.</p>
+}

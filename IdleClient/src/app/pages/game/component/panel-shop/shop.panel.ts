@@ -25,6 +25,8 @@ export class ShopPanel implements OnChanges {
     @Input() character!: Character;
     /** The merchant being traded with; null until the server answers. */
     @Input() merchant: Merchant | null = null;
+    /** Image id of the shop banner, when the merchant's hotspot has its own art. */
+    @Input() art: string | null = null;
     /** Emits the id of the item the player wants to buy, one unit per click. */
     @Output() bought = new EventEmitter<string>();
     /** Emits the id of the item the player wants to sell, one unit per click. */

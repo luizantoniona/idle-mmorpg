@@ -23,4 +23,9 @@ export const SCREEN_TITLES: Record<GameScreen, string> = {
     combat: "Arena Gate",
     salon: "Barber's Corner",
     shop: "General Store",
+    training: "Training",
+    mining: "Mining",
+    woodcutting: "Woodcutting",
+    fishing: "Fishing",
+    herbalism: "Herbalism",
 };

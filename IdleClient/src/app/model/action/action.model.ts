@@ -14,12 +14,14 @@ export type ActionOption = {
     minSkillLevel: number;
     duration: number;
     experience: number;
+    description: string;
     item?: string;
 };
 
 export type Action = {
     type: number;
     description: string;
+    art?: string;
     options?: ActionOption[];
     selectedOption?: ActionOption;
 };
