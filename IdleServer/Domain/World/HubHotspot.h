@@ -38,6 +38,9 @@ public:
     std::string art() const;
     void setArt( const std::string& art );
 
+    std::string screenArt() const;
+    void setScreenArt( const std::string& screenArt );
+
     HotspotType type() const;
 
     double scale() const;
@@ -55,6 +58,7 @@ private:
     std::string _caption;
     std::string _tone;
     std::string _art;
+    std::string _screenArt;
     double _scale;
     HotspotType _type;
     int _x;

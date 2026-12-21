@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="180" viewBox="0 0 480 180">
+    <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#5a6a86" />
+            <stop offset="1" stop-color="#c8a888" />
+        </linearGradient>
+        <linearGradient id="cave" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#1c1814" />
+            <stop offset="1" stop-color="#05070a" />
+        </linearGradient>
+    </defs>
+    <style>
+        .twinkle { animation: twinkle 2.4s ease-in-out infinite alternate; }
+        .twinkle.b { animation-delay: 0.8s; }
+        .twinkle.c { animation-delay: 1.6s; }
+        @keyframes twinkle { to { opacity: 0.25; } }
+        .lamp { animation: lamp 2.2s ease-in-out infinite alternate; }
+        @keyframes lamp { to { opacity: 0.45; } }
+        @media (prefers-reduced-motion: reduce) { * { animation: none; } }
+    </style>
+    <rect width="480" height="180" fill="url(#sky)" />
+    <path d="M0 110 L50 70 L90 96 L140 56 L190 92 L240 60 L300 100 L350 64 L410 96 L480 70 V180 H0Z" fill="#4a4a56" opacity="0.7" />
+    <path d="M0 180 V120 Q40 84 110 80 Q170 40 240 40 Q320 40 370 80 Q440 84 480 120 V180Z" fill="#6e655a" stroke="#453e35" stroke-width="3" stroke-linejoin="round" />
+    <g fill="#857b6e" stroke="#453e35" stroke-width="2">
+        <path d="M24 176 Q30 138 70 128 Q86 150 82 178Z" />
+        <path d="M392 178 Q394 142 430 130 Q458 148 454 178Z" />
+        <path d="M120 82 Q150 62 190 70 Q180 100 138 104Z" />
+        <path d="M300 74 Q340 62 366 88 Q344 110 304 100Z" />
+    </g>
+    <path d="M170 180 V104 Q240 14 310 104 V180Z" fill="url(#cave)" stroke="#d4af37" stroke-width="5" stroke-linejoin="round" />
+    <rect x="156" y="94" width="168" height="12" rx="2" fill="#7a4f2e" stroke="#3a2418" stroke-width="2.5" />
+    <rect x="160" y="98" width="14" height="82" fill="#8a5a36" stroke="#3a2418" stroke-width="2.5" />
+    <rect x="306" y="98" width="14" height="82" fill="#8a5a36" stroke="#3a2418" stroke-width="2.5" />
+    <path d="M240 106 V120" stroke="#3a2a1a" stroke-width="2" />
+    <circle class="lamp" cx="240" cy="134" r="22" fill="#ffd25a" opacity="0.35" />
+    <rect x="232" y="120" width="16" height="22" rx="3" fill="#ffd25a" stroke="#3a2a1a" stroke-width="2.5" />
+    <g stroke="#8a8f96" stroke-width="4" stroke-linecap="round">
+        <path d="M200 180 L216 150 M280 180 L264 150" />
+        <path d="M204 168 H276 M210 158 H270" />
+    </g>
+    <g fill="#e8903a">
+        <circle cx="226" cy="154" r="3" />
+        <circle cx="254" cy="154" r="3" />
+    </g>
+    <g fill="#d6803a">
+        <circle class="twinkle" cx="60" cy="150" r="3.5" />
+        <circle class="twinkle b" cx="140" cy="98" r="3" />
+        <circle class="twinkle c" cx="336" cy="92" r="3.5" />
+        <circle class="twinkle" cx="420" cy="152" r="3" />
+        <circle class="twinkle b" cx="92" cy="166" r="2.5" />
+    </g>
+    <g fill="#6ec8e8">
+        <path class="twinkle c" d="M372 112 l4 -9 l4 9 l-4 9Z" />
+        <path class="twinkle" d="M110 128 l3 -7 l3 7 l-3 7Z" />
+    </g>
+    <g>
+        <path d="M344 180 L350 152 H398 L404 180Z" fill="#5a5f66" stroke="#2e3236" stroke-width="2.5" stroke-linejoin="round" />
+        <g fill="#d6803a" stroke="#7a4a1a" stroke-width="1.5">
+            <circle cx="358" cy="150" r="7" />
+            <circle cx="372" cy="147" r="8" />
+            <circle cx="386" cy="151" r="6" />
+        </g>
+        <circle cx="358" cy="180" r="5" fill="#2e3236" />
+        <circle cx="392" cy="180" r="5" fill="#2e3236" />
+    </g>
+    <g>
+        <path d="M96 180 L112 130" stroke="#6b4a32" stroke-width="5" stroke-linecap="round" />
+        <path d="M90 134 Q112 118 134 130 Q112 126 90 134Z" fill="#9aa2aa" stroke="#4a5058" stroke-width="2.5" stroke-linejoin="round" />
+    </g>
+</svg>

@@ -1,4 +1,5 @@
 {
     "id": "FISHING",
+    "art": "fishing.svg",
     "description": "Fish in ponds, rivers and the sea"
 }

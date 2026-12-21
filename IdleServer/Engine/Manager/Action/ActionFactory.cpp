@@ -4,8 +4,14 @@
 
 #include <Domain/Action/ActionHelper.h>
 #include <Engine/Manager/Item/ItemManager.h>
+#include <Engine/Manager/Server/ServerImageManager.h>
 #include <Shared/Commons/Singleton.h>
 #include <Shared/Helper/JsonHelper.h>
+
+namespace {
+constexpr const char* ART_FOLDER = "art/";
+constexpr const char* ART_IMAGE_PREFIX = "action-";
+} // namespace
 
 namespace Manager {
 
@@ -19,7 +25,7 @@ std::unordered_map<Domain::ActionType, std::unique_ptr<Domain::Action>> ActionFa
     for ( const auto& actionEntry : actionsJson[ "actions" ] ) {
         std::string actionFilePath = actionsPath + actionEntry.asString() + ".json";
 
-        auto action = createAction( actionFilePath );
+        auto action = createAction( actionsPath, actionFilePath );
         if ( action ) {
             actions[ action->type() ] = std::move( action );
 
@@ -33,7 +39,7 @@ std::unordered_map<Domain::ActionType, std::unique_ptr<Domain::Action>> ActionFa
     return actions;
 }
 
-std::unique_ptr<Domain::Action> ActionFactory::createAction( const std::string& actionPath ) {
+std::unique_ptr<Domain::Action> ActionFactory::createAction( const std::string& actionsPath, const std::string& actionPath ) {
     std::cout << "ActionFactory::createAction: " << actionPath << std::endl;
 
     Json::Value actionJson = Helper::JsonHelper::loadJsonFile( actionPath );
@@ -49,6 +55,19 @@ std::unique_ptr<Domain::Action> ActionFactory::createAction( const std::string& 
     auto action = std::make_unique<Domain::Action>();
     action->setType( type );
     action->setDescription( actionJson[ "description" ].asString() );
+
+    const std::string art = actionJson.get( "art", "" ).asString();
+
+    if ( !art.empty() ) {
+        const std::string idImage = ART_IMAGE_PREFIX + art;
+
+        if ( Commons::Singleton<Manager::ServerImageManager>::instance().loadImage( idImage, actionsPath + ART_FOLDER + art ) ) {
+            action->setArt( idImage );
+
+        } else {
+            std::cerr << "ActionFactory::createAction [ART NOT LOADED] " << art << " in " << actionPath << std::endl;
+        }
+    }
 
     if ( actionJson.isMember( "options" ) ) {
         std::cerr << "ActionFactory::createAction [OPTIONS IGNORED] options now live in hub.json: " << actionPath << std::endl;

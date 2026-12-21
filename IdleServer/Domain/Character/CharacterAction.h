@@ -23,6 +23,9 @@ public:
     std::string description() const;
     void setDescription( const std::string& description );
 
+    std::string art() const;
+    void setArt( const std::string& art );
+
     CharacterActionOption selectedOption() const;
     void setSelectedOption( const CharacterActionOption& selectedOption );
 
@@ -32,6 +35,7 @@ public:
 private:
     ActionType _type;
     std::string _description;
+    std::string _art;
     CharacterActionOption _selectedOption;
     std::vector<CharacterActionOption> _options;
 };

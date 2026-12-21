@@ -16,7 +16,7 @@
             { "id": "training", "type": "TRAIN", "label": "Training Yard", "caption": "Train", "x": 213, "y": 656, "tone": "action", "art": "buildings/training_yard.svg" },
             { "id": "barn", "type": "COMBAT", "label": "Barn Pit", "caption": "Combat", "x": 650, "y": 656, "tone": "danger", "art": "art/barn_pit.svg", "scale": 1 },
             { "id": "salon", "type": "SALON", "label": "Barber's Corner", "caption": "Restyle", "x": 430, "y": 656, "tone": "action", "art": "art/barber_corner.svg", "scale": 1 },
-            { "id": "general_store", "type": "MERCHANT", "label": "General Store", "caption": "Shop", "x": 890, "y": 656, "tone": "action", "art": "art/general_store.svg", "scale": 1, "stock": [ "sword_rusty", "shield_wooden", "armor_padded", "food_cheese", "food_meat" ] },
+            { "id": "general_store", "type": "MERCHANT", "label": "General Store", "caption": "Shop", "x": 890, "y": 656, "tone": "action", "art": "art/general_store.svg", "scale": 1, "screenArt": "art/general_store_screen.svg", "stock": [ "sword_rusty", "shield_wooden", "armor_padded", "food_cheese", "food_meat" ] },
             { "id": "signpost", "type": "MAP", "label": "Village Signpost", "caption": "Travel", "x": 1100, "y": 656, "tone": "action", "art": "buildings/signpost.svg" }
         ]
     },

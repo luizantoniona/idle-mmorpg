@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="180" viewBox="0 0 480 180">
+    <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#9ac8e0" />
+            <stop offset="1" stop-color="#f4eac0" />
+        </linearGradient>
+    </defs>
+    <style>
+        .sway { animation: sway 3.2s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+        .sway.b { animation-duration: 4s; }
+        @keyframes sway { to { transform: rotate(3deg); } }
+        .fly { animation: fly 5s ease-in-out infinite alternate; }
+        @keyframes fly { to { transform: translate(26px, -12px); } }
+        @media (prefers-reduced-motion: reduce) { * { animation: none; } }
+    </style>
+    <rect width="480" height="180" fill="url(#sky)" />
+    <g fill="#fff" opacity="0.8">
+        <ellipse cx="90" cy="30" rx="40" ry="12" />
+        <ellipse cx="120" cy="22" rx="28" ry="10" />
+        <ellipse cx="360" cy="40" rx="46" ry="12" />
+    </g>
+    <path d="M0 110 Q80 86 160 104 Q260 78 340 100 Q420 84 480 104 V180 H0Z" fill="#7ab05a" />
+    <path d="M0 180 V136 Q120 116 240 134 Q360 114 480 136 V180Z" fill="#5f9a46" stroke="#2f6a28" stroke-width="2.5" />
+    <g stroke="#3a7a32" stroke-width="3.5" stroke-linecap="round" fill="none">
+        <path d="M40 170 V120 M96 172 V104 M160 170 V124 M230 172 V100 M300 170 V120 M362 172 V108 M430 170 V126" />
+    </g>
+    <g class="sway">
+        <g fill="#5fa04a" stroke="#2f6a28" stroke-width="2">
+            <path d="M40 150 Q10 150 6 124 Q36 124 40 150Z" />
+            <path d="M40 138 Q70 138 74 112 Q44 112 40 138Z" />
+            <path d="M160 148 Q130 148 126 124 Q156 124 160 148Z" />
+            <path d="M160 138 Q190 138 194 114 Q164 114 160 138Z" />
+        </g>
+        <g fill="#8fa8e8" stroke="#4c5fa8" stroke-width="2">
+            <circle cx="40" cy="104" r="9" /> <circle cx="52" cy="112" r="9" /> <circle cx="28" cy="112" r="9" /> <circle cx="40" cy="120" r="9" />
+        </g>
+        <circle cx="40" cy="112" r="5" fill="#ffd25a" stroke="#a8863a" stroke-width="1.5" />
+    </g>
+    <g class="sway b">
+        <g fill="#6cb856" stroke="#2f6a28" stroke-width="2">
+            <path d="M96 150 Q64 150 60 122 Q92 122 96 150Z" />
+            <path d="M96 136 Q128 134 132 106 Q100 108 96 136Z" />
+            <path d="M300 148 Q270 148 266 124 Q296 124 300 148Z" />
+            <path d="M300 136 Q330 134 334 110 Q304 112 300 136Z" />
+        </g>
+        <g fill="#f4efe2" stroke="#a8a290" stroke-width="2">
+            <circle cx="96" cy="90" r="8" /> <circle cx="106" cy="98" r="8" /> <circle cx="86" cy="98" r="8" /> <circle cx="96" cy="106" r="8" />
+        </g>
+        <circle cx="96" cy="98" r="5" fill="#f2b84a" />
+    </g>
+    <g class="sway">
+        <g fill="#a46ad0" stroke="#6a3a90" stroke-width="2">
+            <ellipse cx="230" cy="86" rx="6" ry="16" />
+            <ellipse cx="362" cy="94" rx="6" ry="14" />
+        </g>
+        <path d="M230 100 V70 M362 106 V80" stroke="#6a3a90" stroke-width="2" />
+        <g fill="#8fa8e8" stroke="#4c5fa8" stroke-width="2">
+            <circle cx="430" cy="112" r="8" /> <circle cx="440" cy="120" r="8" /> <circle cx="420" cy="120" r="8" /> <circle cx="430" cy="128" r="8" />
+        </g>
+        <circle cx="430" cy="120" r="5" fill="#ffd25a" />
+        <path d="M230 150 Q205 150 202 126 Q228 126 230 150Z" fill="#5fa04a" stroke="#2f6a28" stroke-width="2" />
+    </g>
+    <g>
+        <path d="M186 176 Q186 156 214 156 Q242 156 242 176Z" fill="#c8a06a" stroke="#7a5a2a" stroke-width="2.5" />
+        <path d="M190 166 H238" stroke="#7a5a2a" stroke-width="2" />
+        <path d="M200 158 Q204 142 214 138 M214 156 Q218 140 228 140 M224 158 Q232 146 240 148" stroke="#5fa04a" stroke-width="4" fill="none" stroke-linecap="round" />
+    </g>
+    <g class="fly">
+        <path d="M330 56 q8 -10 14 0 q-8 6 -14 0Z M344 56 q8 -10 14 0 q-8 6 -14 0Z" fill="#f2b84a" stroke="#a8742a" stroke-width="1.5" />
+    </g>
+</svg>

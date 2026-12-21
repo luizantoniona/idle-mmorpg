@@ -23,6 +23,7 @@ private:
     static std::vector<std::string> createStock( const Json::Value& stockJson, const Domain::MerchantHotspot& hotspot, const Domain::Hub& hub );
     static std::unique_ptr<Domain::HubHotspot> createHotspot( Domain::HotspotType type );
     static void createHotspotArt( const std::string& worldPath, const Json::Value& hotspotJson, const Domain::Hub& hub, Domain::HubHotspot& hotspot, std::size_t& hubArtBytes );
+    static void createHotspotScreenArt( const std::string& worldPath, const Json::Value& hotspotJson, const Domain::Hub& hub, Domain::HubHotspot& hotspot, std::size_t& hubArtBytes );
     static void checkHotspotAction( const Domain::HubHotspot& hotspot, const Domain::Hub& hub );
     static std::vector<std::unique_ptr<Domain::HubHotspot>> createHotspots( const std::string& worldPath, const Json::Value& sceneJson, const Domain::Hub& hub, std::size_t& hubArtBytes );
 

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="180" viewBox="0 0 480 180">
+    <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#7a9ac0" />
+            <stop offset="1" stop-color="#f0d8b0" />
+        </linearGradient>
+    </defs>
+    <style>
+        .flag { animation: flag 2.4s ease-in-out infinite alternate; transform-origin: 424px 30px; }
+        @keyframes flag { to { transform: skewY(-6deg); } }
+        .hit { animation: hit 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+        @keyframes hit { 0%, 60%, 100% { transform: rotate(0); } 70% { transform: rotate(-7deg); } 82% { transform: rotate(4deg); } }
+        @media (prefers-reduced-motion: reduce) { * { animation: none; } }
+    </style>
+    <rect width="480" height="180" fill="url(#sky)" />
+    <g fill="#8a8a92" stroke="#3a3a42" stroke-width="2.5" stroke-linejoin="round">
+        <path d="M0 118 V78 H34 V92 H58 V78 H92 V92 H116 V78 H150 V92 H174 V78 H208 V118Z" />
+        <path d="M272 118 V78 H306 V92 H330 V78 H364 V92 H388 V78 H422 V92 H446 V78 H480 V118Z" />
+    </g>
+    <path d="M0 180 V112 Q240 98 480 112 V180Z" fill="#c9b184" stroke="#8a7a52" stroke-width="2.5" />
+    <g fill="#8a6a44" stroke="#4a3220" stroke-width="2.5" stroke-linejoin="round">
+        <path d="M0 150 V100 L8 90 L16 100 V150Z" />
+        <path d="M24 150 V100 L32 90 L40 100 V150Z" />
+        <path d="M48 150 V100 L56 90 L64 100 V150Z" />
+        <path d="M416 150 V100 L424 90 L432 100 V150Z" />
+        <path d="M440 150 V100 L448 90 L456 100 V150Z" />
+        <path d="M464 150 V100 L472 90 L480 100 V150Z" />
+    </g>
+    <g class="hit">
+        <rect x="116" y="82" width="10" height="84" rx="2" fill="#6b4a32" stroke="#3a2418" stroke-width="2.5" />
+        <rect x="88" y="94" width="66" height="12" rx="4" fill="#6b4a32" stroke="#3a2418" stroke-width="2.5" />
+        <ellipse cx="121" cy="120" rx="24" ry="32" fill="#d8c490" stroke="#8a7240" stroke-width="2.5" />
+        <path d="M98 110 H144 M99 128 H143" stroke="#8a7240" stroke-width="2.5" />
+        <circle cx="121" cy="64" r="15" fill="#d8c490" stroke="#8a7240" stroke-width="2.5" />
+        <path d="M114 62 L118 66 M124 62 L128 66" stroke="#3a2418" stroke-width="2.5" stroke-linecap="round" />
+        <path d="M88 100 Q82 114 88 124 M154 100 Q160 114 154 124" stroke="#d8c490" stroke-width="6" stroke-linecap="round" fill="none" />
+    </g>
+    <g>
+        <path d="M232 168 L220 112 M248 168 L260 112 M240 168 V116" stroke="#5a4230" stroke-width="5" stroke-linecap="round" />
+        <circle cx="240" cy="80" r="40" fill="#f4efe2" stroke="#3a2418" stroke-width="3.5" />
+        <circle cx="240" cy="80" r="29" fill="#c8402a" />
+        <circle cx="240" cy="80" r="18" fill="#f4efe2" />
+        <circle cx="240" cy="80" r="7" fill="#d4af37" />
+        <g stroke="#6b4a32" stroke-width="2.5" stroke-linecap="round">
+            <path d="M262 56 L244 76" />
+            <path d="M268 68 L248 82" />
+            <path d="M222 94 L238 84" />
+        </g>
+        <g fill="#c8402a">
+            <path d="M262 56 l-6 0 l2 -5Z" />
+            <path d="M268 68 l-6 1 l3 -5Z" />
+        </g>
+    </g>
+    <g>
+        <rect x="298" y="94" width="8" height="74" fill="#6b4a32" stroke="#3a2418" stroke-width="2" />
+        <rect x="346" y="94" width="8" height="74" fill="#6b4a32" stroke="#3a2418" stroke-width="2" />
+        <path d="M294 106 H358 M294 136 H358" stroke="#5a4230" stroke-width="6" stroke-linecap="round" />
+        <g stroke="#8a8f96" stroke-width="3.5" stroke-linecap="round">
+            <path d="M312 136 V70 M324 136 V62 M336 136 V74" />
+        </g>
+        <g fill="#c8d0d8" stroke="#6a7078" stroke-width="2" stroke-linejoin="round">
+            <path d="M312 70 L306 84 H318Z" />
+            <path d="M324 62 L318 76 H330Z" />
+            <path d="M336 74 L330 88 H342Z" />
+        </g>
+    </g>
+    <g>
+        <path d="M424 168 V28" stroke="#6b4a32" stroke-width="4" stroke-linecap="round" />
+        <path class="flag" d="M426 28 L458 38 L444 48 L458 58 L426 62Z" fill="#c8402a" stroke="#7a2418" stroke-width="2" stroke-linejoin="round" />
+        <circle cx="424" cy="26" r="5" fill="#d4af37" />
+    </g>
+    <g>
+        <rect x="372" y="146" width="40" height="22" rx="4" fill="#d9b24a" stroke="#8a6a22" stroke-width="2.5" />
+        <path d="M378 154 H406 M378 161 H406" stroke="#a8842e" stroke-width="2" />
+    </g>
+</svg>

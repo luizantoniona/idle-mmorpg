@@ -23,6 +23,23 @@ ActionType ActivityHotspot::actionType() const {
     }
 }
 
+std::string ActivityHotspot::screen() const {
+    switch ( type() ) {
+    case HotspotType::TRAIN:
+        return "training";
+    case HotspotType::MINING:
+        return "mining";
+    case HotspotType::WOODCUTTING:
+        return "woodcutting";
+    case HotspotType::FISHING:
+        return "fishing";
+    case HotspotType::HERBALISM:
+        return "herbalism";
+    default:
+        return "";
+    }
+}
+
 MapPresenceEnum ActivityHotspot::mapPresence() const {
     return MapPresenceEnum::ICON;
 }

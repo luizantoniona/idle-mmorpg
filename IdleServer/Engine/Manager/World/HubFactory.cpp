@@ -367,6 +367,15 @@ void HubFactory::createHotspotArt( const std::string& worldPath, const Json::Val
     }
 }
 
+void HubFactory::createHotspotScreenArt( const std::string& worldPath, const Json::Value& hotspotJson, const Domain::Hub& hub, Domain::HubHotspot& hotspot, std::size_t& hubArtBytes ) {
+    if ( !hotspotJson[ "screenArt" ].isString() ) {
+        std::cerr << "HubFactory::createHotspotScreenArt [INVALID SCREEN ART] hotspot " << hotspot.id() << " of hub " << hub.id() << " (must be a path string)" << std::endl;
+        return;
+    }
+
+    hotspot.setScreenArt( loadArt( worldPath, hub, true, hotspotJson[ "screenArt" ].asString(), hubArtBytes ) );
+}
+
 void HubFactory::checkHotspotAction( const Domain::HubHotspot& hotspot, const Domain::Hub& hub ) {
     if ( hotspot.actionType() == Domain::ActionType::UNKNOWN ) {
         return;
@@ -422,6 +431,10 @@ std::vector<std::unique_ptr<Domain::HubHotspot>> HubFactory::createHotspots( con
 
         if ( hotspotJson.isMember( "art" ) ) {
             createHotspotArt( worldPath, hotspotJson, hub, *hotspot, hubArtBytes );
+        }
+
+        if ( hotspotJson.isMember( "screenArt" ) ) {
+            createHotspotScreenArt( worldPath, hotspotJson, hub, *hotspot, hubArtBytes );
         }
 
         if ( auto* merchant = dynamic_cast<Domain::MerchantHotspot*>( hotspot.get() ) ) {

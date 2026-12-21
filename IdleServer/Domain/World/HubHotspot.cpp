@@ -10,6 +10,7 @@ HubHotspot::HubHotspot( HotspotType type ) :
     _caption( "" ),
     _tone( "action" ),
     _art( "" ),
+    _screenArt( "" ),
     _scale( 1.0 ),
     _type( type ),
     _x( 0 ),
@@ -37,6 +38,10 @@ Json::Value HubHotspot::toJson() const {
     if ( !_art.empty() ) {
         values[ "art" ] = _art;
         values[ "scale" ] = _scale;
+    }
+
+    if ( !_screenArt.empty() ) {
+        values[ "screenArt" ] = _screenArt;
     }
 
     return values;
@@ -88,6 +93,14 @@ std::string HubHotspot::art() const {
 
 void HubHotspot::setArt( const std::string& art ) {
     _art = art;
+}
+
+std::string HubHotspot::screenArt() const {
+    return _screenArt;
+}
+
+void HubHotspot::setScreenArt( const std::string& screenArt ) {
+    _screenArt = screenArt;
 }
 
 HotspotType HubHotspot::type() const {

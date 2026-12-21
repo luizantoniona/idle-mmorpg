@@ -22,6 +22,14 @@ void Action::setDescription( const std::string& description ) {
     _description = description;
 }
 
+std::string Action::art() const {
+    return _art;
+}
+
+void Action::setArt( const std::string& art ) {
+    _art = art;
+}
+
 const std::vector<ActionOption>& Action::options() const {
     return _options;
 }

@@ -19,7 +19,7 @@ public:
     static std::vector<Domain::Action> createHubActions( const Json::Value& actionsJson, const std::string& source );
 
 private:
-    static std::unique_ptr<Domain::Action> createAction( const std::string& actionPath );
+    static std::unique_ptr<Domain::Action> createAction( const std::string& actionsPath, const std::string& actionPath );
 };
 
 } // namespace Manager

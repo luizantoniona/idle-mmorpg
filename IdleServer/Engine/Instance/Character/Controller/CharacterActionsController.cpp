@@ -167,6 +167,7 @@ void CharacterActionsController::refreshActions() {
             Domain::CharacterAction characterAction;
             characterAction.setType( hubAction.type() );
             characterAction.setDescription( definition->description() );
+            characterAction.setArt( definition->art() );
             characterAction.setOptions( filtered );
 
             _characterActions.addAction( characterAction );

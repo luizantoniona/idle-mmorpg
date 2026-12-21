@@ -5,6 +5,7 @@ namespace Domain {
 CharacterAction::CharacterAction() :
     _type( ActionType::UNKNOWN ),
     _description( "" ),
+    _art( "" ),
     _options(),
     _selectedOption() {
 }
@@ -13,6 +14,10 @@ Json::Value CharacterAction::toJson() const {
     Json::Value values;
     values[ "type" ] = static_cast<int>( _type );
     values[ "description" ] = _description;
+
+    if ( !_art.empty() ) {
+        values[ "art" ] = _art;
+    }
 
     if ( !_options.empty() ) {
         Json::Value optionsJson;
@@ -64,6 +69,14 @@ std::string CharacterAction::description() const {
 
 void CharacterAction::setDescription( const std::string& description ) {
     _description = description;
+}
+
+std::string CharacterAction::art() const {
+    return _art;
+}
+
+void CharacterAction::setArt( const std::string& art ) {
+    _art = art;
 }
 
 CharacterActionOption CharacterAction::selectedOption() const {

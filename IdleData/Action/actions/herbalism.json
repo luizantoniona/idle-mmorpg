@@ -1,4 +1,5 @@
 {
     "id": "HERBALISM",
+    "art": "herbalism.svg",
     "description": "Pick herbs and flowers"
 }

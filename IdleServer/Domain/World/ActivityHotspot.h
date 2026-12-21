@@ -10,6 +10,7 @@ public:
     explicit ActivityHotspot( HotspotType type );
 
     ActionType actionType() const override;
+    std::string screen() const override;
     MapPresenceEnum mapPresence() const override;
 };
 

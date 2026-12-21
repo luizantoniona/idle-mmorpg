@@ -1,4 +1,5 @@
 {
     "id": "WOODCUTTING",
+    "art": "woodcutting.svg",
     "description": "Chop down trees for wood"
 }

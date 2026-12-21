@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="180" viewBox="0 0 480 180">
+    <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#6a8ac0" />
+            <stop offset="1" stop-color="#f4d6a8" />
+        </linearGradient>
+        <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#6aa8c8" />
+            <stop offset="1" stop-color="#2a5a80" />
+        </linearGradient>
+    </defs>
+    <style>
+        .ripple { animation: ripple 3s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+        .ripple.b { animation-delay: 1s; }
+        @keyframes ripple { to { transform: scaleX(1.25); opacity: 0.3; } }
+        .jump { animation: jump 4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+        @keyframes jump { 0%, 70%, 100% { transform: translateY(0) rotate(0); opacity: 0; } 80% { transform: translateY(-26px) rotate(-30deg); opacity: 1; } 92% { transform: translateY(0) rotate(20deg); opacity: 1; } }
+        .bob { animation: bob 2.4s ease-in-out infinite alternate; }
+        @keyframes bob { to { transform: translateY(3px); } }
+        @media (prefers-reduced-motion: reduce) { * { animation: none; } .jump { opacity: 0; } }
+    </style>
+    <rect width="480" height="180" fill="url(#sky)" />
+    <circle cx="380" cy="86" r="30" fill="#fff0c0" opacity="0.9" />
+    <path d="M0 96 L60 66 L120 92 L190 58 L260 94 L330 68 L400 96 L480 74 V104 H0Z" fill="#5a6a8a" opacity="0.7" />
+    <rect y="96" width="480" height="84" fill="url(#water)" />
+    <g fill="none" stroke="#c8e8f4" stroke-width="2.5" stroke-linecap="round" opacity="0.8">
+        <path class="ripple" d="M60 120 H120" />
+        <path class="ripple b" d="M200 140 H280" />
+        <path class="ripple" d="M330 116 H400" />
+        <path class="ripple b" d="M110 160 H180" />
+        <path class="ripple" d="M360 158 H440" />
+    </g>
+    <path d="M382 96 Q388 84 394 96" fill="none" stroke="#fff0c0" stroke-width="3" opacity="0.7" />
+    <path d="M360 110 H400 M352 124 H408" stroke="#fff0c0" stroke-width="3" stroke-linecap="round" opacity="0.5" />
+    <g class="jump">
+        <path d="M296 118 Q312 104 330 118 Q312 130 296 118Z" fill="#b8c8d8" stroke="#5a6a7a" stroke-width="2.5" stroke-linejoin="round" />
+        <path d="M330 118 L344 108 V128Z" fill="#b8c8d8" stroke="#5a6a7a" stroke-width="2.5" stroke-linejoin="round" />
+        <circle cx="304" cy="115" r="2" fill="#3a2418" />
+    </g>
+    <g>
+        <rect x="0" y="100" width="260" height="18" fill="#8a6a44" stroke="#4a3220" stroke-width="3" />
+        <path d="M0 109 H260 M52 100 V118 M104 100 V118 M156 100 V118 M208 100 V118" stroke="#4a3220" stroke-width="2.5" />
+        <g fill="#5a4230" stroke="#3a2418" stroke-width="2">
+            <rect x="28" y="118" width="14" height="62" />
+            <rect x="130" y="118" width="14" height="62" />
+            <rect x="228" y="118" width="14" height="62" />
+        </g>
+        <ellipse cx="82" cy="100" rx="22" ry="8" fill="#a8693a" stroke="#4a3220" stroke-width="2.5" />
+        <path d="M176 100 V66 M170 100 V72" stroke="#6b4a32" stroke-width="5" stroke-linecap="round" />
+        <path d="M200 100 L172 56 Q172 44 220 14" stroke="#4a3220" stroke-width="4" fill="none" stroke-linecap="round" />
+        <path d="M220 14 Q292 40 300 104" stroke="#d9d4c0" stroke-width="1.8" fill="none" />
+        <g class="bob">
+            <circle cx="300" cy="106" r="6" fill="#c8402a" stroke="#fff" stroke-width="2" />
+            <path d="M294 106 H306" stroke="#fff" stroke-width="2" />
+        </g>
+    </g>
+    <g stroke="#3f6a3a" stroke-width="4" stroke-linecap="round" fill="none">
+        <path d="M430 180 Q426 140 418 110 M444 180 Q448 144 456 114 M458 180 Q462 150 470 128" />
+    </g>
+    <g fill="#8a5a36">
+        <ellipse cx="418" cy="108" rx="5" ry="11" />
+        <ellipse cx="456" cy="112" rx="5" ry="11" />
+        <ellipse cx="470" cy="126" rx="4.5" ry="10" />
+    </g>
+</svg>

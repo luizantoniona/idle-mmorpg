@@ -18,12 +18,16 @@ public:
     std::string description() const;
     void setDescription( const std::string& description );
 
+    std::string art() const;
+    void setArt( const std::string& art );
+
     const std::vector<ActionOption>& options() const;
     void addOption( const ActionOption& option );
 
 private:
     ActionType _type;
     std::string _description;
+    std::string _art;
     std::vector<ActionOption> _options;
 };
 

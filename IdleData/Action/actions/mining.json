@@ -1,4 +1,5 @@
 {
     "id": "MINING",
+    "art": "mining.svg",
     "description": "Mine for minerals ore"
 }
