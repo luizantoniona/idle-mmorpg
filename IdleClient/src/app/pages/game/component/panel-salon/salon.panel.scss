@@ -17,6 +17,22 @@ app-button {
     align-self: center;
 }
 
+.banner {
+    display: block;
+    flex: none;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+
+    ::ng-deep img {
+        display: block;
+        width: 100%;
+        max-height: 180px;
+        object-fit: cover;
+    }
+}
+
 .cost {
     display: flex;
     align-items: center;

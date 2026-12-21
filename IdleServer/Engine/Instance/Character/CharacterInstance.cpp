@@ -28,7 +28,7 @@ CharacterInstance::CharacterInstance( std::unique_ptr<Domain::Character> charact
     _controllers.push_back( _progressionController.get() );
 
     // --- Actions ---
-    _actionsController = std::make_unique<CharacterActionsController>( _eventBus, _messageSender, *_character, world, Commons::Singleton<Manager::ActionManager>::instance(), Commons::Singleton<Manager::ServerConfigurationManager>::instance().server() );
+    _actionsController = std::make_unique<CharacterActionsController>( _eventBus, _messageSender, *_character, world, Commons::Singleton<Manager::ActionManager>::instance(), Commons::Singleton<Manager::ItemManager>::instance(), Commons::Singleton<Manager::ServerConfigurationManager>::instance().server() );
     _controllers.push_back( _actionsController.get() );
 
     // --- Equipment --- Inventory --- Wallet ---

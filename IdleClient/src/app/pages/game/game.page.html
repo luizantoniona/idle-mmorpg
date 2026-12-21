@@ -45,7 +45,7 @@
         <app-hub-panel class="fill" [character]="character!" [worldMap]="worldMap"></app-hub-panel>
         }
         @case ('salon') {
-        <app-salon-panel class="fill" [character]="character!" [editCost]="appearanceEditCost"
+        <app-salon-panel class="fill" [character]="character!" [editCost]="appearanceEditCost" [art]="salonHotspot?.screenArt ?? null"
             (confirmed)="onAppearanceConfirmed($event)"></app-salon-panel>
         }
         @case ('shop') {
@@ -56,7 +56,7 @@
 
         @if (activityHotspot && screen === activityHotspot.screen) {
         <app-activity-panel class="fill" [action]="activityAction" [art]="activityHotspot.screenArt ?? activityAction?.art ?? null"
-            [runningLevel]="runningLevel"
+            [runningOption]="runningOption"
             [percent]="activity?.percent ?? 0" (started)="onActivityStarted($event)"
             (stopped)="onIdleSelected()"></app-activity-panel>
         }

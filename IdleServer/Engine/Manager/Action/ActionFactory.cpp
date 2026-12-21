@@ -1,6 +1,7 @@
 #include "ActionFactory.h"
 
 #include <iostream>
+#include <set>
 
 #include <Domain/Action/ActionHelper.h>
 #include <Engine/Manager/Item/ItemManager.h>
@@ -91,8 +92,22 @@ std::vector<Domain::Action> ActionFactory::createHubActions( const Json::Value& 
         Domain::Action action;
         action.setType( type );
 
+        std::set<std::string> optionIds;
+
         for ( const auto& optionJson : actionJson[ "options" ] ) {
             Domain::ActionOption option;
+
+            option.setId( optionJson.get( "id", "" ).asString() );
+
+            if ( option.id().empty() ) {
+                std::cerr << "ActionFactory::createHubActions [MISSING OPTION ID] " << actionId << " in " << source << std::endl;
+                continue;
+            }
+
+            if ( !optionIds.insert( option.id() ).second ) {
+                std::cerr << "ActionFactory::createHubActions [DUPLICATE OPTION ID] " << option.id() << " of " << actionId << " in " << source << std::endl;
+                continue;
+            }
 
             option.setMinSkillLevel( optionJson[ "minSkillLevel" ].asInt() );
             option.setDuration( optionJson[ "duration" ].asDouble() );

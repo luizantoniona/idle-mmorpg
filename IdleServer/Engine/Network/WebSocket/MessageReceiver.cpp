@@ -43,7 +43,7 @@ bool hasAppearance( const Json::Value& payload ) {
 bool isPayloadValid( const Engine::MessageReceiverType type, const Json::Value& payload ) {
     switch ( type ) {
     case Engine::MessageReceiverType::CHARACTER_ACTION_SET:
-        return hasInt( payload, "type" ) && hasInt( payload, "minSkillLevel" );
+        return hasInt( payload, "type" ) && hasString( payload, "option" );
 
     case Engine::MessageReceiverType::CHARACTER_ITEM_EQUIP:
         return hasString( payload, "item" ) && hasString( payload, "slot" );

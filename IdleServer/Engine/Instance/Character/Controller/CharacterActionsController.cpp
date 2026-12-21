@@ -6,18 +6,24 @@
 #include <Domain/Action/ActionHelper.h>
 #include <Engine/Instance/Character/Helper/CombatHelper.h>
 
+namespace {
+constexpr const char* IDLE_OPTION_ID = "idle";
+} // namespace
+
 namespace Engine {
 
 CharacterActionsController::CharacterActionsController( CharacterEventBus& eventBus, CharacterMessageSender& messageSender,
                                                         Domain::Character& character,
                                                         Domain::World& world,
                                                         Manager::ActionManager& actionManager,
+                                                        Manager::ItemManager& itemManager,
                                                         const Domain::ServerConfiguration& serverConfiguration ) :
     CharacterController( eventBus, messageSender ),
     _character( character ),
     _world( world ),
     _characterActions( character.actions() ),
     _actionManager( actionManager ),
+    _itemManager( itemManager ),
     _serverConfiguration( serverConfiguration ) {
 
     _eventBus.subscribe( CharacterEventType::STAGE_LEVEL_CHANGED, [ this ]( const CharacterEvent& ) {
@@ -101,20 +107,20 @@ void CharacterActionsController::handleActionSet( const Json::Value& payload ) {
         return;
     }
 
-    if ( !payload.isMember( "minSkillLevel" ) ) {
+    if ( !payload.isMember( "option" ) || !payload[ "option" ].isString() ) {
         return;
     }
-    const int optionLevel = payload[ "minSkillLevel" ].asInt();
+    const std::string optionId = payload[ "option" ].asString();
 
     const Domain::CharacterActionOption* selectedOption = nullptr;
     for ( const auto& option : options ) {
-        if ( option.minSkillLevel() == optionLevel ) {
+        if ( option.id() == optionId ) {
             selectedOption = &option;
             break;
         }
     }
 
-    if ( !selectedOption ) {
+    if ( !selectedOption || it->skillLevel() < selectedOption->minSkillLevel() ) {
         return;
     }
 
@@ -145,22 +151,26 @@ void CharacterActionsController::refreshActions() {
 
             const int level = actionSkillLevel( hubAction.type() );
 
-            std::vector<Domain::CharacterActionOption> filtered;
+            std::vector<Domain::CharacterActionOption> characterOptions;
             for ( const auto& option : hubAction.options() ) {
-                if ( level < option.minSkillLevel() ) {
-                    continue;
-                }
-
                 Domain::CharacterActionOption characterOption;
+                characterOption.setId( option.id() );
                 characterOption.setMinSkillLevel( option.minSkillLevel() );
                 characterOption.setDuration( option.duration() );
                 characterOption.setExperience( option.experience() );
                 characterOption.setDescription( option.description() );
                 characterOption.setItemId( option.itemId() );
-                filtered.push_back( characterOption );
+
+                const Domain::Item* item = option.itemId().empty() ? nullptr : _itemManager.itemById( option.itemId() );
+                if ( item ) {
+                    characterOption.setItemName( item->name() );
+                    characterOption.setItemIcon( item->icon() );
+                }
+
+                characterOptions.push_back( characterOption );
             }
 
-            if ( filtered.empty() ) {
+            if ( characterOptions.empty() ) {
                 continue;
             }
 
@@ -168,7 +178,8 @@ void CharacterActionsController::refreshActions() {
             characterAction.setType( hubAction.type() );
             characterAction.setDescription( definition->description() );
             characterAction.setArt( definition->art() );
-            characterAction.setOptions( filtered );
+            characterAction.setSkillLevel( level );
+            characterAction.setOptions( characterOptions );
 
             _characterActions.addAction( characterAction );
         }
@@ -187,6 +198,7 @@ void CharacterActionsController::addIdleAction() {
     }
 
     Domain::CharacterActionOption idleOption;
+    idleOption.setId( IDLE_OPTION_ID );
     idleOption.setMinSkillLevel( 0 );
     idleOption.setDuration( 0.0 );
     idleOption.setExperience( 0 );
@@ -207,7 +219,7 @@ void CharacterActionsController::stopUnavailableAction() {
         return;
     }
 
-    const int selectedLevel = currentAction.selectedOption().minSkillLevel();
+    const std::string selectedId = currentAction.selectedOption().id();
 
     for ( auto& action : _characterActions.actions() ) {
         if ( action.type() != currentAction.type() ) {
@@ -215,7 +227,7 @@ void CharacterActionsController::stopUnavailableAction() {
         }
 
         for ( const auto& option : action.options() ) {
-            if ( option.minSkillLevel() == selectedLevel ) {
+            if ( option.id() == selectedId ) {
                 return;
             }
         }

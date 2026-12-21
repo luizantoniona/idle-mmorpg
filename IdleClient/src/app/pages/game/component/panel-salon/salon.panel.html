@@ -1,4 +1,7 @@
 <div class="salon">
+    @if (art) {
+    <app-image class="banner" [src]="art" alt="Barber's Corner"></app-image>
+    }
 
     <app-appearance-editor [appearance]="character.appearance" [salonOnly]="true" (appearanceChange)="chosen = $event"></app-appearance-editor>
 

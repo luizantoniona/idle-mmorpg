@@ -7,16 +7,23 @@
     <p class="summary">{{ action.description }}</p>
 
     <ul class="options">
-        @for (option of action.options; track option.minSkillLevel) {
-        <li class="option" [class.running]="isRunning(option)">
+        @for (option of action.options; track option.id) {
+        <li class="option" [class.running]="isRunning(option)" [class.locked]="isLocked(option)">
             @if (isRunning(option)) {
             <div class="progress" [style.width.%]="percent"></div>
+            }
+
+            @if (option.item; as item) {
+            <app-image class="icon" [src]="item.icon" [alt]="item.name" width="40px" height="40px"></app-image>
             }
 
             <div class="details">
                 <strong class="name">{{ option.description }}</strong>
                 <span class="meta">
-                    <span class="chip">Level {{ option.minSkillLevel }}+</span>
+                    @if (option.item; as item) {
+                    <span class="chip">{{ item.name }}</span>
+                    }
+                    <span class="chip" [class.short]="isLocked(option)">Level {{ option.minSkillLevel }}+</span>
                     <span class="chip">{{ durationText(option) }}</span>
                     <span class="chip">{{ option.experience }} XP</span>
                 </span>
@@ -25,6 +32,8 @@
             @if (isRunning(option)) {
             <span class="percent">{{ percent }}%</span>
             <app-button type="button" text="Stop" [compact]="true" (clickEvent)="stopped.emit()"></app-button>
+            } @else if (isLocked(option)) {
+            <app-button type="button" text="Locked" [compact]="true" [disabled]="true"></app-button>
             } @else {
             <app-button type="button" text="Start" [compact]="true" (clickEvent)="started.emit(option)"></app-button>
             }

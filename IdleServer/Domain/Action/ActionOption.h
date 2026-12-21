@@ -9,6 +9,9 @@ class ActionOption {
 public:
     ActionOption();
 
+    const std::string& id() const;
+    void setId( const std::string& id );
+
     int minSkillLevel() const;
     void setMinSkillLevel( int minSkillLevel );
 
@@ -25,6 +28,7 @@ public:
     void setDescription( const std::string& description );
 
 private:
+    std::string _id;
     std::string _itemId;
     std::string _description;
     double _duration;

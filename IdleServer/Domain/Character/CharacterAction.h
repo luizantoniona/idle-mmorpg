@@ -26,6 +26,9 @@ public:
     std::string art() const;
     void setArt( const std::string& art );
 
+    int skillLevel() const;
+    void setSkillLevel( int skillLevel );
+
     CharacterActionOption selectedOption() const;
     void setSelectedOption( const CharacterActionOption& selectedOption );
 
@@ -33,11 +36,14 @@ public:
     void setOptions( const std::vector<CharacterActionOption>& options );
 
 private:
-    ActionType _type;
+    static Json::Value optionToJson( const CharacterActionOption& option );
+
     std::string _description;
     std::string _art;
     CharacterActionOption _selectedOption;
     std::vector<CharacterActionOption> _options;
+    ActionType _type;
+    int _skillLevel;
 };
 
 } // namespace Domain

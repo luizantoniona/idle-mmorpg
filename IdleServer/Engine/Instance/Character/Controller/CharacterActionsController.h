@@ -5,6 +5,7 @@
 #include <Domain/Configuration/ServerConfiguration.h>
 #include <Domain/World/World.h>
 #include <Engine/Manager/Action/ActionManager.h>
+#include <Engine/Manager/Item/ItemManager.h>
 
 #include "CharacterController.h"
 
@@ -16,6 +17,7 @@ public:
                                          Domain::Character& character,
                                          Domain::World& world,
                                          Manager::ActionManager& actionManager,
+                                         Manager::ItemManager& itemManager,
                                          const Domain::ServerConfiguration& serverConfiguration );
 
     void onEnterWorld() override;
@@ -50,6 +52,7 @@ private:
     Domain::World& _world;
     Domain::CharacterActions& _characterActions;
     Manager::ActionManager& _actionManager;
+    Manager::ItemManager& _itemManager;
     const Domain::ServerConfiguration& _serverConfiguration;
 };
 

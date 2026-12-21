@@ -21,6 +21,8 @@ import { CurrencyService } from "../../../../service";
 
 export class SalonPanel {
     @Input() character!: Character;
+    /** Image id of the salon banner, when the hotspot has its own art. */
+    @Input() art: string | null = null;
     /** Edit price sent by the server; until it arrives, the button stays disabled. */
     @Input() editCost: HubCost | null = null;
     /** Emits the chosen appearance when the player confirms. */

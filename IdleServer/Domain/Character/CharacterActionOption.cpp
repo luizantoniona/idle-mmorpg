@@ -3,11 +3,22 @@
 namespace Domain {
 
 CharacterActionOption::CharacterActionOption() :
+    _id( "" ),
     _itemId( "" ),
+    _itemName( "" ),
+    _itemIcon( "" ),
     _description( "" ),
     _duration( 0.0 ),
     _minSkillLevel( 0 ),
     _experience( 0 ) {
+}
+
+const std::string& CharacterActionOption::id() const {
+    return _id;
+}
+
+void CharacterActionOption::setId( const std::string& id ) {
+    _id = id;
 }
 
 int CharacterActionOption::minSkillLevel() const {
@@ -40,6 +51,22 @@ const std::string& CharacterActionOption::itemId() const {
 
 void CharacterActionOption::setItemId( const std::string& id ) {
     _itemId = id;
+}
+
+const std::string& CharacterActionOption::itemName() const {
+    return _itemName;
+}
+
+void CharacterActionOption::setItemName( const std::string& name ) {
+    _itemName = name;
+}
+
+const std::string& CharacterActionOption::itemIcon() const {
+    return _itemIcon;
+}
+
+void CharacterActionOption::setItemIcon( const std::string& icon ) {
+    _itemIcon = icon;
 }
 
 std::string CharacterActionOption::description() const {

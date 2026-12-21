@@ -49,6 +49,16 @@
     &.running {
         border-color: var(--color-info);
     }
+
+    &.locked .icon,
+    &.locked .details {
+        opacity: 0.55;
+    }
+}
+
+.icon {
+    position: relative;
+    flex: none;
 }
 
 .progress {
@@ -81,6 +91,10 @@
     background-color: var(--color-surface-sunken);
     border-radius: 999px;
     font-size: 12px;
+
+    &.short {
+        color: var(--color-negative);
+    }
 }
 
 .percent {

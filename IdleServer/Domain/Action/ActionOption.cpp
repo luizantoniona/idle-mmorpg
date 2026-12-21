@@ -3,11 +3,20 @@
 namespace Domain {
 
 ActionOption::ActionOption() :
+    _id( "" ),
     _itemId( "" ),
     _description( "" ),
     _duration( 0.0 ),
     _minSkillLevel( 0 ),
     _experience( 0 ) {
+}
+
+const std::string& ActionOption::id() const {
+    return _id;
+}
+
+void ActionOption::setId( const std::string& id ) {
+    _id = id;
 }
 
 int ActionOption::minSkillLevel() const {

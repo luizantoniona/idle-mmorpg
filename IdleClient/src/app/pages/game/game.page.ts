@@ -13,7 +13,7 @@ import { ScreenComponent } from "../../component/ui";
 
 import {
     Action, ActionOption, ActionType, ActivityHotspot, AppearanceEdit, Character, CharacterAppearance, CharacterSkillTree, Combat,
-    CombatInstance, HotspotType, Hub, HubCost, Merchant, MerchantHotspot, Spell, Stage, WorldMap, actionTypeOf
+    CombatInstance, HotspotType, Hub, HubCost, IDLE_OPTION_ID, Merchant, MerchantHotspot, SalonHotspot, Spell, Stage, WorldMap, actionTypeOf
 } from "../../model";
 
 import { WebsocketService } from "../../service";
@@ -59,6 +59,7 @@ export class GamePage implements OnInit, OnDestroy {
     screen: GameScreen | null = null;
     appearanceEditCost: HubCost | null = null;
     merchantHotspot: MerchantHotspot | null = null;
+    salonHotspot: SalonHotspot | null = null;
     activityHotspot: ActivityHotspot | null = null;
     merchant: Merchant | null = null;
 
@@ -328,14 +329,14 @@ export class GamePage implements OnInit, OnDestroy {
         return this.activityHotspot ? this.availableAction(this.activityHotspot.actionType) ?? null : null;
     }
 
-    get runningLevel(): number | null {
+    get runningOption(): string | null {
         const current = this.character?.actions?.currentAction;
 
         if (!this.activityHotspot || current?.type !== this.activityHotspot.actionType) {
             return null;
         }
 
-        return current.selectedOption?.minSkillLevel ?? null;
+        return current.selectedOption?.id ?? null;
     }
 
     private buildHotspots(): SceneHotspot[] {
@@ -415,6 +416,11 @@ export class GamePage implements OnInit, OnDestroy {
                 this.openScreen(definition.screen);
                 break;
 
+            case HotspotType.SALON:
+                this.salonHotspot = definition;
+                this.openScreen(definition.screen);
+                break;
+
             default:
                 this.openScreen(definition.screen);
                 break;
@@ -424,7 +430,7 @@ export class GamePage implements OnInit, OnDestroy {
     onIdleSelected(): void {
         this.sendMessage({
             type: 'CHARACTER_ACTION_SET',
-            payload: { type: ActionType.IDLE, minSkillLevel: 0 },
+            payload: { type: ActionType.IDLE, option: IDLE_OPTION_ID },
         });
     }
 
@@ -491,7 +497,7 @@ export class GamePage implements OnInit, OnDestroy {
     private startAction(action: Action, option: ActionOption): void {
         this.sendMessage({
             type: 'CHARACTER_ACTION_SET',
-            payload: { type: action.type, minSkillLevel: option.minSkillLevel },
+            payload: { type: action.type, option: option.id },
         });
     }
 

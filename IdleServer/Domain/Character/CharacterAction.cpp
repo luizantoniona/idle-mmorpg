@@ -3,17 +3,19 @@
 namespace Domain {
 
 CharacterAction::CharacterAction() :
-    _type( ActionType::UNKNOWN ),
     _description( "" ),
     _art( "" ),
+    _selectedOption(),
     _options(),
-    _selectedOption() {
+    _type( ActionType::UNKNOWN ),
+    _skillLevel( 0 ) {
 }
 
 Json::Value CharacterAction::toJson() const {
     Json::Value values;
     values[ "type" ] = static_cast<int>( _type );
     values[ "description" ] = _description;
+    values[ "skillLevel" ] = _skillLevel;
 
     if ( !_art.empty() ) {
         values[ "art" ] = _art;
@@ -23,36 +25,36 @@ Json::Value CharacterAction::toJson() const {
         Json::Value optionsJson;
 
         for ( const auto& option : _options ) {
-            Json::Value optionJson;
-            optionJson[ "minSkillLevel" ] = option.minSkillLevel();
-            optionJson[ "duration" ] = option.duration();
-            optionJson[ "experience" ] = option.experience();
-            optionJson[ "description" ] = option.description();
-
-            if ( !option.itemId().empty() ) {
-                optionJson[ "item" ] = option.itemId();
-            }
-
-            optionsJson.append( optionJson );
+            optionsJson.append( optionToJson( option ) );
         }
         values[ "options" ] = optionsJson;
     }
 
     if ( _selectedOption.duration() > 0 ) {
-        Json::Value selectedJson;
-        selectedJson[ "minSkillLevel" ] = _selectedOption.minSkillLevel();
-        selectedJson[ "duration" ] = _selectedOption.duration();
-        selectedJson[ "experience" ] = _selectedOption.experience();
-        selectedJson[ "description" ] = _selectedOption.description();
-
-        if ( !_selectedOption.itemId().empty() ) {
-            selectedJson[ "item" ] = _selectedOption.itemId();
-        }
-
-        values[ "selectedOption" ] = selectedJson;
+        values[ "selectedOption" ] = optionToJson( _selectedOption );
     }
 
     return values;
+}
+
+Json::Value CharacterAction::optionToJson( const CharacterActionOption& option ) {
+    Json::Value optionJson;
+    optionJson[ "id" ] = option.id();
+    optionJson[ "minSkillLevel" ] = option.minSkillLevel();
+    optionJson[ "duration" ] = option.duration();
+    optionJson[ "experience" ] = option.experience();
+    optionJson[ "description" ] = option.description();
+
+    if ( !option.itemId().empty() ) {
+        Json::Value itemJson;
+        itemJson[ "id" ] = option.itemId();
+        itemJson[ "name" ] = option.itemName();
+        itemJson[ "icon" ] = option.itemIcon();
+
+        optionJson[ "item" ] = itemJson;
+    }
+
+    return optionJson;
 }
 
 ActionType CharacterAction::type() const {
@@ -77,6 +79,14 @@ std::string CharacterAction::art() const {
 
 void CharacterAction::setArt( const std::string& art ) {
     _art = art;
+}
+
+int CharacterAction::skillLevel() const {
+    return _skillLevel;
+}
+
+void CharacterAction::setSkillLevel( int skillLevel ) {
+    _skillLevel = skillLevel;
 }
 
 CharacterActionOption CharacterAction::selectedOption() const {

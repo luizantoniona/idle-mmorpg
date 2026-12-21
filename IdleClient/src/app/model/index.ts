@@ -1,5 +1,5 @@
-export { ActionType } from "./action/action.model";
-export type { Action, ActionOption } from "./action/action.model";
+export { ActionType, IDLE_OPTION_ID } from "./action/action.model";
+export type { Action, ActionOption, ActionOptionItem } from "./action/action.model";
 
 export type { AppearanceCatalog, AppearanceOption } from "./appearance/appearance-catalog.model";
 export type { AppearanceEdit } from "./appearance/appearance-edit.model";
