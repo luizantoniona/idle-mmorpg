@@ -120,6 +120,11 @@ hub must list the matching action in `actions`. A new type needs server code
   **bottom-center** of the building; without it, the center of the marker.
   The building is drawn with the `width` x `height` of the SVG root, times
   `scale`, so the root needs `width`, `height` and `viewBox`.
+- Hotspot `screenArt` – optional banner (`art/<name>.svg`, in the hub's own folder, about
+  `480 x 180`) shown at the top of the screen the hotspot opens. An activity hotspot (mine,
+  woodcutting, fishing, herbalism, training) falls back to the art of its action (see
+  `Action/README.md`); a merchant shows no banner without it. It is published as `bg-<hub>-<name>`
+  and counts toward the hub budget.
 
 ### Hub art
 

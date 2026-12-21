@@ -21,6 +21,10 @@ Activities a character can perform while idle.
 - `id` – one of `IDLE`, `TRAIN`, `MINING`, `WOODCUTTING`, `FISHING`,
   `HERBALISM`. A new action needs server code.
 - `description` – shown in the client.
+- `art` *(optional)* – file name of the banner of the action's screen, in `art/` of this
+  folder (`mining.svg`, about `480 x 180`). The server publishes it as the image
+  `action-<name>` and sends it in the `art` field of the action. A hotspot can replace it with
+  its own `screenArt` (see `World/README.md`).
 
 ## Options live in the hub
 
