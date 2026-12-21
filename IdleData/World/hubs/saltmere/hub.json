@@ -32,13 +32,13 @@
         {
             "id": "TRAIN",
             "options": [
-                { "minSkillLevel": 1, "duration": 2, "experience": 2, "description": "Harbour guard drills" }
+                { "id": "harbour_guard_drills", "minSkillLevel": 1, "duration": 2, "experience": 2, "description": "Harbour guard drills" }
             ]
         },
         {
             "id": "FISHING",
             "options": [
-                { "minSkillLevel": 0, "duration": 6, "experience": 2, "item": "fish_saltfin", "description": "Fish off the docks" }
+                { "id": "fish_docks", "minSkillLevel": 0, "duration": 6, "experience": 2, "item": "fish_saltfin", "description": "Fish off the docks" }
             ]
         }
     ],

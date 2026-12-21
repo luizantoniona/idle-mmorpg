@@ -22,8 +22,8 @@
         {
             "id": "HERBALISM",
             "options": [
-                { "minSkillLevel": 0, "duration": 4, "experience": 1, "item": "herb_bellflower", "description": "Pick bellflowers" },
-                { "minSkillLevel": 5, "duration": 3, "experience": 2, "item": "herb_bellflower", "description": "Harvest the full blooms" }
+                { "id": "pick_bellflowers", "minSkillLevel": 0, "duration": 4, "experience": 1, "item": "herb_bellflower", "description": "Pick bellflowers" },
+                { "id": "harvest_full_blooms", "minSkillLevel": 5, "duration": 3, "experience": 2, "item": "herb_bellflower", "description": "Harvest the full blooms" }
             ]
         }
     ],

@@ -24,7 +24,7 @@
         {
             "id": "MINING",
             "options": [
-                { "minSkillLevel": 0, "duration": 15, "experience": 3, "item": "ore_iron", "description": "Mine iron ore" }
+                { "id": "mine_iron", "minSkillLevel": 0, "duration": 15, "experience": 3, "item": "ore_iron", "description": "Mine iron ore" }
             ]
         }
     ],

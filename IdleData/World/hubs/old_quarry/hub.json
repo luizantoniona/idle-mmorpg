@@ -22,8 +22,8 @@
         {
             "id": "MINING",
             "options": [
-                { "minSkillLevel": 0, "duration": 5, "experience": 1, "item": "ore_stone", "description": "Break loose stone" },
-                { "minSkillLevel": 1, "duration": 5, "experience": 1, "item": "ore_copper", "description": "Mine copper ore" }
+                { "id": "break_stone", "minSkillLevel": 0, "duration": 5, "experience": 1, "item": "ore_stone", "description": "Break loose stone" },
+                { "id": "mine_copper", "minSkillLevel": 1, "duration": 5, "experience": 1, "item": "ore_copper", "description": "Mine copper ore" }
             ]
         }
     ],

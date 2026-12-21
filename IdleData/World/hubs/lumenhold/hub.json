@@ -25,7 +25,7 @@
         {
             "id": "TRAIN",
             "options": [
-                { "minSkillLevel": 0, "duration": 2, "experience": 3, "description": "Beacon guard drills" }
+                { "id": "beacon_guard_drills", "minSkillLevel": 0, "duration": 2, "experience": 3, "description": "Beacon guard drills" }
             ]
         }
     ],

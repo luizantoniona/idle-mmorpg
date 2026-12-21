@@ -24,7 +24,7 @@
         {
             "id": "FISHING",
             "options": [
-                { "minSkillLevel": 0, "duration": 8, "experience": 3, "item": "fish_saltfin", "description": "Fish the deep water" }
+                { "id": "fish_deep_water", "minSkillLevel": 0, "duration": 8, "experience": 3, "item": "fish_saltfin", "description": "Fish the deep water" }
             ]
         }
     ],

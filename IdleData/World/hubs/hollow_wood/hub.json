@@ -22,8 +22,8 @@
         {
             "id": "WOODCUTTING",
             "options": [
-                { "minSkillLevel": 0, "duration": 4, "experience": 1, "item": "wood", "description": "Gather fallen branches" },
-                { "minSkillLevel": 5, "duration": 4, "experience": 2, "item": "wood", "description": "Fell young oaks" }
+                { "id": "gather_branches", "minSkillLevel": 0, "duration": 4, "experience": 1, "item": "wood", "description": "Gather fallen branches" },
+                { "id": "fell_young_oaks", "minSkillLevel": 5, "duration": 4, "experience": 2, "item": "wood", "description": "Fell young oaks" }
             ]
         }
     ],
