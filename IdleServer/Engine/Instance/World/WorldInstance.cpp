@@ -235,6 +235,8 @@ void WorldInstance::handleMessage( const std::string& sessionId, const MessageRe
     case Engine::MessageReceiverType::CHARACTER_ACTION_SET:
     case Engine::MessageReceiverType::CHARACTER_ITEM_EQUIP:
     case Engine::MessageReceiverType::CHARACTER_ITEM_USE:
+    case Engine::MessageReceiverType::CHARACTER_BELT_SET:
+    case Engine::MessageReceiverType::CHARACTER_BELT_USE:
     case Engine::MessageReceiverType::CHARACTER_SKILL_NODE_BUY:
         characterInstance->handleMessage( type, payload );
         break;

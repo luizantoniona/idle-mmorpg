@@ -9,7 +9,7 @@ class CharacterEffect {
 public:
     CharacterEffect();
 
-    Json::Value toJson();
+    Json::Value toJson( int tickRate ) const;
 
     std::string source() const;
     void setSource( const std::string& source );

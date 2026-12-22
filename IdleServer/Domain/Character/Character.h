@@ -8,6 +8,7 @@
 
 #include "CharacterActions.h"
 #include "CharacterAppearance.h"
+#include "CharacterBelt.h"
 #include "CharacterCombat.h"
 #include "CharacterEffects.h"
 #include "CharacterEquipment.h"
@@ -41,6 +42,9 @@ public:
 
     CharacterAppearance& appearance();
     void setAppearance( const CharacterAppearance& appearance );
+
+    CharacterBelt& belt();
+    void setBelt( const CharacterBelt& belt );
 
     CharacterCombat& combat();
     void setCombat( const CharacterCombat& combat );
@@ -86,6 +90,7 @@ private:
 
     CharacterActions _actions;
     CharacterAppearance _appearance;
+    CharacterBelt _belt;
     CharacterCombat _combat;
     CharacterEffects _effects;
     CharacterEquipment _equipment;

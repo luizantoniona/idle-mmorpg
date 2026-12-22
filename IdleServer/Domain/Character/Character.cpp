@@ -10,6 +10,7 @@ Character::Character() :
     _hubs(),
     _actions(),
     _appearance(),
+    _belt(),
     _combat(),
     _effects(),
     _equipment(),
@@ -68,6 +69,14 @@ CharacterAppearance& Character::appearance() {
 
 void Character::setAppearance( const CharacterAppearance& appearance ) {
     _appearance = appearance;
+}
+
+CharacterBelt& Character::belt() {
+    return _belt;
+}
+
+void Character::setBelt( const CharacterBelt& belt ) {
+    _belt = belt;
 }
 
 CharacterCombat& Character::combat() {

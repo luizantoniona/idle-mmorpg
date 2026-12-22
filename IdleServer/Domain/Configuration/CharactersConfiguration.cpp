@@ -8,9 +8,11 @@ CharactersConfiguration::CharactersConfiguration() :
     _startItems(),
     _baseExperience( 0.0 ),
     _growthRate( 0.0 ),
+    _beltCooldownSeconds( 5.0 ),
     _healthPerLevel( 10 ),
     _manaPerLevel( 10 ),
-    _staminaPerLevel( 10 ) {
+    _staminaPerLevel( 10 ),
+    _beltSlots( 3 ) {
 }
 
 const std::string& CharactersConfiguration::startHub() const {
@@ -75,6 +77,22 @@ int CharactersConfiguration::staminaPerLevel() const {
 
 void CharactersConfiguration::setStaminaPerLevel( int staminaPerLevel ) {
     _staminaPerLevel = staminaPerLevel;
+}
+
+int CharactersConfiguration::beltSlots() const {
+    return _beltSlots;
+}
+
+void CharactersConfiguration::setBeltSlots( int beltSlots ) {
+    _beltSlots = beltSlots;
+}
+
+double CharactersConfiguration::beltCooldownSeconds() const {
+    return _beltCooldownSeconds;
+}
+
+void CharactersConfiguration::setBeltCooldownSeconds( double beltCooldownSeconds ) {
+    _beltCooldownSeconds = beltCooldownSeconds;
 }
 
 } // namespace Domain

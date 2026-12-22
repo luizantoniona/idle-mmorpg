@@ -13,7 +13,7 @@ class CharacterEffects {
 public:
     CharacterEffects();
 
-    Json::Value toJson();
+    Json::Value toJson( int tickRate );
 
     std::vector<CharacterEffect>& effects();
     void addEffect( CharacterEffect effect );

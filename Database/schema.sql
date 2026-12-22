@@ -67,6 +67,15 @@ CREATE TABLE IF NOT EXISTS character_inventory (
     FOREIGN KEY (id_character) REFERENCES 'character'(id_character) ON DELETE CASCADE
 );
 
+CREATE TABLE IF NOT EXISTS character_belt (
+    id_character INTEGER NOT NULL,
+    nr_slot INTEGER NOT NULL,
+    id_item TEXT NOT NULL,
+
+    PRIMARY KEY (id_character, nr_slot),
+    FOREIGN KEY (id_character) REFERENCES 'character'(id_character) ON DELETE CASCADE
+);
+
 CREATE TABLE IF NOT EXISTS character_objective (
     id_character INTEGER NOT NULL,
     id_hub TEXT NOT NULL,

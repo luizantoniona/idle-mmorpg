@@ -35,15 +35,23 @@ public:
     int staminaPerLevel() const;
     void setStaminaPerLevel( int staminaPerLevel );
 
+    int beltSlots() const;
+    void setBeltSlots( int beltSlots );
+
+    double beltCooldownSeconds() const;
+    void setBeltCooldownSeconds( double beltCooldownSeconds );
+
 private:
     std::string _startHub;
     std::vector<std::string> _startEquipment;
     std::vector<std::pair<std::string, int>> _startItems;
     double _baseExperience;
     double _growthRate;
+    double _beltCooldownSeconds;
     int _healthPerLevel;
     int _manaPerLevel;
     int _staminaPerLevel;
+    int _beltSlots;
 };
 
 } // namespace Domain

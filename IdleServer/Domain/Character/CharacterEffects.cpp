@@ -4,12 +4,13 @@
 
 namespace Domain {
 
-CharacterEffects::CharacterEffects() {}
+CharacterEffects::CharacterEffects() {
+}
 
-Json::Value CharacterEffects::toJson() {
-    Json::Value values;
+Json::Value CharacterEffects::toJson( int tickRate ) {
+    Json::Value values( Json::arrayValue );
     for ( auto& effect : effects() ) {
-        values.append( effect.toJson() );
+        values.append( effect.toJson( tickRate ) );
     }
 
     Json::Value effects;

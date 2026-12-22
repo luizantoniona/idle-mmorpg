@@ -49,6 +49,18 @@ Domain::CharactersConfiguration ServerConfigurationFactory::createCharacters( co
     characters.setManaPerLevel( levelUpJson.get( "mana", characters.manaPerLevel() ).asInt() );
     characters.setStaminaPerLevel( levelUpJson.get( "stamina", characters.staminaPerLevel() ).asInt() );
 
+    const Json::Value& beltJson = charactersJson[ "belt" ];
+
+    characters.setBeltSlots( beltJson.get( "slots", characters.beltSlots() ).asInt() );
+    characters.setBeltCooldownSeconds( beltJson.get( "cooldownSeconds", characters.beltCooldownSeconds() ).asDouble() );
+
+    if ( characters.beltSlots() < 0 || characters.beltCooldownSeconds() < 0.0 ) {
+        std::cerr << "ServerConfigurationFactory::createCharacters [INVALID BELT] slots and cooldownSeconds cannot be negative, using the defaults" << std::endl;
+        const Domain::CharactersConfiguration defaults;
+        characters.setBeltSlots( defaults.beltSlots() );
+        characters.setBeltCooldownSeconds( defaults.beltCooldownSeconds() );
+    }
+
     return characters;
 }
 

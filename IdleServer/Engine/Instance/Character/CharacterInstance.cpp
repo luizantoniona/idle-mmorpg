@@ -35,6 +35,10 @@ CharacterInstance::CharacterInstance( std::unique_ptr<Domain::Character> charact
     _itemController = std::make_unique<CharacterItemController>( _eventBus, _messageSender, *_character, Commons::Singleton<Manager::ItemManager>::instance() );
     _controllers.push_back( _itemController.get() );
 
+    // --- Belt ---
+    _beltController = std::make_unique<CharacterBeltController>( _eventBus, _messageSender, *_character, Commons::Singleton<Manager::ItemManager>::instance(), Commons::Singleton<Manager::ServerConfigurationManager>::instance().characters(), Commons::Singleton<Manager::ServerConfigurationManager>::instance().server() );
+    _controllers.push_back( _beltController.get() );
+
     // --- Spells ---
     _spellsController = std::make_unique<CharacterSpellsController>( _eventBus, _messageSender, *_character, Commons::Singleton<Manager::SpellManager>::instance() );
     _controllers.push_back( _spellsController.get() );
@@ -124,6 +128,10 @@ void CharacterInstance::handleMessage( MessageReceiverType type, const Json::Val
     case MessageReceiverType::CHARACTER_ITEM_EQUIP:
     case MessageReceiverType::CHARACTER_ITEM_USE:
         _itemController->handleMessage( type, payload );
+        break;
+    case MessageReceiverType::CHARACTER_BELT_SET:
+    case MessageReceiverType::CHARACTER_BELT_USE:
+        _beltController->handleMessage( type, payload );
         break;
     case MessageReceiverType::CHARACTER_SKILL_NODE_BUY:
         _skillsController->handleMessage( type, payload );

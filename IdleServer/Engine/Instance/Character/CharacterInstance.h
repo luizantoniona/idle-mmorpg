@@ -7,6 +7,7 @@
 #include <Engine/Message/MessageSenderType.h>
 
 #include "Controller/CharacterActionsController.h"
+#include "Controller/CharacterBeltController.h"
 #include "Controller/CharacterCombatController.h"
 #include "Controller/CharacterEffectsController.h"
 #include "Controller/CharacterItemController.h"
@@ -52,6 +53,7 @@ private:
 
     std::vector<CharacterController*> _controllers;
     std::unique_ptr<CharacterActionsController> _actionsController;
+    std::unique_ptr<CharacterBeltController> _beltController;
     std::unique_ptr<CharacterCombatController> _combatController;
     std::unique_ptr<CharacterEffectsController> _effectsController;
     std::unique_ptr<CharacterItemController> _itemController;

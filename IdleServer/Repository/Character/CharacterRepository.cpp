@@ -11,6 +11,7 @@
 #include <Infrastructure/Database/Query.h>
 #include <Infrastructure/Database/Transaction.h>
 
+#include "CharacterBeltRepository.h"
 #include "CharacterEquipmentRepository.h"
 #include "CharacterHubRepository.h"
 #include "CharacterInventoryRepository.h"
@@ -142,6 +143,7 @@ bool CharacterRepository::updateCharacter( Domain::Character character ) {
     try {
         success &= CharacterEquipmentRepository().updateEquipment( idCharacter, character.equipment() );
         success &= CharacterInventoryRepository().updateInventory( idCharacter, character.inventory() );
+        success &= CharacterBeltRepository().updateBelt( idCharacter, character.belt() );
         success &= CharacterProgressionRepository().updateProgression( idCharacter, character.progression() );
         success &= CharacterSkillsRepository().updateSkills( idCharacter, character.skills() );
         success &= CharacterSpellsRepository().updateSpells( idCharacter, character.spells() );
@@ -242,6 +244,11 @@ std::unique_ptr<Domain::Character> CharacterRepository::loadCharacter( const int
         auto inventory = CharacterInventoryRepository().findByCharacterId( character->idCharacter() );
         if ( inventory ) {
             character->setInventory( *inventory );
+        }
+
+        auto belt = CharacterBeltRepository().findByCharacterId( character->idCharacter() );
+        if ( belt ) {
+            character->setBelt( *belt );
         }
 
         auto progression = CharacterProgressionRepository().findByCharacterId( character->idCharacter() );

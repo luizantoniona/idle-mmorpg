@@ -19,7 +19,7 @@ CharacterEffectsController::CharacterEffectsController( CharacterEventBus& event
 }
 
 void CharacterEffectsController::onEnterWorld() {
-    _messageSender.sendMessage( MessageSenderType::CHARACTER_EFFECTS, _characterEffects.toJson() );
+    _messageSender.sendMessage( MessageSenderType::CHARACTER_EFFECTS, _characterEffects.toJson( _tickRate ) );
 }
 
 void CharacterEffectsController::onLeaveWorld() {
@@ -74,7 +74,7 @@ void CharacterEffectsController::onTick() {
     }
 
     if ( effectsChanged ) {
-        _messageSender.sendMessage( MessageSenderType::CHARACTER_EFFECTS, _characterEffects.toJson() );
+        _messageSender.sendMessage( MessageSenderType::CHARACTER_EFFECTS, _characterEffects.toJson( _tickRate ) );
     }
 }
 
@@ -104,7 +104,7 @@ void CharacterEffectsController::onApplyEffect( const CharacterEvent& event ) {
 
     _characterEffects.addEffect( effect );
 
-    _messageSender.sendMessage( MessageSenderType::CHARACTER_EFFECTS, _characterEffects.toJson() );
+    _messageSender.sendMessage( MessageSenderType::CHARACTER_EFFECTS, _characterEffects.toJson( _tickRate ) );
 }
 
 } // namespace Engine

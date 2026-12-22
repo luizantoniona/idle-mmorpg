@@ -9,17 +9,18 @@ CharacterEffect::CharacterEffect() :
     _mana( 0.0 ),
     _stamina( 0.0 ),
     _duration( 0 ),
-    _counter( 0 ) {}
+    _counter( 0 ) {
+}
 
-Json::Value Domain::CharacterEffect::toJson() {
+Json::Value CharacterEffect::toJson( int tickRate ) const {
     Json::Value values;
     values[ "source" ] = source();
     values[ "sourceName" ] = sourceName();
     values[ "health" ] = _health;
     values[ "mana" ] = _mana;
     values[ "stamina" ] = _stamina;
-    values[ "duration" ] = duration();
-    values[ "counter" ] = counter();
+    values[ "duration" ] = static_cast<double>( _duration ) / tickRate;
+    values[ "remaining" ] = static_cast<double>( _duration - _counter ) / tickRate;
     return values;
 }
 
