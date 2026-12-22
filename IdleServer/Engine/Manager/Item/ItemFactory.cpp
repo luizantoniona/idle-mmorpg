@@ -1,6 +1,9 @@
 #include "ItemFactory.h"
 
+#include <algorithm>
 #include <iostream>
+#include <map>
+#include <vector>
 
 #include <Domain/Skill/SkillHelper.h>
 #include <Engine/Manager/Server/ServerImageManager.h>
@@ -10,6 +13,44 @@
 #include <Shared/Helper/JsonHelper.h>
 
 namespace Manager {
+
+namespace {
+
+const std::map<std::string, std::vector<std::string>> SLOT_LAYERS = {
+    { "HELMET", { "helmet" } },
+    { "ARMOR", { "torso", "arms" } },
+    { "LEG", { "legs" } },
+    { "BOOT", { "boots" } },
+    { "WEAPON", { "weapon" } },
+    { "OFFHAND", { "offhand" } },
+};
+
+std::map<std::string, std::string> loadWornLayers( const Json::Value& layersJson, const Domain::Item& item, const std::string& baseDir ) {
+    std::map<std::string, std::string> layers;
+
+    const auto slotLayers = SLOT_LAYERS.find( item.categoryDefinition()->slot() );
+    auto& imageManager = Commons::Singleton<Manager::ServerImageManager>::instance();
+
+    for ( const std::string& layer : layersJson.getMemberNames() ) {
+        if ( slotLayers == SLOT_LAYERS.end() || std::find( slotLayers->second.begin(), slotLayers->second.end(), layer ) == slotLayers->second.end() ) {
+            std::cerr << "ItemFactory::createItem [UNKNOWN LAYER] item '" << item.id() << "' has no layer '" << layer << "' for its slot" << std::endl;
+            continue;
+        }
+
+        const std::string idImage = "item-" + item.id() + "-" + layer;
+
+        if ( !imageManager.loadImage( idImage, baseDir + layersJson[ layer ].asString() ) ) {
+            std::cerr << "ItemFactory::createItem [MISSING ART] item '" << item.id() << "' layer '" << layer << "'" << std::endl;
+            continue;
+        }
+
+        layers[ layer ] = idImage;
+    }
+
+    return layers;
+}
+
+} // namespace
 
 void ItemFactory::createTypes( const std::string& itemsPath, CategoryMap& categories, ItemMap& items, MasteryMap& masteries, SpellMap& spells ) {
     std::cout << "ItemFactory::createTypes" << std::endl;
@@ -157,6 +198,8 @@ std::unique_ptr<Domain::Item> ItemFactory::createItem( const Json::Value& itemJs
 
     item->setIcon( itemJson[ "icon" ].asString() );
     Commons::Singleton<Manager::ServerImageManager>::instance().loadImage( item->icon(), baseDir + item->icon() );
+
+    item->setLayers( loadWornLayers( itemJson[ "layers" ], *item, baseDir ) );
 
     // --- ItemBonus ---
     const auto& bonusJson = itemJson[ "bonus" ];

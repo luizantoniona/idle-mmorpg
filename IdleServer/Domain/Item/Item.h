@@ -1,6 +1,7 @@
 #ifndef ITEM_H
 #define ITEM_H
 
+#include <map>
 #include <string>
 
 #include <json/json.h>
@@ -41,6 +42,9 @@ public:
     std::string icon() const;
     void setIcon( const std::string& icon );
 
+    const std::map<std::string, std::string>& layers() const;
+    void setLayers( const std::map<std::string, std::string>& layers );
+
     int price() const;
     void setPrice( int price );
 
@@ -64,6 +68,7 @@ private:
     std::string _type;
     std::string _category;
     const ItemCategory* _categoryDefinition;
+    std::map<std::string, std::string> _layers;
     std::string _name;
     std::string _description;
     std::string _icon;

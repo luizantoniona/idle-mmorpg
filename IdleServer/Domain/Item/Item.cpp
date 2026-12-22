@@ -7,6 +7,7 @@ Item::Item() :
     _type( "" ),
     _category( "" ),
     _categoryDefinition( nullptr ),
+    _layers(),
     _name( "" ),
     _description( "" ),
     _icon( "" ),
@@ -65,6 +66,14 @@ const ItemCategory* Item::categoryDefinition() const {
 
 void Item::setCategoryDefinition( const ItemCategory* categoryDefinition ) {
     _categoryDefinition = categoryDefinition;
+}
+
+const std::map<std::string, std::string>& Item::layers() const {
+    return _layers;
+}
+
+void Item::setLayers( const std::map<std::string, std::string>& layers ) {
+    _layers = layers;
 }
 
 std::string Item::name() const {

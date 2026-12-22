@@ -26,7 +26,24 @@ Json::Value CharacterEquipment::toJson() {
 
     Json::Value equipment;
     equipment[ "equipment" ] = values;
+    equipment[ "outfit" ] = outfitToJson();
     return equipment;
+}
+
+Json::Value CharacterEquipment::outfitToJson() {
+    Json::Value outfit( Json::objectValue );
+
+    for ( CharacterEquipmentItem* slot : { &_helmet, &_armor, &_leg, &_boot, &_weapon, &_offhand } ) {
+        if ( !slot->item() ) {
+            continue;
+        }
+
+        for ( const auto& [ layer, idImage ] : slot->item()->layers() ) {
+            outfit[ layer ] = idImage;
+        }
+    }
+
+    return outfit;
 }
 
 CharacterEquipmentItem& CharacterEquipment::helmet() {

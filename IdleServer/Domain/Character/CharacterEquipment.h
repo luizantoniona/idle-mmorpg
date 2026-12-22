@@ -14,6 +14,7 @@ public:
     CharacterEquipment();
 
     Json::Value toJson();
+    Json::Value outfitToJson();
 
     CharacterEquipmentItem& helmet();
     void setHelmet( const CharacterEquipmentItem& helmet );

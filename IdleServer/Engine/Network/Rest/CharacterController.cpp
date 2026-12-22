@@ -18,7 +18,19 @@ void mergeInto( Json::Value& target, const Json::Value& source ) {
     }
 }
 
+void resolveEquipment( Domain::CharacterEquipment& equipment ) {
+    const auto& itemManager = Commons::Singleton<Manager::ItemManager>::instance();
+
+    for ( Domain::CharacterEquipmentItem* slot : { &equipment.helmet(), &equipment.armor(), &equipment.leg(), &equipment.boot(), &equipment.weapon(), &equipment.offhand() } ) {
+        if ( !slot->id().empty() ) {
+            slot->setItem( itemManager.itemById( slot->id() ) );
+        }
+    }
+}
+
 Json::Value characterToJson( Domain::Character& character ) {
+    resolveEquipment( character.equipment() );
+
     Json::Value characterJson = character.toJson();
 
     mergeInto( characterJson, character.progression().toJson() );

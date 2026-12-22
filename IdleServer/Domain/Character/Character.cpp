@@ -28,6 +28,7 @@ Json::Value Character::toJson() {
     values[ "idCharacter" ] = idCharacter();
     values[ "name" ] = name();
     values[ "appearance" ] = _appearance.toJson();
+    values[ "outfit" ] = _equipment.outfitToJson();
     return values;
 }
 

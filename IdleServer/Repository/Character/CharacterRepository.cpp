@@ -193,6 +193,11 @@ std::vector<std::unique_ptr<Domain::Character>> CharacterRepository::findAllById
         character->setIdHub( query.getColumnText( 3 ) );
         character->setAppearance( appearanceFromRow( query, 4 ) );
 
+        auto equipment = CharacterEquipmentRepository().findByCharacterId( character->idCharacter() );
+        if ( equipment ) {
+            character->setEquipment( *equipment );
+        }
+
         auto progression = CharacterProgressionRepository().findByCharacterId( character->idCharacter() );
         if ( progression ) {
             character->setProgression( *progression );
