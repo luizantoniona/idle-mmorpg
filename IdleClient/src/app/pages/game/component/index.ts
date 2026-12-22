@@ -1,6 +1,7 @@
 export { ActivityPanel } from "./panel-activity/activity.panel";
 export { ActivityBarComponent } from "./activity-bar/activity-bar.component";
 export type { ActivityProgress } from "./activity-bar/activity-bar.component";
+export { BagPanel } from "./panel-bag/bag.panel";
 export { CharacterDataPanel } from "./panel-character-data/character-data.panel";
 export { CharacterEquipmentPanel } from "./panel-character-equipment/character-equipment.panel";
 export { CharacterInventoryPanel } from "./panel-character-inventory/character-inventory.panel";

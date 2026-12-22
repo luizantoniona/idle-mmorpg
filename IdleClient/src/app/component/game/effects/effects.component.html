@@ -1,0 +1,12 @@
+@for (effect of effects; track effect.source) {
+<div class="effect" [title]="effect.sourceName + ': ' + restores(effect)">
+    <div class="row">
+        <strong class="name">{{ effect.sourceName }}</strong>
+        <span class="time">{{ timeText(effect) }}</span>
+    </div>
+    <span class="boost">{{ restores(effect) }}</span>
+    <div class="track">
+        <div class="fill" [style.width.%]="percent(effect)"></div>
+    </div>
+</div>
+}

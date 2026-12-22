@@ -1,0 +1,54 @@
+<app-panel title="Details">
+    @if (item && item.id) {
+    <div class="header">
+        <app-image class="icon" [src]="item.icon" [alt]="item.name" width="56px" height="56px"></app-image>
+
+        <div class="title">
+            <strong class="name">{{ item.name }}</strong>
+            <span class="meta">
+                @if (slot) {
+                Equipped · {{ slotName }}
+                } @else {
+                In the bag · ×{{ item.amount }}
+                }
+            </span>
+        </div>
+    </div>
+
+    <p class="description">{{ item.description }}</p>
+
+    <ul class="stats">
+        @for (stat of stats; track stat.label) {
+        <li class="stat">
+            <span class="label">{{ stat.label }}</span>
+            <span class="value" [class.positive]="stat.tone === 'positive'" [class.negative]="stat.tone === 'negative'">{{ stat.value }}</span>
+        </li>
+        }
+    </ul>
+
+    <div class="actions">
+        @if (slot) {
+        <app-button type="button" text="Unequip" [compact]="true" (clickEvent)="unequip()"></app-button>
+        }
+
+        @for (equipSlot of equipSlots; track equipSlot.id) {
+        <app-button type="button" [text]="equipLabel(equipSlot)" [compact]="true" (clickEvent)="equip(equipSlot)"></app-button>
+        }
+
+        @if (item.usable && !slot) {
+        <app-button type="button" text="Use" [compact]="true" (clickEvent)="use()"></app-button>
+        }
+
+        @for (index of beltIndexes; track index) {
+        <app-button type="button" [text]="'Belt ' + (index + 1)" [compact]="true" [disabled]="isOnBelt(index)"
+            (clickEvent)="putOnBelt(index)"></app-button>
+        }
+    </div>
+
+    } @else if (slot) {
+    <p class="hint">Nothing equipped in the {{ slotName }} slot. Pick an item of the bag to equip it.</p>
+
+    } @else {
+    <p class="hint">Pick an item of the bag, or an equipment slot, to see its details.</p>
+    }
+</app-panel>

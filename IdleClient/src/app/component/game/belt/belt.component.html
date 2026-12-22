@@ -1,0 +1,20 @@
+<div class="belt" role="group" aria-label="Consumables">
+    @for (slot of slots; track $index) {
+    <button type="button" class="slot" [class.empty]="!slot.item" [class.depleted]="isDepleted(slot)"
+        [title]="slot.item ? slot.name : 'Empty belt slot'" (click)="slotClick.emit($index)">
+        @if (slot.item) {
+        <app-image [src]="slot.icon ?? ''" [alt]="slot.name ?? ''" width="75%" height="75%"></app-image>
+        <span class="amount">{{ amountOf(slot) }}</span>
+
+        } @else {
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7.5 15h9" />
+        </svg>
+        }
+
+        @if (slot.cooldown > 0) {
+        <span class="recharge" [style.animation-duration.s]="slot.cooldown"></span>
+        }
+    </button>
+    }
+</div>

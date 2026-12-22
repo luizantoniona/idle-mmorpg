@@ -1,6 +1,8 @@
 export { AppearanceEditorComponent } from "./appearance-editor/appearance-editor.component";
+export { BeltComponent } from "./belt/belt.component";
 export { CombatActorComponent } from "./combat-actor/combat-actor.component";
 export type { CombatFacing } from "./combat-actor/combat-actor.component";
+export { EffectsComponent } from "./effects/effects.component";
 export { HeroFigureComponent } from "./hero-figure/hero-figure.component";
 export type { HeroPose } from "./hero-figure/hero-figure.component";
 export { ItemComponent } from "./item/item.component";

@@ -3,12 +3,13 @@ import { Router } from "@angular/router";
 import { Subscription } from "rxjs";
 
 import {
-    ActivityBarComponent, ActivityPanel, CharacterDataPanel, CharacterEquipmentPanel, CharacterInventoryPanel,
+    ActivityBarComponent, ActivityPanel, BagPanel, CharacterDataPanel,
     CharacterSkillsPanel, CombatSceneComponent, DockComponent, HeroPanel,
     HubPanel, HubSceneComponent, OptionsPanel, SalonPanel, ShopPanel, StagePanel, WalletComponent
 } from "./component";
 import type { ActivityProgress, SceneHotspot } from "./component";
 
+import { EffectsComponent } from "../../component/game";
 import { ScreenComponent } from "../../component/ui";
 
 import {
@@ -27,12 +28,12 @@ import { GameScreen, SCREEN_TITLES } from "./game-screen";
     imports: [
         ActivityBarComponent,
         ActivityPanel,
+        BagPanel,
         CharacterDataPanel,
-        CharacterEquipmentPanel,
-        CharacterInventoryPanel,
         CharacterSkillsPanel,
         CombatSceneComponent,
         DockComponent,
+        EffectsComponent,
         HeroPanel,
         HubPanel,
         HubSceneComponent,
@@ -157,6 +158,15 @@ export class GamePage implements OnInit, OnDestroy {
                     this.character = {
                         ...this.character!,
                         appearance: edit.appearance,
+                    };
+                }
+                break;
+
+            case 'CHARACTER_BELT':
+                if (data.payload?.belt) {
+                    this.character = {
+                        ...this.character!,
+                        belt: data.payload.belt,
                     };
                 }
                 break;
@@ -461,6 +471,13 @@ export class GamePage implements OnInit, OnDestroy {
         this.sendMessage({
             type: 'CHARACTER_CAST_SPELL',
             payload: { id: spell.id },
+        });
+    }
+
+    onBeltUse(slot: number): void {
+        this.sendMessage({
+            type: 'CHARACTER_BELT_USE',
+            payload: { slot },
         });
     }
 

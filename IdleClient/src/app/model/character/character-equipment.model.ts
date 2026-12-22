@@ -6,6 +6,9 @@ export type EquipmentSlot = {
     categories: string[];
 };
 
+/** Property of `CharacterEquipment` that holds the item of a slot; the slot id in lower case. */
+export type EquipmentKey = "helmet" | "armor" | "leg" | "boot" | "weapon" | "offhand" | "amulet" | "ring";
+
 export type CharacterEquipment = {
     slots: EquipmentSlot[];
 

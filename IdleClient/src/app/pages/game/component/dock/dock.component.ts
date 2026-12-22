@@ -24,6 +24,7 @@ export class DockComponent {
 
     @Output() screenSelected = new EventEmitter<GameScreen>();
     @Output() spellCast = new EventEmitter<Spell>();
+    @Output() beltUse = new EventEmitter<number>();
     @Output() leave = new EventEmitter<void>();
 
     readonly screens = DOCK_SCREENS;

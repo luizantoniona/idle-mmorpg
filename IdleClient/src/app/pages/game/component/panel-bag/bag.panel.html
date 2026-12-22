@@ -1,0 +1,10 @@
+<div class="bag">
+    <app-character-inventory-panel class="inventory" [character]="character" [selectedId]="selectedBagItemId"
+        (itemSelected)="pickBagItem($event)"></app-character-inventory-panel>
+
+    <app-character-equipment-panel class="equipment" [character]="character" [selectedSlot]="selectedSlot"
+        (slotSelected)="pickSlot($event)"></app-character-equipment-panel>
+
+    <app-item-detail-panel class="details" [character]="character" [item]="selectedItem" [slot]="selectedSlot"
+        (moved)="clearSelection()"></app-item-detail-panel>
+</div>

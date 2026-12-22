@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, Output } from "@angular/core";
 
-import { SpellComponent } from "../../../../component/game";
+import { BeltComponent, SpellComponent } from "../../../../component/game";
 
 import { Character, Spell } from "../../../../model";
 
@@ -10,10 +10,9 @@ type SpellSlot = {
 };
 
 const SPELL_SLOTS = 6;
-const CONSUMABLE_SLOTS = 3;
 
 /**
- * Quick-use bar of the dock: the known spells on the left and slots reserved for consumables on the right.
+ * Quick-use bar of the dock: the known spells on the left and the consumable belt on the right.
  * Only the first `SPELL_SLOTS` spells fit; the rest is counted in `hiddenSpells` until the slots become assignable.
  */
 @Component({
@@ -21,6 +20,7 @@ const CONSUMABLE_SLOTS = 3;
     templateUrl: "./hotbar.component.html",
     styleUrls: ["./hotbar.component.scss"],
     imports: [
+        BeltComponent,
         SpellComponent,
     ],
 })
@@ -28,8 +28,8 @@ const CONSUMABLE_SLOTS = 3;
 export class HotbarComponent {
     @Input() character!: Character;
     @Output() spellCast = new EventEmitter<Spell>();
-
-    readonly consumableSlots = Array.from({ length: CONSUMABLE_SLOTS }, (_, index) => index);
+    /** Emits the index of the belt slot the player clicked. */
+    @Output() beltUse = new EventEmitter<number>();
 
     get spellSlots(): SpellSlot[] {
         const spells = (this.character?.spells ?? []).slice(0, SPELL_SLOTS);

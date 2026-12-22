@@ -17,13 +17,5 @@
 
     <span class="divider" aria-hidden="true"></span>
 
-    <div class="group" role="group" aria-label="Consumables">
-        @for (index of consumableSlots; track index) {
-        <span class="slot consumable" title="Consumable slot">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7.5 15h9" />
-            </svg>
-        </span>
-        }
-    </div>
+    <app-belt [belt]="character.belt" [items]="character.inventory.items" (slotClick)="beltUse.emit($event)"></app-belt>
 </div>

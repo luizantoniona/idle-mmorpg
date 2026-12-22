@@ -1,22 +1,24 @@
-import { Component, Input } from "@angular/core";
-import { CommonModule } from "@angular/common";
+import { Component, EventEmitter, Input, Output, inject } from "@angular/core";
 
 import { PanelComponent } from "../../../../component/ui";
 
-import { HeroFigureComponent, ItemComponent } from "../../../../component/game";
-
-import { CharacterEquipPanel } from "./character-equip.panel";
+import { BeltComponent, HeroFigureComponent, ItemComponent } from "../../../../component/game";
 
 import { Character } from "../../../../model";
 
+import { WebsocketService } from "../../../../service";
+
+/**
+ * The paperdoll: one square per equipment slot around the character, with the belt between the weapon and the
+ * offhand. Clicking a slot reports its id; clicking a belt slot empties it.
+ */
 @Component({
     selector: "app-character-equipment-panel",
     templateUrl: "./character-equipment.panel.html",
     styleUrls: ["./character-equipment.panel.scss"],
     imports: [
-        CommonModule,
+        BeltComponent,
         PanelComponent,
-        CharacterEquipPanel,
         HeroFigureComponent,
         ItemComponent,
     ],
@@ -24,17 +26,21 @@ import { Character } from "../../../../model";
 
 export class CharacterEquipmentPanel {
     @Input() character!: Character;
+    /** Id of the slot to draw as picked, or an empty string. */
+    @Input() selectedSlot = "";
 
-    selectedSlot: string = "";
+    @Output() slotSelected = new EventEmitter<string>();
 
-    showEquip = false;
+    private websocketService = inject(WebsocketService);
 
-    onSlotClick(slot: string) {
-        this.selectedSlot = slot;
-        this.showEquip = true;
+    get beltSlots(): number {
+        return this.character?.belt?.slots.length ?? 0;
     }
 
-    onClose() {
-        this.showEquip = false;
+    clearBeltSlot(slot: number): void {
+        this.websocketService.send({
+            type: "CHARACTER_BELT_SET",
+            payload: { slot, item: "" }
+        });
     }
 }

@@ -1,0 +1,24 @@
+.bag {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    gap: 16px;
+}
+
+.inventory {
+    flex: 1 1 0;
+    min-width: 280px;
+    overflow-y: auto;
+}
+
+.equipment {
+    flex: 0 1 460px;
+    min-width: 340px;
+    overflow-y: auto;
+}
+
+.details {
+    flex: 1 1 0;
+    min-width: 280px;
+    overflow-y: auto;
+}

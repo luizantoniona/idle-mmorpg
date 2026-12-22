@@ -2,16 +2,14 @@ import { Component, Input } from "@angular/core";
 import { DecimalPipe } from "@angular/common";
 
 import { BarComponent, PanelComponent } from "../../../../component/ui";
-import { HeroFigureComponent } from "../../../../component/game";
+import { EffectsComponent, HeroFigureComponent } from "../../../../component/game";
 
-import { Character, CharacterEffect, CharacterSkill, Item } from "../../../../model";
+import { Character, CharacterEffect, CharacterSkill, EquipmentKey, Item } from "../../../../model";
 
 type EquippedItem = {
     slot: string;
     item: Item;
 };
-
-type EquipmentKey = "helmet" | "armor" | "leg" | "boot" | "weapon" | "offhand" | "amulet" | "ring";
 
 const EQUIPMENT_SLOTS: { key: EquipmentKey; label: string }[] = [
     { key: "helmet", label: "Helmet" },
@@ -32,6 +30,7 @@ const EQUIPMENT_SLOTS: { key: EquipmentKey; label: string }[] = [
     imports: [
         BarComponent,
         DecimalPipe,
+        EffectsComponent,
         HeroFigureComponent,
         PanelComponent,
     ],
@@ -66,13 +65,5 @@ export class HeroPanel {
 
     skillName(type: string): string {
         return this.character.skills.find(skill => skill.type === type)?.skill.name ?? type;
-    }
-
-    effectParts(effect: CharacterEffect): string[] {
-        return [
-            effect.health > 0 ? `${effect.health} health` : "",
-            effect.mana > 0 ? `${effect.mana} mana` : "",
-            effect.stamina > 0 ? `${effect.stamina} stamina` : "",
-        ].filter(part => part);
     }
 }

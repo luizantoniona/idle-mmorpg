@@ -6,7 +6,7 @@
 
     @if (inCombat || screen === 'combat') {
     <app-combat-scene [character]="character!" [combat]="combat" [lobby]="screen === 'combat'" [rooms]="combatRooms"
-        (spellCast)="onSpellCast($event)" (lobbyClosed)="closeScreen()"></app-combat-scene>
+        (spellCast)="onSpellCast($event)" (beltUse)="onBeltUse($event)" (lobbyClosed)="closeScreen()"></app-combat-scene>
 
     } @else {
     <header class="hud">
@@ -16,6 +16,8 @@
             <app-character-data-panel [character]="character!"></app-character-data-panel>
 
             <app-activity-bar [activity]="activity" (stopped)="onIdleSelected()"></app-activity-bar>
+
+            <app-effects [effects]="character!.effects"></app-effects>
         </div>
 
         <div class="account">
@@ -25,7 +27,7 @@
     </header>
 
     <app-dock class="dock" [character]="character!" [activeScreen]="screen" [skillPoints]="freeSkillPoints"
-        (screenSelected)="toggleScreen($event)" (spellCast)="onSpellCast($event)"
+        (screenSelected)="toggleScreen($event)" (spellCast)="onSpellCast($event)" (beltUse)="onBeltUse($event)"
         (leave)="leave()"></app-dock>
     }
 
@@ -38,8 +40,7 @@
         <app-character-skills-panel class="fill" [character]="character!" [trees]="skillTrees"></app-character-skills-panel>
         }
         @case ('bag') {
-        <app-character-equipment-panel class="equipment" [character]="character!"></app-character-equipment-panel>
-        <app-character-inventory-panel class="fill" [character]="character!"></app-character-inventory-panel>
+        <app-bag-panel class="fill" [character]="character!"></app-bag-panel>
         }
         @case ('map') {
         <app-hub-panel class="fill" [character]="character!" [worldMap]="worldMap"></app-hub-panel>

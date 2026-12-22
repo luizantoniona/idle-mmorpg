@@ -50,6 +50,8 @@
         }
     </svg>
 
+    <app-effects class="effects" [effects]="character.effects"></app-effects>
+
     <header class="banner">
         <div class="banner-text">
             <span class="caption">Arena Gate</span>
@@ -89,6 +91,9 @@
             @for (spell of character.spells; track spell.id) {
             <app-spell [spell]="spell" [unaffordable]="!canCast(spell)" (spellClick)="spellCast.emit($event)"></app-spell>
             }
+
+            <app-belt style="--belt-slot-size: 40px" [belt]="character.belt" [items]="character.inventory.items"
+                (slotClick)="beltUse.emit($event)"></app-belt>
         </div>
 
         <div class="actions">

@@ -3,7 +3,7 @@
     @if (gear.length) {
     <div class="inventory-grid">
         @for (item of gear; track item.id) {
-        <app-item [item]="item" (use)="useItem($event)"></app-item>
+        <app-item [item]="item" [highlighted]="item.id === selectedId" (selected)="itemSelected.emit(item)"></app-item>
         }
     </div>
 
@@ -18,7 +18,7 @@
     @if (supplies.length) {
     <div class="inventory-grid">
         @for (item of supplies; track item.id) {
-        <app-item [item]="item" (use)="useItem($event)"></app-item>
+        <app-item [item]="item" [highlighted]="item.id === selectedId" (selected)="itemSelected.emit(item)"></app-item>
         }
     </div>
 

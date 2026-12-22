@@ -107,6 +107,13 @@ $edge: 24px;
     }
 }
 
+.effects {
+    position: absolute;
+    top: $edge;
+    left: $edge;
+    width: 260px;
+}
+
 .banner {
     position: absolute;
     top: $edge;

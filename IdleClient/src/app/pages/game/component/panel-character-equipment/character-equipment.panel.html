@@ -9,23 +9,29 @@
 
         @if(character && character.equipment) {
         <div class="board">
-            <app-item class="slot-cell helmet" [item]="character.equipment.helmet!" [slot]="'HELMET'" mode="slot"
-                (equip)="onSlotClick($event)"></app-item>
-            <app-item class="slot-cell armor" [item]="character.equipment.armor!" [slot]="'ARMOR'" mode="slot"
-                (equip)="onSlotClick($event)"></app-item>
-            <app-item class="slot-cell leg" [item]="character.equipment.leg!" [slot]="'LEG'" mode="slot"
-                (equip)="onSlotClick($event)"></app-item>
-            <app-item class="slot-cell boot" [item]="character.equipment.boot!" [slot]="'BOOT'" mode="slot"
-                (equip)="onSlotClick($event)"></app-item>
-            <app-item class="slot-cell big weapon" [item]="character.equipment.weapon!" [slot]="'WEAPON'" mode="slot"
-                (equip)="onSlotClick($event)"></app-item>
+            <app-item class="slot-cell helmet" [item]="character.equipment.helmet!" slot="HELMET" mode="slot"
+                [highlighted]="selectedSlot === 'HELMET'" (selected)="slotSelected.emit('HELMET')"></app-item>
+            <app-item class="slot-cell armor" [item]="character.equipment.armor!" slot="ARMOR" mode="slot"
+                [highlighted]="selectedSlot === 'ARMOR'" (selected)="slotSelected.emit('ARMOR')"></app-item>
+            <app-item class="slot-cell leg" [item]="character.equipment.leg!" slot="LEG" mode="slot"
+                [highlighted]="selectedSlot === 'LEG'" (selected)="slotSelected.emit('LEG')"></app-item>
+            <app-item class="slot-cell boot" [item]="character.equipment.boot!" slot="BOOT" mode="slot"
+                [highlighted]="selectedSlot === 'BOOT'" (selected)="slotSelected.emit('BOOT')"></app-item>
+            <app-item class="slot-cell big weapon" [item]="character.equipment.weapon!" slot="WEAPON" mode="slot"
+                [highlighted]="selectedSlot === 'WEAPON'" (selected)="slotSelected.emit('WEAPON')"></app-item>
 
-            <app-item class="slot-cell amulet" [item]="character.equipment.amulet!" [slot]="'AMULET'" mode="slot"
-                (equip)="onSlotClick($event)"></app-item>
-            <app-item class="slot-cell ring" [item]="character.equipment.ring!" [slot]="'RING'" mode="slot"
-                (equip)="onSlotClick($event)"></app-item>
-            <app-item class="slot-cell big offhand" [item]="character.equipment.offhand!" [slot]="'OFFHAND'"
-                mode="slot" (equip)="onSlotClick($event)"></app-item>
+            <app-item class="slot-cell amulet" [item]="character.equipment.amulet!" slot="AMULET" mode="slot"
+                [highlighted]="selectedSlot === 'AMULET'" (selected)="slotSelected.emit('AMULET')"></app-item>
+            <app-item class="slot-cell ring" [item]="character.equipment.ring!" slot="RING" mode="slot"
+                [highlighted]="selectedSlot === 'RING'" (selected)="slotSelected.emit('RING')"></app-item>
+            <app-item class="slot-cell big offhand" [item]="character.equipment.offhand!" slot="OFFHAND"
+                mode="slot" [highlighted]="selectedSlot === 'OFFHAND'"
+                (selected)="slotSelected.emit('OFFHAND')"></app-item>
+
+            @if(beltSlots) {
+            <app-belt class="belt" [belt]="character.belt" [items]="character.inventory.items"
+                (slotClick)="clearBeltSlot($event)"></app-belt>
+            }
 
             <div class="figure" aria-hidden="true">
                 <svg viewBox="-60 -170 120 190">
@@ -38,6 +44,3 @@
         }
     </div>
 </app-panel>
-
-<app-character-equip-panel [character]="character" [slot]="selectedSlot" [visible]="showEquip" (closed)="onClose()">
-</app-character-equip-panel>

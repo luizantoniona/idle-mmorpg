@@ -91,16 +91,10 @@
         </app-panel>
 
         <app-panel class="grow" title="Active regeneration">
-            @for (effect of effects; track effect.source) {
-            <div class="effect">
-                <div class="row">
-                    <strong>{{ effect.sourceName }}</strong>
-                    <span class="boost">Restores {{ effectParts(effect).join(', ') }} per second</span>
-                </div>
-                <app-bar label="" [value]="effect.duration - effect.counter" [max]="effect.duration"
-                    color="var(--color-info)" [titled]="false" />
-            </div>
-            } @empty {
+            @if (effects.length) {
+            <app-effects [effects]="effects"></app-effects>
+
+            } @else {
             <p class="empty">Nothing is regenerating you right now.</p>
             }
         </app-panel>

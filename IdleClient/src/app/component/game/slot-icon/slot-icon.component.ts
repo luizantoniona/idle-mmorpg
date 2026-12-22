@@ -3,14 +3,14 @@ import { Component, Input } from "@angular/core";
 const DEFAULT_ICON = "M5 5h14v14H5z";
 
 const SLOT_ICONS: Record<string, string> = {
-    HELMET: "M5 14a7 7 0 0 1 14 0v4H5zM9 14h6",
-    ARMOR: "M7 4l5 2 5-2 3 4-3 3v9H7v-9L4 8z",
-    LEG: "M7 4h10l1 16h-5l-1-9-1 9H6z",
-    BOOT: "M8 4h6v9l5 3v4H6v-6z",
-    WEAPON: "M6 18L19 5M4 14l6 6M4 20l2-2",
-    OFFHAND: "M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z",
-    AMULET: "M5 4c1 6 3 9 7 11M19 4c-1 6-3 9-7 11M12 15m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0",
-    RING: "M12 15m-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0M12 3l3 3-3 3-3-3z",
+    HELMET: "M4 17v-3a8 8 0 0 1 16 0v3l-2 3h-3v-4H9v4H6zM12 3v4",
+    ARMOR: "M8 3l4 2 4-2 5 4-2 4-3-1v11H8V10l-3 1-2-4zM12 5v6",
+    LEG: "M7 3h10l1 18h-5l-1-12-1 12H6zM7 7h10",
+    BOOT: "M6 4h6v7c0 1 .5 1.6 1.4 1.9l5.2 1.8c1.4.5 2.4 1.6 2.4 3.1V20H6zM6 7.5h6M6 17h15",
+    WEAPON: "M20 4l-1 4-10 10-3-3L16 5zM6 13l5 5M7 17l-3 3",
+    OFFHAND: "M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM12 7v10M8 11h8",
+    AMULET: "M5 3l7 11 7-11M12 14m-3 3a3 3 0 1 0 6 0a3 3 0 1 0-6 0",
+    RING: "M12 16m-5.5 0a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M9.5 3h5l2.5 3-5 4-5-4z",
 };
 
 /** Silhouette of an equipment slot; it inherits the text color, so it follows the theme. */

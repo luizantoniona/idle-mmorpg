@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnChanges, OnDestroy, Output, SimpleChanges, inject } from "@angular/core";
 
 import { ImageComponent } from "../../../../component/ui";
-import { CombatActorComponent, HeroFigureComponent, SceneViewportDirective, SpellComponent } from "../../../../component/game";
+import { BeltComponent, CombatActorComponent, EffectsComponent, HeroFigureComponent, SceneViewportDirective, SpellComponent } from "../../../../component/game";
 
 import { Character, CharacterAppearance, Combat, CombatInstance, Creature, CreatureArt, Spell } from "../../../../model";
 
@@ -88,7 +88,9 @@ const CREATURE_FORMATION: Formation = { originX: 840, step: 150, perRow: 3, tagO
     templateUrl: "./combat-scene.component.html",
     styleUrls: ["./combat-scene.component.scss"],
     imports: [
+        BeltComponent,
         CombatActorComponent,
+        EffectsComponent,
         HeroFigureComponent,
         ImageComponent,
         SceneViewportDirective,
@@ -103,6 +105,8 @@ export class CombatSceneComponent implements OnChanges, OnDestroy {
     /** Open rooms of the stage, listed in the lobby. */
     @Input() rooms: CombatInstance[] = [];
     @Output() spellCast = new EventEmitter<Spell>();
+    /** Emits the index of the belt slot the player clicked. */
+    @Output() beltUse = new EventEmitter<number>();
     /** Emits when the player leaves the lobby without joining a room. */
     @Output() lobbyClosed = new EventEmitter<void>();
 

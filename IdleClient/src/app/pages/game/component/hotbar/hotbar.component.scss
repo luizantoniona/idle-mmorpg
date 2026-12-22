@@ -31,21 +31,9 @@
     border-radius: var(--border-radius);
 }
 
-.empty,
-.consumable {
+.empty {
     background-color: var(--color-surface-sunken);
     border-style: dashed;
-}
-
-.consumable svg {
-    width: 26px;
-    height: 26px;
-    fill: none;
-    stroke: var(--color-text-muted);
-    stroke-width: 1.6;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    opacity: 0.5;
 }
 
 .more {
