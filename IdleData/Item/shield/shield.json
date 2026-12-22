@@ -16,6 +16,7 @@
             "name": "Wooden Shield",
             "description": "A round shield of planks bound with an iron rim.",
             "icon": "shield_wooden.svg",
+            "layers": { "offhand": "shield_wooden_worn.svg" },
             "price": 5,
             "combat": { "attack": 0.0, "defense": 1.0 }
         }

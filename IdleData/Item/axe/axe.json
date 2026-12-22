@@ -16,6 +16,7 @@
             "name": "Rusty Axe",
             "description": "A woodcutter's axe with a chipped edge. Slow and heavy.",
             "icon": "axe_rusty.svg",
+            "layers": { "weapon": "axe_rusty_worn.svg" },
             "price": 5,
             "combat": { "attack": 3.0, "defense": 0.0 }
         }

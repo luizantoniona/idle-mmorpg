@@ -7,6 +7,7 @@
             "name": "Padded Armor",
             "description": "Layers of quilted cloth. Better than nothing against a boar.",
             "icon": "armor_padded.svg",
+            "layers": { "torso": "armor_padded_torso.svg", "arms": "armor_padded_arms.svg" },
             "price": 15,
             "combat": { "attack": 0.0, "defense": 1.0 }
         }

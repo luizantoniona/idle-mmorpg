@@ -50,6 +50,7 @@
             "name": "Rusty Sword",
             "description": "A pitted blade left in a Dawnwick barn. It still cuts.",
             "icon": "sword_rusty.svg",
+            "layers": { "weapon": "sword_rusty_worn.svg" },
             "price": 5,
             "combat": { "attack": 2.0, "defense": 0.0 }
         }

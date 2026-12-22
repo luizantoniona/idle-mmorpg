@@ -16,6 +16,7 @@
             "name": "Rusty Dagger",
             "description": "A small, quick blade with a worn grip.",
             "icon": "dagger_rusty.svg",
+            "layers": { "weapon": "dagger_rusty_worn.svg" },
             "price": 5,
             "combat": { "attack": 1.0, "defense": 0.0 }
         }
