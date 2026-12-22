@@ -1,6 +1,6 @@
 <app-card [onClick]="onClick" [selected]="selected">
     <svg class="portrait" viewBox="-60 -170 120 190" role="img" [attr.aria-label]="character.name">
-        <g app-hero-figure [appearance]="character.appearance"></g>
+        <g app-hero-figure [appearance]="character.appearance" [outfit]="character.outfit ?? null"></g>
     </svg>
 
     <div class="character-header">

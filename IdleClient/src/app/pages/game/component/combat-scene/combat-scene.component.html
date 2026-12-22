@@ -19,7 +19,7 @@
         @for (member of party; track member.key) {
         <g [attr.transform]="'translate(' + member.x + ' ' + member.y + ')'">
             <g app-combat-actor facing="right" [attacking]="isAttacking(member)" [hurt]="isHurt(member)" [dead]="member.health <= 0">
-                <g app-hero-figure pose="battle" [appearance]="member.appearance ?? null" transform="scale(1.5)"></g>
+                <g app-hero-figure pose="battle" [appearance]="member.appearance ?? null" [outfit]="member.outfit ?? null" transform="scale(1.5)"></g>
             </g>
         </g>
         }
@@ -92,7 +92,7 @@
             <app-spell [spell]="spell" [unaffordable]="!canCast(spell)" (spellClick)="spellCast.emit($event)"></app-spell>
             }
 
-            <app-belt style="--belt-slot-size: 40px" [belt]="character.belt" [items]="character.inventory.items"
+            <app-belt style="--belt-slot-size: 40px" [belt]="character.belt" [items]="bagItems"
                 (slotClick)="beltUse.emit($event)"></app-belt>
         </div>
 

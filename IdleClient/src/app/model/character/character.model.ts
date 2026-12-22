@@ -5,6 +5,7 @@ import { CharacterCombat } from "./character-combat.model";
 import { CharacterEffect } from "./character-effect.model";
 import { CharacterEquipment } from "./character-equipment.model";
 import { CharacterInventory } from "./character-inventory.model";
+import { CharacterOutfit } from "./character-outfit.model";
 import { CharacterProgression } from "./character-progression.model";
 import { CharacterSkill } from "./character-skill.model";
 import { CharacterStage } from "./character-stage.model";
@@ -18,6 +19,7 @@ export type Character = {
     idUser: number;
     name: string;
     appearance: CharacterAppearance;
+    outfit?: CharacterOutfit;
 
     actions: CharacterActions;
     belt?: CharacterBelt;

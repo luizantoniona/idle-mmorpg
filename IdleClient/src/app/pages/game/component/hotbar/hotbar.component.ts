@@ -2,7 +2,7 @@ import { Component, EventEmitter, Input, Output } from "@angular/core";
 
 import { BeltComponent, SpellComponent } from "../../../../component/game";
 
-import { Character, Spell } from "../../../../model";
+import { Character, Item, Spell } from "../../../../model";
 
 type SpellSlot = {
     key: string;
@@ -40,6 +40,10 @@ export class HotbarComponent {
         }
 
         return slots;
+    }
+
+    get bagItems(): Item[] {
+        return this.character?.inventory?.items ?? [];
     }
 
     get hiddenSpells(): Spell[] {

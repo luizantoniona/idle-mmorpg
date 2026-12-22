@@ -17,5 +17,5 @@
 
     <span class="divider" aria-hidden="true"></span>
 
-    <app-belt [belt]="character.belt" [items]="character.inventory.items" (slotClick)="beltUse.emit($event)"></app-belt>
+    <app-belt [belt]="character.belt" [items]="bagItems" (slotClick)="beltUse.emit($event)"></app-belt>
 </div>

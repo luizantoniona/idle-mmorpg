@@ -3,7 +3,7 @@ import { Component, EventEmitter, Input, OnChanges, OnDestroy, Output, SimpleCha
 import { ImageComponent } from "../../../../component/ui";
 import { BeltComponent, CombatActorComponent, EffectsComponent, HeroFigureComponent, SceneViewportDirective, SpellComponent } from "../../../../component/game";
 
-import { Character, CharacterAppearance, Combat, CombatInstance, Creature, CreatureArt, Spell } from "../../../../model";
+import { Character, CharacterAppearance, CharacterOutfit, Combat, CombatInstance, Creature, CreatureArt, Item, Spell } from "../../../../model";
 
 import { WebsocketService } from "../../../../service";
 
@@ -25,6 +25,7 @@ type Fighter = {
     art?: CreatureArt;
     artBox?: ArtBox;
     appearance?: CharacterAppearance;
+    outfit?: CharacterOutfit;
 };
 
 type ArtBox = {
@@ -165,6 +166,10 @@ export class CombatSceneComponent implements OnChanges, OnDestroy {
         return !!own?.ready;
     }
 
+    get bagItems(): Item[] {
+        return this.character?.inventory?.items ?? [];
+    }
+
     get autoRepeat(): boolean {
         return !!this.character?.combat?.autoRepeat;
     }
@@ -247,6 +252,7 @@ export class CombatSceneComponent implements OnChanges, OnDestroy {
                 member.idCharacter === this.character.idCharacter
             ),
             appearance: member.appearance,
+            outfit: member.outfit,
         }));
 
         this.creatures = this.combat.creatures.map((creature, index) => this.creatureFighter(creature, index));
@@ -284,6 +290,7 @@ export class CombatSceneComponent implements OnChanges, OnDestroy {
                 `character-${this.character.idCharacter}`, this.character.name, this.character.vitals, this.character.combat, 0, PARTY_FORMATION, true
             ),
             appearance: this.character.appearance,
+            outfit: this.character.outfit,
         }] : [];
 
         this.party = own;

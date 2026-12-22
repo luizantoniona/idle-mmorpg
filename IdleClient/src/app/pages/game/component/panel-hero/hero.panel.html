@@ -4,7 +4,7 @@
     <section class="identity">
         <svg class="portrait" viewBox="-80 -230 160 250" role="img" [attr.aria-label]="character.name">
             <ellipse cx="0" cy="2" rx="48" ry="8" class="shadow" />
-            <g app-hero-figure transform="scale(1.4)" [appearance]="character.appearance"></g>
+            <g app-hero-figure transform="scale(1.4)" [appearance]="character.appearance" [outfit]="character.outfit ?? null"></g>
         </svg>
 
         <h3 class="name">{{ character.name }}</h3>

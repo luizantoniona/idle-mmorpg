@@ -1,7 +1,7 @@
 <div class="game-layout">
     <app-hub-scene [hotspots]="hotspots" [battle]="inCombat || screen === 'combat'"
         [backdrop]="hub?.scene?.layers ?? []" [hero]="hub?.scene?.hero ?? null"
-        [appearance]="character?.appearance ?? null"
+        [appearance]="character?.appearance ?? null" [outfit]="character?.outfit ?? null"
         (hotspotSelected)="onHotspotSelected($event)"></app-hub-scene>
 
     @if (inCombat || screen === 'combat') {

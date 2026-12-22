@@ -4,7 +4,7 @@ import { PanelComponent } from "../../../../component/ui";
 
 import { BeltComponent, HeroFigureComponent, ItemComponent } from "../../../../component/game";
 
-import { Character } from "../../../../model";
+import { Character, Item } from "../../../../model";
 
 import { WebsocketService } from "../../../../service";
 
@@ -32,6 +32,10 @@ export class CharacterEquipmentPanel {
     @Output() slotSelected = new EventEmitter<string>();
 
     private websocketService = inject(WebsocketService);
+
+    get bagItems(): Item[] {
+        return this.character?.inventory?.items ?? [];
+    }
 
     get beltSlots(): number {
         return this.character?.belt?.slots.length ?? 0;

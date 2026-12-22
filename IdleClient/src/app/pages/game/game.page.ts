@@ -210,6 +210,7 @@ export class GamePage implements OnInit, OnDestroy {
                     this.character = {
                         ...this.character!,
                         equipment: data.payload.equipment,
+                        outfit: data.payload.outfit ?? {},
                     };
                 }
                 break;

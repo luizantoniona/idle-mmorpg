@@ -3,7 +3,7 @@ import { Component, EventEmitter, HostListener, Input, OnChanges, Output, Simple
 
 import { HeroFigureComponent, SCENE_HEIGHT, SCENE_WIDTH, SceneViewportDirective } from "../../../../component/game";
 
-import { CharacterAppearance, HotspotType, HubSceneLayer } from "../../../../model";
+import { CharacterAppearance, CharacterOutfit, HotspotType, HubSceneLayer } from "../../../../model";
 
 import { ImageCacheService, SizedImage } from "../../../../service";
 
@@ -93,6 +93,7 @@ export class HubSceneComponent implements OnChanges {
     @Input() hotspots: SceneHotspot[] = [];
     @Input() battle = false;
     @Input() appearance: CharacterAppearance | null = null;
+    @Input() outfit: CharacterOutfit | null = null;
     @Input() backdrop: HubSceneLayer[] = [];
     @Input() hero: ScenePoint | null = null;
     @Output() hotspotSelected = new EventEmitter<string>();

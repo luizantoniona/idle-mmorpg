@@ -29,13 +29,13 @@
                 (selected)="slotSelected.emit('OFFHAND')"></app-item>
 
             @if(beltSlots) {
-            <app-belt class="belt" [belt]="character.belt" [items]="character.inventory.items"
+            <app-belt class="belt" [belt]="character.belt" [items]="bagItems"
                 (slotClick)="clearBeltSlot($event)"></app-belt>
             }
 
             <div class="figure" aria-hidden="true">
                 <svg viewBox="-60 -170 120 190">
-                    <g app-hero-figure [appearance]="character.appearance"></g>
+                    <g app-hero-figure [appearance]="character.appearance" [outfit]="character.outfit ?? null"></g>
                 </svg>
             </div>
         </div>
