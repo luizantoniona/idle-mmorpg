@@ -67,6 +67,16 @@ There are no tool items or tool slots: gathering depends only on skills.
 - `name`, `description`, `icon`, `price` (in the **base currency**, see
   `Configuration`).
 - `attackSpeed` *(optional)* – replaces the type's.
+- `layers` *(optional)* – the art drawn on the character while the item is
+  equipped: layer name → SVG file next to the type file, e.g.
+  `{ "weapon": "sword_rusty_worn.svg" }`. The layers a slot accepts are
+  `HELMET`: `helmet`; `ARMOR`: `torso`, `arms`; `LEG`: `legs`; `BOOT`: `boots`;
+  `WEAPON`: `weapon`; `OFFHAND`: `offhand` (amulets and rings are not drawn).
+  Every SVG uses the same `viewBox="-60 -160 120 160"` as the appearance layers
+  (feet at the origin, right hand at about `26, -66`); a `weapon` is drawn
+  pointing up and the client turns it around the hand in the battle pose. An
+  unknown layer or an unreadable file is logged at boot and skipped. The file
+  name must be unique across all modules.
 - `bonus` – `{ "skill": "MINING", "value": 1 }`; leave out when there is none.
 - `combat` – `{ "attack": 2.0, "defense": 0.0 }`; used by equipment, weapons and
   off-hands.
