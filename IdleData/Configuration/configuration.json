@@ -20,6 +20,10 @@
             "health": 10,
             "mana": 10,
             "stamina": 10
+        },
+        "belt": {
+            "slots": 3,
+            "cooldownSeconds": 5
         }
     },
     "combat": {
