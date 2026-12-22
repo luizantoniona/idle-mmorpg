@@ -37,6 +37,7 @@ The server sends events to the client to inform it of changes or updates:
 - CHARACTER
 - CHARACTER_ACTIONS
 - CHARACTER_APPEARANCE
+- CHARACTER_BELT
 - CHARACTER_EFFECTS
 - CHARACTER_EQUIPMENT
 - CHARACTER_INVENTORY
@@ -164,6 +165,23 @@ The client sends events to the server to perform actions or request changes:
 }
 ```
 
+- **CHARACTER_BELT** – the consumable belt, sent on entering the world and whenever a slot changes, is used, or finishes recharging. `slots` has one entry per belt slot: `{ "item", "name", "icon", "cooldown" }`, where `item` is an item id (empty for a free slot; `name` and `icon` are then absent) and `cooldown` is the seconds left until the slot can be used again (`0` when ready; it counts down on the server, so a client can animate it from the value it receives and the server sends `0` when it ends). `cooldownSeconds` is the full recharge. The belt only points at items: how many are left is the amount in `CHARACTER_INVENTORY`.
+```json
+{
+  "type": "CHARACTER_BELT",
+  "payload": {
+    "belt": {
+      "cooldownSeconds": 5,
+      "slots": [
+        { "item": "food_cheese", "name": "Cheese", "icon": "food_cheese.svg", "cooldown": 3.2 },
+        { "item": "", "cooldown": 0 },
+        { "item": "", "cooldown": 0 }
+      ]
+    }
+  }
+}
+```
+
 - **COMBAT** – current combat state when inside a room. Each entry of `creatures` carries `id`, `name`, `size`, `combat`, `vitals` and `art`:
 ```json
 {
@@ -190,6 +208,27 @@ The client sends events to the server to perform actions or request changes:
   "payload": {
     "type": 3,
     "option": "mine_copper"
+  }
+}
+```
+
+- **CHARACTER_BELT_SET** - request to put an item on a belt slot, or to empty it with an empty `item`. The item must be usable and in the bag; if it was on another slot it moves:
+```json
+{
+  "type": "CHARACTER_BELT_SET",
+  "payload": {
+    "slot": 0,
+    "item": "food_cheese"
+  }
+}
+```
+
+- **CHARACTER_BELT_USE** - request to use the item of a belt slot. It consumes one from the bag, applies its effect and starts the recharge of that slot. Ignored while the slot recharges, is empty or the bag has none left; it works in and out of combat and does not delay the attack:
+```json
+{
+  "type": "CHARACTER_BELT_USE",
+  "payload": {
+    "slot": 0
   }
 }
 ```
@@ -328,7 +367,7 @@ Every level of a skill gives one point to spend on the tree of **that** skill. `
 
 `CHARACTER_COMBAT` carries `{ "combat": { "inCombat", "autoRepeat", "attack", "defense", "attackBonus", "defenseBonus", "attackInterval", "attackCounter", "attackDuration" } }`. `attack` is the base of 1 plus the gear and half a point per level of the weapon skill; `defense` is the gear. `attackBonus` and `defenseBonus` are what the skill tree adds, only counting nodes whose skill is active with the equipped items; the blow uses `attack + attackBonus` and the defense of a target is `defense + defenseBonus`. `attackInterval` is the seconds between blows. It is sent on login and whenever the gear, a skill level or a skill node changes.
 
-`CHARACTER_EFFECTS` carries `{ "effects": [ { "source", "sourceName", "health", "mana", "stamina", "duration", "counter" } ] }`: a timed effect (food) that adds `health`, `mana` and `stamina` every second until `counter` reaches `duration` (both in ticks, so use the ratio).
+`CHARACTER_EFFECTS` carries `{ "effects": [ { "source", "sourceName", "health", "mana", "stamina", "duration", "remaining" } ] }`: a timed effect (food) that adds `health`, `mana` and `stamina` every second. `duration` is the total and `remaining` the time left **when the message was sent**, both in seconds. The server only sends the list when an effect starts, stacks (same `source`: the duration grows) or ends, so a client counts `remaining` down by itself until the next message. An empty `effects` array means nothing is active.
 
 ## Hubs
 

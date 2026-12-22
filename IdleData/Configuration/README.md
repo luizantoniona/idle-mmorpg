@@ -38,6 +38,10 @@ reachable by the code that needs that subject.
             "health": 10,
             "mana": 10,
             "stamina": 10
+        },
+        "belt": {
+            "slots": 3,
+            "cooldownSeconds": 5
         }
     },
     "combat": {
@@ -84,6 +88,9 @@ reachable by the code that needs that subject.
 - `progression.baseExperience` / `growthRate` – character level curve.
 - `levelUp` – maximum health, mana and stamina gained per level; optional,
   default `10` each.
+- `belt.slots` – how many consumable slots the belt has (default `3`).
+  `belt.cooldownSeconds` – seconds a slot takes to recharge after use (default
+  `5`). Both optional; a negative value is logged and the defaults are used.
 
 ### `combat`
 
