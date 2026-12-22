@@ -15,8 +15,6 @@
         <div class="status">
             <app-character-data-panel [character]="character!"></app-character-data-panel>
 
-            <app-activity-bar [activity]="activity" (stopped)="onIdleSelected()"></app-activity-bar>
-
             <app-effects [effects]="character!.effects"></app-effects>
         </div>
 
@@ -25,6 +23,8 @@
             <app-options-panel [character]="character!" [stage]="stage!"></app-options-panel>
         </div>
     </header>
+
+    <app-activity-bar class="activity" [activity]="activity" (stopped)="onIdleSelected()"></app-activity-bar>
 
     <app-dock class="dock" [character]="character!" [activeScreen]="screen" [skillPoints]="freeSkillPoints"
         (screenSelected)="toggleScreen($event)" (spellCast)="onSpellCast($event)" (beltUse)="onBeltUse($event)"

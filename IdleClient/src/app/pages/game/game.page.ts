@@ -378,13 +378,13 @@ export class GamePage implements OnInit, OnDestroy {
     private buildActivity(): ActivityProgress | null {
         const actions = this.character?.actions;
 
-        if (!actions?.currentAction || actions.currentAction.type === ActionType.IDLE || this.character?.combat?.inCombat) {
+        if (!actions?.currentAction || actions.currentAction.type === ActionType.IDLE || actions.duration <= 0 || this.character?.combat?.inCombat) {
             return null;
         }
 
         return {
             label: actions.currentAction.description,
-            percent: actions.duration > 0 ? Math.min(100, Math.round(actions.counter / actions.duration * 100)) : 0,
+            percent: Math.min(100, Math.round(actions.counter / actions.duration * 100)),
         };
     }
 

@@ -1,5 +1,7 @@
 $edge: 24px;
 $hub-card-width: 330px;
+$dock-bottom: 16px;
+$dock-height: 84px;
 
 .game-layout {
     position: fixed;
@@ -45,7 +47,15 @@ $hub-card-width: 330px;
     position: absolute;
     left: $edge;
     right: $edge;
-    bottom: 16px;
+    bottom: $dock-bottom;
+    z-index: 20;
+}
+
+.activity {
+    position: absolute;
+    left: $edge;
+    bottom: $dock-bottom + $dock-height + 12px;
+    width: min(520px, calc(100% - 2 * #{$edge}));
     z-index: 20;
 }
 
